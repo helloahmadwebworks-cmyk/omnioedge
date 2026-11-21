@@ -39,25 +39,27 @@ const {
       <div class="lg:col-span-7 flex flex-col justify-between">
         <div>
           {eyebrow && (
-            <Badge dotColor="ember" className="mb-6">
-              {eyebrow}
-            </Badge>
+            <div class="hero-badge">
+              <Badge dotColor="ember" className="mb-6">
+                {eyebrow}
+              </Badge>
+            </div>
           )}
 
-          <h1 class="font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-harbour-ink mb-8">
+          <h1 class="hero-title font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-harbour-ink mb-8">
             <span>{headline}</span> <br />
             <span class="font-editorial italic font-normal text-harbour-ink/85 tracking-normal text-[1.08em]">
               {headlineSecondLine}
             </span>
           </h1>
 
-          <p class="text-slate text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-10">
+          <p class="hero-subtitle text-slate text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-10">
             {supportingText}
           </p>
         </div>
 
         <!-- Action CTAs -->
-        <div class="flex flex-wrap items-center gap-5 pt-6 border-t border-hairline">
+        <div class="hero-ctas flex flex-wrap items-center gap-5 pt-6 border-t border-hairline">
           {primaryCtaText && (
             <Button href={primaryCtaLink} variant="primary" size="lg">
               {primaryCtaText} &darr;
@@ -72,7 +74,7 @@ const {
 
         <!-- Credibility Proof Strip -->
         {metaTags && metaTags.length > 0 && (
-          <div class="mt-12 flex flex-wrap items-center gap-6 sm:gap-8 text-[11px] font-display tracking-widest text-slate-light uppercase">
+          <div class="hero-meta mt-12 flex flex-wrap items-center gap-6 sm:gap-8 text-[11px] font-display tracking-widest text-slate-light uppercase">
             {metaTags.map((tag, i) => (
               <div class="flex items-center gap-2">
                 <span class={`w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-ember' : i === 1 ? 'bg-tide' : 'bg-harbour-ink'}`}></span>
@@ -84,7 +86,7 @@ const {
       </div>
 
       <!-- Right 5 Cols: Visual Centerpiece — Premium Editorial Art Direction -->
-      <div class="lg:col-span-5 relative mt-4 lg:mt-0">
+      <div class="hero-visual lg:col-span-5 relative mt-4 lg:mt-0">
         <div class="relative p-6 sm:p-8 bg-harbour-ink rounded-3xl border border-harbour-ink shadow-floating text-dune">
           
           <!-- Inner Framed Visual Specimen -->

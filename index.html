@@ -186,25 +186,25 @@
         <!-- Left 7 Cols: Typographic Statement -->
         <div class="lg:col-span-7 flex flex-col justify-between">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-hairline text-harbour-ink text-[11px] font-display uppercase tracking-widest mb-6 shadow-subtle">
+            <div id="heroBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-hairline text-harbour-ink text-[11px] font-display uppercase tracking-widest mb-6 shadow-subtle">
               <span class="w-2 h-2 rounded-full bg-ember"></span>
               <span>FULL-SERVICE DIGITAL AGENCY · TECHNOLOGY · GROWTH</span>
             </div>
 
-            <h1 class="font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-harbour-ink mb-8">
+            <h1 id="heroTitle" class="font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-harbour-ink mb-8">
               <span>Digital Ambition.</span> <br />
               <span class="font-editorial italic font-normal text-harbour-ink/85 tracking-normal text-[1.08em]">
                 Engineered Forward.
               </span>
             </h1>
 
-            <p class="text-slate text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-10">
+            <p id="heroSubtitle" class="text-slate text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-10">
               From strategy and design to technology and digital marketing, we build connected digital solutions that help businesses move forward.
             </p>
           </div>
 
           <!-- Action CTAs -->
-          <div class="flex flex-wrap items-center gap-5 pt-6 border-t border-hairline">
+          <div id="heroCtas" class="flex flex-wrap items-center gap-5 pt-6 border-t border-hairline">
             <a href="#services" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-ember text-white hover:bg-ember-dark text-[13px] font-display uppercase tracking-widest font-semibold transition-all duration-300 shadow-subtle">
               <span>Explore Our Services</span>
               <span>&darr;</span>
@@ -216,7 +216,7 @@
           </div>
 
           <!-- Credibility Proof Strip -->
-          <div class="mt-12 flex flex-wrap items-center gap-6 sm:gap-8 text-[11px] font-display tracking-widest text-slate-light uppercase">
+          <div id="heroMeta" class="mt-12 flex flex-wrap items-center gap-6 sm:gap-8 text-[11px] font-display tracking-widest text-slate-light uppercase">
             <div class="flex items-center gap-2">
               <span class="w-1.5 h-1.5 rounded-full bg-ember"></span>
               <span class="font-medium">6 CORE PRACTICES</span>
@@ -237,7 +237,7 @@
         </div>
 
         <!-- Right 5 Cols: Visual Centerpiece -->
-        <div class="lg:col-span-5 relative mt-4 lg:mt-0">
+        <div id="heroVisual" class="lg:col-span-5 relative mt-4 lg:mt-0">
           <div class="relative p-6 sm:p-8 bg-harbour-ink rounded-3xl border border-harbour-ink shadow-floating text-dune">
             
             <div class="overflow-hidden rounded-2xl aspect-[4/5] bg-harbour-ink/90 relative p-6 sm:p-8 flex flex-col justify-between border border-white/10">
@@ -1453,6 +1453,98 @@
 
     if (formEnquiry) formEnquiry.addEventListener('submit', handleFormSubmit);
     if (formAudit) formAudit.addEventListener('submit', handleFormSubmit);
+  </script>
+
+  <!-- ========================================================================= -->
+  <!-- GSAP & SCROLLTRIGGER ANIMATION ENGINE                                     -->
+  <!-- ========================================================================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    // 1. Imports and plugin registration (once per app)
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 2. Single tween / Timeline for sequencing with autoAlpha & transform aliases
+    const heroTl = gsap.timeline({ defaults: { duration: 0.7, ease: "power2.out" } });
+    
+    if (document.getElementById('heroTitle')) {
+      heroTl.fromTo("#heroBadge", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1 })
+            .fromTo("#heroTitle", { y: 35, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, "-=0.4")
+            .fromTo("#heroSubtitle", { y: 25, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, "-=0.4")
+            .fromTo("#heroCtas", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, "-=0.4")
+            .fromTo("#heroMeta > div", { y: 15, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.08 }, "-=0.3")
+            .fromTo("#heroVisual", { scale: 0.94, y: 30, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" }, "-=0.6");
+    }
+
+    // 3. ScrollTrigger — attach to top-level tween/timelines with batching
+    gsap.fromTo("#services .grid > div", 
+      { y: 40, autoAlpha: 0 }, 
+      {
+        y: 0, 
+        autoAlpha: 1, 
+        duration: 0.65, 
+        stagger: 0.1, 
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#services",
+          start: "top 75%",
+          toggleActions: "play none none none"
+        }
+      }
+    );
+
+    gsap.fromTo("#process .grid > div", 
+      { y: 40, autoAlpha: 0 }, 
+      {
+        y: 0, 
+        autoAlpha: 1, 
+        duration: 0.6, 
+        stagger: 0.08, 
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#process",
+          start: "top 75%",
+          toggleActions: "play none none none"
+        }
+      }
+    );
+
+    gsap.fromTo("#why-us .grid > div", 
+      { y: 35, autoAlpha: 0 }, 
+      {
+        y: 0, 
+        autoAlpha: 1, 
+        duration: 0.55, 
+        stagger: 0.08, 
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#why-us",
+          start: "top 75%",
+          toggleActions: "play none none none"
+        }
+      }
+    );
+
+    gsap.fromTo("#industries .grid > div", 
+      { y: 30, autoAlpha: 0 }, 
+      {
+        y: 0, 
+        autoAlpha: 1, 
+        duration: 0.5, 
+        stagger: 0.06, 
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#industries",
+          start: "top 75%",
+          toggleActions: "play none none none"
+        }
+      }
+    );
+
+    // 4. Refresh ScrollTrigger after DOM/layout changes
+    window.addEventListener("load", () => {
+      ScrollTrigger.refresh();
+    });
   </script>
 </body>
 </html>
