@@ -1,0 +1,43 @@
+---
+interface Props {
+  eyebrow?: string;
+  eyebrowColor?: 'terracotta' | 'electric' | 'charcoal';
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center' | 'between';
+  className?: string;
+}
+
+const {
+  eyebrow,
+  eyebrowColor = 'terracotta',
+  title,
+  subtitle,
+  align = 'left',
+  className = '',
+} = Astro.props;
+
+const colorStyles = {
+  terracotta: 'text-terracotta',
+  electric: 'text-electric',
+  charcoal: 'text-charcoal-muted',
+};
+---
+
+<div class={`mb-16 lg:mb-20 pb-8 border-b border-hairline ${align === 'between' ? 'flex flex-col md:flex-row md:items-end justify-between' : ''} ${className}`}>
+  <div>
+    {eyebrow && (
+      <span class={`font-display text-[12px] uppercase tracking-ultra font-semibold block mb-3 ${colorStyles[eyebrowColor]}`}>
+        [ {eyebrow} ]
+      </span>
+    )}
+    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-charcoal">
+      {title}
+    </h2>
+  </div>
+  {subtitle && (
+    <p class={`text-[13px] font-display uppercase tracking-widest text-charcoal-muted mt-4 md:mt-0 ${align === 'between' ? 'max-w-xs text-left md:text-right' : 'max-w-2xl mt-4'}`}>
+      {subtitle}
+    </p>
+  )}
+</div>

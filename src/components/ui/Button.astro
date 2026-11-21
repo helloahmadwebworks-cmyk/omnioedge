@@ -1,0 +1,46 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'editorial';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+  className?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  className = '',
+} = Astro.props;
+
+const baseStyles = 'inline-flex items-center justify-center font-display uppercase tracking-widest transition-all duration-300 rounded-full font-medium';
+
+const variantStyles = {
+  primary: 'bg-charcoal text-ivory-base hover:bg-terracotta hover:text-white shadow-subtle',
+  secondary: 'bg-ivory-warm text-charcoal border border-hairline hover:border-charcoal',
+  outline: 'border border-charcoal/20 bg-transparent text-charcoal hover:bg-charcoal hover:text-ivory-base',
+  editorial: 'text-charcoal hover:text-terracotta underline-offset-4 hover:underline p-0 rounded-none tracking-wider',
+};
+
+const sizeStyles = {
+  sm: 'px-4 py-2 text-[11px]',
+  md: 'px-6 py-3.5 text-[12px]',
+  lg: 'px-8 py-4 text-[13px]',
+};
+
+const combinedClasses = `${baseStyles} ${variantStyles[variant]} ${variant !== 'editorial' ? sizeStyles[size] : ''} ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={combinedClasses}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={combinedClasses}>
+      <slot />
+    </button>
+  )
+}

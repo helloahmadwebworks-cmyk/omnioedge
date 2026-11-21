@@ -1,0 +1,87 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+interface Phase {
+  phase: string;
+  title: string;
+  desc: string;
+  output: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  phases?: Phase[];
+}
+
+const defaultPhases: Phase[] = [
+  {
+    phase: 'PHASE 01',
+    title: 'Inquire & Deconstruct',
+    desc: 'Forensic analysis of unit economics, organizational bottlenecks, code durability, and competitive blindspots.',
+    output: 'Output: Diagnostic Monograph',
+  },
+  {
+    phase: 'PHASE 02',
+    title: 'Architectural Blueprint',
+    desc: 'Full-stack system topologies, programmatic design tokens, database schemas, and interface wireframes.',
+    output: 'Output: Technical Specification',
+  },
+  {
+    phase: 'PHASE 03',
+    title: 'Precision Engineering',
+    desc: 'Agile development cycles producing modular micro-frontends, edge-cached APIs, and resilient CI/CD pipelines.',
+    output: 'Output: Production Codebase',
+  },
+  {
+    phase: 'PHASE 04',
+    title: 'Velocity & Scale',
+    desc: 'Activating programmatic discovery engines, algorithmic marketing loops, and continuous telemetry governance.',
+    output: 'Output: Compounding Moat',
+  },
+];
+
+const {
+  eyebrow = '05 / METHODOLOGY',
+  title = 'The O.E. Deterministic Framework.',
+  subtitle = 'A linear progression from ambiguity to architectural certainty. Designed to eliminate operational friction and guarantee institutional velocity.',
+  phases = defaultPhases,
+} = Astro.props;
+---
+
+<section class="py-24 lg:py-36 bg-sage-subtle/50 border-b border-hairline px-6 lg:px-12 relative" id="methodology">
+  <Container>
+    <SectionHeading
+      eyebrow={eyebrow}
+      eyebrowColor="charcoal"
+      title={title}
+      subtitle={subtitle}
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+      {
+        phases.map((p, index) => (
+          <div class="p-8 bg-ivory-card rounded-2xl border border-hairline relative shadow-subtle hover:border-charcoal/30 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class={`font-display text-[11px] uppercase tracking-ultra font-semibold ${index % 2 === 0 ? 'text-terracotta' : 'text-electric'}`}>
+                {p.phase}
+              </span>
+              <span class={`w-2 h-2 rounded-full ${index % 2 === 0 ? 'bg-terracotta' : 'bg-electric'}`}></span>
+            </div>
+            <h3 class="font-headline text-xl font-semibold text-charcoal mb-3">
+              {p.title}
+            </h3>
+            <p class="text-[13px] text-charcoal-muted leading-relaxed mb-6">
+              {p.desc}
+            </p>
+            <div class="border-t border-hairline pt-4 text-[11px] font-display uppercase tracking-widest text-charcoal font-medium">
+              {p.output}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,56 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { industriesData } from '../../lib/cms/mock-data';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit = 12 } = Astro.props;
+const industries = Object.values(industriesData).slice(0, limit);
+---
+
+<section class="py-24 lg:py-36 bg-ivory-warm border-b border-hairline px-6 lg:px-12" id="industries">
+  <Container>
+    <SectionHeading
+      eyebrow="SECTOR INTELLIGENCE"
+      eyebrowColor="electric"
+      title="Disciplines Tailored for Industry Modernity."
+      subtitle="Deep architectural domain expertise applied across 20 global sectors."
+      align="between"
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        industries.map(ind => (
+          <div class="p-8 bg-ivory-card rounded-2xl border border-hairline hover:border-charcoal/30 transition-all duration-300 shadow-subtle flex flex-col justify-between">
+            <div>
+              <span class="font-display text-[10px] uppercase tracking-ultra text-electric font-semibold block mb-2">
+                {ind.eyebrow}
+              </span>
+              <h3 class="font-headline text-xl font-semibold text-charcoal mb-3">
+                <a href={`/industries/${ind.slug}/`} class="hover:text-electric transition-colors">
+                  {ind.name}
+                </a>
+              </h3>
+              <p class="text-[13px] text-charcoal-muted leading-relaxed mb-6">
+                {ind.summary}
+              </p>
+            </div>
+
+            <div class="pt-6 border-t border-hairline/60 flex items-center justify-between">
+              <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-light">
+                {ind.applicableServices.length} Practices
+              </span>
+              <a href={`/industries/${ind.slug}/`} class="inline-flex items-center gap-1 text-[11px] font-display uppercase tracking-widest text-charcoal font-semibold hover:text-electric">
+                <span>Explore Sector</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

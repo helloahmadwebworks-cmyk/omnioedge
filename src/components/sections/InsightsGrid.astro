@@ -1,0 +1,55 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { articlesData } from '../../lib/cms/mock-data';
+
+const articles = Object.values(articlesData);
+---
+
+<section class="py-24 lg:py-36 bg-ivory-base border-b border-hairline px-6 lg:px-12" id="perspectives">
+  <Container>
+    <SectionHeading
+      eyebrow="06 / PERSPECTIVES"
+      eyebrowColor="terracotta"
+      title="Monographs & Research."
+      subtitle="Published Quarterly by O.E. Studio"
+      align="between"
+    />
+
+    <div class="divide-y divide-hairline">
+      {
+        articles.map((article, index) => (
+          <article class="py-10 group hover:bg-ivory-warm/40 px-6 rounded-xl transition-all">
+            <a href={`/perspectives/${article.slug}/`} class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-3 text-[12px] font-display tracking-widest uppercase text-charcoal-muted">
+                <span>{article.essayNo}</span>
+                <span class="mx-2">&bull;</span>
+                <span class={index % 2 === 0 ? 'text-terracotta' : 'text-electric'}>
+                  {article.readingTime}
+                </span>
+              </div>
+              
+              <div class="lg:col-span-6">
+                <h3 class="font-headline text-xl lg:text-2xl font-semibold text-charcoal group-hover:text-terracotta transition-colors mb-2">
+                  {article.title}
+                </h3>
+                <p class="text-charcoal-muted text-sm leading-relaxed">
+                  {article.excerpt}
+                </p>
+              </div>
+
+              <div class="lg:col-span-3 flex lg:justify-end items-center gap-3">
+                <span class="text-[12px] font-display uppercase tracking-widest text-charcoal group-hover:text-terracotta transition-colors font-medium">
+                  Read Paper
+                </span>
+                <span class="text-charcoal group-hover:translate-x-1.5 group-hover:text-terracotta transition-all text-sm">
+                  &rarr;
+                </span>
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </Container>
+</section>

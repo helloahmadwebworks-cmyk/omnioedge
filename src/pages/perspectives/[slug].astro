@@ -1,0 +1,15 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { articlesData } from '../../lib/cms/mock-data';
+
+export async function getStaticPaths() {
+  return Object.values(articlesData).map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<ArticleLayout article={article} />

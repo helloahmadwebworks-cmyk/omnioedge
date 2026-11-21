@@ -1,0 +1,105 @@
+---
+import MegaMenu from './MegaMenu.astro';
+---
+
+<!-- Announcement Bar -->
+<div class="border-b border-hairline bg-ivory-warm/70 px-6 py-2.5 text-center text-[11px] font-display uppercase tracking-widest text-charcoal-muted flex items-center justify-center gap-3">
+  <span class="inline-block w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"></span>
+  <span>Monograph No. 41 Released: &ldquo;The Post-Commodity Web &amp; Engineering Long-Horizon Value&rdquo;</span>
+  <a href="/perspectives/post-commodity-web/" class="text-charcoal font-semibold hover:text-terracotta inline-flex items-center gap-1 ml-1 cursor-pointer transition-colors underline underline-offset-2">
+    Read Paper &rarr;
+  </a>
+</div>
+
+<header class="sticky top-0 z-40 w-full bg-ivory-base/90 backdrop-blur-md border-b border-hairline transition-all duration-300">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+    
+    <!-- Brand Logotype & Emblem -->
+    <a href="/" class="flex items-center gap-3.5 group">
+      <div class="w-7 h-7 rounded-sm border border-charcoal/20 bg-ivory-warm flex items-center justify-center group-hover:border-charcoal transition-colors">
+        <span class="w-2 h-2 rounded-full bg-charcoal group-hover:scale-125 transition-transform duration-300"></span>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-display font-bold text-[15px] tracking-ultra uppercase text-charcoal">OMNIOEDGE</span>
+        <span class="text-[9px] font-display uppercase tracking-widest text-charcoal-light -mt-0.5">Creative Tech &amp; Capital</span>
+      </div>
+    </a>
+
+    <!-- Editorial Navigation Links with MegaMenu trigger -->
+    <nav class="hidden md:flex items-center space-x-10 text-[13px] font-medium tracking-wide text-charcoal-muted">
+      <a class="hover:text-charcoal transition-colors relative py-1" href="/about/">Thesis</a>
+      
+      <!-- Capabilities MegaMenu Trigger -->
+      <button id="megaMenuBtn" type="button" class="hover:text-charcoal transition-colors relative py-1 flex items-center gap-1.5 cursor-pointer">
+        <span>Capabilities</span>
+        <span class="text-[10px] transform transition-transform" id="megaMenuArrow">&darr;</span>
+      </button>
+
+      <a class="hover:text-charcoal transition-colors relative py-1" href="/industries/healthcare/">Industries</a>
+      <a class="hover:text-charcoal transition-colors relative py-1" href="/case-studies/aura-genomics/">Exhibition</a>
+      <a class="hover:text-charcoal transition-colors relative py-1" href="/perspectives/post-commodity-web/">Perspectives</a>
+      <a class="hover:text-charcoal transition-colors relative py-1" href="/locations/zurich/">Locations</a>
+    </nav>
+
+    <!-- Right Action CTAs -->
+    <div class="flex items-center gap-4">
+      <a class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-charcoal/20 bg-charcoal text-ivory-base hover:bg-terracotta hover:border-terracotta text-[12px] font-display uppercase tracking-widest transition-all duration-300 shadow-sm" href="/contact/">
+        <span>Initiate Dialogue</span>
+        <span class="text-[11px]">&nearr;</span>
+      </a>
+      
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-hairline text-charcoal hover:bg-ivory-warm transition-colors" aria-label="Toggle Navigation">
+        <span class="font-display text-xs uppercase tracking-wider font-semibold">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mega Menu Dropdown -->
+  <MegaMenu />
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="hidden md:hidden border-b border-hairline bg-ivory-warm px-6 py-6 transition-all duration-300">
+    <nav class="flex flex-col space-y-4 text-sm font-display uppercase tracking-widest text-charcoal">
+      <a class="hover:text-terracotta transition-colors py-2 border-b border-hairline/60" href="/about/">01 / Thesis</a>
+      <a class="hover:text-terracotta transition-colors py-2 border-b border-hairline/60" href="/services/website-development/">02 / Capabilities</a>
+      <a class="hover:text-terracotta transition-colors py-2 border-b border-hairline/60" href="/industries/healthcare/">03 / Industries</a>
+      <a class="hover:text-terracotta transition-colors py-2 border-b border-hairline/60" href="/case-studies/aura-genomics/">04 / Exhibition</a>
+      <a class="hover:text-terracotta transition-colors py-2 border-b border-hairline/60" href="/perspectives/post-commodity-web/">05 / Perspectives</a>
+      <a class="hover:text-terracotta transition-colors py-2 border-b border-hairline/60" href="/free-website-audit/">06 / Free Audit</a>
+      <a class="hover:text-terracotta transition-colors py-2" href="/contact/">07 / Dialogue &amp; Review</a>
+    </nav>
+    <div class="pt-6">
+      <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-charcoal text-ivory-base text-[12px] font-display uppercase tracking-widest" href="/contact/">
+        <span>Initiate Dialogue</span>
+        <span>&nearr;</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  // Mobile toggle
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('hidden');
+    });
+  }
+
+  // Mega Menu toggle
+  const megaMenuBtn = document.getElementById('megaMenuBtn');
+  const megaMenuOverlay = document.getElementById('megaMenuOverlay');
+  if (megaMenuBtn && megaMenuOverlay) {
+    megaMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      megaMenuOverlay.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!megaMenuOverlay.contains(e.target) && !megaMenuBtn.contains(e.target)) {
+        megaMenuOverlay.classList.add('hidden');
+      }
+    });
+  }
+</script>

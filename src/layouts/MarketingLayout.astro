@@ -1,0 +1,24 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import Breadcrumbs from '../components/global/Breadcrumbs.astro';
+import type { SEOData } from '../types/content';
+
+interface Props {
+  seo: SEOData;
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  customSchema?: Record<string, any> | Array<Record<string, any>>;
+}
+
+const { seo, breadcrumbs, customSchema } = Astro.props;
+---
+
+<BaseLayout seo={seo} customSchema={customSchema}>
+  <Header />
+  {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+  <main class="flex-grow">
+    <slot />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  dotColor?: 'terracotta' | 'electric' | 'charcoal';
+  className?: string;
+}
+
+const { dotColor = 'terracotta', className = '' } = Astro.props;
+
+const dotColors = {
+  terracotta: 'bg-terracotta',
+  electric: 'bg-electric',
+  charcoal: 'bg-charcoal',
+};
+---
+
+<div class={`inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-ivory-warm shadow-subtle ${className}`}>
+  <span class={`w-2 h-2 rounded-full ${dotColors[dotColor]}`}></span>
+  <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal font-medium">
+    <slot />
+  </span>
+</div>

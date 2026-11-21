@@ -1,0 +1,32 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import { constructMetadata } from '../lib/seo/metadata';
+
+const seo = constructMetadata({
+  title: '404 — Architectural Index Not Found | OMNIOEDGE',
+  description: 'The requested architectural route does not exist or has been relocated within the sovereign repository.',
+  noindex: true,
+});
+---
+
+<MarketingLayout seo={seo}>
+  <section class="py-32 lg:py-48 bg-ivory-base text-center">
+    <Container size="narrow">
+      <span class="font-display text-[12px] uppercase tracking-ultra text-terracotta font-semibold block mb-4">
+        [ 404 / ERROR ]
+      </span>
+      <h1 class="font-display text-5xl sm:text-6xl font-medium tracking-tight text-charcoal mb-6">
+        Architectural Route Not Found.
+      </h1>
+      <p class="text-charcoal-muted text-base lg:text-lg max-w-md mx-auto mb-10 leading-relaxed">
+        The coordinate you requested does not exist within the current repository or has been migrated under our zero-monolith governance standard.
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <Button href="/" variant="primary">Return to Flagship &rarr;</Button>
+        <Button href="/services/website-development/" variant="secondary">View Capabilities</Button>
+      </div>
+    </Container>
+  </section>
+</MarketingLayout>

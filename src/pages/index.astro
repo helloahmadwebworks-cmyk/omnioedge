@@ -1,0 +1,65 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import EditorialSplit from '../components/sections/EditorialSplit.astro';
+import ServiceGrid from '../components/sections/ServiceGrid.astro';
+import CaseStudyShowcase from '../components/sections/CaseStudyShowcase.astro';
+import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
+import InsightsGrid from '../components/sections/InsightsGrid.astro';
+import FeatureShowcase from '../components/sections/FeatureShowcase.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { constructMetadata } from '../lib/seo/metadata';
+
+const seo = constructMetadata({
+  title: 'OMNIOEDGE — Creative Technology & Digital Growth',
+  description: 'We bring strategy, technology and digital growth together to help ambitious businesses build what comes next. An integrated practice operating at the confluence of tactile craft and computing rigor.',
+});
+---
+
+<MarketingLayout seo={seo}>
+  <!-- 01 / Hero Section (Bespoke Editorial Composition) -->
+  <Hero
+    variant="editorial"
+    eyebrow="01 / EDITORIAL TECHNOLOGY PARTNER"
+    headline="Digital Ambition."
+    headlineItalic="Engineered Forward."
+    supportingText="We bring strategy, technology and digital growth together to help ambitious businesses build what comes next. An integrated practice operating at the confluence of tactile craft and computing rigor."
+    primaryCtaText="Explore Practice"
+    primaryCtaLink="#capabilities"
+    secondaryCtaText="Our Philosophy"
+    secondaryCtaLink="#thesis"
+    image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+    figureCaption="FIG. 01 / ARCHITECTURAL SYNTHESIS"
+    figureOrigin="Spatial Study, Zurich"
+    metaTags={['EST. 2018', 'SYNCHRONIZED PRACTICE', 'INDEPENDENT GOVERNANCE']}
+  />
+
+  <!-- 02 / Editorial Thesis & Manifesto -->
+  <EditorialSplit
+    eyebrow="02 / THESIS"
+    subheading="The Fallacy of Disconnected Silos"
+    headline="Most organizations treat strategy, design, and engineering as disconnected silos. We operate as an integrated creative studio and technology laboratory — transforming complex ambition into enduring digital advantage."
+    bodyText="When creative vision is severed from code architecture, user experiences degrade into fragile skins over obsolete machinery. When engineering operates without strategic narrative, operational efficiency is achieved at the expense of cultural resonance and brand equity."
+    quote="We reject the divide between the aesthetic and the functional. In our studio, an algorithm is crafted with the same semantic discipline as a bespoke typeface."
+    specimenCaption="Tension: Craft & Rigor"
+    specimenSubcaption="Anodized alloy, structural ceramics and algorithmic precision."
+  />
+
+  <!-- 03 / Asymmetric Capabilities -->
+  <ServiceGrid />
+
+  <!-- 04 / Selected Works Exhibition -->
+  <CaseStudyShowcase />
+
+  <!-- 05 / Deterministic Methodology -->
+  <ProcessTimeline />
+
+  <!-- 06 / Perspectives & Monographs -->
+  <InsightsGrid />
+
+  <!-- 07 / Constitutional Standards -->
+  <FeatureShowcase />
+
+  <!-- 08 / Initiate Dialogue -->
+  <ContactSection />
+</MarketingLayout>

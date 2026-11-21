@@ -1,0 +1,89 @@
+---
+import Container from '../ui/Container.astro';
+
+interface FeatureItem {
+  title: string;
+  desc: string;
+  standardNo?: string;
+  badgeColor?: 'terracotta' | 'electric';
+}
+
+interface Props {
+  eyebrow?: string;
+  headline?: string;
+  supportingText?: string;
+  features?: FeatureItem[];
+}
+
+const defaultFeatures: FeatureItem[] = [
+  {
+    standardNo: 'Standard 01',
+    badgeColor: 'terracotta',
+    title: 'Zero Monoliths',
+    desc: 'Every architecture is decoupled and modular, preventing vendor lock-in and painful migrations.',
+  },
+  {
+    standardNo: 'Standard 02',
+    badgeColor: 'electric',
+    title: 'Partner Direct Governance',
+    desc: 'Senior partners lead both code architecture and strategic board reviews. No junior handoffs.',
+  },
+  {
+    standardNo: 'Standard 03',
+    badgeColor: 'terracotta',
+    title: 'Bespoke Typographic Craft',
+    desc: 'Custom token hierarchies and editorial rhythm tailored to your sovereign market identity.',
+  },
+  {
+    standardNo: 'Standard 04',
+    badgeColor: 'electric',
+    title: 'Foundational Web Standards',
+    desc: 'Built on resilient web standards to ensure systems last decades, not framework release cycles.',
+  },
+];
+
+const {
+  eyebrow = 'CONSTITUTIONAL STANDARDS',
+  headline = 'Deliberate Choices That Guard Quality.',
+  supportingText = 'We operate with high partner-to-client density. By refusing factory production models, we protect the strategic integrity and technical durability of every codebase we touch.',
+  features = defaultFeatures,
+} = Astro.props;
+---
+
+<section class="py-20 lg:py-28 bg-ivory-warm border-b border-hairline px-6 lg:px-12">
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-5">
+        <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-muted font-semibold block mb-3">
+          {eyebrow}
+        </span>
+        <h2 class="font-headline text-2xl sm:text-3xl lg:text-4xl font-semibold text-charcoal leading-snug">
+          {headline}
+        </h2>
+        <p class="text-charcoal-muted text-sm lg:text-base mt-4 leading-relaxed">
+          {supportingText}
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {
+          features.map(f => (
+            <div class="p-6 rounded-xl bg-ivory-card border border-hairline shadow-subtle">
+              <span class={`font-display text-xs uppercase tracking-wider block mb-1 ${f.badgeColor === 'electric' ? 'text-electric' : 'text-terracotta'}`}>
+                {f.standardNo}
+              </span>
+              <h4 class="font-headline text-base font-semibold text-charcoal mb-2">
+                {f.title}
+              </h4>
+              <p class="text-[13px] text-charcoal-muted leading-relaxed">
+                {f.desc}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+    </div>
+  </Container>
+</section>
