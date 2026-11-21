@@ -5,16 +5,28 @@ import { serviceDivisionsData } from '../../lib/cms/services-registry';
 const divisions = Object.values(serviceDivisionsData);
 ---
 
-<!-- Announcement Bar -->
-<div class="border-b border-hairline bg-dune-warm/80 px-6 py-2.5 text-center text-[11px] font-display uppercase tracking-widest text-slate flex items-center justify-center gap-3">
-  <span class="inline-block w-1.5 h-1.5 rounded-full bg-ember animate-pulse"></span>
-  <span class="font-semibold text-harbour-ink">Full-Service Digital Growth &amp; Technology Partner</span>
-  <span class="hidden sm:inline text-tide">&bull;</span>
-  <span class="hidden sm:inline italic">"Growth Isn't Accidental. It's Engineered."</span>
-  <span class="hidden md:inline text-hairline-dark">|</span>
-  <a href="/services/" class="text-harbour-ink font-semibold hover:text-ember inline-flex items-center gap-1 cursor-pointer transition-colors underline underline-offset-2">
-    Explore 6 Core Divisions &rarr;
-  </a>
+<!-- Top Contact & Global Presence Bar (Like HelloPixels Top Bar) -->
+<div class="border-b border-hairline bg-dune-warm/90 px-6 lg:px-12 py-2 text-[11px] font-display uppercase tracking-wider text-slate">
+  <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+    <!-- Left: Direct Advisory Channels -->
+    <div class="flex items-center gap-4 sm:gap-6">
+      <a href="tel:+97140000000" class="hover:text-harbour-ink transition-colors flex items-center gap-1.5 font-medium">
+        <span class="text-ember font-bold">&bull;</span>
+        <span>+971 4 000 0000 (Direct Partner Desk)</span>
+      </a>
+      <a href="mailto:partner@omnioedge.com" class="hidden md:flex items-center gap-1.5 hover:text-harbour-ink transition-colors">
+        <span class="text-tide">&bull;</span>
+        <span>partner@omnioedge.com</span>
+      </a>
+    </div>
+
+    <!-- Right: Global Presence & Quick Quote -->
+    <div class="flex items-center gap-4 text-[10px] tracking-widest text-slate-light">
+      <span class="hidden lg:inline text-slate font-medium">Dubai &bull; Abu Dhabi &bull; Riyadh &bull; London &bull; New York</span>
+      <span class="hidden sm:inline text-hairline-dark">|</span>
+      <a href="/#audit" class="text-ember font-semibold hover:underline">Free Forensic Audit</a>
+    </div>
+  </div>
 </div>
 
 <header class="sticky top-0 z-40 w-full bg-dune/92 backdrop-blur-md border-b border-hairline transition-all duration-300">

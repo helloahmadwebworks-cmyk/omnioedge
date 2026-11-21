@@ -24,7 +24,7 @@ export function initGSAPAnimations() {
   ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
 
   // =========================================================================
-  // 1. HERO ENTRANCE TIMELINE (Sequenced with autoAlpha & transform aliases)
+  // 1. HERO ENTRANCE TIMELINE
   // =========================================================================
   const heroBadge = document.querySelector('.hero-badge');
   const heroTitle = document.querySelector('.hero-title');
@@ -32,6 +32,7 @@ export function initGSAPAnimations() {
   const heroCtas = document.querySelector('.hero-ctas');
   const heroMeta = document.querySelector('.hero-meta');
   const heroVisual = document.querySelector('.hero-visual');
+  const floatBadges = document.querySelectorAll('.hero-float-badge');
 
   if (heroTitle) {
     const heroTl = gsap.timeline({
@@ -84,6 +85,18 @@ export function initGSAPAnimations() {
         '-=0.6'
       );
     }
+
+    // Continuous floating oscillation for hero badges
+    if (floatBadges.length > 0) {
+      gsap.to(floatBadges, {
+        y: -8,
+        duration: 2.4,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+        stagger: 0.35,
+      });
+    }
   }
 
   // =========================================================================
@@ -117,7 +130,7 @@ export function initGSAPAnimations() {
   // =========================================================================
   const servicesSection = document.querySelector('#services');
   if (servicesSection) {
-    const practiceCards = servicesSection.querySelectorAll('.grid > div');
+    const practiceCards = servicesSection.querySelectorAll('.practice-card');
     if (practiceCards.length > 0) {
       gsap.fromTo(
         practiceCards,
@@ -208,6 +221,32 @@ export function initGSAPAnimations() {
           ease: 'power2.out',
           scrollTrigger: {
             trigger: industriesSection,
+            start: 'top 75%',
+            toggleActions: 'play none none none',
+          },
+        }
+      );
+    }
+  }
+
+  // =========================================================================
+  // 7. CASE ARCHIVES SHOWCASE
+  // =========================================================================
+  const workSection = document.querySelector('#work');
+  if (workSection) {
+    const workCards = workSection.querySelectorAll('.work-card');
+    if (workCards.length > 0) {
+      gsap.fromTo(
+        workCards,
+        { y: 40, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: workSection,
             start: 'top 75%',
             toggleActions: 'play none none none',
           },

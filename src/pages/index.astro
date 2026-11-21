@@ -1,8 +1,10 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import LogoMarquee from '../components/sections/LogoMarquee.astro';
 import EditorialSplit from '../components/sections/EditorialSplit.astro';
 import ServiceGrid from '../components/sections/ServiceGrid.astro';
+import InteractiveAuditScore from '../components/sections/InteractiveAuditScore.astro';
 import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
 import FeatureShowcase from '../components/sections/FeatureShowcase.astro';
 import IndustryGrid from '../components/sections/IndustryGrid.astro';
@@ -12,18 +14,18 @@ import ContactSection from '../components/sections/ContactSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
 
 const seo = constructMetadata({
-  title: 'OMNIOEDGE — Full-Service Digital Agency | Technology & Growth',
+  title: 'OMNIOEDGE — Full-Service Digital Agency | Technology & Growth Partner',
   description: 'Digital Ambition. Engineered Forward. Full-service digital growth and technology partner helping ambitious businesses build connected websites, e-commerce, custom software, and search acquisition.',
 });
 ---
 
 <MarketingLayout seo={seo}>
-  <!-- 01 / Hero: High-Impact Editorial & Strategic Art Direction -->
+  <!-- 01 / Hero: High-Impact Flagship Editorial & Interactive Platform Mockup -->
   <Hero
     eyebrow="FULL-SERVICE DIGITAL AGENCY · TECHNOLOGY · GROWTH"
     headline="Digital Ambition."
     headlineSecondLine="Engineered Forward."
-    supportingText="From strategy and design to technology and digital marketing, we build connected digital solutions that help businesses move forward."
+    supportingText="From strategy and UI/UX design to modern web engineering and search acquisition, we build connected digital solutions that make businesses dominant."
     primaryCtaText="Explore Our Services"
     primaryCtaLink="#services"
     secondaryCtaText="Start a Project"
@@ -31,7 +33,10 @@ const seo = constructMetadata({
     metaTags={['6 CORE PRACTICES', 'BUSINESS-FIRST METHOD', 'SENIOR-PARTNER GOVERNANCE', 'FIXED SCOPE & PRICE']}
   />
 
-  <!-- 02 / The Core Problem: Growth Bought in Pieces -->
+  <!-- 02 / Tech Stack & Enterprise Partner Marquee -->
+  <LogoMarquee />
+
+  <!-- 03 / The Core Problem: Growth Bought in Pieces -->
   <EditorialSplit
     eyebrow="01 / THE CORE CHALLENGE"
     subheading="Growth Bought in Pieces"
@@ -40,25 +45,28 @@ const seo = constructMetadata({
     bodyText="When growth is purchased piecemeal, reports count vanity clicks instead of verified revenue. Agencies celebrate traffic spikes that fail to convert; software vendors implement features that complicate operations. OmnioEdge unites strategy, design, modern technology, and search acquisition into a singular client growth engine."
   />
 
-  <!-- 03 / Six Core Practices: Unified Digital Capabilities -->
+  <!-- 04 / Six Core Practices: Interactive Visual Cards & Filter System -->
   <ServiceGrid />
 
-  <!-- 04 / The 6-Stage Client Journey: How We Engineer Growth -->
+  <!-- 05 / Interactive Assessment Tool: How Does Your Platform Score? -->
+  <InteractiveAuditScore />
+
+  <!-- 06 / The 6-Stage Client Journey: How We Engineer Growth -->
   <ProcessTimeline />
 
-  <!-- 05 / Why OmnioEdge: Six Differentiators & Operating Commitments -->
+  <!-- 07 / Why OmnioEdge: Six Differentiators & Operating Commitments -->
   <FeatureShowcase />
 
-  <!-- 06 / Industry Blueprints: 18 Specialised Verticals -->
+  <!-- 08 / Industry Blueprints: 18 Specialised Verticals -->
   <IndustryGrid />
 
-  <!-- 07 / Case Archives: Verified Case Studies & Concrete Outcomes -->
+  <!-- 09 / Case Archives: Verified Case Studies & Concrete Outcomes with Real Mockups -->
   <CaseStudyShowcase />
 
-  <!-- 08 / Published Thinking: Strategic Perspectives & Monographs -->
+  <!-- 10 / Published Thinking: Strategic Perspectives & Monographs -->
   <InsightsGrid />
 
-  <!-- 09 / Conversion Engine: Project Enquiry & Free Forensic Audit -->
+  <!-- 11 / Conversion Engine: Project Enquiry & Free Forensic Audit -->
   <ContactSection
     eyebrow="START A CONVERSATION"
     headline="Let's Build Something That Moves Your Business Forward."

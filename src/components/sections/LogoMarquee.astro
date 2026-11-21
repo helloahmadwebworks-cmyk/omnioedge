@@ -1,0 +1,82 @@
+---
+import Container from '../ui/Container.astro';
+
+const partners = [
+  { name: 'Shopify Plus', category: 'Enterprise Commerce', icon: 'shopify' },
+  { name: 'Cloudflare Edge', category: 'Global CDN & Security', icon: 'cloudflare' },
+  { name: 'Astro 5', category: 'High-Performance Web', icon: 'astro' },
+  { name: 'TypeScript', category: 'Deterministic Code', icon: 'typescript' },
+  { name: 'Storyblok', category: 'Headless CMS', icon: 'storyblok' },
+  { name: 'React 19', category: 'Interactive Interfaces', icon: 'react' },
+  { name: 'Next.js', category: 'Full-Stack Framework', icon: 'nextjs' },
+  { name: 'Stripe', category: 'Global Payments', icon: 'stripe' },
+  { name: 'AWS Cloud', category: 'Enterprise Infrastructure', icon: 'aws' },
+  { name: 'Tailwind CSS', category: 'Design Systems', icon: 'tailwind' },
+];
+---
+
+<section class="py-12 bg-dune border-b border-hairline overflow-hidden relative">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
+      <span class="text-[11px] font-display uppercase tracking-ultra text-slate-light font-semibold">
+        ENTERPRISE TECHNOLOGY STACK &bull; DECOUPLED STANDARDS
+      </span>
+    </div>
+    <div class="text-[11px] font-display uppercase tracking-widest text-slate">
+      Zero Vendor Lock-in &bull; 100% Client Source Ownership
+    </div>
+  </div>
+
+  <!-- Infinite Marquee Track -->
+  <div class="marquee-wrapper relative w-full overflow-hidden flex items-center">
+    <!-- Gradient Fade Masks -->
+    <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-dune to-transparent z-10"></div>
+    <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-dune to-transparent z-10"></div>
+
+    <div class="marquee-track flex items-center gap-6 py-2">
+      <!-- First Copy -->
+      {partners.concat(partners).map((partner, index) => (
+        <div class="flex-shrink-0 flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-hairline hover:border-harbour-ink transition-all duration-300 shadow-xs hover:shadow-subtle group cursor-default">
+          <div class="w-8 h-8 rounded-lg bg-dune flex items-center justify-center font-display font-bold text-xs text-harbour-ink group-hover:bg-harbour-ink group-hover:text-dune transition-colors">
+            {partner.name.slice(0, 2).toUpperCase()}
+          </div>
+          <div>
+            <span class="block text-xs font-headline font-semibold text-harbour-ink group-hover:text-ember transition-colors">
+              {partner.name}
+            </span>
+            <span class="text-[10px] font-display uppercase tracking-wider text-slate-light block">
+              {partner.category}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee-wrapper {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 35s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marqueeScroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+</style>
