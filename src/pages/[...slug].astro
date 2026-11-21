@@ -10,6 +10,9 @@ import ContactSection from '../components/sections/ContactSection.astro';
 import Container from '../components/ui/Container.astro';
 import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
+import ServiceDirectoryTemplate from '../components/services/ServiceDirectoryTemplate.astro';
+import ServiceDivisionTemplate from '../components/services/ServiceDivisionTemplate.astro';
+import ServiceDetailTemplate from '../components/services/ServiceDetailTemplate.astro';
 import { cmsClient } from '../lib/cms/client';
 import { buildServiceSchema, buildBreadcrumbsSchema } from '../lib/seo/schema';
 import { constructMetadata } from '../lib/seo/metadata';
@@ -44,81 +47,33 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
 ---
 
 {
+  type === 'service-directory' && (
+    <ServiceDirectoryTemplate
+      divisions={data.divisions}
+      seo={seo}
+      breadcrumbs={breadcrumbs}
+    />
+  )
+}
+
+{
+  type === 'service-division' && (
+    <ServiceDivisionTemplate
+      division={data}
+      seo={seo}
+      breadcrumbs={breadcrumbs}
+    />
+  )
+}
+
+{
   type === 'service' && (
-    <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={customSchema}>
-      <Hero
-        variant="editorial"
-        eyebrow={data.eyebrow}
-        headline={data.title}
-        supportingText={data.summary}
-        primaryCtaText="Initiate Project Scoping"
-        primaryCtaLink="#contact"
-        secondaryCtaText="Explore Framework"
-        secondaryCtaLink="#process"
-        image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
-        figureCaption={`DISCIPLINE / ${data.category.toUpperCase()}`}
-      />
-
-      <!-- Vectors of Value -->
-      {data.vectors && data.vectors.length > 0 && (
-        <section class="py-20 lg:py-28 bg-ivory-warm border-b border-hairline">
-          <Container>
-            <div class="mb-12">
-              <span class="font-display text-[11px] uppercase tracking-ultra text-terracotta font-semibold block mb-2">
-                INQUIRY VECTORS
-              </span>
-              <h2 class="font-headline text-2xl sm:text-3xl font-semibold text-charcoal">
-                How We Engineer Defensible Value
-              </h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {data.vectors.map((vec: any) => (
-                <div class="p-8 rounded-2xl bg-ivory-card border border-hairline shadow-subtle">
-                  <span class="text-terracotta font-display text-xs uppercase tracking-wider block mb-2">{vec.vector}</span>
-                  <h3 class="font-headline text-xl font-semibold text-charcoal mb-3">{vec.title}</h3>
-                  <p class="text-[13px] text-charcoal-muted leading-relaxed">{vec.desc}</p>
-                </div>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
-
-      <!-- Deliverables Scope -->
-      {data.deliverables && data.deliverables.length > 0 && (
-        <section class="py-20 bg-ivory-base border-b border-hairline">
-          <Container>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-4">
-                <span class="font-display text-[11px] uppercase tracking-ultra text-electric font-semibold block mb-2">
-                  CONCRETE DELIVERABLES
-                </span>
-                <h3 class="font-headline text-2xl font-semibold text-charcoal">
-                  Institutional Scope &amp; Artifacts
-                </h3>
-              </div>
-              <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {data.deliverables.map((item: string) => (
-                  <div class="p-4 rounded-xl bg-ivory-warm border border-hairline flex items-center gap-3">
-                    <span class="w-2 h-2 rounded-full bg-electric shrink-0"></span>
-                    <span class="text-sm font-medium text-charcoal">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Container>
-        </section>
-      )}
-
-      <!-- Delivery Process -->
-      {data.process && <ProcessTimeline phases={data.process} />}
-
-      <!-- FAQs (AEO Structured) -->
-      {data.faqs && <FAQ faqs={data.faqs} />}
-
-      <!-- Dialogue -->
-      <ContactSection />
-    </MarketingLayout>
+    <ServiceDetailTemplate
+      service={data}
+      seo={seo}
+      breadcrumbs={breadcrumbs}
+      customSchema={customSchema}
+    />
   )
 }
 
@@ -126,36 +81,35 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
   type === 'industry' && (
     <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
       <Hero
-        variant="editorial"
-        eyebrow={data.eyebrow}
+        eyebrow={`INDUSTRY SPECIALISATION · ${data.name.toUpperCase()}`}
         headline={data.name}
         supportingText={data.summary}
-        primaryCtaText="Request Sector Review"
+        primaryCtaText="Request Industry Blueprint"
         primaryCtaLink="#contact"
-        image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
-        figureCaption={`SECTOR / ${data.name.toUpperCase()}`}
+        secondaryCtaText="Explore Capabilities"
+        secondaryCtaLink="/services/"
       />
 
       <!-- Market Reality & Challenges -->
-      <section class="py-20 lg:py-28 bg-ivory-warm border-b border-hairline">
+      <section class="py-20 lg:py-28 bg-dune-warm/60 border-b border-hairline">
         <Container>
           <div class="max-w-3xl mb-16">
-            <span class="font-display text-[11px] uppercase tracking-ultra text-terracotta font-semibold block mb-2">
-              MARKET REALITY
+            <span class="font-display text-[11px] uppercase tracking-ultra text-ember font-semibold block mb-2">
+              SECTOR DYNAMICS
             </span>
-            <h2 class="font-headline text-3xl font-semibold text-charcoal leading-snug">
+            <h2 class="font-headline text-3xl font-semibold text-harbour-ink leading-snug">
               {data.marketReality}
             </h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {data.challenges.map((c: any, idx: number) => (
-              <div class="p-8 rounded-2xl bg-ivory-card border border-hairline shadow-subtle">
-                <span class="font-display text-[11px] uppercase tracking-wider text-charcoal-muted block mb-2">
-                  Bottleneck 0{idx + 1}
+              <div class="p-8 rounded-2xl bg-white border border-hairline shadow-subtle">
+                <span class="font-display text-[11px] uppercase tracking-wider text-slate-light block mb-2 font-semibold">
+                  Key Challenge 0{idx + 1}
                 </span>
-                <h3 class="font-headline text-lg font-semibold text-charcoal mb-2">{c.title}</h3>
-                <p class="text-[13px] text-charcoal-muted leading-relaxed">{c.desc}</p>
+                <h3 class="font-headline text-lg font-semibold text-harbour-ink mb-2">{c.title}</h3>
+                <p class="text-sm text-slate leading-relaxed">{c.desc}</p>
               </div>
             ))}
           </div>
@@ -164,21 +118,21 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
 
       <!-- Strategic Solutions -->
       {data.strategicSolutions && (
-        <section class="py-20 bg-ivory-base border-b border-hairline">
+        <section class="py-20 bg-dune border-b border-hairline">
           <Container>
             <div class="mb-12">
-              <span class="font-display text-[11px] uppercase tracking-ultra text-electric font-semibold block mb-2">
-                STRATEGIC INTERVENTION
+              <span class="font-display text-[11px] uppercase tracking-ultra text-tide font-semibold block mb-2">
+                ENGINEERED SOLUTIONS
               </span>
-              <h2 class="font-headline text-2xl sm:text-3xl font-semibold text-charcoal">
-                How We Architect Sustainable Market Advantage
+              <h2 class="font-headline text-2xl sm:text-3xl font-semibold text-harbour-ink">
+                How We Build Defensible Advantage for {data.name}
               </h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               {data.strategicSolutions.map((sol: any) => (
-                <div class="p-8 rounded-2xl bg-ivory-warm border border-hairline">
-                  <h3 class="font-headline text-xl font-semibold text-charcoal mb-3">{sol.title}</h3>
-                  <p class="text-charcoal-muted text-sm leading-relaxed">{sol.desc}</p>
+                <div class="p-8 rounded-2xl bg-white border border-hairline shadow-subtle">
+                  <h3 class="font-headline text-xl font-semibold text-harbour-ink mb-3">{sol.title}</h3>
+                  <p class="text-slate text-sm leading-relaxed">{sol.desc}</p>
                 </div>
               ))}
             </div>
@@ -186,7 +140,11 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
         </section>
       )}
 
-      <ContactSection />
+      <ContactSection
+        eyebrow={`ENGAGE IN ${data.name.toUpperCase()}`}
+        headline={`Partner With Us in ${data.name}.`}
+        supportingText={`Speak with a senior practice director who understands the operational, regulatory, and conversion dynamics of ${data.name}.`}
+      />
     </MarketingLayout>
   )
 }
@@ -195,36 +153,35 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
   type === 'location' && (
     <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
       <Hero
-        variant="editorial"
-        eyebrow={`GLOBAL PRACTICE / ${data.region.toUpperCase()}`}
+        eyebrow={`GLOBAL PRACTICE · ${data.region.toUpperCase()}`}
         headline={`${data.city}, ${data.country}`}
         supportingText={data.summary}
-        primaryCtaText="Contact Practice"
+        primaryCtaText="Contact Regional Team"
         primaryCtaLink="#contact"
-        image="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
-        figureCaption={`PRACTICE PRESENCE / ${data.city.toUpperCase()}`}
+        secondaryCtaText="View All Practices"
+        secondaryCtaLink="/services/"
       />
 
-      <section class="py-20 bg-ivory-warm border-b border-hairline">
+      <section class="py-20 bg-dune-warm/60 border-b border-hairline">
         <Container>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-6 space-y-4">
-              <span class="font-display text-[11px] uppercase tracking-ultra text-terracotta font-semibold block">
+              <span class="font-display text-[11px] uppercase tracking-ultra text-ember font-semibold block">
                 REGIONAL MARKET CONTEXT
               </span>
-              <h2 class="font-headline text-3xl font-semibold text-charcoal">
+              <h2 class="font-headline text-3xl font-semibold text-harbour-ink">
                 {data.marketContext}
               </h2>
             </div>
             <div class="lg:col-span-6 space-y-4">
-              <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-muted font-semibold block">
-                PRIMARY ADVISORY PRACTICES
+              <span class="font-display text-[11px] uppercase tracking-ultra text-tide font-semibold block">
+                CORE REGIONAL PRACTICES
               </span>
               <div class="space-y-3">
                 {data.keyPractices.map((prac: string) => (
-                  <div class="p-4 rounded-xl bg-ivory-card border border-hairline flex items-center justify-between">
-                    <span class="font-medium text-sm text-charcoal">{prac}</span>
-                    <span class="text-xs font-display uppercase tracking-widest text-terracotta">Active Focus</span>
+                  <div class="p-4 rounded-xl bg-white border border-hairline flex items-center justify-between shadow-subtle">
+                    <span class="font-medium text-sm text-harbour-ink">{prac}</span>
+                    <span class="text-xs font-display uppercase tracking-widest text-ember font-semibold">Active Practice</span>
                   </div>
                 ))}
               </div>
@@ -233,7 +190,11 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
         </Container>
       </section>
 
-      <ContactSection />
+      <ContactSection
+        eyebrow={`START A CONVERSATION · ${data.city.toUpperCase()}`}
+        headline={`Connect With Our ${data.city} Practice.`}
+        supportingText={`Direct partner engagement for companies in ${data.city} and across ${data.region}.`}
+      />
     </MarketingLayout>
   )
 }
@@ -242,25 +203,24 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
   type === 'case-study' && (
     <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
       <Hero
-        variant="editorial"
-        eyebrow={`CASE STUDY / ${data.industry.toUpperCase()}`}
+        eyebrow={`CASE STUDY · ${data.industry.toUpperCase()}`}
         headline={data.client}
         supportingText={data.heroTitle}
-        primaryCtaText="Review Scope"
-        primaryCtaLink="#architecture"
-        image={data.featuredImage}
-        figureCaption={`ARCHIVE / ${data.timeline.toUpperCase()}`}
+        primaryCtaText="Review Scope & Outcomes"
+        primaryCtaLink="#case-details"
+        secondaryCtaText="Explore Related Services"
+        secondaryCtaLink="/services/"
       />
 
       <!-- Metrics Highlight -->
       {data.metrics && (
-        <section class="py-12 bg-ivory-warm border-b border-hairline">
+        <section class="py-12 bg-dune-warm/60 border-b border-hairline">
           <Container>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center">
               {data.metrics.map((m: any) => (
-                <div class="p-6 rounded-xl bg-ivory-card border border-hairline">
-                  <span class="block font-display text-3xl sm:text-4xl font-semibold text-charcoal mb-1">{m.value}</span>
-                  <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-muted">{m.label}</span>
+                <div class="p-6 rounded-2xl bg-white border border-hairline shadow-subtle">
+                  <span class="block font-display text-3xl sm:text-4xl font-semibold text-harbour-ink mb-1">{m.value}</span>
+                  <span class="text-[11px] font-display uppercase tracking-widest text-slate-light font-semibold">{m.label}</span>
                 </div>
               ))}
             </div>
@@ -269,45 +229,49 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
       )}
 
       <!-- Challenge & Architecture -->
-      <section class="py-20 lg:py-28 bg-ivory-base border-b border-hairline" id="architecture">
+      <section class="py-20 lg:py-28 bg-dune border-b border-hairline" id="case-details">
         <Container>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div class="lg:col-span-6 space-y-4">
-              <span class="font-display text-[11px] uppercase tracking-ultra text-terracotta font-semibold block">
+              <span class="font-display text-[11px] uppercase tracking-ultra text-ember font-semibold block">
                 THE CHALLENGE
               </span>
-              <h3 class="font-headline text-2xl font-semibold text-charcoal">
-                Operational Ceiling &amp; Fragility
+              <h3 class="font-headline text-2xl font-semibold text-harbour-ink">
+                Initial Bottlenecks &amp; Operational Friction
               </h3>
-              <p class="text-charcoal-muted text-base leading-relaxed">
+              <p class="text-slate text-base leading-relaxed">
                 {data.challenge}
               </p>
             </div>
             <div class="lg:col-span-6 space-y-4">
-              <span class="font-display text-[11px] uppercase tracking-ultra text-electric font-semibold block">
-                THE ARCHITECTURAL INTERVENTION
+              <span class="font-display text-[11px] uppercase tracking-ultra text-tide font-semibold block">
+                THE SOLUTION
               </span>
-              <h3 class="font-headline text-2xl font-semibold text-charcoal">
-                Deterministic Engineering &amp; Delivery
+              <h3 class="font-headline text-2xl font-semibold text-harbour-ink">
+                Engineered Delivery &amp; Architecture
               </h3>
-              <p class="text-charcoal-muted text-base leading-relaxed">
+              <p class="text-slate text-base leading-relaxed">
                 {data.architecture}
               </p>
             </div>
           </div>
 
-          <div class="mt-16 p-8 rounded-2xl bg-ivory-warm border border-hairline">
-            <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-muted font-semibold block mb-2">
-              BUSINESS IMPACT &amp; MOAT
+          <div class="mt-16 p-8 sm:p-10 rounded-2xl bg-white border border-hairline shadow-subtle">
+            <span class="font-display text-[11px] uppercase tracking-ultra text-tide font-semibold block mb-2">
+              VERIFIED BUSINESS IMPACT
             </span>
-            <p class="font-headline text-xl text-charcoal leading-relaxed">
+            <p class="font-headline text-xl text-harbour-ink leading-relaxed">
               {data.businessImpact}
             </p>
           </div>
         </Container>
       </section>
 
-      <ContactSection />
+      <ContactSection
+        eyebrow="READY TO ACHIEVE SIMILAR RESULTS?"
+        headline="Let's Discuss Your Growth Trajectory."
+        supportingText="Book a direct exploratory session with our leadership team. We analyze your current platform and map actionable improvements."
+      />
     </MarketingLayout>
   )
 }
@@ -317,11 +281,9 @@ const customSchema = type === 'service' ? buildServiceSchema(data) : undefined;
     <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
       {data.hero && (
         <Hero
-          variant="editorial"
           eyebrow={data.hero.eyebrow}
           headline={data.hero.headline}
           supportingText={data.hero.supportingText}
-          image={data.hero.image}
         />
       )}
 

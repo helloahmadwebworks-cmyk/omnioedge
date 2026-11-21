@@ -15,35 +15,35 @@ interface Props {
 
 const defaultFaqs: FAQItem[] = [
   {
-    question: 'How does OMNIOEDGE differ from a traditional digital marketing agency?',
-    answer: 'We do not sell pre-packaged retainer hours, generic WordPress templates, or superficial social media posts. We operate as an integrated creative technology laboratory and strategic capital practice, building sovereign high-performance web platforms and defensible enterprise moats.'
+    question: 'How does OMNIOEDGE differ from a traditional digital agency?',
+    answer: 'Traditional agencies sell isolated services in silos: a website from one team, marketing from another, software from a third. OmnioEdge acts as a single accountable partner combining brand strategy, modern web engineering, custom software, and search acquisition into one unified growth engine.'
   },
   {
-    question: 'Why do you prioritize zero-monolith decoupled architectures?',
-    answer: 'Monolithic architectures bind your content management, marketing presentation, and transactional logic into a single fragile database. When that database suffers downtime or slow queries, your entire global business is affected. Decoupled edge architectures eliminate this single point of failure completely.'
+    question: 'What kind of technologies and frameworks do you use?',
+    answer: 'We build on modern open standards and decoupled architectures — including Astro, Next.js, TypeScript, Tailwind CSS, Shopify Plus, headless CMS platforms (Storyblok, Sanity), and Cloudflare edge hosting. We never lock clients into proprietary legacy systems.'
   },
   {
-    question: 'How do you handle enterprise privacy and mutual non-disclosure?',
-    answer: 'All client dialogues, diagnostic monographs, code audits, and architectural reviews are governed by strict bilateral mutual non-disclosure agreements prior to technical discovery.'
+    question: 'How do you handle confidentiality and mutual non-disclosure?',
+    answer: 'All client dialogues, diagnostic audits, proprietary data, and architectural reviews are governed by strict bilateral mutual non-disclosure agreements prior to technical discovery.'
   },
   {
-    question: 'What is your typical project timeline and deployment cycle?',
-    answer: 'Strategic platform initiatives typically progress across four deterministic phases spanning 8 to 16 weeks, from forensic inquiry to global edge deployment.'
+    question: 'What is your typical project engagement and delivery model?',
+    answer: 'We work on fixed-scope, guaranteed-timeline engagements with clear milestones and defined deliverables. Typical sprint cycles range from 4 to 12 weeks, with weekly progress demos and direct access to senior partners.'
   }
 ];
 
 const {
-  eyebrow = '07 / INQUIRY',
-  title = 'Frequently Answered Architecture Inquiries.',
+  eyebrow = 'FREQUENTLY ASKED QUESTIONS',
+  title = 'Direct Answers to Common Questions.',
   faqs = defaultFaqs,
 } = Astro.props;
 ---
 
-<section class="py-24 lg:py-36 bg-ivory-base border-b border-hairline px-6 lg:px-12" id="faq">
+<section class="py-24 lg:py-36 bg-dune border-b border-hairline px-6 lg:px-12" id="faq">
   <Container>
     <SectionHeading
       eyebrow={eyebrow}
-      eyebrowColor="electric"
+      eyebrowColor="ember"
       title={title}
     />
 
@@ -51,13 +51,13 @@ const {
       {
         faqs.map((faq, index) => (
           <details class="py-6 group cursor-pointer" open={index === 0}>
-            <summary class="flex items-center justify-between font-headline text-lg sm:text-xl font-semibold text-charcoal list-none select-none">
+            <summary class="flex items-center justify-between font-headline text-lg sm:text-xl font-semibold text-harbour-ink list-none select-none">
               <span>{faq.question}</span>
-              <span class="text-charcoal-muted group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none">
+              <span class="text-slate group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none">
                 +
               </span>
             </summary>
-            <div class="pt-4 text-charcoal-muted text-sm sm:text-base leading-relaxed max-w-3xl">
+            <div class="pt-4 text-slate text-sm sm:text-base leading-relaxed max-w-3xl">
               <p>{faq.answer}</p>
             </div>
           </details>

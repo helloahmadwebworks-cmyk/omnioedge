@@ -1,6 +1,8 @@
 export type PageType = 
   | 'home' 
   | 'service' 
+  | 'service-division'
+  | 'service-directory'
   | 'industry' 
   | 'location' 
   | 'case-study' 
@@ -22,20 +24,49 @@ export interface SectionBlock {
   [key: string]: any;
 }
 
+export interface ServiceSummary {
+  name: string;
+  slug: string;
+  shortDesc: string;
+  isPopular?: boolean;
+}
+
+export interface ServiceDivisionData {
+  number: string;
+  slug: string;
+  title: string;
+  shortTitle: string;
+  tagline: string;
+  description: string;
+  marketContext: string;
+  services: ServiceSummary[];
+  keyDeliverables: string[];
+  technologies: string[];
+  relatedIndustries: string[];
+  faqs: Array<{ question: string; answer: string }>;
+  ctaText?: string;
+  seo: SEOData;
+}
+
 export interface ServiceData {
   slug: string;
+  parentCategory: string; // e.g. 'web-design-development'
   title: string;
   category: string;
   eyebrow: string;
   summary: string;
   heroVariant?: 'split' | 'editorial' | 'minimal';
+  valueProposition?: string;
+  targetAudience?: string[];
+  problemsSolved?: Array<{ problem: string; solution: string }>;
   deliverables?: string[];
-  vectors?: Array<{ title: string; desc: string; vector: string }>;
-  features?: Array<{ title: string; desc: string; icon?: string }>;
+  technologies?: string[];
   process?: Array<{ phase: string; title: string; desc: string; output: string }>;
   faqs?: Array<{ question: string; answer: string }>;
   relatedServices?: string[];
   relatedIndustries?: string[];
+  ctaTitle?: string;
+  ctaButtonText?: string;
   seo: SEOData;
 }
 
@@ -98,13 +129,9 @@ export interface ArticleData {
 export interface GenericPageData {
   slug: string;
   title: string;
-  type: PageType;
-  hero: {
-    eyebrow: string;
-    headline: string;
-    supportingText: string;
-    image?: string;
-  };
-  sections: SectionBlock[];
+  eyebrow?: string;
+  headline?: string;
+  content?: string;
+  sections?: SectionBlock[];
   seo: SEOData;
 }

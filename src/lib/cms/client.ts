@@ -1,5 +1,6 @@
-import { servicesData, industriesData, locationsData, caseStudiesData, articlesData, genericPagesData } from './mock-data';
-import type { ServiceData, IndustryData, LocationData, CaseStudyData, ArticleData, GenericPageData } from '../../types/content';
+import { servicesData as legacyServicesData, industriesData, locationsData, caseStudiesData, articlesData, genericPagesData } from './mock-data';
+import { serviceDivisionsData, detailedServicesData } from './services-registry';
+import type { ServiceData, ServiceDivisionData, IndustryData, LocationData, CaseStudyData, ArticleData, GenericPageData } from '../../types/content';
 
 export interface CMSStory<T = any> {
   id: string;
@@ -20,16 +21,39 @@ export class CMSClient {
     this.isPreview = typeof process !== 'undefined' ? process.env.STORYBLOK_PREVIEW === 'true' : false;
   }
 
-  // Retrieve all service records
+  // -------------------------------------------------------------------------
+  // Service Divisions & Individual Services (Part 1, 2, 7)
+  // -------------------------------------------------------------------------
+  async getServiceDivisions(): Promise<ServiceDivisionData[]> {
+    return Object.values(serviceDivisionsData);
+  }
+
+  async getDivisionBySlug(slug: string): Promise<ServiceDivisionData | null> {
+    return serviceDivisionsData[slug] || null;
+  }
+
   async getServices(): Promise<ServiceData[]> {
-    return Object.values(servicesData);
+    return Object.values(detailedServicesData);
   }
 
-  async getServiceBySlug(slug: string): Promise<ServiceData | null> {
-    return servicesData[slug] || null;
+  async getServicesByDivision(divisionSlug: string): Promise<ServiceData[]> {
+    return Object.values(detailedServicesData).filter(s => s.parentCategory === divisionSlug);
   }
 
-  // Retrieve all industry records
+  async getServiceBySlug(slug: string, divisionSlug?: string): Promise<ServiceData | null> {
+    if (detailedServicesData[slug]) {
+      return detailedServicesData[slug];
+    }
+    // Check fallback
+    if (legacyServicesData[slug]) {
+      return legacyServicesData[slug];
+    }
+    return null;
+  }
+
+  // -------------------------------------------------------------------------
+  // Industries, Locations, Case Studies, Perspectives
+  // -------------------------------------------------------------------------
   async getIndustries(): Promise<IndustryData[]> {
     return Object.values(industriesData);
   }
@@ -38,7 +62,6 @@ export class CMSClient {
     return industriesData[slug] || null;
   }
 
-  // Retrieve all location records
   async getLocations(): Promise<LocationData[]> {
     return Object.values(locationsData);
   }
@@ -47,7 +70,6 @@ export class CMSClient {
     return locationsData[slug] || null;
   }
 
-  // Retrieve all case study records
   async getCaseStudies(): Promise<CaseStudyData[]> {
     return Object.values(caseStudiesData);
   }
@@ -56,7 +78,6 @@ export class CMSClient {
     return caseStudiesData[slug] || null;
   }
 
-  // Retrieve all article records
   async getArticles(): Promise<ArticleData[]> {
     return Object.values(articlesData);
   }
@@ -65,41 +86,85 @@ export class CMSClient {
     return articlesData[slug] || null;
   }
 
-  // Retrieve generic landing pages
   async getGenericPageBySlug(slug: string): Promise<GenericPageData | null> {
     return genericPagesData[slug] || null;
   }
 
-  // Retrieve all routes for dynamic SSG generation
+  // -------------------------------------------------------------------------
+  // Dynamic Route Resolver for Astro getStaticPaths()
+  // -------------------------------------------------------------------------
   async getAllDynamicRoutes(): Promise<Array<{ slug: string; type: string; data: any }>> {
     const routes: Array<{ slug: string; type: string; data: any }> = [];
 
-    // Services -> /services/[slug]
-    for (const service of Object.values(servicesData)) {
-      routes.push({ slug: `services/${service.slug}`, type: 'service', data: service });
+    // 1. Service Directory Index -> /services
+    routes.push({
+      slug: 'services',
+      type: 'service-directory',
+      data: {
+        title: 'Services & Practice Architecture | OMNIOEDGE',
+        description: 'Explore the six core digital divisions of OMNIOEDGE — from UI/UX design and corporate web development to Shopify Plus, custom software, and technical SEO.',
+        divisions: Object.values(serviceDivisionsData)
+      }
+    });
+
+    // 2. Six Service Divisions Overviews -> /services/:division
+    for (const division of Object.values(serviceDivisionsData)) {
+      routes.push({
+        slug: `services/${division.slug}`,
+        type: 'service-division',
+        data: division
+      });
     }
 
-    // Industries -> /industries/[slug]
+    // 3. Child Service Pages -> /services/:division/:slug
+    for (const service of Object.values(detailedServicesData)) {
+      routes.push({
+        slug: `services/${service.parentCategory}/${service.slug}`,
+        type: 'service',
+        data: service
+      });
+
+      // Backward compatible alias: /services/:slug
+      routes.push({
+        slug: `services/${service.slug}`,
+        type: 'service',
+        data: service
+      });
+    }
+
+    // Also support any remaining legacy services from mock-data
+    for (const legService of Object.values(legacyServicesData)) {
+      const alreadyMapped = routes.some(r => r.slug === `services/${legService.slug}`);
+      if (!alreadyMapped) {
+        routes.push({
+          slug: `services/${legService.slug}`,
+          type: 'service',
+          data: legService
+        });
+      }
+    }
+
+    // 4. Industries -> /industries/:slug
     for (const industry of Object.values(industriesData)) {
       routes.push({ slug: `industries/${industry.slug}`, type: 'industry', data: industry });
     }
 
-    // Locations -> /locations/[slug]
+    // 5. Locations -> /locations/:slug
     for (const location of Object.values(locationsData)) {
       routes.push({ slug: `locations/${location.slug}`, type: 'location', data: location });
     }
 
-    // Case Studies -> /case-studies/[slug]
+    // 6. Case Studies -> /case-studies/:slug
     for (const cs of Object.values(caseStudiesData)) {
       routes.push({ slug: `case-studies/${cs.slug}`, type: 'case-study', data: cs });
     }
 
-    // Perspectives/Articles -> /insights/[slug] (handled by dynamic route, /perspectives/[slug] handled by dedicated route)
+    // 7. Perspectives -> /insights/:slug
     for (const article of Object.values(articlesData)) {
       routes.push({ slug: `insights/${article.slug}`, type: 'article', data: article });
     }
 
-    // Generic Landing Pages -> /[slug]
+    // 8. Generic Landing Pages -> /:slug
     for (const page of Object.values(genericPagesData)) {
       routes.push({ slug: page.slug, type: page.type, data: page });
     }

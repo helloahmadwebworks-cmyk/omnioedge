@@ -1,0 +1,200 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import Container from '../ui/Container.astro';
+import Badge from '../ui/Badge.astro';
+import ProcessTimeline from '../sections/ProcessTimeline.astro';
+import FAQ from '../sections/FAQ.astro';
+import ContactSection from '../sections/ContactSection.astro';
+import type { ServiceDivisionData, SEOData } from '../../types/content';
+
+interface Props {
+  division: ServiceDivisionData;
+  seo: SEOData;
+  breadcrumbs: Array<{ name: string; url: string }>;
+}
+
+const { division, seo, breadcrumbs } = Astro.props;
+---
+
+<MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
+  <!-- Division Hero -->
+  <section class="pt-16 pb-20 lg:pt-24 lg:pb-28 bg-dune border-b border-hairline relative">
+    <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-40"></div>
+    <Container className="relative z-10">
+      <div class="max-w-4xl">
+        <Badge dotColor="ember" className="mb-6">
+          DIVISION {division.number} &bull; {division.shortTitle.toUpperCase()}
+        </Badge>
+        
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-harbour-ink mb-6">
+          {division.title}
+        </h1>
+
+        <p class="font-editorial italic text-2xl lg:text-3xl text-harbour-ink/85 leading-snug mb-6">
+          &ldquo;{division.tagline}&rdquo;
+        </p>
+
+        <p class="text-slate text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mb-10">
+          {division.description}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-5 pt-6 border-t border-hairline">
+          <a href="#capabilities" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ember text-white hover:bg-ember-dark text-xs font-display uppercase tracking-widest font-semibold transition-all duration-300 shadow-subtle">
+            <span>Explore Individual Capabilities</span>
+            <span>&darr;</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-harbour-ink text-harbour-ink hover:bg-harbour-ink hover:text-white text-xs font-display uppercase tracking-widest font-semibold transition-all duration-300">
+            <span>{division.ctaText || 'Start a Division Project'}</span>
+            <span>&nearr;</span>
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Market Context Breakdown -->
+  <section class="py-16 lg:py-24 bg-dune-warm/60 border-b border-hairline">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-4">
+          <span class="text-[11px] font-display uppercase tracking-ultra text-ember font-semibold block mb-2">
+            MARKET CONTEXT &bull; WHY THIS MATTERS
+          </span>
+          <h2 class="font-headline text-2xl sm:text-3xl font-semibold text-harbour-ink">
+            The Commercial Stakes in {division.shortTitle}
+          </h2>
+        </div>
+        <div class="lg:col-span-8 bg-white p-8 rounded-2xl border border-hairline shadow-subtle">
+          <p class="text-slate text-base sm:text-lg leading-relaxed">
+            {division.marketContext}
+          </p>
+          <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4 text-xs font-display uppercase tracking-wider text-slate-light">
+            <span>Target Industries: <strong>{division.relatedIndustries.join(' &bull; ')}</strong></span>
+            <span class="text-tide font-semibold">Senior-Led Governance</span>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Individual Services Grid (Capabilities) -->
+  <section class="py-20 lg:py-32 bg-dune border-b border-hairline" id="capabilities">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <span class="font-display text-[11px] uppercase tracking-ultra text-ember font-semibold block mb-3">
+            DETAILED CAPABILITY REGISTRY
+          </span>
+          <h2 class="font-headline text-3xl sm:text-4xl font-semibold text-harbour-ink">
+            Individual Services in Division {division.number}
+          </h2>
+        </div>
+        <p class="text-slate text-sm max-w-md">
+          Each capability can be engaged as a dedicated standalone sprint or integrated into a comprehensive multi-practice transformation program.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {division.services.map((srv, idx) => (
+          <div class="p-8 rounded-2xl bg-white border border-hairline hover:border-harbour-ink transition-all duration-300 shadow-subtle flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display text-xs font-semibold px-2.5 py-0.5 rounded bg-dune text-harbour-ink">
+                  CAPABILITY {division.number}.0{idx + 1}
+                </span>
+                {srv.isPopular && (
+                  <span class="text-[10px] font-display uppercase tracking-wider text-ember font-semibold">
+                    &bull; Core Demand
+                  </span>
+                )}
+              </div>
+
+              <h3 class="font-headline text-2xl font-semibold text-harbour-ink group-hover:text-ember transition-colors mb-3">
+                <a href={`/services/${division.slug}/${srv.slug}/`}>
+                  {srv.name}
+                </a>
+              </h3>
+
+              <p class="text-slate text-sm leading-relaxed mb-6">
+                {srv.shortDesc}
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-hairline flex items-center justify-between">
+              <span class="text-xs font-display uppercase tracking-wider text-slate-light">
+                Full Specification
+              </span>
+              <a 
+                href={`/services/${division.slug}/${srv.slug}/`}
+                class="inline-flex items-center gap-1.5 text-xs font-display uppercase tracking-widest text-harbour-ink font-semibold group-hover:text-ember transition-colors"
+              >
+                <span>Read Service Blueprint</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Deliverables & Tech Stacks -->
+  <section class="py-20 bg-dune-warm/60 border-b border-hairline">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-[11px] font-display uppercase tracking-ultra text-ember font-semibold block">
+            CONCRETE DELIVERABLES
+          </span>
+          <h3 class="font-headline text-2xl font-semibold text-harbour-ink">
+            What Your Team Receives
+          </h3>
+          <ul class="space-y-3 pt-2">
+            {division.keyDeliverables.map(del => (
+              <li class="p-3.5 rounded-xl bg-white border border-hairline flex items-center gap-3 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-ember flex-shrink-0"></span>
+                <span class="text-sm font-medium text-harbour-ink">{del}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-[11px] font-display uppercase tracking-ultra text-tide font-semibold block">
+            PRODUCTION TOOLING
+          </span>
+          <h3 class="font-headline text-2xl font-semibold text-harbour-ink">
+            Technologies &amp; Frameworks
+          </h3>
+          <div class="p-6 rounded-2xl bg-white border border-hairline shadow-subtle space-y-4">
+            <p class="text-slate text-sm leading-relaxed">
+              We never lock clients into proprietary legacy systems. We build exclusively on modern open standards and enterprise cloud ecosystems.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              {division.technologies.map(tech => (
+                <span class="px-3 py-1 rounded-lg bg-dune text-harbour-ink text-xs font-mono font-medium">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 6-Stage Process -->
+  <ProcessTimeline />
+
+  <!-- Division FAQs -->
+  {division.faqs && division.faqs.length > 0 && (
+    <FAQ faqs={division.faqs} />
+  )}
+
+  <!-- Contextual Conversion Section -->
+  <ContactSection
+    eyebrow={`START WITH DIVISION ${division.number}`}
+    headline={`Discuss Your ${division.shortTitle} Project.`}
+    supportingText={`Speak directly with a senior partner who specializes in ${division.title}. Fixed scope, guaranteed delivery schedule, and mutual confidentiality.`}
+  />
+</MarketingLayout>

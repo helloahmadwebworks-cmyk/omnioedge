@@ -9,14 +9,14 @@ const practices = [
     eyebrow: 'BRAND & INTERFACE',
     question: 'How do customers experience, trust, and remember your brand?',
     description: 'We craft distinctive visual identities and intuitive digital product interfaces that build market authority, reduce cognitive friction, and elevate brand perception.',
-    link: '/services/web-design/',
+    link: '/services/ui-ux-branding/',
     services: [
       'Brand Strategy & Positioning',
       'Logo & Visual Identity Design',
       'Website & App UI/UX Design',
       'Design Systems & Tokens',
       'Interaction Prototyping',
-      'Creative Direction & Assets',
+      'Company Profiles & Creative Assets',
     ],
     highlight: 'Design System & Authority',
   },
@@ -26,14 +26,14 @@ const practices = [
     eyebrow: 'DIGITAL FLAGSHIP',
     question: 'Is your website a passive brochure or a high-velocity conversion engine?',
     description: 'Bespoke corporate websites and content platforms built on modern decoupled frameworks. Sub-second load times, clean code, responsive layouts, and seamless CMS integration.',
-    link: '/services/website-development/',
+    link: '/services/web-design-development/',
     services: [
       'Custom Corporate Web Design',
-      'CMS Architecture (WordPress / Storyblok)',
-      'Headless CMS Solutions',
-      'Enterprise Web Portals',
-      'Landing Page Systems',
+      'Headless CMS & Decoupled Architecture',
+      'Enterprise Web Portals & Systems',
+      'Landing Page Conversion Systems',
       'Core Web Vitals Engineering',
+      'Website Redesigns & Migrations',
     ],
     highlight: 'Sub-Second Performance',
   },
@@ -60,31 +60,31 @@ const practices = [
     eyebrow: 'PRODUCT ENGINEERING',
     question: 'How do you streamline operations and keep customers engaged on any device?',
     description: 'Custom iOS, Android, and web applications built with scalable architectures, modern APIs, and bulletproof security to automate workflows and delight mobile users.',
-    link: '/services/custom-software-development/',
+    link: '/services/mobile-apps-software/',
     services: [
       'iOS & Android Apps (React Native / Flutter)',
-      'Progressive Web Apps (PWA)',
-      'Custom SaaS & Internal Tools',
-      'API Architecture & Integrations',
+      'Custom SaaS Applications',
+      'Customer & Business Portals',
+      'Workflow & API Automation',
       'Cloud Infrastructure Backends',
-      'Technical Maintenance & QA',
+      'Software Modernisation & Care',
     ],
     highlight: 'Cross-Platform Reliability',
   },
   {
     number: '05',
-    name: 'Digital Marketing & Search',
+    name: 'Digital Marketing & SEO',
     eyebrow: 'DEMAND GENERATION',
     question: 'Are qualified buyers finding your business when they are ready to buy?',
-    description: 'Integrated search and acquisition strategies that capture high-intent demand. Technical SEO, GEO/AI search engine visibility, paid search, and high-converting performance media.',
-    link: '/services/search-engine-optimization/',
+    description: 'Integrated search and acquisition strategies that capture high-intent demand. Technical SEO, local and GCC authority, paid search, and high-converting performance media.',
+    link: '/services/digital-marketing-seo/',
     services: [
       'Enterprise Technical SEO',
-      'Local & GCC Search Authority',
-      'PPC & Paid Search Management',
-      'GEO & AI-Driven Search Visibility',
-      'Editorial Content Strategy',
-      'Analytics & Multi-Touch Attribution',
+      'Local & International SEO',
+      'Google Ads & Paid Search (PPC)',
+      'GEO & AI Search Engine Visibility',
+      'High-Intent Content Strategy',
+      'Analytics & Conversion Attribution',
     ],
     highlight: 'High-Intent Acquisition',
   },
@@ -94,14 +94,14 @@ const practices = [
     eyebrow: 'INFRASTRUCTURE & CARE',
     question: 'Is your digital infrastructure secure, lightning-fast, and monitored 24/7?',
     description: 'Enterprise-grade edge hosting, automated security hardening, disaster recovery backups, and continuous technical care that guarantee zero-downtime reliability.',
-    link: '/services/technical-seo-services/',
+    link: '/services/hosting-cloud-care/',
     services: [
       'Managed Cloud & Edge CDN (Cloudflare)',
-      'Security Audits, SSL & Hardening',
-      'Speed Optimisation & Core Web Vitals',
-      '24/7 Uptime & Incident Response',
-      'Continuous CMS Updates & Backups',
-      'Enterprise SLA Guarantees',
+      'Security Audits & Hardening',
+      'Continuous Digital Care & Backups',
+      'Speed Optimisation & SLA Guarantees',
+      'Disaster Recovery & Monitoring',
+      'Cloud Migrations (AWS / Cloudflare)',
     ],
     highlight: 'Enterprise SLA & Security',
   },
@@ -150,7 +150,7 @@ const practices = [
 
             <!-- Capabilities List -->
             <div class="space-y-1.5 pt-4 border-t border-hairline/70 mb-6">
-              <span class="text-[10px] font-display uppercase tracking-wider text-slate-light block mb-2">Core Capabilities</span>
+              <span class="text-[10px] font-display uppercase tracking-wider text-slate-light block mb-2 font-semibold">Core Capabilities</span>
               {practice.services.slice(0, 4).map((srv) => (
                 <div class="text-[12px] text-slate flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-ember/70"></span>
@@ -169,7 +169,7 @@ const practices = [
               href={practice.link} 
               class="text-[12px] font-display uppercase tracking-widest text-harbour-ink font-semibold group-hover:text-ember flex items-center gap-1.5 transition-colors"
             >
-              <span>Explore</span>
+              <span>Explore Practice</span>
               <span>&rarr;</span>
             </a>
           </div>
@@ -182,13 +182,18 @@ const practices = [
       <div class="flex items-center gap-4">
         <div class="w-3 h-3 rounded-full bg-ember animate-pulse"></div>
         <div>
-          <span class="block text-sm font-headline font-semibold text-harbour-ink">Need an integrated multi-practice solution?</span>
-          <span class="text-xs text-slate">We build bespoke packages combining design, technology, and search growth.</span>
+          <span class="block text-sm font-headline font-semibold text-harbour-ink">Looking for our complete capability directory?</span>
+          <span class="text-xs text-slate">Browse all 24 commercial service blueprints across our 6 core divisions.</span>
         </div>
       </div>
-      <a href="#contact" class="px-6 py-2.5 rounded-full bg-harbour-ink text-dune text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember hover:text-white transition-all">
-        Discuss Your Project &rarr;
-      </a>
+      <div class="flex items-center gap-4">
+        <a href="/services/" class="px-6 py-2.5 rounded-full border border-harbour-ink text-harbour-ink text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-harbour-ink hover:text-white transition-all">
+          All Services Directory &rarr;
+        </a>
+        <a href="#contact" class="px-6 py-2.5 rounded-full bg-ember text-white text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember-dark transition-all">
+          Start a Project &rarr;
+        </a>
+      </div>
     </div>
   </Container>
 </section>
