@@ -1,83 +1,87 @@
 ---
 import Container from '../ui/Container.astro';
 
-interface FeatureItem {
-  title: string;
+interface OperatingRule {
+  ruleNo: string;
+  rule: string;
   desc: string;
-  standardNo?: string;
-  badgeColor?: 'terracotta' | 'electric';
 }
 
-interface Props {
-  eyebrow?: string;
-  headline?: string;
-  supportingText?: string;
-  features?: FeatureItem[];
-}
-
-const defaultFeatures: FeatureItem[] = [
+const rules: OperatingRule[] = [
   {
-    standardNo: 'Standard 01',
-    badgeColor: 'terracotta',
-    title: 'Zero Monoliths',
-    desc: 'Every architecture is decoupled and modular, preventing vendor lock-in and painful migrations.',
+    ruleNo: 'RULE 01',
+    rule: 'We study the whole business before we recommend anything.',
+    desc: 'No speculative sales pitches. We look at your unit economics, inventory velocity, and customer churn before proposing a single line of work.',
   },
   {
-    standardNo: 'Standard 02',
-    badgeColor: 'electric',
-    title: 'Partner Direct Governance',
-    desc: 'Senior partners lead both code architecture and strategic board reviews. No junior handoffs.',
+    ruleNo: 'RULE 02',
+    rule: 'We tell you what we would not buy.',
+    desc: 'Candour is our core currency. If an expensive tool, campaign, or framework rewrite will not generate measurable margin, we advise against it in writing.',
   },
   {
-    standardNo: 'Standard 03',
-    badgeColor: 'terracotta',
-    title: 'Bespoke Typographic Craft',
-    desc: 'Custom token hierarchies and editorial rhythm tailored to your sovereign market identity.',
+    ruleNo: 'RULE 03',
+    rule: 'We name who does the work.',
+    desc: 'Disclosed delivery. A founder-led firm with specialist partners (such as Algoscale and Insighto.ai), stated plainly and never disguised as a 50-person agency.',
   },
   {
-    standardNo: 'Standard 04',
-    badgeColor: 'electric',
-    title: 'Foundational Web Standards',
-    desc: 'Built on resilient web standards to ensure systems last decades, not framework release cycles.',
+    ruleNo: 'RULE 04',
+    rule: 'We fix scope and price in writing before work starts.',
+    desc: 'No open-ended billing, no hidden retainer traps, and no scope creep. Every engagement has an agreed deliverables matrix and milestone schedule.',
+  },
+  {
+    ruleNo: 'RULE 05',
+    rule: 'We report in plain language, from source to customer.',
+    desc: 'No vanity impressions or opaque analytics screenshots. Our monthly Trace Report tracks the exact commercial trail from initial click to cash in bank.',
   },
 ];
-
-const {
-  eyebrow = 'CONSTITUTIONAL STANDARDS',
-  headline = 'Deliberate Choices That Guard Quality.',
-  supportingText = 'We operate with high partner-to-client density. By refusing factory production models, we protect the strategic integrity and technical durability of every codebase we touch.',
-  features = defaultFeatures,
-} = Astro.props;
 ---
 
-<section class="py-20 lg:py-28 bg-ivory-warm border-b border-hairline px-6 lg:px-12">
+<section class="py-24 lg:py-32 bg-ivory border-b border-hairline px-6 lg:px-12">
   <Container>
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
       
-      <div class="lg:col-span-5">
-        <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-muted font-semibold block mb-3">
-          {eyebrow}
+      <!-- Left 5 Cols: Founder Stance & Credibility -->
+      <div class="lg:col-span-5 space-y-6">
+        <span class="font-display text-[11px] uppercase tracking-ultra text-deep-coral font-semibold block">
+          OPERATING GOVERNANCE
         </span>
-        <h2 class="font-headline text-2xl sm:text-3xl lg:text-4xl font-semibold text-charcoal leading-snug">
-          {headline}
+        <h2 class="font-headline text-3xl sm:text-4xl font-semibold text-midnight-aubergine leading-snug">
+          Five Operating Rules. Each a Verifiable Behavior.
         </h2>
-        <p class="text-charcoal-muted text-sm lg:text-base mt-4 leading-relaxed">
-          {supportingText}
+        <p class="text-charcoal-plum text-sm sm:text-base leading-relaxed">
+          Every agency lists generic values like &ldquo;craft, integrity, partnership&rdquo; that no client can check. We replace them with five concrete operating commitments you can audit from day one.
         </p>
+
+        <!-- Founder Box: Seemant (16 Years UAE Commercial Experience) -->
+        <div class="p-6 rounded-2xl bg-midnight-aubergine text-ivory border border-midnight-aubergine shadow-floating space-y-3 mt-8">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-ivory-warm text-midnight-aubergine flex items-center justify-center font-display font-bold text-sm">
+              S
+            </div>
+            <div>
+              <span class="font-display text-[13px] font-semibold text-white block">Founder-Led Accountability</span>
+              <span class="text-[11px] font-display text-electric-coral uppercase tracking-wider">Seemant &bull; 16 Yrs UAE Commercial Experience</span>
+            </div>
+          </div>
+          <p class="text-[12px] text-ivory/80 leading-relaxed pt-2 border-t border-white/10">
+            &ldquo;In sixteen years across UAE retail, ecommerce, distribution and technology, I watched businesses buy growth in pieces. OmnioEdge was built to look at the whole first, pick the one advantage worth building, and stay accountable for it.&rdquo;
+          </p>
+        </div>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <!-- Right 7 Cols: The 5 Operating Rules -->
+      <div class="lg:col-span-7 space-y-4">
         {
-          features.map(f => (
-            <div class="p-6 rounded-xl bg-ivory-card border border-hairline shadow-subtle">
-              <span class={`font-display text-xs uppercase tracking-wider block mb-1 ${f.badgeColor === 'electric' ? 'text-electric' : 'text-terracotta'}`}>
-                {f.standardNo}
+          rules.map((r) => (
+            <div class="p-6 rounded-xl bg-white border border-hairline hover:border-midnight-aubergine transition-all shadow-subtle">
+              <span class="font-display text-[10px] uppercase tracking-wider text-deep-coral block mb-1">
+                {r.ruleNo}
               </span>
-              <h4 class="font-headline text-base font-semibold text-charcoal mb-2">
-                {f.title}
+              <h4 class="font-headline text-base sm:text-lg font-semibold text-midnight-aubergine mb-2">
+                {r.rule}
               </h4>
-              <p class="text-[13px] text-charcoal-muted leading-relaxed">
-                {f.desc}
+              <p class="text-[13px] text-charcoal-plum leading-relaxed">
+                {r.desc}
               </p>
             </div>
           ))

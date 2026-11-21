@@ -4,23 +4,17 @@ import Container from '../ui/Container.astro';
 interface Props {
   eyebrow?: string;
   subheading?: string;
-  headline: string;
+  headline?: string;
   quote?: string;
   bodyText?: string;
-  specimenCaption?: string;
-  specimenSubcaption?: string;
-  specimenImage?: string;
 }
 
 const {
-  eyebrow = '02 / THESIS',
-  subheading = 'The Fallacy of Disconnected Silos',
-  headline,
-  quote,
-  bodyText,
-  specimenCaption = 'Tension: Craft & Rigor',
-  specimenSubcaption = 'Anodized alloy, structural ceramics and algorithmic precision.',
-  specimenImage = 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+  eyebrow = '01 / THE PROBLEM',
+  subheading = 'Growth Bought in Pieces',
+  headline = 'Most businesses buy growth in pieces: a website from one supplier, search from another, software from a third. Each sees only its own piece, and nobody is responsible for the whole.',
+  quote = 'The edge is in the whole.',
+  bodyText = 'When growth is purchased piecemeal, reports count activity instead of results. Agencies sell traffic that never converts; software vendors sell features that create operational drag. OmnioEdge looks at the whole business first, chooses the one advantage worth building, and makes every piece serve it.',
 } = Astro.props;
 ---
 
@@ -28,55 +22,65 @@ const {
   <Container>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
       
-      <!-- Index Marker -->
+      <!-- Column 1: Index Marker -->
       <div class="lg:col-span-3">
-        <span class="font-display text-[12px] uppercase tracking-ultra text-terracotta font-semibold block mb-2">
+        <span class="font-display text-[12px] uppercase tracking-ultra text-deep-coral font-semibold block mb-2">
           [ {eyebrow} ]
         </span>
-        <p class="text-[13px] font-display uppercase tracking-widest text-charcoal-muted leading-relaxed">
+        <p class="text-[13px] font-display uppercase tracking-widest text-charcoal-plum leading-relaxed">
           {subheading}
         </p>
-        <div class="mt-8 hidden lg:block border-l-2 border-terracotta/40 pl-4 py-2">
-          <span class="text-[11px] font-display uppercase tracking-wider text-charcoal-muted block">Studio Standard</span>
-          <p class="text-[12px] text-charcoal mt-1">One deterministic multidisciplinary pod per enterprise initiative.</p>
+        <div class="mt-8 hidden lg:block border-l-2 border-electric-coral pl-4 py-2">
+          <span class="text-[11px] font-display uppercase tracking-wider text-charcoal-plum/70 block">Core Philosophy</span>
+          <p class="text-[12px] text-midnight-aubergine font-medium mt-1">See the whole. Find the edge. Build it.</p>
         </div>
       </div>
 
-      <!-- Main Narrative & Embedded Specimen -->
+      <!-- Column 2: Large Statement & The Three Pieces -->
       <div class="lg:col-span-9 space-y-12">
-        <h2 class="font-headline text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-tight text-charcoal leading-[1.28]">
+        <h2 class="font-headline text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-midnight-aubergine leading-[1.28]">
           {headline}
         </h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-8 border-t border-hairline-dark/60">
-          <div class="md:col-span-7 text-charcoal-muted text-base lg:text-lg leading-relaxed space-y-5">
-            {bodyText && <p>{bodyText}</p>}
-            {quote && (
-              <p class="font-editorial italic text-2xl text-charcoal leading-snug">
-                &ldquo;{quote}&rdquo;
-              </p>
-            )}
-            <div class="pt-2 text-[12px] font-display uppercase tracking-widest text-charcoal-light">
-              &mdash; Principles of Creative Engineering, Vol. II
-            </div>
+        <!-- The 3 Rows: Growth Bought in Pieces -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-hairline-dark">
+          <div class="p-6 rounded-xl bg-white border border-hairline shadow-subtle">
+            <span class="text-[11px] font-display uppercase tracking-wider text-soft-lilac block mb-2">Piece 01</span>
+            <h4 class="font-headline text-lg font-semibold text-midnight-aubergine mb-2">A Website From One</h4>
+            <p class="text-[13px] text-charcoal-plum leading-relaxed">
+              Designed as a visual brochure without alignment to actual margins, inventory velocity, or customer hesitation points.
+            </p>
           </div>
 
-          <!-- Specimen Detail Inset -->
-          <div class="md:col-span-5 bg-ivory-base p-4 rounded-xl border border-hairline shadow-subtle">
-            <div class="overflow-hidden rounded-lg aspect-[4/3] bg-hairline/30 group">
-              <img
-                alt={specimenCaption}
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                src={specimenImage}
-              />
-            </div>
-            <div class="mt-3.5 px-1">
-              <div class="flex items-center justify-between text-[11px] font-display uppercase tracking-widest text-charcoal font-medium">
-                <span>{specimenCaption}</span>
-                <span class="text-terracotta">SPECIMEN 04</span>
-              </div>
-              <span class="text-[11px] text-charcoal-muted block mt-0.5">{specimenSubcaption}</span>
-            </div>
+          <div class="p-6 rounded-xl bg-white border border-hairline shadow-subtle">
+            <span class="text-[11px] font-display uppercase tracking-wider text-soft-lilac block mb-2">Piece 02</span>
+            <h4 class="font-headline text-lg font-semibold text-midnight-aubergine mb-2">Search &amp; Ads From Another</h4>
+            <p class="text-[13px] text-charcoal-plum leading-relaxed">
+              Optimized for click volume and vanity metrics that fail to translate into pipeline or repeat buyers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-xl bg-white border border-hairline shadow-subtle">
+            <span class="text-[11px] font-display uppercase tracking-wider text-soft-lilac block mb-2">Piece 03</span>
+            <h4 class="font-headline text-lg font-semibold text-midnight-aubergine mb-2">A Tool From a Third</h4>
+            <p class="text-[13px] text-charcoal-plum leading-relaxed">
+              Installed without integration, leaving customer data trapped in disconnected silos and manual spreadsheets.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-8 border-t border-hairline-dark flex flex-col md:flex-row items-baseline justify-between gap-6">
+          <div class="space-y-4 max-w-xl">
+            <p class="font-editorial italic text-2xl text-midnight-aubergine leading-snug">
+              &ldquo;{quote}&rdquo;
+            </p>
+            <p class="text-charcoal-plum text-sm sm:text-base leading-relaxed">
+              {bodyText}
+            </p>
+          </div>
+          <div class="shrink-0 p-5 rounded-xl bg-midnight-aubergine text-ivory max-w-[260px]">
+            <span class="text-[10px] font-display uppercase tracking-widest text-electric-coral block mb-1">Our Mandate</span>
+            <span class="font-display text-[13px] text-white font-semibold">Everything considered. One edge.</span>
           </div>
         </div>
 

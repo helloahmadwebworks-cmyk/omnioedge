@@ -1,96 +1,109 @@
 ---
-import { servicesData, industriesData, locationsData } from '../../lib/cms/mock-data';
-
-const featuredServices = Object.values(servicesData).slice(0, 6);
-const featuredIndustries = Object.values(industriesData).slice(0, 6);
-const globalHubs = Object.values(locationsData).slice(0, 6);
 ---
 
 <div id="megaMenuOverlay" class="hidden absolute top-full left-0 w-full bg-ivory-card border-b border-hairline shadow-floating z-50 transition-all duration-300">
   <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-12">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
       
-      <!-- Col 1: Core Services -->
-      <div>
-        <span class="font-display text-[11px] uppercase tracking-ultra text-terracotta font-semibold block mb-4">
-          Capabilities & Practices
+      <!-- Col 1: The Four Plain Divisions -->
+      <div class="md:col-span-2">
+        <span class="font-display text-[11px] uppercase tracking-ultra text-deep-coral font-semibold block mb-4">
+          The Four Divisions
         </span>
-        <ul class="space-y-3 text-[13px]">
-          {featuredServices.map(service => (
-            <li>
-              <a href={`/services/${service.slug}/`} class="text-charcoal-muted hover:text-charcoal flex items-center justify-between group transition-colors">
-                <span>{service.title}</span>
-                <span class="text-charcoal-light group-hover:translate-x-1 transition-transform text-[11px]">&rarr;</span>
-              </a>
-            </li>
-          ))}
-          <li class="pt-2 border-t border-hairline/60">
-            <a href="/services/website-development/" class="text-[11px] font-display uppercase tracking-widest text-charcoal font-semibold hover:text-terracotta">
-              View All 16 Capabilities &rarr;
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="p-4 rounded-xl bg-ivory/60 border border-hairline hover:border-midnight-aubergine transition-colors">
+            <h4 class="font-headline text-base font-semibold text-midnight-aubergine mb-1">
+              <a href="/services/website-development/" class="hover:text-deep-coral">Web &amp; Commerce</a>
+            </h4>
+            <p class="text-[12px] text-charcoal-plum/80 leading-relaxed mb-2">
+              How do customers find us and buy from us online?
+            </p>
+            <span class="text-[11px] font-display text-soft-lilac uppercase tracking-wider block">
+              Corporate sites, ecommerce, web apps, headless systems
+            </span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-ivory/60 border border-hairline hover:border-midnight-aubergine transition-colors">
+            <h4 class="font-headline text-base font-semibold text-midnight-aubergine mb-1">
+              <a href="/services/search-engine-optimization/" class="hover:text-deep-coral">Search &amp; Marketing</a>
+            </h4>
+            <p class="text-[12px] text-charcoal-plum/80 leading-relaxed mb-2">
+              How do we get found and chosen?
+            </p>
+            <span class="text-[11px] font-display text-soft-lilac uppercase tracking-wider block">
+              SEO, GEO, AEO, lead gen, customer acquisition
+            </span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-ivory/60 border border-hairline hover:border-midnight-aubergine transition-colors">
+            <h4 class="font-headline text-base font-semibold text-midnight-aubergine mb-1">
+              <a href="/services/web-design/" class="hover:text-deep-coral">Brand &amp; Content</a>
+            </h4>
+            <p class="text-[12px] text-charcoal-plum/80 leading-relaxed mb-2">
+              How do we look and sound worth trusting?
+            </p>
+            <span class="text-[11px] font-display text-soft-lilac uppercase tracking-wider block">
+              Positioning, identity, typography, monographs
+            </span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-ivory/60 border border-hairline hover:border-midnight-aubergine transition-colors">
+            <h4 class="font-headline text-base font-semibold text-midnight-aubergine mb-1">
+              <a href="/services/custom-software-development/" class="hover:text-deep-coral">Data &amp; Technology</a>
+            </h4>
+            <p class="text-[12px] text-charcoal-plum/80 leading-relaxed mb-2">
+              How do we run, measure and automate?
+            </p>
+            <span class="text-[11px] font-display text-soft-lilac uppercase tracking-wider block">
+              Data pipelines, Power BI, process automation, AI agents
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: The Three Initial Sectors -->
+      <div>
+        <span class="font-display text-[11px] uppercase tracking-ultra text-soft-lilac font-semibold block mb-4">
+          Focus Sectors
+        </span>
+        <ul class="space-y-3.5 text-[13px]">
+          <li class="p-3 rounded-lg bg-ivory-warm/40 border border-hairline/60">
+            <a href="/industries/retail/" class="text-midnight-aubergine font-semibold hover:text-deep-coral block">
+              Retail &amp; E-commerce
             </a>
+            <span class="text-[11px] text-charcoal-plum/70 block mt-0.5">Where does margin leak between ads, marketplace fees and returns?</span>
+          </li>
+          <li class="p-3 rounded-lg bg-ivory-warm/40 border border-hairline/60">
+            <a href="/industries/logistics/" class="text-midnight-aubergine font-semibold hover:text-deep-coral block">
+              Distribution &amp; Trading
+            </a>
+            <span class="text-[11px] text-charcoal-plum/70 block mt-0.5">Which accounts and channels are growing vs only busy?</span>
+          </li>
+          <li class="p-3 rounded-lg bg-ivory-warm/40 border border-hairline/60">
+            <a href="/industries/legal/" class="text-midnight-aubergine font-semibold hover:text-deep-coral block">
+              Professional Services
+            </a>
+            <span class="text-[11px] text-charcoal-plum/70 block mt-0.5">Why do referrals work and what would a 2nd source look like?</span>
           </li>
         </ul>
       </div>
 
-      <!-- Col 2: Industry Verticals -->
-      <div>
-        <span class="font-display text-[11px] uppercase tracking-ultra text-electric font-semibold block mb-4">
-          Industry Verticals
-        </span>
-        <ul class="space-y-3 text-[13px]">
-          {featuredIndustries.map(ind => (
-            <li>
-              <a href={`/industries/${ind.slug}/`} class="text-charcoal-muted hover:text-charcoal flex items-center justify-between group transition-colors">
-                <span>{ind.name}</span>
-                <span class="text-charcoal-light group-hover:translate-x-1 transition-transform text-[11px]">&rarr;</span>
-              </a>
-            </li>
-          ))}
-          <li class="pt-2 border-t border-hairline/60">
-            <a href="/industries/healthcare/" class="text-[11px] font-display uppercase tracking-widest text-charcoal font-semibold hover:text-electric">
-              Explore 20 Verticals &rarr;
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Col 3: Global Presence -->
-      <div>
-        <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-muted font-semibold block mb-4">
-          Global Practice Hubs
-        </span>
-        <ul class="space-y-3 text-[13px]">
-          {globalHubs.map(hub => (
-            <li>
-              <a href={`/locations/${hub.slug}/`} class="text-charcoal-muted hover:text-charcoal flex items-center justify-between group transition-colors">
-                <span>{hub.city} &bull; {hub.country}</span>
-                <span class="text-[10px] font-display uppercase tracking-widest text-charcoal-light">{hub.region}</span>
-              </a>
-            </li>
-          ))}
-          <li class="pt-2 border-t border-hairline/60">
-            <a href="/locations/zurich/" class="text-[11px] font-display uppercase tracking-widest text-charcoal font-semibold hover:text-terracotta">
-              All 8 Global Hubs &rarr;
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Col 4: Featured Diagnostic Intake -->
-      <div class="p-6 rounded-xl bg-ivory-warm border border-hairline flex flex-col justify-between">
+      <!-- Col 3: Edge Audit Action Card -->
+      <div class="p-6 rounded-xl bg-midnight-aubergine text-ivory border border-midnight-aubergine flex flex-col justify-between shadow-floating">
         <div>
-          <span class="font-display text-[10px] uppercase tracking-ultra text-terracotta font-semibold block mb-2">
-            FREE FORENSIC AUDIT
-          </span>
-          <h4 class="font-headline text-lg font-semibold text-charcoal mb-2">
-            Inspect Your Code &amp; Search Architecture
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-display uppercase tracking-widest text-electric-coral mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-electric-coral"></span>
+            <span>Diagnostic Entry Point</span>
+          </div>
+          <h4 class="font-headline text-lg font-semibold text-white mb-2">
+            The Edge Audit
           </h4>
-          <p class="text-[12px] text-charcoal-muted leading-relaxed mb-4">
-            Direct review of Core Web Vitals, code debt, and entity indexing conducted by senior partners.
+          <p class="text-[12px] text-ivory/80 leading-relaxed mb-4">
+            A forensic study of the whole business ending in a one-page Edge Map and three ranked moves.
           </p>
         </div>
-        <a href="/free-website-audit/" class="inline-flex items-center gap-2 text-[11px] font-display uppercase tracking-widest text-charcoal font-semibold hover:text-terracotta transition-colors">
-          <span>Request Audit</span>
+        <a href="#audit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-electric-coral text-midnight-aubergine text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-white transition-colors">
+          <span>Start with an Edge Audit</span>
           <span>&rarr;</span>
         </a>
       </div>

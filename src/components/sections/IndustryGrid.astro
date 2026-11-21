@@ -1,50 +1,74 @@
 ---
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { industriesData } from '../../lib/cms/mock-data';
 
-interface Props {
-  limit?: number;
-}
-
-const { limit = 12 } = Astro.props;
-const industries = Object.values(industriesData).slice(0, limit);
+const sectors = [
+  {
+    name: 'Retail & E-commerce',
+    eyebrow: 'SECTOR 01',
+    question: 'Where does margin leak between ads, marketplace fees and returns?',
+    desc: 'Analyzing the connection between front-end checkout velocity, Amazon/Noon commission structures, and repeat customer retention.',
+    link: '/industries/retail/',
+    capabilities: ['Headless Checkout', 'Marketplace Strategy', 'Margin Ingestion'],
+  },
+  {
+    name: 'Distribution & Trading',
+    eyebrow: 'SECTOR 02',
+    question: 'Which accounts and channels are growing, and which are only busy?',
+    desc: 'Separating high-volume low-margin accounts from compounding enterprise relationships through data pipelines and B2B ordering portals.',
+    link: '/industries/logistics/',
+    capabilities: ['B2B Client Portals', 'Inventory Dashboards', 'Account Scoring'],
+  },
+  {
+    name: 'Professional Services',
+    eyebrow: 'SECTOR 03',
+    question: 'Why do referrals work, and what would a second source of clients look like?',
+    desc: 'Translating institutional founder reputation and word-of-mouth authority into an executive digital presence that attracts qualified inbound.',
+    link: '/industries/legal/',
+    capabilities: ['Executive Positioning', 'Editorial Monographs', 'Inbound Funnels'],
+  },
+];
 ---
 
 <section class="py-24 lg:py-36 bg-ivory-warm border-b border-hairline px-6 lg:px-12" id="industries">
   <Container>
     <SectionHeading
-      eyebrow="SECTOR INTELLIGENCE"
-      eyebrowColor="electric"
-      title="Disciplines Tailored for Industry Modernity."
-      subtitle="Deep architectural domain expertise applied across 20 global sectors."
+      eyebrow="SECTORS SERVED"
+      eyebrowColor="coral"
+      title="Written as Questions, Not Empty Claims."
+      subtitle="We do not pretend to know your business better than you do. We begin by asking the commercial questions that uncover the true advantage."
       align="between"
     />
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       {
-        industries.map(ind => (
-          <div class="p-8 bg-ivory-card rounded-2xl border border-hairline hover:border-charcoal/30 transition-all duration-300 shadow-subtle flex flex-col justify-between">
+        sectors.map((sec) => (
+          <div class="p-8 lg:p-10 bg-white rounded-2xl border border-hairline hover:border-midnight-aubergine transition-all duration-300 shadow-subtle flex flex-col justify-between">
             <div>
-              <span class="font-display text-[10px] uppercase tracking-ultra text-electric font-semibold block mb-2">
-                {ind.eyebrow}
+              <span class="font-display text-[10px] uppercase tracking-ultra text-deep-coral font-semibold block mb-3">
+                {sec.eyebrow}
               </span>
-              <h3 class="font-headline text-xl font-semibold text-charcoal mb-3">
-                <a href={`/industries/${ind.slug}/`} class="hover:text-electric transition-colors">
-                  {ind.name}
-                </a>
+              <h3 class="font-headline text-2xl font-semibold text-midnight-aubergine mb-4">
+                {sec.name}
               </h3>
-              <p class="text-[13px] text-charcoal-muted leading-relaxed mb-6">
-                {ind.summary}
+              <p class="font-editorial italic text-lg text-midnight-aubergine/90 leading-snug mb-4">
+                &ldquo;{sec.question}&rdquo;
+              </p>
+              <p class="text-[13px] text-charcoal-plum leading-relaxed mb-6">
+                {sec.desc}
               </p>
             </div>
 
-            <div class="pt-6 border-t border-hairline/60 flex items-center justify-between">
-              <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-light">
-                {ind.applicableServices.length} Practices
-              </span>
-              <a href={`/industries/${ind.slug}/`} class="inline-flex items-center gap-1 text-[11px] font-display uppercase tracking-widest text-charcoal font-semibold hover:text-electric">
-                <span>Explore Sector</span>
+            <div class="pt-6 border-t border-hairline">
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                {sec.capabilities.map((cap) => (
+                  <span class="text-[10px] font-display uppercase tracking-wider px-2 py-1 bg-ivory-warm rounded text-midnight-aubergine">
+                    {cap}
+                  </span>
+                ))}
+              </div>
+              <a href={sec.link} class="inline-flex items-center gap-1.5 text-[12px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold hover:text-deep-coral transition-colors">
+                <span>Inspect Sector Teardown</span>
                 <span>&rarr;</span>
               </a>
             </div>

@@ -1,74 +1,70 @@
 ---
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import type { CaseStudyData } from '../../types/content';
-
-interface Props {
-  caseStudies?: CaseStudyData[];
-}
-
-const { caseStudies = [] } = Astro.props;
 ---
 
-<section class="py-24 lg:py-36 bg-ivory-base border-b border-hairline px-6 lg:px-12" id="exhibition">
+<section class="py-24 lg:py-36 bg-ivory border-b border-hairline px-6 lg:px-12" id="exhibition">
   <Container>
     <SectionHeading
-      eyebrow="04 / SELECTED WORKS"
-      eyebrowColor="terracotta"
-      title="Exhibition of Recent Engagements."
-      subtitle="Case Archive 2023 — 2025"
+      eyebrow="PROOF &amp; CASE ARCHIVES"
+      eyebrowColor="coral"
+      title="The Edge Note Format."
+      subtitle="Structured case studies following our exact method: the whole-view finding, the chosen edge, what was built, and what the Trace Report proved."
       align="between"
     />
 
-    <!-- Featured Hero Case Study (Aura Genomics) -->
-    <div class="mb-16 p-8 lg:p-12 rounded-3xl bg-ivory-warm border border-hairline shadow-floating">
+    <!-- Featured Edge Note 01: Retail & E-commerce -->
+    <div class="mb-16 p-8 lg:p-12 rounded-3xl bg-midnight-aubergine text-ivory border border-midnight-aubergine shadow-floating">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         
         <div class="lg:col-span-5 space-y-6">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="font-display text-[11px] uppercase tracking-ultra px-3 py-1 rounded-full bg-ivory-base border border-hairline text-charcoal font-medium">
-              GENOMICS &amp; LIFE SCIENCES
-            </span>
-            <span class="text-[11px] font-display text-charcoal-muted tracking-widest uppercase">
-              MULTI-YEAR INITIATIVE
+            <span class="font-display text-[11px] uppercase tracking-ultra px-3 py-1 rounded-full bg-white/10 text-electric-coral font-medium border border-electric-coral/30">
+              EDGE NOTE 01 &bull; RETAIL &amp; COMMERCE
             </span>
           </div>
 
-          <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-charcoal leading-tight">
-            <a href="/case-studies/aura-genomics/" class="hover:text-terracotta transition-colors">
-              Aura Health &amp; Genomic Research Platform
-            </a>
+          <h3 class="font-headline text-2xl sm:text-3xl lg:text-4xl font-semibold text-white leading-tight">
+            Consolidating Margin Across Direct Storefront &amp; Marketplaces
           </h3>
 
-          <p class="text-charcoal-muted text-base leading-relaxed">
-            Designing the unified digital ecosystem and patient-centric diagnostic interface for a global genomics pioneer. We consolidated sixteen fragmented regional repositories into a singular sovereign knowledge vault.
-          </p>
-
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span class="text-[11px] font-display uppercase tracking-wider px-3 py-1 bg-ivory-base border border-hairline rounded-md text-charcoal">Digital Architecture</span>
-            <span class="text-[11px] font-display uppercase tracking-wider px-3 py-1 bg-ivory-base border border-hairline rounded-md text-charcoal">Design System</span>
-            <span class="text-[11px] font-display uppercase tracking-wider px-3 py-1 bg-ivory-base border border-hairline rounded-md text-charcoal">Full-Stack Deployment</span>
+          <div class="space-y-4 text-sm text-ivory/80 leading-relaxed border-t border-white/10 pt-4">
+            <div>
+              <span class="text-[10px] font-display uppercase tracking-wider text-soft-lilac block">What the Whole-View Found:</span>
+              <p>Ad spend was driving high gross sales on low-margin SKUs, while marketplace returns were erasing 32% of operating profit.</p>
+            </div>
+            <div>
+              <span class="text-[10px] font-display uppercase tracking-wider text-electric-coral block">The Edge Chosen:</span>
+              <p>Deprecate loss-leader PPC campaigns; engineer a headless direct-to-consumer store with instant bundle checkout.</p>
+            </div>
+            <div>
+              <span class="text-[10px] font-display uppercase tracking-wider text-soft-lilac block">What Was Built:</span>
+              <p>Sub-second headless Shopify storefront + automated inventory pricing webhook connected to local UAE fulfillment.</p>
+            </div>
           </div>
 
-          <div class="pt-4 flex items-center gap-6">
-            <a href="/case-studies/aura-genomics/" class="inline-flex items-center gap-2 text-[12px] font-display uppercase tracking-widest text-charcoal hover:text-terracotta transition-colors group font-semibold">
-              <span>Read Monograph</span>
-              <span class="group-hover:translate-x-1.5 transition-transform">&rarr;</span>
+          <div class="pt-4 flex items-center justify-between border-t border-white/10">
+            <div>
+              <span class="text-[11px] font-display uppercase tracking-widest text-soft-lilac block">Trace Report Outcome</span>
+              <span class="font-display text-xl text-white font-semibold">+28% Net Margin Retention</span>
+            </div>
+            <a href="/case-studies/aura-genomics/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-electric-coral text-midnight-aubergine font-display text-[11px] uppercase tracking-widest font-semibold hover:bg-white transition-colors">
+              <span>Read Edge Note</span>
+              <span>&rarr;</span>
             </a>
-            <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-light">Published in Research Q3</span>
           </div>
         </div>
 
         <div class="lg:col-span-7">
-          <div class="overflow-hidden rounded-2xl border border-hairline aspect-[16/10] bg-hairline relative group">
+          <div class="overflow-hidden rounded-2xl border border-white/10 aspect-[16/10] bg-white/5 relative group p-6 flex flex-col justify-between">
             <img
-              alt="Sophisticated contemporary architectural design studio and research laboratory"
-              class="w-full h-full object-cover grayscale-[10%] group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-700 ease-out"
+              alt="Real workplace documentary photography"
+              class="w-full h-full object-cover rounded-xl grayscale-[15%] group-hover:grayscale-0 transition-all duration-700"
               src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
               loading="lazy"
             />
-            <div class="absolute bottom-4 left-4 bg-ivory-base/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-hairline text-[10px] font-display uppercase tracking-widest text-charcoal">
-              AURA VAULT / CORE INTERACTION SURFACE
+            <div class="absolute bottom-10 left-10 bg-midnight-aubergine/90 backdrop-blur-md px-3.5 py-2 rounded-lg border border-white/10 text-[10px] font-display uppercase tracking-widest text-white">
+              DISCLOSED DELIVERY: DELIVERED BY SEEMANT &amp; SPECIALIST POD
             </div>
           </div>
         </div>
@@ -76,64 +72,60 @@ const { caseStudies = [] } = Astro.props;
       </div>
     </div>
 
-    <!-- Secondary Paired Works (Asymmetric 7 / 5 Grid) -->
+    <!-- Secondary Paired Works -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       
-      <!-- Project 02: Vanguard Wealth -->
-      <div class="lg:col-span-7 p-8 lg:p-10 rounded-2xl bg-ivory-warm/70 border border-hairline flex flex-col justify-between group hover:border-charcoal/30 transition-all duration-300">
+      <!-- Edge Note 02: Distribution -->
+      <div class="lg:col-span-7 p-8 lg:p-10 rounded-2xl bg-white border border-hairline flex flex-col justify-between group hover:border-midnight-aubergine transition-all duration-300 shadow-subtle">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-muted">ASSET MANAGEMENT</span>
-            <span class="font-display text-[11px] uppercase tracking-widest text-electric font-semibold">PRIVATE ACCESS</span>
+            <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-plum/70">DISTRIBUTION &amp; TRADING</span>
+            <span class="font-display text-[11px] uppercase tracking-widest text-deep-coral font-semibold">EDGE NOTE 02</span>
           </div>
-          <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-charcoal">
-            <a href="/case-studies/vanguard-asset-management/" class="hover:text-electric transition-colors">
-              Vanguard Global Asset Management
-            </a>
+          <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-midnight-aubergine">
+            B2B Client Portal Replacing 200 Daily Manual WhatsApp Orders
           </h3>
-          <p class="text-charcoal-muted text-sm lg:text-base leading-relaxed">
-            Institutional wealth portal redesign transitioning complex cross-border liquidity analytics into a calm, high-clarity executive command canvas with zero cognitive clutter.
+          <p class="text-charcoal-plum text-sm lg:text-base leading-relaxed">
+            Eliminated clerical pricing errors and automated inventory reservations for a regional UAE distributor supplying 85 FMCG supermarket accounts.
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
-            <span class="text-[10px] font-display uppercase tracking-wider px-2.5 py-1 bg-ivory-base border border-hairline rounded text-charcoal">Real-time Portfolios</span>
-            <span class="text-[10px] font-display uppercase tracking-wider px-2.5 py-1 bg-ivory-base border border-hairline rounded text-charcoal">Compliance Engine</span>
+          <div class="pt-2 text-[12px] text-midnight-aubergine font-medium">
+            <span class="text-soft-lilac uppercase text-[10px] block font-display">Trace Report:</span>
+            Order fulfillment turnaround decreased from 14 hours to 45 minutes post-portal deployment.
           </div>
         </div>
         
         <div class="pt-8 flex items-center justify-between border-t border-hairline mt-8">
-          <span class="text-[12px] font-display tracking-widest uppercase text-charcoal-muted">SCOPE: ARCHITECTURE &amp; COMPLIANCE</span>
-          <a href="/case-studies/vanguard-asset-management/" class="flex items-center gap-1.5 text-[12px] font-display uppercase tracking-widest text-charcoal group-hover:text-terracotta">
-            <span>View Case Study</span>
+          <span class="text-[11px] font-display tracking-widest uppercase text-charcoal-plum/60">DELIVERED WITH SPECIALIST INTEGRATION PARTNERS</span>
+          <a href="/case-studies/meridian-logistics/" class="flex items-center gap-1.5 text-[12px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold group-hover:text-deep-coral">
+            <span>View Full Note</span>
             <span>&rarr;</span>
           </a>
         </div>
       </div>
 
-      <!-- Project 03: Solaria Clean Energy -->
-      <div class="lg:col-span-5 p-8 lg:p-10 rounded-2xl bg-ivory-warm/70 border border-hairline flex flex-col justify-between group hover:border-charcoal/30 transition-all duration-300">
+      <!-- Edge Note 03: Professional Services -->
+      <div class="lg:col-span-5 p-8 lg:p-10 rounded-2xl bg-white border border-hairline flex flex-col justify-between group hover:border-midnight-aubergine transition-all duration-300 shadow-subtle">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-muted">CLEAN ENERGY</span>
-            <span class="font-display text-[11px] uppercase tracking-widest text-terracotta font-semibold">GLOBAL RUNTIME</span>
+            <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-plum/70">PROFESSIONAL SERVICES</span>
+            <span class="font-display text-[11px] uppercase tracking-widest text-soft-lilac font-semibold">EDGE NOTE 03</span>
           </div>
-          <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-charcoal">
-            <a href="/case-studies/solaria-clean-energy/" class="hover:text-terracotta transition-colors">
-              Solaria Planetary Clean Energy
-            </a>
+          <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-midnight-aubergine">
+            Executive Positioning for a Commercial Legal Practice
           </h3>
-          <p class="text-charcoal-muted text-sm lg:text-base leading-relaxed">
-            Real-time planetary infrastructure interface managing sub-second grid telemetry and sovereign renewable generation nodes across 4 continents.
+          <p class="text-charcoal-plum text-sm lg:text-base leading-relaxed">
+            Transitioned an unranked boutique corporate counsel into the #1 cited regulatory practice on DIFC and ADGM compliance.
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
-            <span class="text-[10px] font-display uppercase tracking-wider px-2.5 py-1 bg-ivory-base border border-hairline rounded text-charcoal">Edge Telemetry</span>
-            <span class="text-[10px] font-display uppercase tracking-wider px-2.5 py-1 bg-ivory-base border border-hairline rounded text-charcoal">Sub-Second UI</span>
+          <div class="pt-2 text-[12px] text-midnight-aubergine font-medium">
+            <span class="text-soft-lilac uppercase text-[10px] block font-display">Trace Report:</span>
+            14 qualified enterprise retainers initiated via published regulatory monographs in Q1.
           </div>
         </div>
 
         <div class="pt-8 flex items-center justify-between border-t border-hairline mt-8">
-          <span class="text-[12px] font-display tracking-widest uppercase text-charcoal-muted">SCOPE: EDGE TELEMETRY UI</span>
-          <a href="/case-studies/solaria-clean-energy/" class="flex items-center gap-1.5 text-[12px] font-display uppercase tracking-widest text-charcoal group-hover:text-terracotta">
-            <span>View Case Study</span>
+          <span class="text-[11px] font-display tracking-widest uppercase text-charcoal-plum/60">EDITORIAL &amp; SEARCH</span>
+          <a href="/case-studies/vanguard-asset-management/" class="flex items-center gap-1.5 text-[12px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold group-hover:text-deep-coral">
+            <span>View Full Note</span>
             <span>&rarr;</span>
           </a>
         </div>

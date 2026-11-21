@@ -1,157 +1,141 @@
 ---
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import type { ServiceData } from '../../types/content';
-
-interface Props {
-  services?: ServiceData[];
-}
-
-const { services = [] } = Astro.props;
 ---
 
-<section class="py-24 lg:py-36 bg-sky-subtle/60 border-b border-hairline px-6 lg:px-12 relative" id="capabilities">
+<section class="py-24 lg:py-36 bg-ivory border-b border-hairline relative" id="capabilities">
   <Container>
     <SectionHeading
-      eyebrow="03 / CAPABILITIES"
-      eyebrowColor="electric"
-      title="Disciplines Formed for Modern Complexity."
-      subtitle="Four specialized practices unified under one deterministic standard."
+      eyebrow="THE FOUR DIVISIONS"
+      eyebrowColor="coral"
+      title="One Method. Four Ways In."
+      subtitle="Distinctiveness belongs to the method. The four divisions are the places the method is applied."
       align="between"
     />
 
-    <div class="space-y-8">
+    <!-- The 4 Plain Division Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
       
-      <!-- 01 / Enterprise Strategy & Market Positioning (Broad Horizontal Span) -->
-      <div class="p-8 lg:p-12 rounded-2xl bg-ivory-card border border-hairline group hover:border-charcoal/30 transition-all duration-300 shadow-subtle">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-4">
-            <div class="flex items-center gap-3 mb-4">
-              <span class="font-display text-xs font-semibold px-2.5 py-1 rounded-full bg-ivory-warm border border-hairline text-charcoal">01</span>
-              <span class="font-display text-[11px] uppercase tracking-ultra text-terracotta font-medium">STRATEGIC GOVERNANCE</span>
-            </div>
-            <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-charcoal mb-4">
-              <a href="/services/search-engine-optimization/" class="hover:text-terracotta transition-colors">Enterprise Strategy &amp; Market Positioning</a>
-            </h3>
-            <p class="text-charcoal-muted text-sm lg:text-base leading-relaxed">
-              Calibrating commercial objectives against emergent technological shifts. We formulate defensible market positions, capital allocation playbooks, and architectural roadmaps for category-defining organizations.
-            </p>
+      <!-- 01 / Web & Commerce -->
+      <div class="p-8 lg:p-10 rounded-2xl bg-white border border-hairline hover:border-midnight-aubergine transition-all duration-300 shadow-subtle flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-display text-xs font-semibold px-2.5 py-1 rounded-full bg-ivory-warm text-midnight-aubergine">01</span>
+            <span class="font-display text-[11px] uppercase tracking-ultra text-soft-lilac font-medium">ONLINE CONVERSION</span>
           </div>
-
-          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 lg:pt-0 lg:border-l lg:border-hairline lg:pl-10">
-            <div class="p-4 rounded-xl bg-ivory-base/80 border border-hairline/60">
-              <span class="text-[11px] font-display text-terracotta font-semibold uppercase tracking-wider block mb-1">Vector A</span>
-              <h4 class="font-display text-[13px] uppercase tracking-wider text-charcoal font-semibold mb-2">Market Dynamics</h4>
-              <p class="text-[13px] text-charcoal-muted leading-relaxed">Quantitative category modeling, customer cohort economics, and demand validation.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-ivory-base/80 border border-hairline/60">
-              <span class="text-[11px] font-display text-terracotta font-semibold uppercase tracking-wider block mb-1">Vector B</span>
-              <h4 class="font-display text-[13px] uppercase tracking-wider text-charcoal font-semibold mb-2">Moat Architecture</h4>
-              <p class="text-[13px] text-charcoal-muted leading-relaxed">Designing proprietary algorithmic assets and intellectual property barriers.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-ivory-base/80 border border-hairline/60">
-              <span class="text-[11px] font-display text-terracotta font-semibold uppercase tracking-wider block mb-1">Vector C</span>
-              <h4 class="font-display text-[13px] uppercase tracking-wider text-charcoal font-semibold mb-2">Capital Leverage</h4>
-              <p class="text-[13px] text-charcoal-muted leading-relaxed">Unit-economic optimization replacing linear overhead with compounding technical leverage.</p>
-            </div>
-          </div>
+          <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-midnight-aubergine mb-3">
+            <a href="/services/website-development/" class="hover:text-deep-coral transition-colors">Web &amp; Commerce</a>
+          </h3>
+          <p class="font-editorial italic text-lg text-midnight-aubergine/90 mb-4">
+            &ldquo;How do customers find us and buy from us online?&rdquo;
+          </p>
+          <p class="text-charcoal-plum text-sm leading-relaxed mb-6">
+            Corporate websites, headless e-commerce, landing pages, web applications, mobile platforms, and high-speed hosting maintenance.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-hairline flex items-center justify-between">
+          <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-plum/60">Sub-Second Delivery</span>
+          <a href="/services/website-development/" class="text-[12px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold group-hover:text-deep-coral flex items-center gap-1.5">
+            <span>Explore Division</span>
+            <span>&rarr;</span>
+          </a>
         </div>
       </div>
 
-      <!-- Split Row: 02 & 03 (Asymmetric 7 / 5 Grid) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        <!-- 02 / Bespoke Digital Platforms & Next-Gen Commerce (Span 7) -->
-        <div class="lg:col-span-7 p-8 lg:p-12 rounded-2xl bg-ivory-card border border-hairline flex flex-col justify-between hover:border-charcoal/30 transition-all duration-300 shadow-subtle">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <span class="font-display text-xs font-semibold px-2.5 py-1 rounded-full bg-ivory-warm border border-hairline text-charcoal">02</span>
-              <span class="font-display text-[11px] uppercase tracking-ultra text-electric font-medium">CORE COMPUTATION</span>
-            </div>
-            <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-charcoal mb-4">
-              <a href="/services/website-development/" class="hover:text-electric transition-colors">Bespoke Digital Platforms &amp; Flagship Commerce</a>
-            </h3>
-            <p class="text-charcoal-muted text-sm lg:text-base leading-relaxed mb-8">
-              Engineered from first principles on modern headless infrastructure. We construct low-latency global transactional engines that balance exacting typographic detail with sub-second execution thresholds.
-            </p>
+      <!-- 02 / Search & Marketing -->
+      <div class="p-8 lg:p-10 rounded-2xl bg-white border border-hairline hover:border-midnight-aubergine transition-all duration-300 shadow-subtle flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-display text-xs font-semibold px-2.5 py-1 rounded-full bg-ivory-warm text-midnight-aubergine">02</span>
+            <span class="font-display text-[11px] uppercase tracking-ultra text-deep-coral font-medium">DISCOVERY &amp; DEMAND</span>
           </div>
-
-          <div class="p-6 rounded-xl bg-ivory-warm border border-hairline space-y-3">
-            <div class="flex items-center justify-between text-[11px] font-display uppercase tracking-widest text-charcoal">
-              <span>Standard Architecture Stack</span>
-              <span class="text-electric font-semibold">Zero Monoliths</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 py-2 border-y border-hairline/80 text-[11px] font-display text-charcoal-muted">
-              <span>&bull; Edge SSR Delivery</span>
-              <span>&bull; Event Pipelines</span>
-              <span>&bull; Type-Safe UI</span>
-            </div>
-            <p class="text-[12px] text-charcoal-muted leading-relaxed">
-              Distributed edge computation, reactive front-end microservices, and headless transactional engines tailored to high-velocity organizations.
-            </p>
-          </div>
+          <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-midnight-aubergine mb-3">
+            <a href="/services/search-engine-optimization/" class="hover:text-deep-coral transition-colors">Search &amp; Marketing</a>
+          </h3>
+          <p class="font-editorial italic text-lg text-midnight-aubergine/90 mb-4">
+            &ldquo;How do we get found and chosen?&rdquo;
+          </p>
+          <p class="text-charcoal-plum text-sm leading-relaxed mb-6">
+            Enterprise SEO, GEO (Generative Engine Optimization), AEO, commercial marketing strategy, B2B lead generation, and acquisition media.
+          </p>
         </div>
-
-        <!-- 03 / Applied AI Architecture & Semantic Intelligence (Span 5) -->
-        <div class="lg:col-span-5 p-8 lg:p-12 rounded-2xl bg-ivory-card border border-hairline flex flex-col justify-between hover:border-charcoal/30 transition-all duration-300 shadow-subtle">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <span class="font-display text-xs font-semibold px-2.5 py-1 rounded-full bg-ivory-warm border border-hairline text-charcoal">03</span>
-              <span class="font-display text-[11px] uppercase tracking-ultra text-terracotta font-medium">INTELLIGENCE</span>
-            </div>
-            <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-charcoal mb-4">
-              <a href="/services/applied-ai-architecture/" class="hover:text-terracotta transition-colors">Applied AI &amp; Semantic Intelligence</a>
-            </h3>
-            <p class="text-charcoal-muted text-sm lg:text-base leading-relaxed mb-6">
-              Positioning enterprise knowledge within the synthetic answering era. We orchestrate semantic knowledge graphs, autonomous reasoning agents, and generative search visibility (GEO).
-            </p>
-
-            <div class="p-4 rounded-xl bg-ivory-warm/80 border border-hairline mb-6">
-              <div class="flex items-center justify-between text-[10px] font-display uppercase tracking-wider text-charcoal-light mb-2">
-                <span>Semantic Ontology Matrix</span>
-                <span class="text-terracotta">RAG &amp; Vector Embeddings</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded bg-ivory-base border border-hairline text-[11px] font-display text-charcoal">Vector DB</span>
-                <span class="text-charcoal-light">&rarr;</span>
-                <span class="px-2.5 py-1 rounded bg-ivory-base border border-hairline text-[11px] font-display text-charcoal">Ontology Core</span>
-                <span class="text-charcoal-light">&rarr;</span>
-                <span class="px-2.5 py-1 rounded bg-ivory-base border border-hairline text-[11px] font-display text-electric font-medium">Synthesized Action</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="border-t border-hairline pt-6">
-            <span class="font-display text-[11px] uppercase tracking-widest text-charcoal-muted block mb-1">Active Research Protocol</span>
-            <span class="font-headline text-base font-medium text-charcoal">Autonomous Knowledge Synthesis &amp; Vector Graphs</span>
-          </div>
+        <div class="pt-6 border-t border-hairline flex items-center justify-between">
+          <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-plum/60">Search Authority</span>
+          <a href="/services/search-engine-optimization/" class="text-[12px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold group-hover:text-deep-coral flex items-center gap-1.5">
+            <span>Explore Division</span>
+            <span>&rarr;</span>
+          </a>
         </div>
-
       </div>
 
-      <!-- 04 / Brand Experience & Spatial Interfaces (Span 12 Minimalist Strip) -->
-      <div class="p-8 lg:p-10 rounded-2xl bg-ivory-card border border-hairline flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-charcoal/30 transition-all duration-300 shadow-subtle">
-        <div class="flex items-start md:items-center gap-4">
-          <span class="font-display text-xs font-semibold px-2.5 py-1 rounded-full bg-ivory-warm border border-hairline text-charcoal">04</span>
-          <div>
-            <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal-muted font-medium block">TACTILE INTERACTION</span>
-            <h3 class="font-headline text-xl lg:text-2xl font-semibold text-charcoal mt-0.5">
-              <a href="/services/web-design/" class="hover:text-terracotta transition-colors">Brand Systems &amp; Spatial Interfaces</a>
-            </h3>
+      <!-- 03 / Brand & Content -->
+      <div class="p-8 lg:p-10 rounded-2xl bg-white border border-hairline hover:border-midnight-aubergine transition-all duration-300 shadow-subtle flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-display text-xs font-semibold px-2.5 py-1 rounded-full bg-ivory-warm text-midnight-aubergine">03</span>
+            <span class="font-display text-[11px] uppercase tracking-ultra text-soft-lilac font-medium">TRUST &amp; PRESTIGE</span>
           </div>
+          <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-midnight-aubergine mb-3">
+            <a href="/services/web-design/" class="hover:text-deep-coral transition-colors">Brand &amp; Content</a>
+          </h3>
+          <p class="font-editorial italic text-lg text-midnight-aubergine/90 mb-4">
+            &ldquo;How do we look and sound worth trusting?&rdquo;
+          </p>
+          <p class="text-charcoal-plum text-sm leading-relaxed mb-6">
+            Brand strategy, sovereign market positioning, bespoke typographic identity, content architecture, executive monographs, and video.
+          </p>
         </div>
-        
-        <p class="text-charcoal-muted text-sm max-w-xl leading-relaxed">
-          Editorial typography, programmatic design tokens, and tactile digital micro-interactions inspired by Swiss graphic modernism and institutional architectural identity.
-        </p>
+        <div class="pt-6 border-t border-hairline flex items-center justify-between">
+          <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-plum/60">Considered Advantage</span>
+          <a href="/services/web-design/" class="text-[12px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold group-hover:text-deep-coral flex items-center gap-1.5">
+            <span>Explore Division</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
 
-        <div class="shrink-0 flex items-center gap-3">
-          <a href="/services/web-design/" class="w-10 h-10 rounded-full border border-hairline flex items-center justify-center bg-ivory-warm text-charcoal hover:border-charcoal hover:bg-terracotta hover:text-white transition-colors">
-            &rarr;
+      <!-- 04 / Data & Technology -->
+      <div class="p-8 lg:p-10 rounded-2xl bg-white border border-hairline hover:border-midnight-aubergine transition-all duration-300 shadow-subtle flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-display text-xs font-semibold px-2.5 py-1 rounded-full bg-ivory-warm text-midnight-aubergine">04</span>
+            <span class="font-display text-[11px] uppercase tracking-ultra text-deep-coral font-medium">INTELLIGENCE &amp; AUTOMATION</span>
+          </div>
+          <h3 class="font-headline text-2xl lg:text-3xl font-semibold text-midnight-aubergine mb-3">
+            <a href="/services/custom-software-development/" class="hover:text-deep-coral transition-colors">Data &amp; Technology</a>
+          </h3>
+          <p class="font-editorial italic text-lg text-midnight-aubergine/90 mb-4">
+            &ldquo;How do we run, measure and automate the business?&rdquo;
+          </p>
+          <p class="text-charcoal-plum text-sm leading-relaxed mb-6">
+            Data engineering, executive Power BI analytics, autonomous AI reasoning agents, process automation, custom software, and API middleware.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-hairline flex items-center justify-between">
+          <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-plum/60">Edge Integration</span>
+          <a href="/services/custom-software-development/" class="text-[12px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold group-hover:text-deep-coral flex items-center gap-1.5">
+            <span>Explore Division</span>
+            <span>&rarr;</span>
           </a>
         </div>
       </div>
 
     </div>
+
+    <!-- Integrated Commerce Callout -->
+    <div class="p-8 rounded-2xl bg-midnight-aubergine text-ivory border border-midnight-aubergine flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-floating">
+      <div>
+        <span class="text-[10px] font-display uppercase tracking-ultra text-electric-coral block mb-1">INTEGRATED PROGRAMME</span>
+        <h4 class="font-headline text-xl lg:text-2xl font-semibold text-white">Ecommerce Growth: A Cross-Division Engagement</h4>
+        <p class="text-[13px] text-ivory/80 max-w-2xl mt-1 leading-relaxed">
+          Draws simultaneously on Storefront (Web &amp; Commerce), Acquisition (Search &amp; Marketing), Product Content (Brand &amp; Content), and Sales Dashboards (Data &amp; Technology).
+        </p>
+      </div>
+      <a href="/services/ecommerce-development/" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-electric-coral text-midnight-aubergine font-display text-[12px] uppercase tracking-widest font-semibold hover:bg-white transition-colors">
+        <span>View Program</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+
   </Container>
 </section>

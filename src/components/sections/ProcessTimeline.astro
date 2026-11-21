@@ -18,70 +18,88 @@ interface Props {
 
 const defaultPhases: Phase[] = [
   {
-    phase: 'PHASE 01',
-    title: 'Inquire & Deconstruct',
-    desc: 'Forensic analysis of unit economics, organizational bottlenecks, code durability, and competitive blindspots.',
-    output: 'Output: Diagnostic Monograph',
+    phase: 'STEP 01',
+    title: 'Edge Audit',
+    desc: 'The diagnostic entry point. We study how your business earns, who it serves, where it is losing ground, and what competitors cannot copy.',
+    output: 'Output: 1-Page Edge Map & 3 Ranked Moves',
   },
   {
-    phase: 'PHASE 02',
-    title: 'Architectural Blueprint',
-    desc: 'Full-stack system topologies, programmatic design tokens, database schemas, and interface wireframes.',
-    output: 'Output: Technical Specification',
+    phase: 'STEP 02',
+    title: 'Omni Plan',
+    desc: 'The agreed roadmap. We fix scope, timeline, price, and expected commercial outcome in writing before work starts, with named specialists.',
+    output: 'Output: Fixed Scope & Price Agreement',
   },
   {
-    phase: 'PHASE 03',
-    title: 'Precision Engineering',
-    desc: 'Agile development cycles producing modular micro-frontends, edge-cached APIs, and resilient CI/CD pipelines.',
-    output: 'Output: Production Codebase',
+    phase: 'STEP 03',
+    title: 'Build',
+    desc: 'Disciplined execution delivered through whichever of the four divisions the plan demands, coordinated directly by senior partners.',
+    output: 'Output: Verified Production Deliverables',
   },
   {
-    phase: 'PHASE 04',
-    title: 'Velocity & Scale',
-    desc: 'Activating programmatic discovery engines, algorithmic marketing loops, and continuous telemetry governance.',
-    output: 'Output: Compounding Moat',
+    phase: 'STEP 04',
+    title: 'Trace Report',
+    desc: 'Monthly reporting in plain language that follows every single commercial result and enquiry from initial click directly to the customer.',
+    output: 'Output: Plain-Language Source-to-Customer Report',
   },
 ];
 
 const {
-  eyebrow = '05 / METHODOLOGY',
-  title = 'The O.E. Deterministic Framework.',
-  subtitle = 'A linear progression from ambiguity to architectural certainty. Designed to eliminate operational friction and guarantee institutional velocity.',
+  eyebrow = 'HOW WE WORK',
+  title = 'The Four-Step Method.',
+  subtitle = 'A named method that looks at the whole business first. Nothing is recommended before it is understood.',
   phases = defaultPhases,
 } = Astro.props;
 ---
 
-<section class="py-24 lg:py-36 bg-sage-subtle/50 border-b border-hairline px-6 lg:px-12 relative" id="methodology">
+<section class="py-24 lg:py-36 bg-ivory-warm border-b border-hairline px-6 lg:px-12 relative" id="methodology">
   <Container>
     <SectionHeading
       eyebrow={eyebrow}
-      eyebrowColor="charcoal"
+      eyebrowColor="coral"
       title={title}
       subtitle={subtitle}
+      align="between"
     />
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
       {
         phases.map((p, index) => (
-          <div class="p-8 bg-ivory-card rounded-2xl border border-hairline relative shadow-subtle hover:border-charcoal/30 transition-all">
-            <div class="flex items-center justify-between mb-4">
-              <span class={`font-display text-[11px] uppercase tracking-ultra font-semibold ${index % 2 === 0 ? 'text-terracotta' : 'text-electric'}`}>
-                {p.phase}
-              </span>
-              <span class={`w-2 h-2 rounded-full ${index % 2 === 0 ? 'bg-terracotta' : 'bg-electric'}`}></span>
+          <div class="p-8 bg-white rounded-2xl border border-hairline relative shadow-subtle hover:border-midnight-aubergine transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class={`font-display text-[11px] uppercase tracking-ultra font-semibold ${index === 0 ? 'text-deep-coral' : 'text-soft-lilac'}`}>
+                  {p.phase}
+                </span>
+                <span class={`w-2 h-2 rounded-full ${index === 0 ? 'bg-electric-coral' : 'bg-soft-lilac'}`}></span>
+              </div>
+              <h3 class="font-headline text-xl font-semibold text-midnight-aubergine mb-3">
+                {p.title}
+              </h3>
+              <p class="text-[13px] text-charcoal-plum leading-relaxed mb-6">
+                {p.desc}
+              </p>
             </div>
-            <h3 class="font-headline text-xl font-semibold text-charcoal mb-3">
-              {p.title}
-            </h3>
-            <p class="text-[13px] text-charcoal-muted leading-relaxed mb-6">
-              {p.desc}
-            </p>
-            <div class="border-t border-hairline pt-4 text-[11px] font-display uppercase tracking-widest text-charcoal font-medium">
+            
+            <div class="border-t border-hairline pt-4 text-[11px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold">
               {p.output}
             </div>
           </div>
         ))
       }
+    </div>
+
+    <!-- Sample Deliverables Link -->
+    <div class="mt-12 p-6 rounded-xl bg-ivory border border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-electric-coral"></span>
+        <span class="text-sm font-medium text-midnight-aubergine">
+          Want to inspect the method before starting?
+        </span>
+      </div>
+      <div class="flex items-center gap-6 text-[12px] font-display uppercase tracking-wider font-semibold">
+        <a href="#audit" class="text-midnight-aubergine hover:text-deep-coral">Inspect Sample Edge Map &rarr;</a>
+        <a href="#audit" class="text-midnight-aubergine hover:text-deep-coral">View Sample Trace Report &rarr;</a>
+      </div>
     </div>
   </Container>
 </section>

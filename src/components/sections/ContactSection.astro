@@ -9,87 +9,150 @@ interface Props {
 }
 
 const {
-  eyebrow = 'INITIATE PARTNERSHIP',
-  headline = 'Your Next Chapter Starts With a Better Digital Foundation.',
-  supportingText = 'Direct partner advisory for global institutions, fast-scaling ventures, and cultural organizations. We accept a select number of collaborative transformation initiatives per quarter.',
+  eyebrow = 'THE ENTRY POINT · EDGE AUDIT',
+  headline = 'See the Whole Business Before You Spend Another Dirham.',
+  supportingText = 'The Edge Audit is our diagnostic entry point. We study how your business earns, where customers hesitate, and what competitors cannot copy — ending in a one-page Edge Map with three ranked moves.',
 } = Astro.props;
 ---
 
-<section class="py-24 lg:py-36 bg-ivory-base px-6 lg:px-12 border-b border-hairline" id="contact">
+<section class="py-24 lg:py-36 bg-ivory px-6 lg:px-12 border-b border-hairline" id="audit">
   <Container>
-    <div class="p-8 sm:p-12 lg:p-20 rounded-3xl bg-ivory-warm border border-hairline shadow-floating">
+    <div class="p-8 sm:p-12 lg:p-20 rounded-3xl bg-midnight-aubergine text-ivory border border-midnight-aubergine shadow-floating">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         
+        <!-- Left 7 Cols: The Edge Audit Promise -->
         <div class="lg:col-span-7 space-y-6">
-          <Badge dotColor="electric">{eyebrow}</Badge>
+          <Badge dotColor="coral" className="bg-white/10 text-electric-coral border-white/15">
+            {eyebrow}
+          </Badge>
           
-          <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-medium tracking-tight text-charcoal leading-[1.12]">
+          <h2 class="font-headline text-3xl sm:text-4xl lg:text-[46px] font-medium tracking-tight text-white leading-[1.14]">
             {headline}
           </h2>
           
-          <p class="text-charcoal-muted text-base lg:text-lg leading-relaxed max-w-xl">
+          <p class="text-ivory/80 text-base lg:text-lg leading-relaxed max-w-xl">
             {supportingText}
           </p>
 
-          <div class="pt-4 flex flex-col sm:flex-row gap-6 text-[12px] font-display uppercase tracking-widest text-charcoal-muted">
-            <div>
-              <span class="block text-charcoal font-semibold mb-0.5">DIRECT ENQUIRY</span>
-              <a href="mailto:partner@omnioedge.com" class="hover:text-charcoal transition-colors">partner@omnioedge.com</a>
+          <div class="space-y-3 pt-2 text-sm text-ivory/70 border-t border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-electric-coral"></span>
+              <span>We reply directly within one working day.</span>
             </div>
-            <div class="sm:border-l sm:border-hairline-dark sm:pl-6">
-              <span class="block text-charcoal font-semibold mb-0.5">AVAILABILITY</span>
-              <span>Q1 / Q2 Intake Open</span>
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-electric-coral"></span>
+              <span>You deal directly with Seemant (Founder), not a junior account rep.</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-electric-coral"></span>
+              <span>Free for the first ten qualified UAE &amp; GCC businesses.</span>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row gap-6 text-[12px] font-display uppercase tracking-widest text-ivory/60">
+            <div>
+              <span class="block text-white font-semibold mb-0.5">DIRECT ENQUIRY</span>
+              <a href="mailto:partner@omnioedge.com" class="hover:text-electric-coral transition-colors">partner@omnioedge.com</a>
+            </div>
+            <div class="sm:border-l sm:border-white/20 sm:pl-6">
+              <span class="block text-white font-semibold mb-0.5">DIRECT WHATSAPP</span>
+              <a href="https://wa.me/971500000000" target="_blank" rel="noopener noreferrer" class="hover:text-electric-coral transition-colors">+971 (UAE &amp; GCC Priority)</a>
             </div>
           </div>
         </div>
 
-        <!-- Contact Intake Form -->
-        <div class="lg:col-span-5 bg-ivory-card p-6 lg:p-8 rounded-2xl border border-hairline shadow-subtle space-y-5">
-          <span class="font-display text-[12px] uppercase tracking-ultra text-charcoal font-semibold block">
-            Start an Engagement
-          </span>
+        <!-- Right 5 Cols: Edge Audit Form -->
+        <div class="lg:col-span-5 bg-white text-midnight-aubergine p-6 lg:p-8 rounded-2xl border border-hairline shadow-floating space-y-5">
+          <div>
+            <span class="font-display text-[12px] uppercase tracking-ultra text-deep-coral font-semibold block mb-1">
+              Start with an Edge Audit
+            </span>
+            <p class="text-[12px] text-charcoal-plum/70">
+              Tell us the one thing you most want to change.
+            </p>
+          </div>
 
-          <form id="contactForm" class="space-y-4">
-            <!-- Honeypot anti-spam field -->
+          <form id="auditForm" class="space-y-3.5">
             <input type="text" name="honeypot" style="display:none !important;" tabindex="-1" autocomplete="off" />
 
             <div>
-              <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal-muted mb-1.5">Official Work Email</label>
+              <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal-plum/80 mb-1">Your Name</label>
               <input 
-                type="email" 
-                name="email"
+                type="text" 
+                name="name"
                 required
-                placeholder="name@organization.com" 
-                class="w-full px-4 py-3.5 rounded-xl bg-ivory-base border border-hairline text-sm text-charcoal placeholder:text-charcoal-muted/50 focus:outline-none focus:border-charcoal focus:ring-1 focus:ring-charcoal transition-all"
+                placeholder="Full Name" 
+                class="w-full px-3.5 py-3 rounded-xl bg-ivory/50 border border-hairline text-sm text-midnight-aubergine placeholder:text-charcoal-plum/40 focus:outline-none focus:border-midnight-aubergine focus:ring-1 focus:ring-midnight-aubergine transition-all"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal-plum/80 mb-1">Company</label>
+                <input 
+                  type="text" 
+                  name="company"
+                  required
+                  placeholder="Trading Name" 
+                  class="w-full px-3.5 py-3 rounded-xl bg-ivory/50 border border-hairline text-sm text-midnight-aubergine placeholder:text-charcoal-plum/40 focus:outline-none focus:border-midnight-aubergine focus:ring-1 focus:ring-midnight-aubergine transition-all"
+                />
+              </div>
+              <div>
+                <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal-plum/80 mb-1">Website URL</label>
+                <input 
+                  type="text" 
+                  name="website"
+                  placeholder="company.ae" 
+                  class="w-full px-3.5 py-3 rounded-xl bg-ivory/50 border border-hairline text-sm text-midnight-aubergine placeholder:text-charcoal-plum/40 focus:outline-none focus:border-midnight-aubergine focus:ring-1 focus:ring-midnight-aubergine transition-all"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal-plum/80 mb-1">The One Thing You Most Want to Change</label>
+              <input 
+                type="text" 
+                name="scope"
+                required
+                placeholder="e.g. Stop losing margin between ads and marketplace fees" 
+                class="w-full px-3.5 py-3 rounded-xl bg-ivory/50 border border-hairline text-sm text-midnight-aubergine placeholder:text-charcoal-plum/40 focus:outline-none focus:border-midnight-aubergine focus:ring-1 focus:ring-midnight-aubergine transition-all"
               />
             </div>
 
             <div>
-              <label class="block text-[11px] font-display uppercase tracking-wider text-charcoal-muted mb-1.5">Scope of Ambition</label>
-              <select name="scope" class="w-full px-4 py-3.5 rounded-xl bg-ivory-base border border-hairline text-sm text-charcoal focus:outline-none focus:border-charcoal focus:ring-1 focus:ring-charcoal transition-all">
-                <option value="Bespoke Digital Platform">Bespoke Digital Platform / Flagship Web</option>
-                <option value="Enterprise Strategy">Enterprise Strategy &amp; Market Positioning</option>
-                <option value="Applied AI">Applied AI &amp; Semantic Knowledge Architecture</option>
-                <option value="Brand Identity">Brand Identity &amp; Spatial Design System</option>
-                <option value="Full Transformation">Full Interdisciplinary Transformation</option>
-                <option value="Forensic Code Audit">Forensic Code &amp; SEO Audit</option>
+              <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal-plum/80 mb-1">Preferred Contact Method</label>
+              <select name="contact_method" class="w-full px-3.5 py-3 rounded-xl bg-ivory/50 border border-hairline text-sm text-midnight-aubergine focus:outline-none focus:border-midnight-aubergine focus:ring-1 focus:ring-midnight-aubergine transition-all">
+                <option value="WhatsApp">WhatsApp (+971 UAE / GCC Priority)</option>
+                <option value="Email">Official Corporate Email</option>
+                <option value="Call">Direct Phone Advisory</option>
               </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-display uppercase tracking-wider text-charcoal-plum/80 mb-1">Email or Phone Number</label>
+              <input 
+                type="text" 
+                name="email"
+                required
+                placeholder="name@company.ae or +971 50..." 
+                class="w-full px-3.5 py-3 rounded-xl bg-ivory/50 border border-hairline text-sm text-midnight-aubergine placeholder:text-charcoal-plum/40 focus:outline-none focus:border-midnight-aubergine focus:ring-1 focus:ring-midnight-aubergine transition-all"
+              />
             </div>
 
             <button 
               type="submit" 
-              id="submitBtn"
-              class="w-full py-4 rounded-xl bg-charcoal text-ivory-base font-display text-[12px] uppercase tracking-widest hover:bg-terracotta transition-colors flex items-center justify-center gap-2 shadow-sm font-medium cursor-pointer"
+              id="auditSubmitBtn"
+              class="w-full py-4 rounded-xl bg-electric-coral text-midnight-aubergine font-display text-[12px] uppercase tracking-widest font-semibold hover:bg-deep-coral hover:text-white transition-colors flex items-center justify-center gap-2 shadow-subtle cursor-pointer mt-2"
             >
-              <span>Request Partner Review</span>
+              <span>Request Edge Audit</span>
               <span>&rarr;</span>
             </button>
           </form>
 
-          <div id="formNotice" class="hidden p-3.5 rounded-lg text-[12px] text-center border"></div>
+          <div id="auditNotice" class="hidden p-3.5 rounded-lg text-[12px] text-center border"></div>
 
-          <p class="text-[11px] text-charcoal-muted text-center pt-2">
-            All communications subject to standard bilateral mutual non-disclosure.
+          <p class="text-[11px] text-charcoal-plum/60 text-center pt-1">
+            Subject to standard bilateral mutual non-disclosure.
           </p>
         </div>
 
@@ -99,20 +162,24 @@ const {
 </section>
 
 <script is:inline>
-  const form = document.getElementById('contactForm');
-  const notice = document.getElementById('formNotice');
-  const submitBtn = document.getElementById('submitBtn');
+  const auditForm = document.getElementById('auditForm');
+  const auditNotice = document.getElementById('auditNotice');
+  const auditSubmitBtn = document.getElementById('auditSubmitBtn');
 
-  if (form && notice && submitBtn) {
-    form.addEventListener('submit', async (e) => {
+  if (auditForm && auditNotice && auditSubmitBtn) {
+    auditForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.innerText = 'Transmitting...';
+      auditSubmitBtn.disabled = true;
+      auditSubmitBtn.innerText = 'Submitting...';
 
-      const formData = new FormData(form);
+      const formData = new FormData(auditForm);
       const payload = {
-        email: formData.get('email'),
+        name: formData.get('name'),
+        company: formData.get('company'),
+        website: formData.get('website'),
         scope: formData.get('scope'),
+        contact_method: formData.get('contact_method'),
+        email: formData.get('email'),
         honeypot: formData.get('honeypot'),
       };
 
@@ -124,23 +191,23 @@ const {
         });
 
         const result = await res.json();
-        notice.classList.remove('hidden');
+        auditNotice.classList.remove('hidden');
 
         if (res.ok) {
-          notice.className = 'p-3.5 rounded-lg text-[12px] text-center border border-hairline bg-sage-subtle text-charcoal';
-          notice.innerHTML = '&#10003; ' + result.message;
-          form.reset();
+          auditNotice.className = 'p-3.5 rounded-lg text-[12px] text-center border border-hairline bg-ivory text-midnight-aubergine font-medium';
+          auditNotice.innerHTML = '&#10003; Edge Audit request received. Seemant will review and reply within one working day.';
+          auditForm.reset();
         } else {
-          notice.className = 'p-3.5 rounded-lg text-[12px] text-center border border-red-300 bg-red-50 text-red-800';
-          notice.innerText = result.error || 'Submission error. Please email partner@omnioedge.com directly.';
+          auditNotice.className = 'p-3.5 rounded-lg text-[12px] text-center border border-red-300 bg-red-50 text-red-800';
+          auditNotice.innerText = result.error || 'Submission error. Please email partner@omnioedge.com directly.';
         }
       } catch (err) {
-        notice.classList.remove('hidden');
-        notice.className = 'p-3.5 rounded-lg text-[12px] text-center border border-red-300 bg-red-50 text-red-800';
-        notice.innerText = 'Network error. Please email partner@omnioedge.com directly.';
+        auditNotice.classList.remove('hidden');
+        auditNotice.className = 'p-3.5 rounded-lg text-[12px] text-center border border-red-300 bg-red-50 text-red-800';
+        auditNotice.innerText = 'Network error. Please message via WhatsApp or email partner@omnioedge.com.';
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>Request Partner Review</span> <span>&rarr;</span>';
+        auditSubmitBtn.disabled = false;
+        auditSubmitBtn.innerHTML = '<span>Request Edge Audit</span> <span>&rarr;</span>';
       }
     });
   }

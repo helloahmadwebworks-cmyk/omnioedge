@@ -3,63 +3,68 @@ import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import EditorialSplit from '../components/sections/EditorialSplit.astro';
 import ServiceGrid from '../components/sections/ServiceGrid.astro';
-import CaseStudyShowcase from '../components/sections/CaseStudyShowcase.astro';
 import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
-import InsightsGrid from '../components/sections/InsightsGrid.astro';
+import CaseStudyShowcase from '../components/sections/CaseStudyShowcase.astro';
+import IndustryGrid from '../components/sections/IndustryGrid.astro';
 import FeatureShowcase from '../components/sections/FeatureShowcase.astro';
+import InsightsGrid from '../components/sections/InsightsGrid.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
 
 const seo = constructMetadata({
-  title: 'OMNIOEDGE — Creative Technology & Digital Growth',
-  description: 'We bring strategy, technology and digital growth together to help ambitious businesses build what comes next. An integrated practice operating at the confluence of tactile craft and computing rigor.',
+  title: 'OMNIOEDGE — Whole-Business Growth Partner · UAE',
+  description: 'See the whole business. Find the edge that matters. OmnioEdge brings strategy, brand, web and technology together for ambitious companies in the UAE and beyond.',
 });
 ---
 
 <MarketingLayout seo={seo}>
-  <!-- 01 / Hero Section (Bespoke Editorial Composition) -->
+  <!-- 01 / Hero: 10-Second Test with Marked Contour Peak in Electric Coral -->
   <Hero
     variant="editorial"
-    eyebrow="01 / EDITORIAL TECHNOLOGY PARTNER"
-    headline="Digital Ambition."
-    headlineItalic="Engineered Forward."
-    supportingText="We bring strategy, technology and digital growth together to help ambitious businesses build what comes next. An integrated practice operating at the confluence of tactile craft and computing rigor."
-    primaryCtaText="Explore Practice"
-    primaryCtaLink="#capabilities"
-    secondaryCtaText="Our Philosophy"
-    secondaryCtaLink="#thesis"
-    image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
-    figureCaption="FIG. 01 / ARCHITECTURAL SYNTHESIS"
-    figureOrigin="Spatial Study, Zurich"
-    metaTags={['EST. 2018', 'SYNCHRONIZED PRACTICE', 'INDEPENDENT GOVERNANCE']}
+    eyebrow="WHOLE-BUSINESS GROWTH PARTNER · UAE"
+    headline="See the whole business."
+    headlineItalic="Find the edge that matters."
+    supportingText="OmnioEdge brings strategy, brand, web and technology together for ambitious companies in the UAE and beyond, and concentrates them on one clear advantage."
+    primaryCtaText="Start with an Edge Audit"
+    primaryCtaLink="#audit"
+    secondaryCtaText="See how we work"
+    secondaryCtaLink="#methodology"
+    figureCaption="CONTOUR ANALYSIS / THE MARKED PEAK"
+    figureOrigin="The Edge Map, Dubai & Zurich"
+    metaTags={['FOUNDER-LED (16 YRS UAE)', 'UAE-BASED', 'DELIVERY PARTNERS NAMED', 'FIXED SCOPE & PRICE']}
   />
 
-  <!-- 02 / Editorial Thesis & Manifesto -->
+  <!-- 02 / The Problem: Growth Bought in Pieces -->
   <EditorialSplit
-    eyebrow="02 / THESIS"
-    subheading="The Fallacy of Disconnected Silos"
-    headline="Most organizations treat strategy, design, and engineering as disconnected silos. We operate as an integrated creative studio and technology laboratory — transforming complex ambition into enduring digital advantage."
-    bodyText="When creative vision is severed from code architecture, user experiences degrade into fragile skins over obsolete machinery. When engineering operates without strategic narrative, operational efficiency is achieved at the expense of cultural resonance and brand equity."
-    quote="We reject the divide between the aesthetic and the functional. In our studio, an algorithm is crafted with the same semantic discipline as a bespoke typeface."
-    specimenCaption="Tension: Craft & Rigor"
-    specimenSubcaption="Anodized alloy, structural ceramics and algorithmic precision."
+    eyebrow="01 / THE PROBLEM"
+    subheading="Growth Bought in Pieces"
+    headline="Most businesses buy growth in pieces: a website from one supplier, search from another, software from a third. Each sees only its own piece, and nobody is responsible for the whole."
+    quote="The edge is in the whole."
+    bodyText="When growth is purchased piecemeal, reports count activity instead of results. Agencies sell traffic that never converts; software vendors sell features that create operational drag. OmnioEdge looks at the whole business first, chooses the one advantage worth building, and makes every piece serve it."
   />
 
-  <!-- 03 / Asymmetric Capabilities -->
-  <ServiceGrid />
-
-  <!-- 04 / Selected Works Exhibition -->
-  <CaseStudyShowcase />
-
-  <!-- 05 / Deterministic Methodology -->
+  <!-- 03 / How We Work: The Four-Step Method -->
   <ProcessTimeline />
 
-  <!-- 06 / Perspectives & Monographs -->
-  <InsightsGrid />
+  <!-- 04 / The Four Plain Divisions -->
+  <ServiceGrid />
 
-  <!-- 07 / Constitutional Standards -->
+  <!-- 05 / Industries: Framed as Questions, Not Claims -->
+  <IndustryGrid />
+
+  <!-- 06 / Case Archives: The Edge Note Format -->
+  <CaseStudyShowcase />
+
+  <!-- 07 / Operating Rules & Founder Credentials (Seemant, 16 Yrs UAE) -->
   <FeatureShowcase />
 
-  <!-- 08 / Initiate Dialogue -->
-  <ContactSection />
+  <!-- 08 / Published Thinking & Monographs -->
+  <InsightsGrid />
+
+  <!-- 09 / Diagnostic Entry Point: Start with an Edge Audit -->
+  <ContactSection
+    eyebrow="THE ENTRY POINT · EDGE AUDIT"
+    headline="See the Whole Business Before You Spend Another Dirham."
+    supportingText="The Edge Audit is our diagnostic entry point. We study how your business earns, where customers hesitate, and what competitors cannot copy — ending in a one-page Edge Map with three ranked moves."
+  />
 </MarketingLayout>

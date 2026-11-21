@@ -6,9 +6,9 @@ import Button from '../ui/Button.astro';
 interface Props {
   variant?: 'editorial' | 'split' | 'minimal';
   eyebrow?: string;
-  headline: string;
+  headline?: string;
   headlineItalic?: string;
-  supportingText: string;
+  supportingText?: string;
   primaryCtaText?: string;
   primaryCtaLink?: string;
   secondaryCtaText?: string;
@@ -21,152 +21,152 @@ interface Props {
 
 const {
   variant = 'editorial',
-  eyebrow = 'EDITORIAL TECHNOLOGY PARTNER',
-  headline,
-  headlineItalic,
-  supportingText,
-  primaryCtaText = 'Explore Practice',
-  primaryCtaLink = '/services/website-development/',
-  secondaryCtaText = 'Our Philosophy',
-  secondaryCtaLink = '/about/',
+  eyebrow = 'WHOLE-BUSINESS GROWTH PARTNER · UAE',
+  headline = 'See the whole business.',
+  headlineItalic = 'Find the edge that matters.',
+  supportingText = 'OmnioEdge brings strategy, brand, web and technology together for ambitious companies in the UAE and beyond, and concentrates them on one clear advantage.',
+  primaryCtaText = 'Start with an Edge Audit',
+  primaryCtaLink = '#audit',
+  secondaryCtaText = 'See how we work',
+  secondaryCtaLink = '#methodology',
   image = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-  figureCaption = 'FIG. 01 / ARCHITECTURAL SYNTHESIS',
-  figureOrigin = 'Spatial Study, Zurich',
-  metaTags = ['EST. 2018', 'SYNCHRONIZED PRACTICE', 'INDEPENDENT GOVERNANCE'],
+  figureCaption = 'CONTOUR ANALYSIS / MARKED PEAK',
+  figureOrigin = 'The Edge Map, Dubai & Zurich',
+  metaTags = ['FOUNDER-LED (16 YRS UAE)', 'UAE-BASED', 'DELIVERY PARTNERS NAMED', 'FIXED SCOPE & PRICE'],
 } = Astro.props;
 ---
 
-<section class="relative pt-16 pb-20 lg:pt-24 lg:pb-32 border-b border-hairline overflow-hidden bg-ivory-base">
-  <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-40"></div>
+<section class="relative pt-16 pb-20 lg:pt-24 lg:pb-32 border-b border-hairline overflow-hidden bg-ivory">
+  <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-50"></div>
 
   <Container className="relative z-10">
-    {
-      variant === 'editorial' && (
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div class="lg:col-span-7 flex flex-col justify-between pt-2">
-            <div>
-              {eyebrow && <Badge dotColor="terracotta" className="mb-8">{eyebrow}</Badge>}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      
+      <!-- Left 7 Cols: Typographic Statement & Dialogue Trigger -->
+      <div class="lg:col-span-7 flex flex-col justify-between pt-2">
+        <div>
+          {eyebrow && (
+            <Badge dotColor="coral" className="mb-8">
+              {eyebrow}
+            </Badge>
+          )}
 
-              <h1 class="font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-charcoal mb-8">
-                {headline} <br />
-                {headlineItalic && (
-                  <span class="font-editorial italic font-normal text-charcoal-muted tracking-normal text-[1.12em]">
-                    {headlineItalic}
-                  </span>
-                )}
-              </h1>
-
-              <p class="text-charcoal-muted text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-12">
-                {supportingText}
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-6 pt-6 border-t border-hairline">
-              {primaryCtaText && (
-                <Button href={primaryCtaLink} variant="primary" size="lg">
-                  {primaryCtaText} &rarr;
-                </Button>
-              )}
-              {secondaryCtaText && (
-                <Button href={secondaryCtaLink} variant="editorial">
-                  {secondaryCtaText} &rarr;
-                </Button>
-              )}
-            </div>
-
-            {metaTags && metaTags.length > 0 && (
-              <div class="mt-14 flex flex-wrap items-center gap-6 sm:gap-8 text-[12px] font-display tracking-widest text-charcoal-muted uppercase">
-                {metaTags.map((tag, i) => (
-                  <div class="flex items-center gap-2">
-                    <span class={`w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-charcoal' : i === 1 ? 'bg-electric' : 'bg-terracotta'}`}></span>
-                    <span>{tag}</span>
-                  </div>
-                ))}
-              </div>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-midnight-aubergine mb-8">
+            {headline} <br />
+            {headlineItalic && (
+              <span class="font-editorial italic font-normal text-midnight-aubergine/80 tracking-normal text-[1.1em]">
+                {headlineItalic}
+              </span>
             )}
-          </div>
-
-          <div class="lg:col-span-5 relative mt-4 lg:mt-0">
-            <div class="relative p-3.5 bg-ivory-warm rounded-2xl border border-hairline shadow-floating">
-              <div class="overflow-hidden rounded-xl aspect-[4/5] bg-hairline/40 relative group">
-                <img
-                  alt={figureCaption}
-                  class="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700 ease-out"
-                  src={image}
-                  loading="eager"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/20 via-transparent to-transparent opacity-60"></div>
-                <div class="absolute top-4 right-4 bg-ivory-base/90 backdrop-blur-sm border border-hairline px-2.5 py-1 rounded text-[10px] font-display uppercase tracking-widest text-charcoal">
-                  {figureCaption}
-                </div>
-              </div>
-
-              <div class="mt-4 px-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-t border-hairline/70 pt-3">
-                <span class="font-display text-[11px] uppercase tracking-ultra text-charcoal font-medium">
-                  Material &amp; Computational Balance
-                </span>
-                <span class="text-[11px] font-editorial italic text-charcoal-muted">
-                  {figureOrigin}
-                </span>
-              </div>
-            </div>
-
-            <div class="hidden sm:block absolute -bottom-7 -left-7 bg-ivory-card border border-hairline px-5 py-4 rounded-xl shadow-plaque max-w-[270px]">
-              <div class="flex items-center justify-between mb-1">
-                <span class="block text-[10px] font-display uppercase tracking-widest text-terracotta font-semibold">
-                  Discipline Matrix
-                </span>
-                <span class="text-[10px] font-display text-charcoal-light">VERIFIED</span>
-              </div>
-              <p class="text-[12px] text-charcoal font-medium leading-snug">
-                Strategy, bespoke software craft, and strategic capital for enduring commercial relevance.
-              </p>
-            </div>
-          </div>
-        </div>
-      )
-    }
-
-    {
-      variant === 'split' && (
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-7 space-y-6">
-            {eyebrow && <Badge dotColor="electric">{eyebrow}</Badge>}
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-charcoal leading-[1.08]">
-              {headline}
-            </h1>
-            <p class="text-charcoal-muted text-base lg:text-lg leading-relaxed max-w-xl">
-              {supportingText}
-            </p>
-            <div class="pt-4 flex flex-wrap gap-4">
-              {primaryCtaText && (
-                <Button href={primaryCtaLink} variant="primary">
-                  {primaryCtaText} &rarr;
-                </Button>
-              )}
-            </div>
-          </div>
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl border border-hairline overflow-hidden aspect-[4/3] bg-hairline shadow-subtle">
-              <img src={image} alt={headline} class="w-full h-full object-cover" />
-            </div>
-          </div>
-        </div>
-      )
-    }
-
-    {
-      variant === 'minimal' && (
-        <div class="max-w-3xl space-y-6">
-          {eyebrow && <Badge dotColor="charcoal">{eyebrow}</Badge>}
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-charcoal leading-[1.08]">
-            {headline}
           </h1>
-          <p class="text-charcoal-muted text-lg leading-relaxed">
+
+          <p class="text-charcoal-plum text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-12">
             {supportingText}
           </p>
         </div>
-      )
-    }
+
+        <div class="flex flex-wrap items-center gap-6 pt-6 border-t border-hairline">
+          {primaryCtaText && (
+            <Button href={primaryCtaLink} variant="primary" size="lg">
+              {primaryCtaText} &rarr;
+            </Button>
+          )}
+          {secondaryCtaText && (
+            <Button href={secondaryCtaLink} variant="editorial">
+              {secondaryCtaText} &rarr;
+            </Button>
+          )}
+        </div>
+
+        <!-- Proof Strip (Only facts that can be stated today) -->
+        {metaTags && metaTags.length > 0 && (
+          <div class="mt-14 flex flex-wrap items-center gap-6 sm:gap-8 text-[12px] font-display tracking-widest text-charcoal-plum/80 uppercase">
+            {metaTags.map((tag, i) => (
+              <div class="flex items-center gap-2">
+                <span class={`w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-midnight-aubergine' : i === 1 ? 'bg-soft-lilac' : 'bg-electric-coral'}`}></span>
+                <span>{tag}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- Right 5 Cols: Visual Centerpiece (Contour Map with Marked Peak in Electric Coral) -->
+      <div class="lg:col-span-5 relative mt-4 lg:mt-0">
+        <div class="relative p-4 bg-midnight-aubergine rounded-2xl border border-midnight-aubergine shadow-floating text-ivory">
+          
+          <div class="overflow-hidden rounded-xl aspect-[4/5] bg-midnight-aubergine relative group p-6 flex flex-col justify-between border border-white/10">
+            <!-- Simulated Contour Hairline Graphic as Data -->
+            <div class="absolute inset-0 opacity-20 pointer-events-none">
+              <svg viewBox="0 0 400 500" class="w-full h-full stroke-white/40 fill-none" stroke-width="1">
+                <ellipse cx="200" cy="250" rx="180" ry="220" />
+                <ellipse cx="200" cy="250" rx="140" ry="170" />
+                <ellipse cx="200" cy="250" rx="100" ry="120" />
+                <ellipse cx="200" cy="250" rx="60" ry="70" />
+                <ellipse cx="200" cy="250" rx="20" ry="25" />
+              </svg>
+            </div>
+
+            <!-- Top Header in Frame -->
+            <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="text-[10px] font-display uppercase tracking-widest text-soft-lilac">
+                THE EDGE MAP
+              </span>
+              <span class="text-[10px] font-display uppercase tracking-widest text-white/60">
+                OUTPUT SPECIMEN 01
+              </span>
+            </div>
+
+            <!-- Marked Peak: The Single Signal Point in Electric Coral -->
+            <div class="relative z-10 my-auto text-center py-8">
+              <div class="inline-flex flex-col items-center">
+                <!-- Ember / Electric Coral Marked Point -->
+                <div class="w-5 h-5 rounded-full bg-electric-coral shadow-[0_0_20px_#FF725E] animate-pulse mb-3 flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-midnight-aubergine"></span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-electric-coral/40">
+                  <span class="font-display text-[11px] uppercase tracking-widest text-electric-coral font-semibold">
+                    YOUR ONE ADVANTAGE
+                  </span>
+                </div>
+                <span class="text-[12px] font-editorial italic text-ivory/80 mt-2">
+                  Identified through Whole-Business Study
+                </span>
+              </div>
+            </div>
+
+            <!-- Frame Bottom Metadata -->
+            <div class="relative z-10 border-t border-white/10 pt-3 flex items-center justify-between text-[11px] font-display text-ivory/60">
+              <span>METHOD: EDGE AUDIT</span>
+              <span class="text-electric-coral">3 RANKED MOVES</span>
+            </div>
+          </div>
+
+          <!-- Tactile Caption Plaque -->
+          <div class="mt-4 px-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-t border-white/10 pt-3">
+            <span class="font-display text-[11px] uppercase tracking-ultra text-ivory font-medium">
+              {figureCaption}
+            </span>
+            <span class="text-[11px] font-editorial italic text-soft-lilac">
+              {figureOrigin}
+            </span>
+          </div>
+        </div>
+
+        <!-- Floating Plaque Overlay: The Core Stance -->
+        <div class="hidden sm:block absolute -bottom-7 -left-7 bg-ivory-card border border-hairline px-5 py-4 rounded-xl shadow-plaque max-w-[280px]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="block text-[10px] font-display uppercase tracking-widest text-deep-coral font-semibold">
+              The Stance
+            </span>
+            <span class="text-[10px] font-display text-soft-lilac">VERIFIED</span>
+          </div>
+          <p class="text-[12px] text-midnight-aubergine font-medium leading-snug">
+            Businesses rarely lose their edge in one channel. They lose it in the gaps between suppliers.
+          </p>
+        </div>
+      </div>
+
+    </div>
   </Container>
 </section>
