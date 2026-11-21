@@ -1,35 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette B: Midnight Aubergine + Electric Coral + Ivory + Soft Lilac + Charcoal Plum */
-  --color-ivory: #F5EFE9;
-  --color-ivory-warm: #EFE7DE;
-  --color-ivory-card: #FFFFFF;
-  --color-midnight-aubergine: #251B35;
-  --color-charcoal-plum: #342F3B;
-  --color-plum-muted: #665E70;
-  --color-electric-coral: #FF725E;
-  --color-deep-coral: #E05340;
-  --color-soft-lilac: #9A83B9;
-  --color-lilac-subtle: #ECE7F2;
-  --color-hairline: #E6DDD4;
-  --color-hairline-dark: #D4C9BC;
+  /* ========================================================================= */
+  /* OMNIOEDGE OFFICIAL APPROVED COLOUR SYSTEM                                 */
+  /* ========================================================================= */
+  --color-harbour-ink: #0D2B30;     /* Primary brand anchor, major headings, dark surfaces */
+  --color-ember: #D4532B;           /* Signal accent, highlights, action buttons */
+  --color-ember-dark: #B23A15;      /* Deep Ember for high-contrast interactive states */
+  --color-dune: #F2EDE3;            /* Primary canvas and warm editorial backgrounds */
+  --color-dune-light: #FAF7F2;      /* Pristine cards and clean panels */
+  --color-dune-warm: #EAE3D5;       /* Warm callouts and secondary surfaces */
+  --color-tide: #2A7F83;            /* Supporting graphics, icons, secondary elements */
+  --color-tide-deep: #1F6366;       /* Links and text-level tide accents */
+  --color-slate: #394B4E;           /* Body text and supporting typography (7.9:1 AAA) */
+  --color-slate-light: #617376;     /* Subtle footnotes and meta markers */
+  
+  --color-hairline: #E2DBD0;        /* Subtle hairline borders */
+  --color-hairline-dark: #D1C9BC;   /* Prominent architectural borders */
 
-  /* Semantic aliases */
-  --color-canvas: var(--color-ivory);
-  --color-anchor: var(--color-midnight-aubergine);
-  --color-body: var(--color-charcoal-plum);
-  --color-accent: var(--color-electric-coral);
-  --color-support: var(--color-soft-lilac);
+  /* Legacy & Semantic Theme Aliases Mapping to Official Approved System */
+  --color-midnight-aubergine: #0D2B30;
+  --color-electric-coral: #D4532B;
+  --color-deep-coral: #B23A15;
+  --color-ivory: #F2EDE3;
+  --color-ivory-base: #F2EDE3;
+  --color-ivory-warm: #EAE3D5;
+  --color-ivory-light: #FAF7F2;
+  --color-ivory-card: #FAF7F2;
+  --color-charcoal: #0D2B30;
+  --color-charcoal-plum: #394B4E;
+  --color-charcoal-muted: #394B4E;
+  --color-soft-lilac: #2A7F83;
+  --color-terracotta: #D4532B;
+  --color-electric: #2A7F83;
 
-  /* Typography */
-  --font-sans: 'Geist', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Semantic Aliases */
+  --color-canvas: var(--color-dune);
+  --color-anchor: var(--color-harbour-ink);
+  --color-accent: var(--color-ember);
+  --color-support: var(--color-tide);
+  --color-body: var(--color-slate);
+
+  /* Typography: Space Grotesk, Manrope, Instrument Serif, Geist */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
-  --font-headline: 'Newsreader', 'Instrument Serif', 'Georgia', serif;
-  --font-editorial: 'Newsreader', 'Instrument Serif', 'Georgia', serif;
+  --font-headline: 'Manrope', sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
-  /* Tracking */
+  /* Letter Spacing */
   --letter-spacing-tighter: -0.035em;
   --letter-spacing-tight: -0.015em;
   --letter-spacing-wide: 0.06em;
@@ -37,26 +56,26 @@
   --letter-spacing-ultra: 0.24em;
 
   /* Shadows */
-  --shadow-subtle: 0 4px 20px -2px rgba(37, 27, 53, 0.04);
-  --shadow-floating: 0 20px 40px -10px rgba(37, 27, 53, 0.08);
-  --shadow-plaque: 0 8px 30px rgba(37, 27, 53, 0.05);
+  --shadow-subtle: 0 4px 20px -2px rgba(13, 43, 48, 0.05);
+  --shadow-floating: 0 20px 40px -10px rgba(13, 43, 48, 0.09);
+  --shadow-plaque: 0 8px 30px rgba(13, 43, 48, 0.06);
 }
 
 ::selection {
-  background-color: #FF725E;
-  color: #251B35;
+  background-color: #D4532B;
+  color: #FFFFFF;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F5EFE9;
-  color: #342F3B;
+  background-color: #F2EDE3;
+  color: #394B4E;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-ivory);
-  color: var(--color-charcoal-plum);
+  background-color: var(--color-dune);
+  color: var(--color-slate);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -67,38 +86,20 @@ body {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5EFE9;
+  background: #F2EDE3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4C9BC;
+  background: #D1C9BC;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9A83B9;
+  background: #2A7F83;
 }
 
-/* Contour line pattern */
+/* Background grid pattern */
 .bg-grid-pattern {
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(230, 221, 212, 0.5) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(230, 221, 212, 0.5) 1px, transparent 1px);
-}
-
-/* Hand circle marker for emphasis */
-.hand-circle {
-  position: relative;
-  display: inline-block;
-}
-.hand-circle::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: -8px;
-  right: -8px;
-  bottom: -4px;
-  border: 1.5px solid #FF725E;
-  border-radius: 50% 45% 55% 48% / 48% 54% 46% 52%;
-  pointer-events: none;
-  opacity: 0.9;
+    linear-gradient(to right, rgba(210, 201, 188, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(210, 201, 188, 0.45) 1px, transparent 1px);
 }

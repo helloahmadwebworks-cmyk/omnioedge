@@ -4,166 +4,157 @@ import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
 
 interface Props {
-  variant?: 'editorial' | 'split' | 'minimal';
   eyebrow?: string;
   headline?: string;
-  headlineItalic?: string;
+  headlineSecondLine?: string;
   supportingText?: string;
   primaryCtaText?: string;
   primaryCtaLink?: string;
   secondaryCtaText?: string;
   secondaryCtaLink?: string;
-  image?: string;
-  figureCaption?: string;
-  figureOrigin?: string;
   metaTags?: string[];
 }
 
 const {
-  variant = 'editorial',
-  eyebrow = 'WHOLE-BUSINESS GROWTH PARTNER · UAE',
-  headline = 'See the whole business.',
-  headlineItalic = 'Find the edge that matters.',
-  supportingText = 'OmnioEdge brings strategy, brand, web and technology together for ambitious companies in the UAE and beyond, and concentrates them on one clear advantage.',
-  primaryCtaText = 'Start with an Edge Audit',
-  primaryCtaLink = '#audit',
-  secondaryCtaText = 'See how we work',
-  secondaryCtaLink = '#methodology',
-  image = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-  figureCaption = 'CONTOUR ANALYSIS / MARKED PEAK',
-  figureOrigin = 'The Edge Map, Dubai & Zurich',
-  metaTags = ['FOUNDER-LED (16 YRS UAE)', 'UAE-BASED', 'DELIVERY PARTNERS NAMED', 'FIXED SCOPE & PRICE'],
+  eyebrow = 'FULL-SERVICE DIGITAL AGENCY · TECHNOLOGY · GROWTH',
+  headline = 'Digital Ambition.',
+  headlineSecondLine = 'Engineered Forward.',
+  supportingText = 'From strategy and design to technology and digital marketing, we build connected digital solutions that help businesses move forward.',
+  primaryCtaText = 'Explore Our Services',
+  primaryCtaLink = '#services',
+  secondaryCtaText = 'Start a Project',
+  secondaryCtaLink = '#contact',
+  metaTags = ['6 CORE PRACTICES', 'BUSINESS-FIRST METHOD', 'SENIOR-PARTNER GOVERNANCE', 'FIXED SCOPE & PRICE'],
 } = Astro.props;
 ---
 
-<section class="relative pt-16 pb-20 lg:pt-24 lg:pb-32 border-b border-hairline overflow-hidden bg-ivory">
-  <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-50"></div>
+<section class="relative pt-14 pb-20 lg:pt-24 lg:pb-32 border-b border-hairline overflow-hidden bg-dune">
+  <!-- Subtle architectural grid texture -->
+  <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-40"></div>
 
   <Container className="relative z-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       
-      <!-- Left 7 Cols: Typographic Statement & Dialogue Trigger -->
-      <div class="lg:col-span-7 flex flex-col justify-between pt-2">
+      <!-- Left 7 Cols: Typographic Statement & Strategic Positioning -->
+      <div class="lg:col-span-7 flex flex-col justify-between">
         <div>
           {eyebrow && (
-            <Badge dotColor="coral" className="mb-8">
+            <Badge dotColor="ember" className="mb-6">
               {eyebrow}
             </Badge>
           )}
 
-          <h1 class="font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-midnight-aubergine mb-8">
-            {headline} <br />
-            {headlineItalic && (
-              <span class="font-editorial italic font-normal text-midnight-aubergine/80 tracking-normal text-[1.1em]">
-                {headlineItalic}
-              </span>
-            )}
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-harbour-ink mb-8">
+            <span>{headline}</span> <br />
+            <span class="font-editorial italic font-normal text-harbour-ink/85 tracking-normal text-[1.08em]">
+              {headlineSecondLine}
+            </span>
           </h1>
 
-          <p class="text-charcoal-plum text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-12">
+          <p class="text-slate text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-10">
             {supportingText}
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 pt-6 border-t border-hairline">
+        <!-- Action CTAs -->
+        <div class="flex flex-wrap items-center gap-5 pt-6 border-t border-hairline">
           {primaryCtaText && (
             <Button href={primaryCtaLink} variant="primary" size="lg">
-              {primaryCtaText} &rarr;
+              {primaryCtaText} &darr;
             </Button>
           )}
           {secondaryCtaText && (
-            <Button href={secondaryCtaLink} variant="editorial">
-              {secondaryCtaText} &rarr;
+            <Button href={secondaryCtaLink} variant="secondary" size="lg">
+              {secondaryCtaText} &nearr;
             </Button>
           )}
         </div>
 
-        <!-- Proof Strip (Only facts that can be stated today) -->
+        <!-- Credibility Proof Strip -->
         {metaTags && metaTags.length > 0 && (
-          <div class="mt-14 flex flex-wrap items-center gap-6 sm:gap-8 text-[12px] font-display tracking-widest text-charcoal-plum/80 uppercase">
+          <div class="mt-12 flex flex-wrap items-center gap-6 sm:gap-8 text-[11px] font-display tracking-widest text-slate-light uppercase">
             {metaTags.map((tag, i) => (
               <div class="flex items-center gap-2">
-                <span class={`w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-midnight-aubergine' : i === 1 ? 'bg-soft-lilac' : 'bg-electric-coral'}`}></span>
-                <span>{tag}</span>
+                <span class={`w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-ember' : i === 1 ? 'bg-tide' : 'bg-harbour-ink'}`}></span>
+                <span class="font-medium">{tag}</span>
               </div>
             ))}
           </div>
         )}
       </div>
 
-      <!-- Right 5 Cols: Visual Centerpiece (Contour Map with Marked Peak in Electric Coral) -->
+      <!-- Right 5 Cols: Visual Centerpiece — Premium Editorial Art Direction -->
       <div class="lg:col-span-5 relative mt-4 lg:mt-0">
-        <div class="relative p-4 bg-midnight-aubergine rounded-2xl border border-midnight-aubergine shadow-floating text-ivory">
+        <div class="relative p-6 sm:p-8 bg-harbour-ink rounded-3xl border border-harbour-ink shadow-floating text-dune">
           
-          <div class="overflow-hidden rounded-xl aspect-[4/5] bg-midnight-aubergine relative group p-6 flex flex-col justify-between border border-white/10">
-            <!-- Simulated Contour Hairline Graphic as Data -->
-            <div class="absolute inset-0 opacity-20 pointer-events-none">
-              <svg viewBox="0 0 400 500" class="w-full h-full stroke-white/40 fill-none" stroke-width="1">
-                <ellipse cx="200" cy="250" rx="180" ry="220" />
-                <ellipse cx="200" cy="250" rx="140" ry="170" />
-                <ellipse cx="200" cy="250" rx="100" ry="120" />
-                <ellipse cx="200" cy="250" rx="60" ry="70" />
-                <ellipse cx="200" cy="250" rx="20" ry="25" />
+          <!-- Inner Framed Visual Specimen -->
+          <div class="overflow-hidden rounded-2xl aspect-[4/5] bg-harbour-ink/90 relative p-6 sm:p-8 flex flex-col justify-between border border-white/10">
+            
+            <!-- SVG Architectural Wave & Vector System -->
+            <div class="absolute inset-0 opacity-25 pointer-events-none">
+              <svg viewBox="0 0 400 500" class="w-full h-full stroke-white/40 fill-none" stroke-width="1.2">
+                <path d="M 0,100 C 120,60 280,140 400,100" />
+                <path d="M 0,160 C 140,110 260,210 400,160" />
+                <path d="M 0,220 C 130,170 270,270 400,220" />
+                <path d="M 0,280 C 150,230 250,330 400,280" />
+                <path d="M 0,340 C 120,300 280,390 400,340" />
+                <circle cx="270" cy="220" r="80" stroke="rgba(212,83,43,0.6)" stroke-dasharray="4,4" />
+                <circle cx="270" cy="220" r="40" stroke="rgba(42,127,131,0.8)" />
               </svg>
             </div>
 
-            <!-- Top Header in Frame -->
-            <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
-              <span class="text-[10px] font-display uppercase tracking-widest text-soft-lilac">
-                THE EDGE MAP
-              </span>
-              <span class="text-[10px] font-display uppercase tracking-widest text-white/60">
-                OUTPUT SPECIMEN 01
+            <!-- Top Specimen Header -->
+            <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
+                <span class="text-[10px] font-display uppercase tracking-widest text-dune-warm">
+                  OMNIOEDGE FRAMEWORK
+                </span>
+              </div>
+              <span class="text-[10px] font-display uppercase tracking-widest text-white/50">
+                SPECIMEN 01
               </span>
             </div>
 
-            <!-- Marked Peak: The Single Signal Point in Electric Coral -->
-            <div class="relative z-10 my-auto text-center py-8">
-              <div class="inline-flex flex-col items-center">
-                <!-- Ember / Electric Coral Marked Point -->
-                <div class="w-5 h-5 rounded-full bg-electric-coral shadow-[0_0_20px_#FF725E] animate-pulse mb-3 flex items-center justify-center">
-                  <span class="w-1.5 h-1.5 rounded-full bg-midnight-aubergine"></span>
+            <!-- Central Content: Connected Digital Advantage -->
+            <div class="relative z-10 my-auto py-8">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-display uppercase tracking-wider text-dune mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-ember"></span>
+                <span>Unified Growth Architecture</span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                  <div class="text-[11px] font-display text-tide uppercase tracking-wider mb-1">01 &bull; Strategy &amp; Identity</div>
+                  <div class="text-[13px] font-headline text-white font-medium">Positioning &bull; Design Systems &bull; High Conversion</div>
                 </div>
-                <div class="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-electric-coral/40">
-                  <span class="font-display text-[11px] uppercase tracking-widest text-electric-coral font-semibold">
-                    YOUR ONE ADVANTAGE
-                  </span>
+
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                  <div class="text-[11px] font-display text-ember uppercase tracking-wider mb-1">02 &bull; Modern Technology</div>
+                  <div class="text-[13px] font-headline text-white font-medium">Cloudflare Edge &bull; Headless Stacks &bull; Sub-Second Speed</div>
                 </div>
-                <span class="text-[12px] font-editorial italic text-ivory/80 mt-2">
-                  Identified through Whole-Business Study
-                </span>
+
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                  <div class="text-[11px] font-display text-tide uppercase tracking-wider mb-1">03 &bull; Digital Acquisition</div>
+                  <div class="text-[13px] font-headline text-white font-medium">Technical SEO &bull; Performance CRO &bull; Qualified Inbound</div>
+                </div>
               </div>
             </div>
 
-            <!-- Frame Bottom Metadata -->
-            <div class="relative z-10 border-t border-white/10 pt-3 flex items-center justify-between text-[11px] font-display text-ivory/60">
-              <span>METHOD: EDGE AUDIT</span>
-              <span class="text-electric-coral">3 RANKED MOVES</span>
+            <!-- Bottom Frame Tag -->
+            <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-display uppercase tracking-wider text-white/60">
+              <span class="text-dune-warm">One Connected Team</span>
+              <span class="text-ember font-semibold">&ldquo;Growth Isn't Accidental&rdquo;</span>
             </div>
+
           </div>
 
-          <!-- Tactile Caption Plaque -->
-          <div class="mt-4 px-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-t border-white/10 pt-3">
-            <span class="font-display text-[11px] uppercase tracking-ultra text-ivory font-medium">
-              {figureCaption}
-            </span>
-            <span class="text-[11px] font-editorial italic text-soft-lilac">
-              {figureOrigin}
-            </span>
+          <!-- Bottom Plaque Metadata -->
+          <div class="mt-4 px-2 flex items-center justify-between text-[11px] font-display tracking-widest text-dune-warm/70 uppercase">
+            <span>FIGURE 01 &bull; SYSTEM ARCHITECTURE</span>
+            <span class="text-white/40">DUBAI &amp; INTERNATIONAL</span>
           </div>
-        </div>
 
-        <!-- Floating Plaque Overlay: The Core Stance -->
-        <div class="hidden sm:block absolute -bottom-7 -left-7 bg-ivory-card border border-hairline px-5 py-4 rounded-xl shadow-plaque max-w-[280px]">
-          <div class="flex items-center justify-between mb-1">
-            <span class="block text-[10px] font-display uppercase tracking-widest text-deep-coral font-semibold">
-              The Stance
-            </span>
-            <span class="text-[10px] font-display text-soft-lilac">VERIFIED</span>
-          </div>
-          <p class="text-[12px] text-midnight-aubergine font-medium leading-snug">
-            Businesses rarely lose their edge in one channel. They lose it in the gaps between suppliers.
-          </p>
         </div>
       </div>
 

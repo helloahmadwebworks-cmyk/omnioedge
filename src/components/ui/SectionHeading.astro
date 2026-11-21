@@ -1,7 +1,7 @@
 ---
 interface Props {
   eyebrow?: string;
-  eyebrowColor?: 'coral' | 'lilac' | 'aubergine';
+  eyebrowColor?: 'ember' | 'tide' | 'ink';
   title: string;
   subtitle?: string;
   align?: 'left' | 'center' | 'between';
@@ -10,7 +10,7 @@ interface Props {
 
 const {
   eyebrow,
-  eyebrowColor = 'coral',
+  eyebrowColor = 'ember',
   title,
   subtitle,
   align = 'left',
@@ -18,9 +18,9 @@ const {
 } = Astro.props;
 
 const colorStyles = {
-  coral: 'text-deep-coral',
-  lilac: 'text-soft-lilac',
-  aubergine: 'text-midnight-aubergine',
+  ember: 'text-ember',
+  tide: 'text-tide',
+  ink: 'text-harbour-ink',
 };
 ---
 
@@ -31,12 +31,12 @@ const colorStyles = {
         [ {eyebrow} ]
       </span>
     )}
-    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-midnight-aubergine">
+    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-harbour-ink">
       {title}
     </h2>
   </div>
   {subtitle && (
-    <p class={`text-[13px] font-display uppercase tracking-widest text-charcoal-plum mt-4 md:mt-0 ${align === 'between' ? 'max-w-xs text-left md:text-right' : 'max-w-2xl mt-4'}`}>
+    <p class={`text-[13px] font-display uppercase tracking-widest text-slate mt-4 md:mt-0 ${align === 'between' ? 'max-w-xs text-left md:text-right' : 'max-w-2xl mt-4'}`}>
       {subtitle}
     </p>
   )}

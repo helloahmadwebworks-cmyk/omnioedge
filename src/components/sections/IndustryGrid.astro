@@ -2,79 +2,242 @@
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-const sectors = [
+interface Industry {
+  name: string;
+  category: string;
+  challenge: string;
+  solution: string;
+  technologies: string[];
+  link: string;
+}
+
+const industries: Industry[] = [
   {
-    name: 'Retail & E-commerce',
-    eyebrow: 'SECTOR 01',
-    question: 'Where does margin leak between ads, marketplace fees and returns?',
-    desc: 'Analyzing the connection between front-end checkout velocity, Amazon/Noon commission structures, and repeat customer retention.',
-    link: '/industries/retail/',
-    capabilities: ['Headless Checkout', 'Marketplace Strategy', 'Margin Ingestion'],
+    name: 'Real Estate & Property Development',
+    category: 'Property & Construction',
+    challenge: 'High cost per lead, low broker follow-through, and slow-loading off-plan property showcases.',
+    solution: 'Interactive 3D masterplan web portals, CRM-integrated lead capture funnels, and high-converting project microsites.',
+    technologies: ['Headless CMS', 'Virtual Tours', 'HubSpot/Salesforce CRM'],
+    link: '/industries/real-estate/',
   },
   {
-    name: 'Distribution & Trading',
-    eyebrow: 'SECTOR 02',
-    question: 'Which accounts and channels are growing, and which are only busy?',
-    desc: 'Separating high-volume low-margin accounts from compounding enterprise relationships through data pipelines and B2B ordering portals.',
-    link: '/industries/logistics/',
-    capabilities: ['B2B Client Portals', 'Inventory Dashboards', 'Account Scoring'],
+    name: 'Healthcare & Medical Clinics',
+    category: 'Healthcare & Wellness',
+    challenge: 'Strict patient privacy regulations, friction in online appointment booking, and low local search visibility.',
+    solution: 'HIPAA/GDPR-compliant booking portals, multi-specialty doctor directories, and hyper-local SEO systems.',
+    technologies: ['Secure Patient Portals', 'Local SEO Schema', 'Telehealth Integration'],
+    link: '/industries/healthcare/',
   },
   {
-    name: 'Professional Services',
-    eyebrow: 'SECTOR 03',
-    question: 'Why do referrals work, and what would a second source of clients look like?',
-    desc: 'Translating institutional founder reputation and word-of-mouth authority into an executive digital presence that attracts qualified inbound.',
+    name: 'Law Firms & Legal Practices',
+    category: 'Professional Services',
+    challenge: 'Commoditised website designs that fail to convey partner pedigree and attract high-value corporate retainers.',
+    solution: 'Editorial prestige digital flagships, searchable partner monographs, and discreet corporate enquiry systems.',
+    technologies: ['Editorial Typography', 'Practice Taxonomies', 'Encrypted Inbound'],
     link: '/industries/legal/',
-    capabilities: ['Executive Positioning', 'Editorial Monographs', 'Inbound Funnels'],
+  },
+  {
+    name: 'Financial Services & FinTech',
+    category: 'Finance & Technology',
+    challenge: 'Complex financial products requiring clear regulatory disclosure, trust signals, and bank-grade security.',
+    solution: 'Modern high-conversion landing systems, interactive ROI calculators, SOC2-compliant hosting, and onboarding flows.',
+    technologies: ['Next/Astro Frameworks', 'Cloudflare Zero-Trust', 'Interactive Math UI'],
+    link: '/industries/fintech/',
+  },
+  {
+    name: 'Retail & Consumer Goods',
+    category: 'Commerce & Retail',
+    challenge: 'Margin erosion across marketplace fees (Amazon/Noon) and lack of direct customer brand loyalty.',
+    solution: 'Direct-to-consumer digital flagships, omnichannel inventory synchronization, and automated retention loops.',
+    technologies: ['Shopify Plus', 'ERP Ingestion', 'Klaviyo CRM Automations'],
+    link: '/industries/retail/',
+  },
+  {
+    name: 'E-Commerce Brands',
+    category: 'Commerce & Retail',
+    challenge: 'Cart abandonment, sluggish mobile checkout speeds, and rising customer acquisition costs (CAC).',
+    solution: 'Sub-second headless checkout architectures, real-time conversion rate optimization, and multi-currency engines.',
+    technologies: ['Headless Shopify', 'Algolia Search', 'Stripe Global Payments'],
+    link: '/industries/ecommerce/',
+  },
+  {
+    name: 'Corporate & Professional Services',
+    category: 'Professional Services',
+    challenge: 'Fragmented digital presence that fails to differentiate consultancy capabilities in competitive bids.',
+    solution: 'Executive brand architecture, digital capability decks, thought leadership publishing, and RFP capture.',
+    technologies: ['Storyblok CMS', 'PDF Whitepaper Gates', 'Executive Portfolios'],
+    link: '/industries/professional-services/',
+  },
+  {
+    name: 'Hospitality, Hotels & Fine Dining',
+    category: 'Lifestyle & Hospitality',
+    challenge: 'High OTA commission commissions (Booking.com) and clunky mobile reservation experiences.',
+    solution: 'Bespoke direct booking engines, immersive culinary storytelling, OpenTable/SevenRooms API integrations.',
+    technologies: ['Direct Booking Engines', 'Video Storytelling', 'Multi-Language UI'],
+    link: '/industries/hospitality/',
+  },
+  {
+    name: 'Education & EdTech',
+    category: 'Education & Learning',
+    challenge: 'Parent decision inertia, complex admissions forms, and unengaging student registration journeys.',
+    solution: 'Streamlined virtual campus tours, step-by-step admissions workflows, and automated parent communication.',
+    technologies: ['LMS Integrations', 'Step-by-Step Forms', 'Campus Video Guides'],
+    link: '/industries/education/',
+  },
+  {
+    name: 'Industrial, Manufacturing & Logistics',
+    category: 'Enterprise & Industrial',
+    challenge: 'Outdated static product catalogs, lack of digital spec sheets, and manual B2B wholesale quoting.',
+    solution: 'Interactive B2B catalog systems, automated RFQ request engines, and ERP inventory integration.',
+    technologies: ['B2B Quoting Portals', 'CAD/Spec Sheets', 'SAP/Oracle Connectors'],
+    link: '/industries/logistics/',
+  },
+  {
+    name: 'Construction, Engineering & Architecture',
+    category: 'Property & Construction',
+    challenge: 'Difficulty showcasing massive civil engineering project portfolios and technical tender capabilities.',
+    solution: 'High-resolution project case archives, interactive technical project timelines, and tender download vaults.',
+    technologies: ['High-Res Image Optimization', 'Project Case Taxonomy', 'Client Portals'],
+    link: '/industries/construction/',
+  },
+  {
+    name: 'Automotive, Dealerships & Mobility',
+    category: 'Automotive & Mobility',
+    challenge: 'Slow inventory search, disconnect between online browsing and showroom test-drive appointments.',
+    solution: 'Real-time vehicle inventory filtering, instant test-drive reservation engines, and financing calculators.',
+    technologies: ['DMS Inventory Feeds', 'Financing Calculators', 'WhatsApp CRM Routing'],
+    link: '/industries/automotive/',
+  },
+  {
+    name: 'Technology & B2B SaaS',
+    category: 'Finance & Technology',
+    challenge: 'High churn, poor developer documentation, and weak product-led trial sign-up conversion.',
+    solution: 'Product marketing websites, interactive product tours, developer API portals, and SaaS conversion funnels.',
+    technologies: ['Interactive Demos', 'Stripe Billing', 'Documentation CMS'],
+    link: '/industries/saas/',
+  },
+  {
+    name: 'Luxury, Lifestyle & High Jewellery',
+    category: 'Lifestyle & Hospitality',
+    challenge: 'Balancing digital exclusivity and brand prestige with modern private client appointment booking.',
+    solution: 'Editorial haute horlogerie aesthetics, private VIP showroom booking, and concierge enquiry channels.',
+    technologies: ['Editorial Typography', 'Private VIP Scheduling', 'Micro-Interactions'],
+    link: '/industries/luxury/',
+  },
+  {
+    name: 'Tourism, Destination & Travel',
+    category: 'Lifestyle & Hospitality',
+    challenge: 'Capturing international travel intent and managing complex multilingual seasonal itineraries.',
+    solution: 'Multilingual destination guides, dynamic itinerary builders, and geo-targeted tour package booking.',
+    technologies: ['i18n Localization', 'Itinerary Builders', 'Global CDN Delivery'],
+    link: '/industries/tourism/',
+  },
+  {
+    name: 'Food & Beverage (F&B Chains & Cloud Kitchens)',
+    category: 'Commerce & Retail',
+    challenge: 'Third-party delivery app fees (Talabat/Deliveroo) taking up to 30% of order value.',
+    solution: 'Direct online ordering systems, POS loyalty synchronization, and multi-location cloud kitchen dispatch.',
+    technologies: ['Direct Online Ordering', 'POS Sync', 'Geo-Fencing Menus'],
+    link: '/industries/food-beverage/',
+  },
+  {
+    name: 'Government, Public Sector & Semi-Government',
+    category: 'Public Sector & Energy',
+    challenge: 'Accessibility compliance (WCAG 2.1 AAA), bilingual English/Arabic parity, and massive data silos.',
+    solution: 'Accessible civic service portals, full RTL Arabic typography, secure identity verification, and open data hubs.',
+    technologies: ['WCAG AAA Accessibility', 'Full RTL Arabic', 'Government Cloud Compliant'],
+    link: '/industries/government/',
+  },
+  {
+    name: 'Energy, Utilities & Sustainability',
+    category: 'Public Sector & Energy',
+    challenge: 'Communicating complex ESG commitments, carbon accounting metrics, and investor relations data.',
+    solution: 'Interactive ESG sustainability dashboards, stakeholder reporting portals, and clean energy project trackers.',
+    technologies: ['ESG Data Visualization', 'Investor Hubs', 'Solar/Energy Dashboards'],
+    link: '/industries/energy/',
   },
 ];
 ---
 
-<section class="py-24 lg:py-36 bg-ivory-warm border-b border-hairline px-6 lg:px-12" id="industries">
+<section class="py-24 lg:py-36 bg-dune border-b border-hairline px-6 lg:px-12 relative" id="industries">
   <Container>
     <SectionHeading
-      eyebrow="SECTORS SERVED"
-      eyebrowColor="coral"
-      title="Written as Questions, Not Empty Claims."
-      subtitle="We do not pretend to know your business better than you do. We begin by asking the commercial questions that uncover the true advantage."
+      eyebrow="18 SPECIALISED VERTICALS"
+      eyebrowColor="ember"
+      title="Engineered for Your Industry."
+      subtitle="We understand that an e-commerce brand, a healthcare clinic, and a private law firm face fundamentally different commercial hurdles. We build industry-specific digital solutions designed to overcome them."
       align="between"
     />
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {
-        sectors.map((sec) => (
-          <div class="p-8 lg:p-10 bg-white rounded-2xl border border-hairline hover:border-midnight-aubergine transition-all duration-300 shadow-subtle flex flex-col justify-between">
-            <div>
-              <span class="font-display text-[10px] uppercase tracking-ultra text-deep-coral font-semibold block mb-3">
-                {sec.eyebrow}
+    <!-- Vertical Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {industries.map((ind, index) => (
+        <div class="p-6 sm:p-8 bg-white rounded-2xl border border-hairline hover:border-harbour-ink transition-all duration-300 shadow-subtle flex flex-col justify-between group">
+          <div>
+            <!-- Category and Index -->
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] font-display uppercase tracking-widest text-tide font-semibold">
+                {ind.category}
               </span>
-              <h3 class="font-headline text-2xl font-semibold text-midnight-aubergine mb-4">
-                {sec.name}
-              </h3>
-              <p class="font-editorial italic text-lg text-midnight-aubergine/90 leading-snug mb-4">
-                &ldquo;{sec.question}&rdquo;
-              </p>
-              <p class="text-[13px] text-charcoal-plum leading-relaxed mb-6">
-                {sec.desc}
+              <span class="text-[10px] font-mono text-slate-light">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </div>
+
+            <!-- Industry Name -->
+            <h3 class="font-headline text-xl font-semibold text-harbour-ink mb-3 group-hover:text-ember transition-colors">
+              <a href={ind.link}>{ind.name}</a>
+            </h3>
+
+            <!-- The Commercial Challenge -->
+            <div class="mb-4">
+              <span class="text-[10px] font-display uppercase tracking-wider text-ember font-semibold block mb-1">Commercial Challenge</span>
+              <p class="text-[12px] text-slate leading-relaxed">
+                {ind.challenge}
               </p>
             </div>
 
-            <div class="pt-6 border-t border-hairline">
-              <div class="flex flex-wrap gap-1.5 mb-4">
-                {sec.capabilities.map((cap) => (
-                  <span class="text-[10px] font-display uppercase tracking-wider px-2 py-1 bg-ivory-warm rounded text-midnight-aubergine">
-                    {cap}
-                  </span>
-                ))}
-              </div>
-              <a href={sec.link} class="inline-flex items-center gap-1.5 text-[12px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold hover:text-deep-coral transition-colors">
-                <span>Inspect Sector Teardown</span>
-                <span>&rarr;</span>
-              </a>
+            <!-- The Engineered Solution -->
+            <div class="mb-5 pt-3 border-t border-hairline/60">
+              <span class="text-[10px] font-display uppercase tracking-wider text-harbour-ink font-semibold block mb-1">Engineered Solution</span>
+              <p class="text-[12px] text-slate-light leading-relaxed">
+                {ind.solution}
+              </p>
             </div>
           </div>
-        ))
-      }
+
+          <!-- Technologies & Action Link -->
+          <div class="pt-4 border-t border-hairline flex flex-col gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              {ind.technologies.map((tech) => (
+                <span class="text-[10px] font-display uppercase tracking-wider px-2 py-0.5 bg-dune rounded text-harbour-ink font-medium">
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <a 
+              href={ind.link} 
+              class="inline-flex items-center gap-1.5 text-[11px] font-display uppercase tracking-widest text-harbour-ink font-semibold hover:text-ember transition-colors mt-1"
+            >
+              <span>Explore Industry Blueprint</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom Consultation Callout -->
+    <div class="mt-14 p-6 sm:p-8 rounded-2xl bg-harbour-ink text-dune flex flex-col sm:flex-row items-center justify-between gap-6 shadow-floating">
+      <div>
+        <span class="text-[11px] font-display uppercase tracking-ultra text-ember font-semibold block mb-1">CUSTOM INDUSTRY ADVISORY</span>
+        <h4 class="font-headline text-xl font-medium text-white">Do not see your exact sector listed above?</h4>
+        <p class="text-xs text-dune-warm/80 mt-1">Our business-first methodology applies across all high-complexity commercial environments.</p>
+      </div>
+      <a href="#contact" class="px-6 py-2.5 rounded-full bg-ember text-white text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember-dark transition-all flex-shrink-0">
+        Request Industry Briefing &rarr;
+      </a>
     </div>
   </Container>
 </section>

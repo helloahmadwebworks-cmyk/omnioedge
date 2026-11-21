@@ -1,21 +1,21 @@
 ---
 interface Props {
-  dotColor?: 'coral' | 'lilac' | 'aubergine';
+  dotColor?: 'ember' | 'tide' | 'ink';
   className?: string;
 }
 
-const { dotColor = 'coral', className = '' } = Astro.props;
+const { dotColor = 'ember', className = '' } = Astro.props;
 
 const dotColors = {
-  coral: 'bg-electric-coral',
-  lilac: 'bg-soft-lilac',
-  aubergine: 'bg-midnight-aubergine',
+  ember: 'bg-ember',
+  tide: 'bg-tide',
+  ink: 'bg-harbour-ink',
 };
 ---
 
-<div class={`inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-ivory-warm/80 shadow-subtle ${className}`}>
+<div class={`inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-dune-warm/70 shadow-subtle ${className}`}>
   <span class={`w-2 h-2 rounded-full ${dotColors[dotColor]}`}></span>
-  <span class="font-display text-[11px] uppercase tracking-ultra text-midnight-aubergine font-medium">
+  <span class="font-display text-[11px] uppercase tracking-ultra text-harbour-ink font-medium">
     <slot />
   </span>
 </div>

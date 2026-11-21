@@ -3,54 +3,60 @@ import MegaMenu from './MegaMenu.astro';
 ---
 
 <!-- Announcement Bar -->
-<div class="border-b border-hairline bg-ivory-warm/80 px-6 py-2.5 text-center text-[11px] font-display uppercase tracking-widest text-charcoal-plum flex items-center justify-center gap-3">
-  <span class="inline-block w-1.5 h-1.5 rounded-full bg-electric-coral animate-pulse"></span>
-  <span>Whole-business growth partner &bull; UAE</span>
-  <span class="hidden sm:inline text-soft-lilac">&bull;</span>
-  <span class="hidden sm:inline">Everything considered. One edge.</span>
-  <a href="/perspectives/post-commodity-web/" class="text-midnight-aubergine font-semibold hover:text-deep-coral inline-flex items-center gap-1 ml-1 cursor-pointer transition-colors underline underline-offset-2">
-    Read Latest Note &rarr;
+<div class="border-b border-hairline bg-dune-warm/80 px-6 py-2.5 text-center text-[11px] font-display uppercase tracking-widest text-slate flex items-center justify-center gap-3">
+  <span class="inline-block w-1.5 h-1.5 rounded-full bg-ember animate-pulse"></span>
+  <span class="font-semibold text-harbour-ink">Full-Service Digital Growth &amp; Technology Partner</span>
+  <span class="hidden sm:inline text-tide">&bull;</span>
+  <span class="hidden sm:inline italic">"Growth Isn't Accidental. It's Engineered."</span>
+  <span class="hidden md:inline text-hairline-dark">|</span>
+  <a href="/perspectives/post-commodity-web/" class="text-harbour-ink font-semibold hover:text-ember inline-flex items-center gap-1 cursor-pointer transition-colors underline underline-offset-2">
+    Read Latest Perspective &rarr;
   </a>
 </div>
 
-<header class="sticky top-0 z-40 w-full bg-ivory/92 backdrop-blur-md border-b border-hairline transition-all duration-300">
+<header class="sticky top-0 z-40 w-full bg-dune/92 backdrop-blur-md border-b border-hairline transition-all duration-300">
   <div class="max-w-[1400px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
     
-    <!-- Brand Logotype & Wordmark with Electric Coral Dot -->
+    <!-- Brand Logotype & Wordmark with Ember Dot -->
     <a href="/" class="flex items-center gap-3.5 group">
-      <div class="w-7 h-7 rounded-sm border border-midnight-aubergine/20 bg-ivory-warm flex items-center justify-center group-hover:border-midnight-aubergine transition-colors">
-        <span class="w-2 h-2 rounded-full bg-electric-coral group-hover:scale-125 transition-transform duration-300"></span>
+      <div class="w-8 h-8 rounded-md border border-harbour-ink/20 bg-dune-light flex items-center justify-center group-hover:border-harbour-ink transition-colors shadow-subtle">
+        <span class="w-2.5 h-2.5 rounded-full bg-ember group-hover:scale-125 transition-transform duration-300"></span>
       </div>
       <div class="flex flex-col">
-        <span class="font-display font-bold text-[16px] tracking-ultra uppercase text-midnight-aubergine">
-          OMNIO<span class="font-editorial italic font-normal text-deep-coral">EDGE</span>
+        <span class="font-display font-bold text-[17px] tracking-ultra uppercase text-harbour-ink">
+          OMNIO<span class="font-editorial italic font-normal text-ember">EDGE</span>
         </span>
-        <span class="text-[9px] font-display uppercase tracking-widest text-charcoal-plum/70 -mt-0.5">Whole-Business Partner</span>
+        <span class="text-[9px] font-display uppercase tracking-widest text-slate-light -mt-0.5">Full-Service Digital Agency</span>
       </div>
     </a>
 
     <!-- Editorial Navigation Links with MegaMenu trigger -->
-    <nav class="hidden md:flex items-center space-x-9 text-[13px] font-medium tracking-wide text-charcoal-plum">
-      <button id="megaMenuBtn" type="button" class="hover:text-midnight-aubergine transition-colors relative py-1 flex items-center gap-1.5 cursor-pointer">
-        <span>What We Do</span>
+    <nav class="hidden md:flex items-center space-x-8 text-[13px] font-medium tracking-wide text-slate">
+      <button id="megaMenuBtn" type="button" class="hover:text-harbour-ink transition-colors relative py-1 flex items-center gap-1.5 cursor-pointer font-medium">
+        <span>Services</span>
         <span class="text-[10px] transform transition-transform" id="megaMenuArrow">&darr;</span>
       </button>
 
-      <a class="hover:text-midnight-aubergine transition-colors relative py-1" href="#methodology">How We Work</a>
-      <a class="hover:text-midnight-aubergine transition-colors relative py-1" href="#industries">Industries</a>
-      <a class="hover:text-midnight-aubergine transition-colors relative py-1" href="/about/">About</a>
-      <a class="hover:text-midnight-aubergine transition-colors relative py-1" href="/perspectives/post-commodity-web/">Insights</a>
-      <a class="hover:text-midnight-aubergine transition-colors relative py-1" href="/contact/">Contact</a>
+      <a class="hover:text-harbour-ink transition-colors relative py-1" href="#industries">Industries</a>
+      <a class="hover:text-harbour-ink transition-colors relative py-1" href="#process">Process</a>
+      <a class="hover:text-harbour-ink transition-colors relative py-1" href="#why-us">Why OmnioEdge</a>
+      <a class="hover:text-harbour-ink transition-colors relative py-1" href="#work">Work</a>
+      <a class="hover:text-harbour-ink transition-colors relative py-1" href="/perspectives/post-commodity-web/">Insights</a>
+      <a class="hover:text-harbour-ink transition-colors relative py-1" href="/about/">About</a>
     </nav>
 
-    <!-- Right Action CTAs: Start with an Edge Audit (Deep Ember / Electric Coral button) -->
+    <!-- Right Action CTAs: Start a Project (Ember button) & Audit -->
     <div class="flex items-center gap-4">
-      <a class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-electric-coral text-midnight-aubergine hover:bg-deep-coral hover:text-white text-[12px] font-display uppercase tracking-widest font-semibold transition-all duration-300 shadow-subtle" href="#audit">
-        <span>Start with an Edge Audit</span>
+      <a class="hidden xl:inline-flex text-[12px] font-display uppercase tracking-wider text-harbour-ink hover:text-ember font-semibold transition-colors" href="#audit">
+        Free Audit
+      </a>
+
+      <a class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ember text-white hover:bg-ember-dark text-[12px] font-display uppercase tracking-widest font-semibold transition-all duration-300 shadow-subtle" href="#contact">
+        <span>Start a Project</span>
         <span class="text-[11px]">&nearr;</span>
       </a>
       
-      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-hairline text-midnight-aubergine hover:bg-ivory-warm transition-colors" aria-label="Toggle Navigation">
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-hairline text-harbour-ink hover:bg-dune-warm transition-colors" aria-label="Toggle Navigation">
         <span class="font-display text-xs uppercase tracking-wider font-semibold">Menu</span>
       </button>
     </div>
@@ -60,21 +66,26 @@ import MegaMenu from './MegaMenu.astro';
   <MegaMenu />
 
   <!-- Mobile Drawer -->
-  <div id="mobileDrawer" class="hidden md:hidden border-b border-hairline bg-ivory-warm px-6 py-6 transition-all duration-300">
-    <nav class="flex flex-col space-y-4 text-sm font-display uppercase tracking-widest text-midnight-aubergine">
-      <a class="hover:text-deep-coral transition-colors py-2 border-b border-hairline/60" href="/services/website-development/">01 / Web &amp; Commerce</a>
-      <a class="hover:text-deep-coral transition-colors py-2 border-b border-hairline/60" href="/services/search-engine-optimization/">02 / Search &amp; Marketing</a>
-      <a class="hover:text-deep-coral transition-colors py-2 border-b border-hairline/60" href="/services/web-design/">03 / Brand &amp; Content</a>
-      <a class="hover:text-deep-coral transition-colors py-2 border-b border-hairline/60" href="/services/custom-software-development/">04 / Data &amp; Technology</a>
-      <a class="hover:text-deep-coral transition-colors py-2 border-b border-hairline/60" href="#methodology">05 / How We Work</a>
-      <a class="hover:text-deep-coral transition-colors py-2 border-b border-hairline/60" href="/about/">06 / About (Founder-Led)</a>
-      <a class="hover:text-deep-coral transition-colors py-2 border-b border-hairline/60" href="/perspectives/post-commodity-web/">07 / Insights</a>
-      <a class="hover:text-deep-coral transition-colors py-2" href="#audit">08 / Start with an Edge Audit</a>
+  <div id="mobileDrawer" class="hidden md:hidden border-b border-hairline bg-dune-light px-6 py-6 transition-all duration-300">
+    <nav class="flex flex-col space-y-4 text-sm font-display uppercase tracking-widest text-harbour-ink">
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="/services/web-design/">01 / UI/UX Design &amp; Branding</a>
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="/services/website-development/">02 / Web Design &amp; Development</a>
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="/services/ecommerce-development/">03 / E-Commerce Development</a>
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="/services/custom-software-development/">04 / Mobile Apps &amp; Software</a>
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="/services/search-engine-optimization/">05 / Digital Marketing &amp; Search</a>
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="/services/technical-seo-services/">06 / Hosting &amp; Digital Care</a>
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="#industries">07 / Industries</a>
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="#process">08 / The 6-Stage Process</a>
+      <a class="hover:text-ember transition-colors py-2 border-b border-hairline/60" href="/about/">09 / About OmnioEdge</a>
+      <a class="hover:text-ember transition-colors py-2" href="#contact">10 / Start a Conversation</a>
     </nav>
-    <div class="pt-6">
-      <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-electric-coral text-midnight-aubergine font-semibold text-[12px] font-display uppercase tracking-widest" href="#audit">
-        <span>Start with an Edge Audit</span>
+    <div class="pt-6 flex flex-col gap-3">
+      <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ember text-white font-semibold text-[12px] font-display uppercase tracking-widest hover:bg-ember-dark transition-colors" href="#contact">
+        <span>Start a Project</span>
         <span>&nearr;</span>
+      </a>
+      <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-harbour-ink text-harbour-ink font-semibold text-[11px] font-display uppercase tracking-widest hover:bg-dune-warm transition-colors" href="#audit">
+        <span>Request Website Audit</span>
       </a>
     </div>
   </div>
@@ -91,15 +102,22 @@ import MegaMenu from './MegaMenu.astro';
 
   const megaMenuBtn = document.getElementById('megaMenuBtn');
   const megaMenuOverlay = document.getElementById('megaMenuOverlay');
+  const megaMenuArrow = document.getElementById('megaMenuArrow');
   if (megaMenuBtn && megaMenuOverlay) {
     megaMenuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      megaMenuOverlay.classList.toggle('hidden');
+      const isHidden = megaMenuOverlay.classList.toggle('hidden');
+      if (megaMenuArrow) {
+        megaMenuArrow.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      }
     });
 
     document.addEventListener('click', (e) => {
       if (!megaMenuOverlay.contains(e.target) && !megaMenuBtn.contains(e.target)) {
         megaMenuOverlay.classList.add('hidden');
+        if (megaMenuArrow) {
+          megaMenuArrow.style.transform = 'rotate(0deg)';
+        }
       }
     });
   }

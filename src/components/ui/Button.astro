@@ -15,14 +15,14 @@ const {
   className = '',
 } = Astro.props;
 
-const baseStyles = 'inline-flex items-center justify-center font-display uppercase tracking-widest transition-all duration-300 rounded-full font-semibold';
+const baseStyles = 'inline-flex items-center justify-center font-display uppercase tracking-widest transition-all duration-300 rounded-full font-medium';
 
 const variantStyles = {
-  // Electric Coral background with Midnight Aubergine text (6.1:1 AAA contrast)
-  primary: 'bg-electric-coral text-midnight-aubergine hover:bg-deep-coral hover:text-white shadow-subtle',
-  secondary: 'bg-ivory-warm text-midnight-aubergine border border-hairline hover:border-midnight-aubergine hover:bg-white',
-  outline: 'border border-midnight-aubergine/25 bg-transparent text-midnight-aubergine hover:bg-midnight-aubergine hover:text-ivory',
-  editorial: 'text-midnight-aubergine hover:text-deep-coral underline-offset-4 hover:underline p-0 rounded-none tracking-wider',
+  // Ember (#D4532B) signal accent with White text (high contrast)
+  primary: 'bg-ember text-white hover:bg-ember-dark hover:shadow-floating shadow-subtle',
+  secondary: 'bg-dune-warm text-harbour-ink border border-hairline hover:border-harbour-ink hover:bg-white',
+  outline: 'border border-harbour-ink/25 bg-transparent text-harbour-ink hover:bg-harbour-ink hover:text-dune',
+  editorial: 'text-harbour-ink hover:text-ember underline-offset-4 hover:underline p-0 rounded-none tracking-wider',
 };
 
 const sizeStyles = {

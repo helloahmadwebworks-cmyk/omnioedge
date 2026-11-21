@@ -1,93 +1,153 @@
 ---
 import Container from '../ui/Container.astro';
 
-interface OperatingRule {
-  ruleNo: string;
-  rule: string;
+interface Differentiator {
+  no: string;
+  title: string;
   desc: string;
 }
 
-const rules: OperatingRule[] = [
+const differentiators: Differentiator[] = [
   {
-    ruleNo: 'RULE 01',
-    rule: 'We study the whole business before we recommend anything.',
-    desc: 'No speculative sales pitches. We look at your unit economics, inventory velocity, and customer churn before proposing a single line of work.',
+    no: '01',
+    title: 'One Connected Team',
+    desc: 'No fragmented handoffs between isolated branding shops, offshore coders, and freelance media buyers. Strategists, designers, engineers, and search specialists collaborate under unified partner direction.',
   },
   {
-    ruleNo: 'RULE 02',
-    rule: 'We tell you what we would not buy.',
-    desc: 'Candour is our core currency. If an expensive tool, campaign, or framework rewrite will not generate measurable margin, we advise against it in writing.',
+    no: '02',
+    title: 'Business-First Thinking',
+    desc: 'We study your gross margin, customer acquisition cost, checkout friction, and retention curves before writing a single line of code or allocating media spend. Technology serves unit economics.',
   },
   {
-    ruleNo: 'RULE 03',
-    rule: 'We name who does the work.',
-    desc: 'Disclosed delivery. A founder-led firm with specialist partners (such as Algoscale and Insighto.ai), stated plainly and never disguised as a 50-person agency.',
+    no: '03',
+    title: 'Design & Technology in Harmony',
+    desc: 'Editorial visual sophistication paired with rigorous full-stack engineering. Sub-second page loads, headless architectures, and design tokens that scale effortlessly across global markets.',
   },
   {
-    ruleNo: 'RULE 04',
-    rule: 'We fix scope and price in writing before work starts.',
-    desc: 'No open-ended billing, no hidden retainer traps, and no scope creep. Every engagement has an agreed deliverables matrix and milestone schedule.',
+    no: '04',
+    title: 'Transparent, Direct Communication',
+    desc: 'Zero agency jargon. You work directly with experienced senior partners who understand commercial realities. Weekly sprint demonstrations, clear milestones, and verified deliverables.',
   },
   {
-    ruleNo: 'RULE 05',
-    rule: 'We report in plain language, from source to customer.',
-    desc: 'No vanity impressions or opaque analytics screenshots. Our monthly Trace Report tracks the exact commercial trail from initial click to cash in bank.',
+    no: '05',
+    title: 'Scalable Modular Architecture',
+    desc: 'We never lock you into proprietary legacy traps. Built on modern open standards (Astro, Cloudflare Workers, TypeScript, Headless CMS) that support 500+ pages and future multi-region expansion.',
+  },
+  {
+    no: '06',
+    title: 'Long-Term Digital Care & SLAs',
+    desc: 'Our relationship does not end at go-live. Proactive 24/7 uptime monitoring, automated security hardening, Core Web Vitals optimization, and continuous conversion rate engineering.',
+  },
+];
+
+const operatingRules = [
+  {
+    rule: 'Rule 01',
+    heading: 'We study the whole business first.',
+    text: 'No speculative generic pitches. We audit how your business earns, where customers hesitate, and what competitors cannot copy.',
+  },
+  {
+    rule: 'Rule 02',
+    heading: 'We tell you what we would not buy.',
+    text: 'Candour is our core currency. If an expensive tech tool or redesign won’t produce measurable margin, we advise against it in writing.',
+  },
+  {
+    rule: 'Rule 03',
+    heading: 'We fix scope and price in writing.',
+    text: 'No surprise invoices, no ambiguous hourly overages. Every project has a defined scope, clear milestone schedule, and fixed price.',
+  },
+  {
+    rule: 'Rule 04',
+    heading: 'We name who does the work.',
+    text: 'Transparent senior-led execution. You know exactly which specialist is leading strategy, architecture, design, and code.',
+  },
+  {
+    rule: 'Rule 05',
+    heading: 'We report in plain language.',
+    text: 'No vanity impressions or opaque analytics screenshots. We track the clear commercial trail from initial visitor click to revenue in the bank.',
   },
 ];
 ---
 
-<section class="py-24 lg:py-32 bg-ivory border-b border-hairline px-6 lg:px-12">
+<section class="py-24 lg:py-36 bg-dune-warm border-b border-hairline px-6 lg:px-12" id="why-us">
   <Container>
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-      
-      <!-- Left 5 Cols: Founder Stance & Credibility -->
-      <div class="lg:col-span-5 space-y-6">
-        <span class="font-display text-[11px] uppercase tracking-ultra text-deep-coral font-semibold block">
-          OPERATING GOVERNANCE
-        </span>
-        <h2 class="font-headline text-3xl sm:text-4xl font-semibold text-midnight-aubergine leading-snug">
-          Five Operating Rules. Each a Verifiable Behavior.
-        </h2>
-        <p class="text-charcoal-plum text-sm sm:text-base leading-relaxed">
-          Every agency lists generic values like &ldquo;craft, integrity, partnership&rdquo; that no client can check. We replace them with five concrete operating commitments you can audit from day one.
-        </p>
+    <!-- Section Top Header -->
+    <div class="max-w-3xl mb-16">
+      <span class="font-display text-[11px] uppercase tracking-ultra text-ember font-semibold block mb-3">
+        WHY AMBITIOUS BUSINESSES CHOOSE OMNIOEDGE
+      </span>
+      <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-semibold text-harbour-ink leading-tight mb-6">
+        Growth Isn’t Accidental. <br class="hidden sm:inline" />
+        <span class="font-editorial italic font-normal text-harbour-ink/85">It’s Engineered.</span>
+      </h2>
+      <p class="text-slate text-base sm:text-lg leading-relaxed">
+        Most agencies sell vanity design or isolated code. We combine strategic acumen, world-class design, modern engineering, and search acquisition into a singular client growth engine.
+      </p>
+    </div>
 
-        <!-- Founder Box: Seemant (16 Years UAE Commercial Experience) -->
-        <div class="p-6 rounded-2xl bg-midnight-aubergine text-ivory border border-midnight-aubergine shadow-floating space-y-3 mt-8">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-ivory-warm text-midnight-aubergine flex items-center justify-center font-display font-bold text-sm">
-              S
-            </div>
-            <div>
-              <span class="font-display text-[13px] font-semibold text-white block">Founder-Led Accountability</span>
-              <span class="text-[11px] font-display text-electric-coral uppercase tracking-wider">Seemant &bull; 16 Yrs UAE Commercial Experience</span>
-            </div>
-          </div>
-          <p class="text-[12px] text-ivory/80 leading-relaxed pt-2 border-t border-white/10">
-            &ldquo;In sixteen years across UAE retail, ecommerce, distribution and technology, I watched businesses buy growth in pieces. OmnioEdge was built to look at the whole first, pick the one advantage worth building, and stay accountable for it.&rdquo;
-          </p>
-        </div>
-      </div>
-
-      <!-- Right 7 Cols: The 5 Operating Rules -->
-      <div class="lg:col-span-7 space-y-4">
-        {
-          rules.map((r) => (
-            <div class="p-6 rounded-xl bg-white border border-hairline hover:border-midnight-aubergine transition-all shadow-subtle">
-              <span class="font-display text-[10px] uppercase tracking-wider text-deep-coral block mb-1">
-                {r.ruleNo}
+    <!-- The 6 Differentiators Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+      {differentiators.map((diff) => (
+        <div class="p-8 rounded-2xl bg-white border border-hairline hover:border-harbour-ink transition-all duration-300 shadow-subtle flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-xs font-semibold px-2 py-0.5 rounded bg-dune text-harbour-ink">
+                ADVANTAGE {diff.no}
               </span>
-              <h4 class="font-headline text-base sm:text-lg font-semibold text-midnight-aubergine mb-2">
-                {r.rule}
-              </h4>
-              <p class="text-[13px] text-charcoal-plum leading-relaxed">
-                {r.desc}
+              <span class="w-2 h-2 rounded-full bg-tide"></span>
+            </div>
+            <h3 class="font-headline text-xl font-semibold text-harbour-ink mb-3 group-hover:text-ember transition-colors">
+              {diff.title}
+            </h3>
+            <p class="text-[13px] text-slate leading-relaxed">
+              {diff.desc}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Operating Governance: 5 Verifiable Commitments -->
+    <div class="p-8 sm:p-12 lg:p-16 rounded-3xl bg-harbour-ink text-dune border border-harbour-ink shadow-floating">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left 5 Cols: Governance Header -->
+        <div class="lg:col-span-5 space-y-4">
+          <span class="font-display text-[11px] uppercase tracking-ultra text-ember font-semibold block">
+            OPERATING GOVERNANCE
+          </span>
+          <h3 class="font-headline text-2xl sm:text-3xl font-semibold text-white leading-snug">
+            Five Concrete Commitments. Each a Verifiable Standard.
+          </h3>
+          <p class="text-dune-warm/80 text-sm leading-relaxed">
+            Every agency claims &ldquo;quality and integrity.&rdquo; We replace generic slogans with five contractual operating standards you can verify from our first meeting.
+          </p>
+
+          <div class="pt-4">
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ember text-white text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember-dark transition-colors">
+              <span>Start a Project</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: The 5 Rules -->
+        <div class="lg:col-span-7 space-y-3">
+          {operatingRules.map((rule) => (
+            <div class="p-4 sm:p-5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-display uppercase tracking-wider text-ember font-semibold">{rule.rule}</span>
+                <span class="text-white/30">&bull;</span>
+                <span class="text-[13px] font-headline font-semibold text-white">{rule.heading}</span>
+              </div>
+              <p class="text-[12px] text-dune-warm/75 leading-relaxed">
+                {rule.text}
               </p>
             </div>
-          ))
-        }
-      </div>
+          ))}
+        </div>
 
+      </div>
     </div>
   </Container>
 </section>

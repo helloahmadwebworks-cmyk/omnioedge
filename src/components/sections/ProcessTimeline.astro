@@ -2,104 +2,121 @@
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-interface Phase {
-  phase: string;
+interface Stage {
+  step: string;
+  number: string;
   title: string;
   desc: string;
-  output: string;
+  deliverable: string;
 }
 
-interface Props {
-  eyebrow?: string;
-  title?: string;
-  subtitle?: string;
-  phases?: Phase[];
-}
-
-const defaultPhases: Phase[] = [
+const stages: Stage[] = [
   {
-    phase: 'STEP 01',
-    title: 'Edge Audit',
-    desc: 'The diagnostic entry point. We study how your business earns, who it serves, where it is losing ground, and what competitors cannot copy.',
-    output: 'Output: 1-Page Edge Map & 3 Ranked Moves',
+    step: 'STAGE 01',
+    number: '01',
+    title: 'Discover',
+    desc: 'Deep diagnostic analysis of your business model, customer unit economics, market positioning, competitor blindspots, and current technical debt.',
+    deliverable: 'Diagnostic Findings & Opportunity Map',
   },
   {
-    phase: 'STEP 02',
-    title: 'Omni Plan',
-    desc: 'The agreed roadmap. We fix scope, timeline, price, and expected commercial outcome in writing before work starts, with named specialists.',
-    output: 'Output: Fixed Scope & Price Agreement',
+    step: 'STAGE 02',
+    number: '02',
+    title: 'Define',
+    desc: 'Bespoke strategic roadmap fixing project scope, milestone delivery architecture, technology stack, conversion KPIs, and exact commercial pricing.',
+    deliverable: 'Fixed Scope & Architecture Specification',
   },
   {
-    phase: 'STEP 03',
-    title: 'Build',
-    desc: 'Disciplined execution delivered through whichever of the four divisions the plan demands, coordinated directly by senior partners.',
-    output: 'Output: Verified Production Deliverables',
+    step: 'STAGE 03',
+    number: '03',
+    title: 'Design',
+    desc: 'High-fidelity wireframes, comprehensive UI design systems, interactive Figma prototypes, and editorial visual direction tailored to your brand.',
+    deliverable: 'Interactive Prototypes & Design Tokens',
   },
   {
-    phase: 'STEP 04',
-    title: 'Trace Report',
-    desc: 'Monthly reporting in plain language that follows every single commercial result and enquiry from initial click directly to the customer.',
-    output: 'Output: Plain-Language Source-to-Customer Report',
+    step: 'STAGE 04',
+    number: '04',
+    title: 'Develop',
+    desc: 'Clean engineering on modern decoupled frameworks (Astro, Cloudflare, headless APIs). Sub-second response times, modular code, and semantic markup.',
+    deliverable: 'Production Code & Dynamic Headless APIs',
+  },
+  {
+    step: 'STAGE 05',
+    number: '05',
+    title: 'Launch',
+    desc: 'Comprehensive cross-device QA, Core Web Vitals audits, technical SEO pre-flight, CDN edge caching, SSL validation, and zero-downtime cutover.',
+    deliverable: 'Hardened Production Go-Live & Verification',
+  },
+  {
+    step: 'STAGE 06',
+    number: '06',
+    title: 'Optimise',
+    desc: 'Continuous post-launch conversion rate optimization, Google Analytics 4 event tracking, search ranking expansion, and proactive SLA digital care.',
+    deliverable: 'Monthly Plain-Language Growth Report',
   },
 ];
-
-const {
-  eyebrow = 'HOW WE WORK',
-  title = 'The Four-Step Method.',
-  subtitle = 'A named method that looks at the whole business first. Nothing is recommended before it is understood.',
-  phases = defaultPhases,
-} = Astro.props;
 ---
 
-<section class="py-24 lg:py-36 bg-ivory-warm border-b border-hairline px-6 lg:px-12 relative" id="methodology">
+<section class="py-24 lg:py-36 bg-dune-warm border-b border-hairline px-6 lg:px-12 relative" id="process">
   <Container>
     <SectionHeading
-      eyebrow={eyebrow}
-      eyebrowColor="coral"
-      title={title}
-      subtitle={subtitle}
+      eyebrow="OUR CLIENT JOURNEY"
+      eyebrowColor="ember"
+      title="How We Engineer Growth."
+      subtitle="A structured, six-stage methodology designed to eliminate surprises, ensure transparent delivery, and turn digital ambition into measurable commercial returns."
       align="between"
     />
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-      {
-        phases.map((p, index) => (
-          <div class="p-8 bg-white rounded-2xl border border-hairline relative shadow-subtle hover:border-midnight-aubergine transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class={`font-display text-[11px] uppercase tracking-ultra font-semibold ${index === 0 ? 'text-deep-coral' : 'text-soft-lilac'}`}>
-                  {p.phase}
-                </span>
-                <span class={`w-2 h-2 rounded-full ${index === 0 ? 'bg-electric-coral' : 'bg-soft-lilac'}`}></span>
-              </div>
-              <h3 class="font-headline text-xl font-semibold text-midnight-aubergine mb-3">
-                {p.title}
-              </h3>
-              <p class="text-[13px] text-charcoal-plum leading-relaxed mb-6">
-                {p.desc}
-              </p>
+    <!-- 6-Stage Process Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative">
+      {stages.map((stage) => (
+        <div class="p-8 bg-white rounded-2xl border border-hairline hover:border-harbour-ink transition-all duration-300 shadow-subtle flex flex-col justify-between group">
+          <div>
+            <!-- Header with Stage and Indicator -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-[11px] uppercase tracking-ultra font-semibold text-ember">
+                {stage.step}
+              </span>
+              <span class="font-display text-xl font-bold text-harbour-ink/20 group-hover:text-harbour-ink transition-colors">
+                {stage.number}
+              </span>
             </div>
-            
-            <div class="border-t border-hairline pt-4 text-[11px] font-display uppercase tracking-widest text-midnight-aubergine font-semibold">
-              {p.output}
-            </div>
+
+            <!-- Title -->
+            <h3 class="font-headline text-2xl font-semibold text-harbour-ink mb-3 group-hover:text-tide transition-colors">
+              {stage.title}
+            </h3>
+
+            <!-- Description -->
+            <p class="text-[13px] text-slate leading-relaxed mb-6">
+              {stage.desc}
+            </p>
           </div>
-        ))
-      }
+          
+          <!-- Deliverable Output -->
+          <div class="border-t border-hairline pt-4 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-tide flex-shrink-0"></span>
+            <span class="text-[11px] font-display uppercase tracking-wider text-harbour-ink font-semibold">
+              {stage.deliverable}
+            </span>
+          </div>
+        </div>
+      ))}
     </div>
 
-    <!-- Sample Deliverables Link -->
-    <div class="mt-12 p-6 rounded-xl bg-ivory border border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span class="w-2 h-2 rounded-full bg-electric-coral"></span>
-        <span class="text-sm font-medium text-midnight-aubergine">
-          Want to inspect the method before starting?
-        </span>
+    <!-- Assurance Banner -->
+    <div class="mt-14 p-6 sm:p-8 rounded-2xl bg-white border border-hairline flex flex-col sm:flex-row items-center justify-between gap-6 shadow-subtle">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-full bg-dune flex items-center justify-center font-display font-bold text-harbour-ink">
+          ✓
+        </div>
+        <div>
+          <span class="block text-sm font-headline font-semibold text-harbour-ink">Fixed Scope &amp; Transparent Milestones</span>
+          <span class="text-xs text-slate">No open-ended billing, no hidden retainer traps. You know exactly what will be delivered and when.</span>
+        </div>
       </div>
-      <div class="flex items-center gap-6 text-[12px] font-display uppercase tracking-wider font-semibold">
-        <a href="#audit" class="text-midnight-aubergine hover:text-deep-coral">Inspect Sample Edge Map &rarr;</a>
-        <a href="#audit" class="text-midnight-aubergine hover:text-deep-coral">View Sample Trace Report &rarr;</a>
-      </div>
+      <a href="#contact" class="px-6 py-2.5 rounded-full bg-ember text-white text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember-dark transition-all">
+        Start Stage 01 Discovery &rarr;
+      </a>
     </div>
   </Container>
 </section>

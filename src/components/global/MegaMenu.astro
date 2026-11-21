@@ -1,113 +1,120 @@
 ---
+const practices = [
+  {
+    no: '01',
+    name: 'UI/UX Design & Branding',
+    desc: 'User research, wireframing, digital product design, brand identity & token systems.',
+    link: '/services/web-design/',
+    services: ['User Research & Experience', 'UI/UX & Product Design', 'Brand Identity & Guidelines', 'Design Systems & Tokens']
+  },
+  {
+    no: '02',
+    name: 'Web Design & Development',
+    desc: 'Corporate websites, responsive design, headless platforms, and CMS architecture.',
+    link: '/services/website-development/',
+    services: ['Corporate Web Design', 'Headless Web Platforms', 'Full-Stack Custom Development', 'Performance & Core Web Vitals']
+  },
+  {
+    no: '03',
+    name: 'E-Commerce Development',
+    desc: 'High-conversion stores, headless Shopify Plus, WooCommerce, and payment integrations.',
+    link: '/services/ecommerce-development/',
+    services: ['Headless Shopify Development', 'WooCommerce Architecture', 'Marketplaces & Multi-Vendor', 'Payment Gateway Integration']
+  },
+  {
+    no: '04',
+    name: 'Mobile Applications & Software',
+    desc: 'Native iOS & Android apps, progressive web apps, custom SaaS, and API systems.',
+    link: '/services/custom-software-development/',
+    services: ['iOS & Android Development', 'Cross-Platform Applications', 'Custom SaaS & Cloud Systems', 'API & Workflow Automation']
+  },
+  {
+    no: '05',
+    name: 'Digital Marketing & Search',
+    desc: 'Technical SEO, international SEO, Google Ads PPC, GEO, and conversion architecture.',
+    link: '/services/search-engine-optimization/',
+    services: ['Enterprise Technical SEO', 'Google Ads & Paid Search', 'GEO & AI Search Visibility', 'Lead Generation Architecture']
+  },
+  {
+    no: '06',
+    name: 'Hosting, Cloud & Digital Care',
+    desc: 'Managed edge cloud hosting, security hardening, backups, and proactive monitoring.',
+    link: '/services/technical-seo-services/',
+    services: ['Managed Cloud & Edge Hosting', 'Website Security & Backups', 'Zero-Downtime Migration', '24/7 Digital Care & Monitoring']
+  }
+];
 ---
 
-<div id="megaMenuOverlay" class="hidden absolute top-full left-0 w-full bg-ivory-card border-b border-hairline shadow-floating z-50 transition-all duration-300">
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-      
-      <!-- Col 1: The Four Plain Divisions -->
-      <div class="md:col-span-2">
-        <span class="font-display text-[11px] uppercase tracking-ultra text-deep-coral font-semibold block mb-4">
-          The Four Divisions
-        </span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div class="p-4 rounded-xl bg-ivory/60 border border-hairline hover:border-midnight-aubergine transition-colors">
-            <h4 class="font-headline text-base font-semibold text-midnight-aubergine mb-1">
-              <a href="/services/website-development/" class="hover:text-deep-coral">Web &amp; Commerce</a>
-            </h4>
-            <p class="text-[12px] text-charcoal-plum/80 leading-relaxed mb-2">
-              How do customers find us and buy from us online?
-            </p>
-            <span class="text-[11px] font-display text-soft-lilac uppercase tracking-wider block">
-              Corporate sites, ecommerce, web apps, headless systems
-            </span>
-          </div>
-
-          <div class="p-4 rounded-xl bg-ivory/60 border border-hairline hover:border-midnight-aubergine transition-colors">
-            <h4 class="font-headline text-base font-semibold text-midnight-aubergine mb-1">
-              <a href="/services/search-engine-optimization/" class="hover:text-deep-coral">Search &amp; Marketing</a>
-            </h4>
-            <p class="text-[12px] text-charcoal-plum/80 leading-relaxed mb-2">
-              How do we get found and chosen?
-            </p>
-            <span class="text-[11px] font-display text-soft-lilac uppercase tracking-wider block">
-              SEO, GEO, AEO, lead gen, customer acquisition
-            </span>
-          </div>
-
-          <div class="p-4 rounded-xl bg-ivory/60 border border-hairline hover:border-midnight-aubergine transition-colors">
-            <h4 class="font-headline text-base font-semibold text-midnight-aubergine mb-1">
-              <a href="/services/web-design/" class="hover:text-deep-coral">Brand &amp; Content</a>
-            </h4>
-            <p class="text-[12px] text-charcoal-plum/80 leading-relaxed mb-2">
-              How do we look and sound worth trusting?
-            </p>
-            <span class="text-[11px] font-display text-soft-lilac uppercase tracking-wider block">
-              Positioning, identity, typography, monographs
-            </span>
-          </div>
-
-          <div class="p-4 rounded-xl bg-ivory/60 border border-hairline hover:border-midnight-aubergine transition-colors">
-            <h4 class="font-headline text-base font-semibold text-midnight-aubergine mb-1">
-              <a href="/services/custom-software-development/" class="hover:text-deep-coral">Data &amp; Technology</a>
-            </h4>
-            <p class="text-[12px] text-charcoal-plum/80 leading-relaxed mb-2">
-              How do we run, measure and automate?
-            </p>
-            <span class="text-[11px] font-display text-soft-lilac uppercase tracking-wider block">
-              Data pipelines, Power BI, process automation, AI agents
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Col 2: The Three Initial Sectors -->
+<div id="megaMenuOverlay" class="hidden absolute top-full left-0 w-full bg-dune-light border-b border-hairline shadow-floating z-50 transition-all duration-300">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-10">
+    <div class="flex items-center justify-between border-b border-hairline pb-4 mb-8">
       <div>
-        <span class="font-display text-[11px] uppercase tracking-ultra text-soft-lilac font-semibold block mb-4">
-          Focus Sectors
+        <span class="font-display text-[11px] uppercase tracking-ultra text-ember font-semibold block">
+          THE SIX BUSINESS PRACTICES
         </span>
-        <ul class="space-y-3.5 text-[13px]">
-          <li class="p-3 rounded-lg bg-ivory-warm/40 border border-hairline/60">
-            <a href="/industries/retail/" class="text-midnight-aubergine font-semibold hover:text-deep-coral block">
-              Retail &amp; E-commerce
-            </a>
-            <span class="text-[11px] text-charcoal-plum/70 block mt-0.5">Where does margin leak between ads, marketplace fees and returns?</span>
-          </li>
-          <li class="p-3 rounded-lg bg-ivory-warm/40 border border-hairline/60">
-            <a href="/industries/logistics/" class="text-midnight-aubergine font-semibold hover:text-deep-coral block">
-              Distribution &amp; Trading
-            </a>
-            <span class="text-[11px] text-charcoal-plum/70 block mt-0.5">Which accounts and channels are growing vs only busy?</span>
-          </li>
-          <li class="p-3 rounded-lg bg-ivory-warm/40 border border-hairline/60">
-            <a href="/industries/legal/" class="text-midnight-aubergine font-semibold hover:text-deep-coral block">
-              Professional Services
-            </a>
-            <span class="text-[11px] text-charcoal-plum/70 block mt-0.5">Why do referrals work and what would a 2nd source look like?</span>
-          </li>
-        </ul>
+        <span class="font-headline text-lg font-medium text-harbour-ink">
+          Connected Digital Solutions Engineered for Commercial Advantage
+        </span>
       </div>
+      <a href="/services/website-development/" class="text-[12px] font-display uppercase tracking-widest text-harbour-ink font-semibold hover:text-ember transition-colors">
+        View All Services &rarr;
+      </a>
+    </div>
 
-      <!-- Col 3: Edge Audit Action Card -->
-      <div class="p-6 rounded-xl bg-midnight-aubergine text-ivory border border-midnight-aubergine flex flex-col justify-between shadow-floating">
-        <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-display uppercase tracking-widest text-electric-coral mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-electric-coral"></span>
-            <span>Diagnostic Entry Point</span>
+    <!-- 6 Major Practices Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {practices.map(p => (
+        <div class="p-5 rounded-xl bg-white border border-hairline hover:border-harbour-ink transition-all group shadow-subtle flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display text-xs font-semibold px-2 py-0.5 rounded bg-dune text-harbour-ink">
+                {p.no}
+              </span>
+              <span class="w-1.5 h-1.5 rounded-full bg-tide"></span>
+            </div>
+            <h4 class="font-headline text-base font-semibold text-harbour-ink group-hover:text-ember transition-colors mb-1.5">
+              <a href={p.link}>{p.name}</a>
+            </h4>
+            <p class="text-[12px] text-slate leading-relaxed mb-4">
+              {p.desc}
+            </p>
           </div>
-          <h4 class="font-headline text-lg font-semibold text-white mb-2">
-            The Edge Audit
-          </h4>
-          <p class="text-[12px] text-ivory/80 leading-relaxed mb-4">
-            A forensic study of the whole business ending in a one-page Edge Map and three ranked moves.
-          </p>
+
+          <div class="pt-3 border-t border-hairline/60">
+            <ul class="space-y-1.5 text-[11px] text-slate-light mb-3">
+              {p.services.map(s => (
+                <li class="flex items-center gap-1.5">
+                  <span class="text-tide">&bull;</span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={p.link} class="inline-flex items-center gap-1 text-[11px] font-display uppercase tracking-wider text-harbour-ink font-semibold group-hover:text-ember">
+              <span>Explore Practice</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
         </div>
-        <a href="#audit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-electric-coral text-midnight-aubergine text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-white transition-colors">
-          <span>Start with an Edge Audit</span>
+      ))}
+    </div>
+
+    <!-- Bottom Conversion Bar inside Mega Menu -->
+    <div class="mt-8 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 bg-dune p-4 rounded-xl">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-ember animate-pulse"></span>
+        <span class="text-[13px] text-harbour-ink font-medium">
+          Ready to discover where your digital growth is bottlenecked?
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/free-website-audit/" class="text-[12px] font-display uppercase tracking-widest text-harbour-ink hover:text-ember font-semibold">
+          Request Forensic Audit &rarr;
+        </a>
+        <a href="/contact/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ember text-white text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember-dark transition-colors">
+          <span>Start a Project</span>
           <span>&rarr;</span>
         </a>
       </div>
-
     </div>
   </div>
 </div>

@@ -3532,7 +3532,7 @@ ZodSet.create;
 ZodFunction.create;
 ZodLazy.create;
 ZodLiteral.create;
-ZodEnum.create;
+var enumType = ZodEnum.create;
 ZodNativeEnum.create;
 ZodPromise.create;
 ZodEffects.create;
@@ -3542,10 +3542,18 @@ ZodEffects.createWithPreprocess;
 ZodPipeline.create;
 // src/lib/validation/forms.ts
 var contactFormSchema = objectType({
-	email: stringType().email("Please enter a valid institutional email address."),
-	scope: stringType().min(2, "Please select a scope of ambition."),
+	name: stringType().min(1, "Please enter your name.").optional(),
+	email: stringType().email("Please enter a valid institutional or business email address."),
+	phone: stringType().optional(),
 	company: stringType().optional(),
-	message: stringType().max(2e3).optional(),
+	website: stringType().optional(),
+	service: stringType().optional(),
+	scope: stringType().optional(),
+	budget: stringType().optional(),
+	timeline: stringType().optional(),
+	objective: stringType().optional(),
+	message: stringType().max(3e3).optional(),
+	formType: enumType(["enquiry", "audit"]).optional().default("enquiry"),
 	honeypot: stringType().max(0, "Spam detected.").optional()
 });
 function validateContactForm(data) {
@@ -3571,11 +3579,12 @@ var POST = async ({ request }) => {
 				headers: { "Content-Type": "application/json" }
 			});
 		}
-		const { email, scope, company, message } = validation.data;
-		console.log(`[LEAD RECEIVED]: ${email} | Scope: ${scope} | Company: ${company || "N/A"}`);
+		const lead = validation.data;
+		console.log(`[LEAD RECEIVED - ${lead.formType?.toUpperCase()}]: ${lead.email} | Name: ${lead.name || "N/A"} | Company: ${lead.company || "N/A"} | Service: ${lead.service || lead.objective || "N/A"}`);
+		const responseMessage = lead.formType === "audit" ? "Audit request noted. A senior partner will review your digital presence and deliver an executive assessment within 1 business day." : "Project enquiry noted. A senior partner will review your requirements and reach out within 1 business day under mutual confidentiality.";
 		return new Response(JSON.stringify({
 			success: true,
-			message: "Dialogue request noted. A senior partner will respond within 24 hours under mutual non-disclosure."
+			message: responseMessage
 		}), {
 			status: 200,
 			headers: { "Content-Type": "application/json" }
@@ -3591,4 +3600,4 @@ var POST = async ({ request }) => {
 var page = () => contact_exports;
 export { page };
 
-//# sourceMappingURL=contact_QR1rMO4h.mjs.map
+//# sourceMappingURL=contact_C0Jf3x_1.mjs.map

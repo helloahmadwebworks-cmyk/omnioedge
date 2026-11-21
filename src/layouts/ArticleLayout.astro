@@ -32,44 +32,44 @@ const articleSchema = buildArticleSchema({
   <Header />
   <Breadcrumbs items={breadcrumbs} />
   
-  <main class="flex-grow py-16 lg:py-24 bg-ivory-base">
+  <main class="flex-grow py-16 lg:py-24 bg-dune">
     <Container size="narrow">
       
       <div class="space-y-6 pb-12 border-b border-hairline">
         <div class="flex items-center gap-3">
-          <Badge dotColor="terracotta">{article.essayNo}</Badge>
-          <span class="text-[11px] font-display uppercase tracking-widest text-charcoal-muted">
+          <Badge dotColor="ember">{article.essayNo}</Badge>
+          <span class="text-[11px] font-display uppercase tracking-widest text-slate-light">
             {article.readingTime}
           </span>
         </div>
 
-        <h1 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal leading-[1.14]">
+        <h1 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-semibold text-harbour-ink leading-[1.14]">
           {article.title}
         </h1>
 
-        <div class="flex items-center justify-between text-[11px] font-display uppercase tracking-widest text-charcoal-muted pt-4 border-t border-hairline/60">
+        <div class="flex items-center justify-between text-[11px] font-display uppercase tracking-widest text-slate-light pt-4 border-t border-hairline/60">
           <span>By {article.author}</span>
           <span>Published {article.publishedAt}</span>
         </div>
       </div>
 
       <!-- Article Body -->
-      <article class="prose prose-lg max-w-none pt-12 space-y-6 text-charcoal-muted text-lg leading-relaxed font-sans">
-        <p class="font-editorial italic text-2xl text-charcoal leading-snug border-l-2 border-terracotta pl-6 py-2">
+      <article class="prose prose-lg max-w-none pt-12 space-y-6 text-slate text-lg leading-relaxed font-sans">
+        <p class="font-editorial italic text-2xl text-harbour-ink leading-snug border-l-2 border-ember pl-6 py-2">
           {article.excerpt}
         </p>
 
-        <div class="space-y-6 text-charcoal-muted text-base sm:text-lg leading-relaxed whitespace-pre-line">
+        <div class="space-y-6 text-slate text-base sm:text-lg leading-relaxed whitespace-pre-line">
           {article.content}
         </div>
       </article>
 
       <!-- Back to perspectives -->
       <div class="pt-16 mt-16 border-t border-hairline flex items-center justify-between">
-        <a href="/perspectives/post-commodity-web/" class="text-[12px] font-display uppercase tracking-widest text-charcoal hover:text-terracotta font-semibold">
+        <a href="/perspectives/post-commodity-web/" class="text-[12px] font-display uppercase tracking-widest text-harbour-ink hover:text-ember font-semibold transition-colors">
           &larr; All Monographs &amp; Research
         </a>
-        <a href="/contact/" class="text-[12px] font-display uppercase tracking-widest text-terracotta hover:underline font-semibold">
+        <a href="/contact/" class="text-[12px] font-display uppercase tracking-widest text-ember hover:underline font-semibold">
           Discuss With Partner &rarr;
         </a>
       </div>
