@@ -39,22 +39,22 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
   />
 
   <!-- Flagship UAE Sector Teardowns Grid -->
-  <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border" id="teardowns">
+  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline" id="teardowns">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <div class="max-w-[780px] mb-12">
-        <span class="harness-eyebrow block mb-4">
+        <span class="arch-eyebrow block mb-4">
           FLAGSHIP UAE &amp; GCC TEARDOWNS
         </span>
-        <h2 class="harness-heading">
+        <h2 class="arch-heading">
           Commercial reality behind digital growth.
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {flagshipTeardowns.map((art) => (
-          <article class="harness-card group flex flex-col justify-between">
+          <article class="arch-bento group flex flex-col justify-between">
             <div>
-              <a href={`/perspectives/${art.slug}/`} class="block parallax-wrap rounded-[16px] overflow-hidden aspect-[16/10] bg-obsidian mb-5 relative">
+              <a href={`/perspectives/${art.slug}/`} class="block parallax-wrap rounded-[14px] overflow-hidden aspect-[16/10] bg-canvas border border-hairline mb-5 relative">
                 <Image 
                   src={resolvePhoto(art.featuredImage)} 
                   alt={art.title}
@@ -63,39 +63,38 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-void-canvas/85 via-transparent to-transparent"></div>
                 <div class="absolute bottom-4 left-4">
-                  <span class="harness-badge-verdant bg-carbon-plate/90">
+                  <span class="arch-pill-tag bg-surface/95">
                     {art.essayNo} &bull; {art.category}
                   </span>
                 </div>
               </a>
 
-              <div class="flex items-center justify-between font-mono text-[11px] text-graphite mb-3">
+              <div class="flex items-center justify-between font-mono text-[11px] text-ink-muted mb-3">
                 <span>{art.readingTime}</span>
                 <span>{art.publishedAt}</span>
               </div>
 
-              <h3 class="font-display text-xl sm:text-2xl text-pure-white font-semibold tracking-[0.03em] leading-snug mb-3 group-hover:text-current-blue transition-colors">
+              <h3 class="font-display text-xl sm:text-2xl text-ink font-semibold tracking-[-0.02em] leading-snug mb-3 group-hover:text-ember-dot transition-colors">
                 <a href={`/perspectives/${art.slug}/`}>{art.title}</a>
               </h3>
 
-              <p class="font-sans text-ash text-[15px] leading-relaxed mb-6">
+              <p class="font-sans text-ink-secondary text-[15px] leading-relaxed mb-6">
                 {art.excerpt}
               </p>
             </div>
 
-            <div class="pt-4 border-t border-iron-edge flex flex-wrap items-center justify-between gap-3">
+            <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
               <a 
                 href={`/perspectives/${art.slug}/`}
-                class="harness-link"
+                class="arch-link"
               >
                 Read Full Teardown &rarr;
               </a>
               {art.relatedDivisionSlug && (
                 <a 
                   href={`/services/${art.relatedDivisionSlug}/`}
-                  class="font-sans text-xs text-graphite hover:text-pure-white underline"
+                  class="font-sans text-xs text-ink-muted hover:text-ink underline"
                 >
                   Related: {art.relatedDivisionTitle}
                 </a>
@@ -108,32 +107,32 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
   </section>
 
   <!-- Technical & Architectural Monographs -->
-  <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border">
+  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <div class="max-w-[760px] mb-12">
-        <span class="harness-eyebrow !text-steel-iris block mb-3">
+        <span class="arch-eyebrow block mb-3">
           TECHNICAL &amp; DESIGN MONOGRAPHS
         </span>
-        <h2 class="harness-heading-sm !text-3xl sm:!text-4xl">
+        <h2 class="arch-heading !text-3xl sm:!text-4xl">
           Engineering, headless commerce, and semantic search foundations.
         </h2>
       </div>
 
-      <div class="border-t border-iron-edge divide-y divide-iron-edge">
+      <div class="border-t border-b border-hairline divide-y divide-hairline">
         {researchMonographs.map((art) => (
           <div class="py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline group">
-            <div class="lg:col-span-3 font-mono text-xs text-phosphor-mint">
+            <div class="lg:col-span-3 font-mono text-xs text-ember-dot font-medium">
               {art.essayNo} &bull; {art.readingTime}
             </div>
             <div class="lg:col-span-6">
-              <h3 class="font-display text-xl text-pure-white font-semibold tracking-[0.03em] leading-snug group-hover:text-current-blue transition-colors m-0">
+              <h3 class="font-display text-xl text-ink font-semibold tracking-[-0.02em] leading-snug group-hover:text-ember-dot transition-colors m-0">
                 <a href={`/perspectives/${art.slug}/`}>{art.title}</a>
               </h3>
             </div>
             <div class="lg:col-span-3 lg:text-right">
               <a 
                 href={`/perspectives/${art.slug}/`}
-                class="harness-link"
+                class="arch-link"
               >
                 Read Study &rarr;
               </a>

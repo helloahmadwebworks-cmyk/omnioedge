@@ -15,19 +15,19 @@ const sectorLinks = [
 ];
 ---
 
-<section class="py-16 lg:py-20 bg-void-canvas border-t border-steel-border">
+<section class="py-16 lg:py-20 bg-canvas border-t border-hairline">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       
       <div class="lg:col-span-6 space-y-4">
-        <span class="harness-eyebrow block">
+        <span class="arch-eyebrow block">
           RELATED CAPABILITIES
         </span>
         <div class="flex flex-wrap gap-2.5">
           {capabilityLinks.map(link => (
             <a 
               href={link.href}
-              class="font-sans text-[13px] font-normal px-3.5 py-2 rounded-[800px] bg-carbon-plate border border-fog/45 text-ash hover:border-signal-blue hover:text-pure-white transition-colors"
+              class="font-sans text-[13px] font-medium px-3.5 py-2 rounded-full bg-surface border border-hairline text-ink hover:border-ink hover:bg-ink hover:text-surface transition-all"
             >
               {link.label} &rarr;
             </a>
@@ -36,14 +36,14 @@ const sectorLinks = [
       </div>
 
       <div class="lg:col-span-4 space-y-4">
-        <span class="harness-eyebrow block">
+        <span class="arch-eyebrow block">
           CORE SECTORS
         </span>
         <div class="flex flex-wrap gap-2.5">
           {sectorLinks.map(link => (
             <a 
               href={link.href}
-              class="font-sans text-[13px] font-normal px-3.5 py-2 rounded-[800px] bg-carbon-plate border border-fog/45 text-ash hover:border-phosphor-mint hover:text-pure-white transition-colors"
+              class="font-sans text-[13px] font-medium px-3.5 py-2 rounded-full bg-surface border border-hairline text-ink hover:border-ember-dot hover:text-ember-dot transition-colors"
             >
               {link.label} &rarr;
             </a>
@@ -52,12 +52,12 @@ const sectorLinks = [
       </div>
 
       <div class="lg:col-span-2 space-y-4">
-        <span class="harness-eyebrow !text-graphite block">
+        <span class="arch-eyebrow block">
           TEARDOWNS
         </span>
         <a 
           href="/insights/"
-          class="harness-link"
+          class="arch-link"
         >
           <span>Read Edge Notes &rarr;</span>
         </a>

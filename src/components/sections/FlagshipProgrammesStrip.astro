@@ -1,5 +1,5 @@
 ---
-// FlagshipProgrammesStrip.astro - 4 Flagship Programmes in Carbon Plate Cards (#0d0e12 + 1px #d9dae5 border, 20px radius)
+// FlagshipProgrammesStrip.astro - Kinetic Marquee Sub-Banner + 4 Structured Growth Programme Cards with Rolling Pill CTAs
 import { flagshipProgrammes } from '../../lib/cms/programmes';
 
 interface Props {
@@ -8,84 +8,94 @@ interface Props {
 }
 
 const {
-  eyebrow = 'Flagship Cross-Discipline Programmes',
+  eyebrow = '03 / FLAGSHIP GROWTH PROGRAMMES',
   headline = 'Connected engagements built around real commercial milestones.',
 } = Astro.props;
 ---
 
-<section class="bg-void-canvas border-t border-steel-border py-20 lg:py-24" id="programmes">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-    
+<section class="bg-canvas border-t border-hairline overflow-x-clip" id="programmes">
+  
+  <!-- Kinetic Marquee Sub-Banner -->
+  <div class="border-b border-hairline bg-surface py-5 overflow-hidden">
+    <div class="marquee-viewport">
+      <div class="marquee-track items-center">
+        {[1, 2, 3, 4, 5, 6].map(() => (
+          <div class="flex items-center gap-8 px-6 shrink-0">
+            <span class="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink whitespace-nowrap">
+              Structured Growth Programmes
+            </span>
+            <span class="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted whitespace-nowrap">
+              Fixed Scope &amp; Price
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-ember-dot shrink-0"></span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Architectural Programme Cards -->
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
     <div class="max-w-[780px] mb-12 lg:mb-14">
-      <span class="harness-eyebrow !text-steel-iris block mb-3">
+      <span class="arch-eyebrow block mb-4">
         {eyebrow}
       </span>
-      <h2 class="harness-heading m-0">
+      <h2 class="arch-heading m-0">
         {headline}
       </h2>
     </div>
 
-    <!-- Mobile Snap Rail -> 4-Column Carbon Plate Cards -->
-    <div 
-      id="programmesRail"
-      class="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none gap-5 -mx-5 px-5 md:mx-0 md:px-0 pb-4 md:pb-0 md:grid-cols-2 lg:grid-cols-4 no-scrollbar"
-    >
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {flagshipProgrammes.map((prog) => (
-        <a 
-          href={`/programmes/${prog.slug}/`}
-          class="programme-card harness-card snap-center shrink-0 w-[82vw] sm:w-[68vw] md:w-auto flex flex-col justify-between group hover:border-signal-blue transition-colors"
-        >
+        <article class="bento-card arch-bento flex flex-col justify-between space-y-6">
           <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-graphite">
-                {prog.number} &middot; Programme
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="arch-pill-tag">
+                ({prog.number}) &middot; {prog.serviceData.eyebrow?.split('/')[1]?.trim() || 'FLAGSHIP STACK'}
               </span>
-              <span class="harness-badge-verdant">Stack</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-status-green font-medium">
+                Fixed Scope
+              </span>
             </div>
-            <h3 class="font-display text-[20px] font-semibold tracking-[0.04em] text-pure-white leading-snug mb-3 group-hover:text-current-blue transition-colors">
+
+            <h3 class="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-ink mb-3">
               {prog.title}
             </h3>
-            <p class="font-sans text-[14.5px] leading-[1.5] text-ash mb-6">
+
+            <p class="font-sans text-[15px] leading-relaxed text-ink-secondary mb-6">
               {prog.stackSummary}
             </p>
+
+            <!-- Bulleted Deliverables Included -->
+            {prog.serviceData.deliverables && (
+              <ul class="space-y-2.5 border-t border-hairline pt-5 text-[14px] font-sans text-ink">
+                {prog.serviceData.deliverables.slice(0, 4).map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ember-dot mt-2 shrink-0"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          <div class="pt-4 border-t border-iron-edge">
-            <span class="font-sans text-[12.5px] text-graphite block mb-2.5">
+          <div class="pt-5 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span class="font-mono text-[11px] text-ink-muted leading-snug max-w-[32ch]">
               {prog.outcome}
             </span>
-            <span class="harness-link text-[13.5px]">
-              <span>Inspect stack &rarr;</span>
-            </span>
+            <a 
+              href={`/programmes/${prog.slug}/`}
+              class="btn-roll btn-roll-secondary shrink-0"
+            >
+              <span class="btn-roll-track">
+                <span class="btn-roll-label">Inspect Programme &rarr;</span>
+                <span class="btn-roll-label-dup" aria-hidden="true">Inspect Programme &rarr;</span>
+              </span>
+            </a>
           </div>
-        </a>
+        </article>
       ))}
     </div>
-
-    <div class="md:hidden mt-4 flex items-center justify-between gap-4">
-      <div class="flex-1 h-[2px] rounded-full bg-iron-edge overflow-hidden">
-        <div id="programmesProgress" class="h-full bg-phosphor-mint w-1/4 transition-all duration-150"></div>
-      </div>
-      <span class="font-sans text-[11px] uppercase tracking-[0.06em] text-graphite shrink-0">
-        Swipe &rarr;
-      </span>
-    </div>
-
   </div>
-</section>
 
-<script is:inline>
-  (function () {
-    const rail = document.getElementById('programmesRail');
-    const progress = document.getElementById('programmesProgress');
-    if (rail && progress) {
-      rail.addEventListener('scroll', () => {
-        const maxScroll = rail.scrollWidth - rail.clientWidth;
-        if (maxScroll > 0) {
-          const pct = Math.min(100, Math.max(25, ((rail.scrollLeft / maxScroll) * 75) + 25));
-          progress.style.width = `${pct}%`;
-        }
-      }, { passive: true });
-    }
-  })();
-</script>
+</section>

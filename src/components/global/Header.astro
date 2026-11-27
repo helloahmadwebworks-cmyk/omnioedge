@@ -1,5 +1,5 @@
 ---
-// Header.astro - Harness Midnight Mission Control Nav (#070707, 64px, #a2a4a9 bottom border, Filled White Pill CTA)
+// Header.astro - Crisp Swiss-Architectural Navigation Bar (#F8F8F7/90 Backdrop Blur + 1px #E4E4E2 Border + Rolling Pill CTA)
 import MegaMenu from './MegaMenu.astro';
 import { getFourPillars } from '../../lib/cms/four-pillars';
 import { flagshipProgrammes } from '../../lib/cms/programmes';
@@ -8,53 +8,51 @@ import { siteConfig } from '../../lib/site-config';
 const divisions = getFourPillars();
 ---
 
-<header class="sticky top-0 z-40 w-full bg-void-canvas border-b border-slate-mute/60">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+<header class="sticky top-0 z-40 w-full bg-[#F8F8F7]/90 backdrop-blur-md border-b border-hairline">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 lg:h-[70px] flex items-center justify-between gap-6">
     
-    <!-- Logo Left (#ffffff + #70dcd3 dot) -->
-    <a href="/" class="wm text-[1.35rem] shrink-0" aria-label="OmnioEdge home">
-      Omn<span class="d">ı<b></b></span>o<i>Edge</i>
+    <!-- Architectural Wordmark Left (OmnıoEdge. with #D94E1F Ember dot) -->
+    <a href="/" class="wm shrink-0" aria-label="OmnioEdge home">
+      Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-ember-dot">.</span>
     </a>
 
-    <!-- Nav Links Centered (Geist 14px, #ffffff hover, #a2a4a9 inactive) -->
-    <nav class="hidden lg:flex items-center gap-8 text-[14px] font-sans font-normal text-slate-mute" aria-label="Primary Navigation">
-      <a class="py-1 hover:text-pure-white transition-colors" href="/#reality">The Reality</a>
-      <a class="py-1 hover:text-pure-white transition-colors" href="/how-we-work/">How We Work</a>
+    <!-- Whisper-Quiet Centre Nav Links (1024px+) -->
+    <nav class="hidden lg:flex items-center gap-7 text-[14px] font-sans font-medium text-ink-secondary" aria-label="Primary Navigation">
+      <a class="py-1 hover:text-ink transition-colors" href="/#reality">The Reality</a>
+      <a class="py-1 hover:text-ink transition-colors" href="/how-we-work/">Method</a>
       <div class="relative group">
-        <a class="py-1 hover:text-pure-white transition-colors inline-flex items-center gap-1 cursor-pointer" href="/services/" id="megaMenuTrigger">
+        <a class="py-1 hover:text-ink transition-colors inline-flex items-center gap-1 cursor-pointer" href="/services/" id="megaMenuTrigger">
           <span>Capabilities</span>
-          <span class="text-[11px] text-current-blue transition-transform duration-200 group-hover:translate-y-0.5">&darr;</span>
+          <span class="text-[10px] text-ink-muted transition-transform duration-200 group-hover:translate-y-0.5">&darr;</span>
         </a>
       </div>
-      <a class="py-1 hover:text-pure-white transition-colors" href="/insights/">Edge Notes</a>
+      <a class="py-1 hover:text-ink transition-colors" href="/#programmes">Programmes</a>
+      <a class="py-1 hover:text-ink transition-colors" href="/insights/">Insights</a>
+      <a class="py-1 hover:text-ink transition-colors" href="/about/">About</a>
     </nav>
 
-    <!-- Right: Contact Link + Filled White Pill CTA (#ffffff fill, #070707 text, 800px radius) -->
-    <div class="flex items-center gap-5">
-      <a 
-        href="/contact/" 
-        class="hidden lg:inline-flex text-[14px] font-sans font-normal text-slate-mute hover:text-pure-white transition-colors py-1"
-      >
-        Contact
-      </a>
-
+    <!-- Right: Signature Rolling Pill CTA & Clean Mobile Menu Toggle -->
+    <div class="flex items-center gap-3">
       <a 
         href="#contact" 
-        class="hidden lg:inline-flex btn-primary !text-[14px] !py-2.5 !px-5"
+        class="hidden lg:inline-flex btn-roll btn-roll-primary !py-2.5 !px-5 !text-[13.5px]"
       >
-        <span>Start with an Edge Audit</span>
+        <span class="btn-roll-track">
+          <span class="btn-roll-label">Start with an Edge Audit</span>
+          <span class="btn-roll-label-dup" aria-hidden="true">Start with an Edge Audit</span>
+        </span>
       </a>
 
-      <!-- Mobile Menu Toggle (Outlined Pill on #0d0e12 Carbon Plate) -->
+      <!-- Mobile Menu Toggle -->
       <button 
         id="mobileMenuToggle" 
         type="button" 
-        class="lg:hidden min-h-[44px] px-4 rounded-[800px] border border-fog/60 bg-carbon-plate text-pure-white hover:border-pure-white active:scale-[0.985] transition-all flex items-center gap-2" 
+        class="lg:hidden min-h-[44px] px-4 rounded-full border border-hairline bg-surface text-ink hover:border-ink active:scale-[0.985] transition-all flex items-center gap-2" 
         aria-label="Open Navigation Menu"
         aria-expanded="false"
       >
-        <span class="w-2 h-2 rounded-full bg-phosphor-mint"></span>
-        <span class="font-sans text-[13px] font-medium">Menu</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ember-dot"></span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] font-medium">Menu</span>
       </button>
     </div>
   </div>
@@ -63,22 +61,22 @@ const divisions = getFourPillars();
   <MegaMenu />
 </header>
 
-<!-- Architectural Full-Screen Mobile Drawer (< 1024px) on #070707 Void Canvas -->
+<!-- Architectural Full-Screen Mobile Drawer (< 1024px) -->
 <div 
   id="mobileDrawer" 
-  class="fixed inset-0 z-50 bg-void-canvas text-pure-white hidden flex-col justify-between overflow-y-auto"
+  class="fixed inset-0 z-50 bg-canvas text-ink hidden flex-col justify-between overflow-y-auto"
   role="dialog"
   aria-modal="true"
   aria-label="Mobile Navigation"
 >
-  <div class="sticky top-0 z-20 bg-void-canvas px-5 sm:px-8 h-16 flex items-center justify-between border-b border-iron-edge shrink-0">
-    <a href="/" class="wm text-[1.35rem] mobile-drawer-link" aria-label="OmnioEdge home">
-      Omn<span class="d">ı<b></b></span>o<i>Edge</i>
+  <div class="sticky top-0 z-20 bg-canvas/95 backdrop-blur-md px-5 sm:px-8 h-16 flex items-center justify-between border-b border-hairline shrink-0">
+    <a href="/" class="wm mobile-drawer-link" aria-label="OmnioEdge home">
+      Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-ember-dot">.</span>
     </a>
     <button 
       id="mobileMenuClose" 
       type="button" 
-      class="min-h-[44px] px-4 rounded-[800px] border border-fog/60 bg-carbon-plate text-pure-white font-sans text-[13px] font-normal active:scale-[0.985] transition-all"
+      class="min-h-[44px] px-4 rounded-full border border-hairline bg-surface text-ink font-mono text-[11px] uppercase tracking-[0.06em] active:scale-[0.985] transition-all"
       aria-label="Close Navigation Menu"
     >
       Close &times;
@@ -87,46 +85,46 @@ const divisions = getFourPillars();
 
   <div class="px-5 sm:px-8 py-6 space-y-8 flex-grow">
     
-    <nav class="divide-y divide-iron-edge border-b border-iron-edge">
-      <a href="/#reality" class="mobile-drawer-item mobile-drawer-link min-h-[54px] flex items-center justify-between font-display text-xl font-light tracking-[0.04em] text-pure-white active:scale-[0.985] transition-transform">
+    <nav class="divide-y divide-hairline border-b border-hairline">
+      <a href="/#reality" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-display text-xl font-semibold tracking-[-0.02em] text-ink">
         <span>The Reality</span>
-        <span class="text-sm text-signal-blue">&rarr;</span>
+        <span class="font-mono text-xs text-ember-dot">&rarr;</span>
       </a>
-      <a href="/how-we-work/" class="mobile-drawer-item mobile-drawer-link min-h-[54px] flex items-center justify-between font-display text-xl font-light tracking-[0.04em] text-pure-white active:scale-[0.985] transition-transform">
-        <span>How We Work</span>
-        <span class="text-sm text-signal-blue">&rarr;</span>
+      <a href="/how-we-work/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+        <span>Method</span>
+        <span class="font-mono text-xs text-ember-dot">&rarr;</span>
       </a>
-      <a href="/insights/" class="mobile-drawer-item mobile-drawer-link min-h-[54px] flex items-center justify-between font-display text-xl font-light tracking-[0.04em] text-pure-white active:scale-[0.985] transition-transform">
-        <span>Edge Notes (Teardowns)</span>
-        <span class="text-sm text-signal-blue">&rarr;</span>
+      <a href="/insights/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+        <span>Insights (Edge Notes)</span>
+        <span class="font-mono text-xs text-ember-dot">&rarr;</span>
       </a>
-      <a href="/services/" class="mobile-drawer-item mobile-drawer-link min-h-[54px] flex items-center justify-between font-display text-xl font-light tracking-[0.04em] text-pure-white active:scale-[0.985] transition-transform">
-        <span>Full Capability Directory</span>
-        <span class="text-sm text-signal-blue">&rarr;</span>
+      <a href="/about/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+        <span>About OmnioEdge</span>
+        <span class="font-mono text-xs text-ember-dot">&rarr;</span>
       </a>
     </nav>
 
-    <!-- 4 Core Divisions Expandable Accordions -->
+    <!-- 4 Core Divisions Expandable Accordions (48px+ tap targets) -->
     <div class="space-y-3 mobile-drawer-item">
-      <span class="harness-eyebrow block mb-2">
-        4 Core Practice Divisions
+      <span class="arch-eyebrow block mb-2">
+        4 Core Brand Divisions
       </span>
 
-      <div class="divide-y divide-iron-edge border-t border-b border-iron-edge">
+      <div class="divide-y divide-hairline border-t border-b border-hairline">
         {divisions.map((div) => (
           <details class="group">
-            <summary class="min-h-[56px] flex items-center justify-between gap-4 cursor-pointer list-none select-none py-3 active:scale-[0.99] transition-transform">
+            <summary class="min-h-[56px] flex items-center justify-between gap-4 cursor-pointer list-none select-none py-3">
               <div class="flex items-baseline gap-3">
-                <span class="font-mono text-xs text-phosphor-mint">{div.number}</span>
-                <span class="font-display text-lg font-normal tracking-[0.04em] text-pure-white">{div.title}</span>
+                <span class="font-mono text-xs text-ink-muted">({div.number})</span>
+                <span class="font-display text-lg font-semibold text-ink">{div.title}</span>
               </div>
-              <span class="text-graphite text-xl font-light group-open:rotate-45 transition-transform duration-200">+</span>
+              <span class="text-ink-muted text-xl font-light group-open:rotate-45 transition-transform duration-200">+</span>
             </summary>
 
             <div class="pb-5 pl-7 space-y-1">
               <a 
                 href={div.overviewHref} 
-                class="mobile-drawer-link min-h-[48px] flex items-center justify-between font-sans text-xs uppercase tracking-[0.06em] text-current-blue border-b border-iron-edge pb-2 mb-2"
+                class="mobile-drawer-link min-h-[48px] flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-ember-dot border-b border-hairline pb-2 mb-2"
               >
                 <span>{div.title} Overview</span>
                 <span>&rarr;</span>
@@ -134,10 +132,10 @@ const divisions = getFourPillars();
               {div.services.map((srv) => (
                 <a 
                   href={`/services/${srv.divisionSlug}/${srv.slug}/`}
-                  class="mobile-drawer-link min-h-[48px] flex items-center justify-between font-sans text-[14px] text-ash hover:text-pure-white py-1.5"
+                  class="mobile-drawer-link min-h-[48px] flex items-center justify-between font-sans text-[14px] text-ink-secondary hover:text-ink py-1.5"
                 >
                   <span>{srv.name}</span>
-                  <span class="text-xs text-cinder">&rarr;</span>
+                  <span class="text-xs text-ink-muted">&rarr;</span>
                 </a>
               ))}
             </div>
@@ -148,20 +146,20 @@ const divisions = getFourPillars();
 
     <!-- 4 Flagship Programmes -->
     <div class="space-y-3 mobile-drawer-item pb-4">
-      <span class="harness-eyebrow block">
+      <span class="arch-eyebrow block">
         4 Flagship Programmes
       </span>
       <div class="grid grid-cols-1 gap-3">
         {flagshipProgrammes.map((prog) => (
           <a 
             href={`/programmes/${prog.slug}/`}
-            class="mobile-drawer-link min-h-[52px] px-4 py-3.5 rounded-[16px] bg-carbon-plate border border-fog/40 flex items-center justify-between active:scale-[0.985] transition-all"
+            class="mobile-drawer-link min-h-[52px] px-4 py-3.5 rounded-[16px] bg-surface border border-hairline flex items-center justify-between"
           >
             <div>
-              <span class="font-sans text-[15px] font-medium text-pure-white block leading-snug">{prog.number}. {prog.title}</span>
-              <span class="font-sans text-[12px] text-graphite block">{prog.tagline}</span>
+              <span class="font-display text-[15px] font-semibold text-ink block leading-snug">{prog.number}. {prog.title}</span>
+              <span class="font-sans text-[12px] text-ink-muted block">{prog.tagline}</span>
             </div>
-            <span class="text-phosphor-mint text-sm shrink-0 ml-3">&rarr;</span>
+            <span class="text-ink text-sm shrink-0 ml-3">&rarr;</span>
           </a>
         ))}
       </div>
@@ -169,21 +167,27 @@ const divisions = getFourPillars();
 
   </div>
 
-  <!-- Persistent Bottom Action Anchors -->
-  <div class="sticky bottom-0 z-20 bg-void-canvas px-5 sm:px-8 py-4 border-t border-iron-edge grid grid-cols-2 gap-3 shrink-0">
+  <!-- Sticky Bottom Action Bar -->
+  <div class="sticky bottom-0 z-20 bg-canvas/95 backdrop-blur-md px-5 sm:px-8 py-4 border-t border-hairline grid grid-cols-2 gap-3 shrink-0">
     <a 
       href="#contact" 
-      class="mobile-drawer-link btn-primary min-h-[48px] w-full !text-sm text-center px-3"
+      class="mobile-drawer-link btn-roll btn-roll-primary min-h-[48px] w-full text-center px-3"
     >
-      <span>Edge Audit</span>
+      <span class="btn-roll-track">
+        <span class="btn-roll-label">Edge Audit</span>
+        <span class="btn-roll-label-dup" aria-hidden="true">Edge Audit</span>
+      </span>
     </a>
     <a 
       href={siteConfig.whatsappUrl} 
       target="_blank" 
       rel="noopener noreferrer"
-      class="btn-secondary min-h-[48px] w-full !text-sm text-center px-3"
+      class="btn-roll btn-roll-secondary min-h-[48px] w-full text-center px-3"
     >
-      <span>WhatsApp {siteConfig.founder}</span>
+      <span class="btn-roll-track">
+        <span class="btn-roll-label">WhatsApp</span>
+        <span class="btn-roll-label-dup" aria-hidden="true">WhatsApp</span>
+      </span>
     </a>
   </div>
 </div>

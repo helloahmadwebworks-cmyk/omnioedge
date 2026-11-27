@@ -39,30 +39,30 @@ const operatingRules = [
 ];
 ---
 
-<section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border">
+<section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     <div class="max-w-[780px] mb-12">
-      <span class="harness-eyebrow !text-steel-iris block mb-4">
+      <span class="arch-eyebrow block mb-4">
         {eyebrow}
       </span>
-      <h2 class="harness-heading">
+      <h2 class="arch-heading">
         {headline}
       </h2>
     </div>
 
     <div class="grid grid-cols-1 gap-4">
       {operatingRules.map((rule) => (
-        <div class="harness-card grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-baseline">
-          <div class="lg:col-span-2 font-mono text-sm text-phosphor-mint">
-            {rule.num}
+        <div class="arch-bento grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-baseline">
+          <div class="lg:col-span-2 font-mono text-sm text-ember-dot font-medium">
+            ({rule.num})
           </div>
           <div class="lg:col-span-4">
-            <h3 class="font-display text-[20px] font-semibold tracking-[0.04em] text-pure-white m-0">
+            <h3 class="font-display text-[20px] font-semibold tracking-[-0.02em] text-ink m-0">
               {rule.heading}
             </h3>
           </div>
           <div class="lg:col-span-6">
-            <p class="font-sans text-ash text-[15px] leading-relaxed m-0">
+            <p class="font-sans text-ink-secondary text-[15px] leading-relaxed m-0">
               {rule.text}
             </p>
           </div>

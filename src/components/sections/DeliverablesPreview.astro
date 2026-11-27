@@ -1,5 +1,7 @@
 ---
-// DeliverablesPreview.astro - STRICTLY ONE Phosphor Mint Accent Card (#70dcd3) paired with Carbon Plate Activity Feed (#0d0e12)
+// DeliverablesPreview.astro - Honest UAE Edge Notes & Inspectable Diagnostic Artifacts (Zero Fabricated Client Studies)
+import { caseStudiesData } from '../../lib/cms/mock-data';
+
 const edgeMoves = [
   {
     rank: '01',
@@ -26,68 +28,67 @@ const traceRows = [
     channel: 'Organic Search & AI Citations (GEO)',
     volume: '42 qualified inquiries · 66.7% ICP fit',
     revenue: 'AED 184,000',
-    dot: 'bg-phosphor-mint',
   },
   {
     channel: 'In-House WhatsApp & Web AI Agent',
     volume: '28 scored accounts · 82.1% calendar hand-off',
     revenue: 'AED 142,000',
-    dot: 'bg-verdant-edge',
   },
   {
     channel: 'Founder Network & ABM Outbound',
     volume: '14 executive introductions · written scope',
     revenue: 'AED 154,000',
-    dot: 'bg-phosphor-mint',
   },
 ];
+
+const teardownBenchmarks = Object.values(caseStudiesData);
 ---
 
-<section class="bg-void-canvas border-t border-steel-border py-20 lg:py-24" id="deliverables">
+<section class="bg-canvas border-t border-hairline py-20 lg:py-28" id="deliverables">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
 
     <div class="max-w-[780px] mb-12 lg:mb-14">
-      <span class="harness-eyebrow block mb-4">
-        Inspectable Deliverables
+      <span class="arch-eyebrow block mb-4">
+        06 / UAE EDGE NOTES &amp; DIAGNOSTIC ARTIFACTS
       </span>
-      <h2 class="harness-heading mb-4">
+      <h2 class="arch-heading mb-4">
         Proof, in one transparent format.
       </h2>
-      <p class="font-sans text-[16px] leading-[1.5] text-ash max-w-[56ch] m-0">
-        We never publish invented testimonials. Instead, inspect our two core working sheets — the 1-page Edge Map methodology and the source-to-revenue Trace Report.
+      <p class="font-sans text-[16.5px] leading-[1.58] text-ink-secondary max-w-[58ch] m-0">
+        We never invent client logos or testimonials. Inspect our real working sheets &mdash; the 1-page Edge Map diagnostic and the monthly Trace Report &mdash; alongside our open UAE architecture teardowns.
       </p>
     </div>
 
-    <!-- Single Phosphor Mint Accent Card (Left) + Carbon Plate Trace Feed (Right) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- Two Architectural Working Sheets -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
       
-      <!-- STRICTLY ONE PHOSPHOR MINT CARD (#70dcd3 fill, #070707 ink — Zero Signal Blue inside!) -->
-      <article class="harness-mint-card lg:col-span-7 flex flex-col justify-between p-6 sm:p-8">
+      <!-- Sheet 01: Edge Map Methodology -->
+      <article class="bento-card arch-bento lg:col-span-7 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between text-[12px] font-mono pb-4 mb-6 border-b border-void-canvas/20">
-            <span class="font-semibold uppercase tracking-[0.06em]">EDGE MAP · STAGE 01 METHODOLOGY</span>
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pb-4 mb-6 border-b border-hairline">
+            <span class="text-ink font-medium">EDGE MAP &middot; STAGE 01 DIAGNOSTIC</span>
             <span>14-DAY TURNAROUND</span>
           </div>
 
-          <h3 class="font-display text-[26px] sm:text-[32px] font-semibold tracking-[0.04em] leading-snug mb-3">
+          <h3 class="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-ink leading-snug mb-3">
             How Seemant diagnoses your entire commercial system first.
           </h3>
-          <p class="font-sans text-[15px] leading-[1.5] mb-7 max-w-[52ch]">
+          <p class="font-sans text-[15px] leading-relaxed text-ink-secondary mb-6 max-w-[52ch]">
             Every engagement starts by studying where margin leaks between customer acquisition, storefront conversion, ERP fulfilment, and retention across UAE and GCC operations.
           </p>
 
-          <div class="divide-y divide-void-canvas/20 border-t border-b border-void-canvas/20">
+          <div class="divide-y divide-hairline border-t border-b border-hairline">
             {edgeMoves.map((item) => (
               <div class="py-4 space-y-1">
-                <div class="flex items-baseline gap-2.5 text-[11.5px] font-mono uppercase tracking-[0.06em]">
-                  <span class="font-semibold">MOVE {item.rank}</span>
+                <div class="flex items-baseline gap-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+                  <span class="text-ember-dot font-medium">MOVE {item.rank}</span>
                   <span>&middot;</span>
                   <span>{item.area}</span>
                 </div>
-                <p class="font-sans text-[15px] font-medium leading-snug m-0">
+                <p class="font-sans text-[15px] font-medium text-ink leading-snug m-0">
                   {item.move}
                 </p>
-                <p class="font-sans text-[13.5px] opacity-80 leading-normal m-0">
+                <p class="font-sans text-[13.5px] text-ink-secondary leading-normal m-0">
                   {item.impact}
                 </p>
               </div>
@@ -95,50 +96,49 @@ const traceRows = [
           </div>
         </div>
 
-        <div class="pt-5 text-[13px] font-sans leading-relaxed">
-          <strong>Disclosed Delivery:</strong>
-          Conversational AI agents and automations are built in-house; specialist software, cloud ETL, and voice AI are delivered transparently alongside named partners <strong>Algoscale</strong> and <strong>Insighto.ai</strong> under fixed written governance.
+        <div class="pt-5 text-[13px] font-sans text-ink-secondary leading-relaxed">
+          <strong class="text-ink">Disclosed Delivery:</strong>
+          Conversational AI agents and automations are built in-house; specialist software, cloud ETL, and voice AI are delivered transparently alongside named partners <strong class="text-ink">Algoscale</strong> and <strong class="text-ink">Insighto.ai</strong>.
         </div>
       </article>
 
-      <!-- Dark Surface Carbon Plate Trace Report (#0d0e12, 1px #d9dae5 border, 20px radius) -->
-      <aside class="harness-card lg:col-span-5 flex flex-col justify-between p-6 sm:p-8">
+      <!-- Sheet 02: Trace Report Model -->
+      <aside class="bento-card arch-bento lg:col-span-5 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between text-[12px] font-mono text-graphite pb-4 mb-6 border-b border-iron-edge">
-            <span class="text-pure-white font-medium">TRACE REPORT · STAGE 04</span>
-            <span class="harness-badge-verdant">90-Day Model</span>
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pb-4 mb-6 border-b border-hairline">
+            <span class="text-ink font-medium">TRACE REPORT &middot; STAGE 04</span>
+            <span class="inline-flex items-center gap-1.5 text-status-green font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-green"></span>
+              <span>90-DAY MODEL</span>
+            </span>
           </div>
 
-          <h3 class="font-display text-[24px] font-semibold tracking-[0.04em] text-pure-white leading-snug mb-2">
+          <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink leading-snug mb-2">
             Source-to-Revenue Reconciliation
           </h3>
-          <p class="font-sans text-[14px] text-ash leading-relaxed mb-6">
-            Illustrative model tying channel spend directly to signed commercial accounts — zero vanity clicks.
+          <p class="font-sans text-[14px] text-ink-secondary leading-relaxed mb-6">
+            Illustrative model tying channel spend directly to signed commercial accounts &mdash; zero vanity clicks.
           </p>
 
-          <!-- Activity Feed Rows (1px #2e3038 dividers, 8px Mint & Verdant dots) -->
-          <div class="divide-y divide-iron-edge border-t border-b border-iron-edge mb-6">
+          <div class="divide-y divide-hairline border-t border-b border-hairline mb-6">
             {traceRows.map((row) => (
-              <div class="py-3 flex items-start gap-3">
-                <span class={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${row.dot}`}></span>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-baseline justify-between gap-3">
-                    <span class="font-sans text-[14px] font-medium text-pure-white">{row.channel}</span>
-                    <span class="font-sans text-[14px] font-semibold text-pure-white shrink-0">{row.revenue}</span>
-                  </div>
-                  <span class="font-sans text-[12px] text-graphite block">{row.volume}</span>
+              <div class="py-3">
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="font-sans text-[14px] font-medium text-ink">{row.channel}</span>
+                  <span class="font-mono text-[13px] font-medium text-ink shrink-0">{row.revenue}</span>
                 </div>
+                <span class="font-sans text-[12px] text-ink-muted block">{row.volume}</span>
               </div>
             ))}
           </div>
 
-          <!-- Nested Obsidian Code/Telemetry Summary (#141418, 16px radius) -->
-          <div class="harness-nested flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <!-- Highlight Metric inside Warm Surface Box -->
+          <div class="rounded-[16px] border border-hairline bg-canvas p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-graphite block mb-2">
+              <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted block mb-2">
                 Modelled Contract Pipeline
               </span>
-              <div class="hand-circle-wrap font-display text-[28px] font-light tracking-[0.04em] leading-none text-pure-white">
+              <div class="hand-circle-wrap font-display text-[28px] font-semibold tracking-[-0.02em] leading-none text-ink">
                 <span>AED 480,000</span>
                 <svg class="hand-circle-svg" viewBox="0 0 100 50" aria-hidden="true">
                   <path class="hand-circle-path" d="M14 33C8 10 34 2 56 4C82 6 96 24 84 40C70 54 28 54 12 40C2 30 10 14 30 8" />
@@ -146,21 +146,48 @@ const traceRows = [
               </div>
             </div>
 
-            <div class="sm:text-right font-mono text-[11px]">
-              <span class="text-verdant-edge font-medium block">PAYBACK: 21 WORKING DAYS</span>
-              <span class="text-graphite block">Plain-language monthly brief</span>
+            <div class="sm:text-right font-mono text-[10.5px] uppercase tracking-[0.06em]">
+              <span class="text-status-green font-medium block">PAYBACK: 21 WORKING DAYS</span>
+              <span class="text-ink-muted block">Plain-language monthly brief</span>
             </div>
           </div>
         </div>
 
-        <div class="pt-5 mt-5 border-t border-iron-edge flex items-center justify-between text-[13px] font-sans">
-          <span class="text-graphite">100% account ownership</span>
-          <a href={`mailto:seemant@omnioedge.com?subject=Sample%20Trace%20Report%20Inspection`} class="btn-secondary !py-2 !px-4 !text-[13px]">
-            Inspect sample &rarr;
+        <div class="pt-5 mt-5 border-t border-hairline flex items-center justify-between text-[13px] font-sans">
+          <span class="text-ink-muted">100% client account ownership</span>
+          <a href={`mailto:seemant@omnioedge.com?subject=Sample%20Trace%20Report%20Inspection`} class="arch-link">
+            <span>Inspect sample</span>
+            <span>&rarr;</span>
           </a>
         </div>
       </aside>
 
+    </div>
+
+    <!-- Self-Audit & Illustrative UAE Sector Teardowns Strip -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {teardownBenchmarks.map((item) => (
+        <a 
+          href={`/case-studies/${item.slug}/`}
+          class="arch-bento !p-6 flex flex-col justify-between group hover:border-ink transition-colors"
+        >
+          <div>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted block mb-2">
+              {item.timeline} &middot; {item.industry}
+            </span>
+            <h3 class="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink leading-snug mb-2 group-hover:text-ember-dot transition-colors">
+              {item.client}
+            </h3>
+            <p class="font-sans text-[14px] text-ink-secondary leading-relaxed m-0 mb-4">
+              {item.heroTitle}
+            </p>
+          </div>
+          <span class="arch-link text-[13.5px]">
+            <span>Read Teardown</span>
+            <span>&rarr;</span>
+          </span>
+        </a>
+      ))}
     </div>
 
   </div>

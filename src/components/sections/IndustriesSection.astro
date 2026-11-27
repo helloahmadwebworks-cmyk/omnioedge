@@ -1,11 +1,11 @@
 ---
-// IndustriesSection.astro - Carbon Plate Sector Deck (#0d0e12 + 1px #d9dae5 border, 20px radius)
+// IndustriesSection.astro - SplitText Scrubbed Header + 3 Priority UAE Sectors Architectural Grid
 import { Image } from 'astro:assets';
 import { generalPhotos } from '../../lib/media/photography';
 
 const sectors = [
   {
-    num: '01',
+    num: '(01)',
     name: 'Retail & Ecommerce',
     tag: 'Unit Economics & Margins',
     image: generalPhotos.retailSpace,
@@ -14,7 +14,7 @@ const sectors = [
     tradeOff: 'Where does contribution margin leak between paid ad spend, Amazon/Noon commissions, and checkout drop-off?',
   },
   {
-    num: '02',
+    num: '(02)',
     name: 'Distribution & Trading',
     tag: 'Working Capital & Portals',
     image: generalPhotos.logisticsPort,
@@ -23,7 +23,7 @@ const sectors = [
     tradeOff: 'Which product lines, credit accounts, and B2B portals grow net cash flow versus tying up working capital?',
   },
   {
-    num: '03',
+    num: '(03)',
     name: 'Professional Services',
     tag: 'Pipeline & Pricing Power',
     image: generalPhotos.professionalServices,
@@ -31,70 +31,57 @@ const sectors = [
     href: '/industries/legal/',
     tradeOff: 'Why do founder referrals close reliably today, and how do you engineer a predictable digital pipeline?',
   },
-  {
-    num: '04',
-    name: 'Real Estate & Hospitality',
-    tag: 'Lead Quality & Conversion',
-    image: generalPhotos.luxuryArchitecture,
-    imageAlt: 'Contemporary architectural facade across Dubai commercial districts',
-    href: '/industries/real-estate/',
-    tradeOff: 'How do you qualify serious buyer inquiries ahead of generic portal noise using bilingual speed and CRM speed?',
-  },
 ];
 ---
 
-<section class="bg-void-canvas border-t border-steel-border py-20 lg:py-24" id="sectors">
+<section class="bg-canvas border-t border-hairline py-20 lg:py-28" id="sectors">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
-      <div class="max-w-[780px]">
-        <span class="harness-eyebrow block mb-4">
-          04 / Sectors &amp; Perspective
+    <!-- Character-by-Character SplitText Scrubbed Transition Headline -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
+      <div class="max-w-[840px]">
+        <span class="arch-eyebrow block mb-4">
+          05 / PRIORITY UAE SECTORS
         </span>
-        <h2 class="harness-heading mb-4">
-          Built around real commercial trade-offs.
+        <h2 class="split-scrub arch-heading mb-4">
+          Designed for Different Sectors. Built Around Commercial Accountability.
         </h2>
-        <p class="font-sans text-[16px] leading-[1.5] text-ash max-w-[54ch] m-0">
+        <p class="font-sans text-[16.5px] leading-[1.58] text-ink-secondary max-w-[54ch] m-0">
           We evaluate each UAE and GCC vertical through the operating trade-offs that govern unit economics, buyer trust, and pricing power.
         </p>
       </div>
-      <a href="/insights/" class="harness-link shrink-0">
-        <span>Read Edge Notes &rarr;</span>
+      <a href="/insights/" class="arch-link shrink-0">
+        <span>Read Sector Edge Notes</span>
+        <span>&rarr;</span>
       </a>
     </div>
 
-    <!-- Responsive Scroll-Snap Deck -> 4-Column Carbon Plate Grid -->
-    <div 
-      id="sectorsRail"
-      class="flex overflow-x-auto snap-x snap-mandatory gap-5 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 lg:grid lg:grid-cols-4 no-scrollbar"
-    >
+    <!-- 3-Column Architectural Sector Card Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {sectors.map((sec) => (
-        <article class="snap-start shrink-0 w-[76vw] sm:w-[46vw] lg:w-auto harness-card !p-4 group flex flex-col justify-between hover:border-signal-blue transition-colors">
-          <a href={sec.href} class="block active:scale-[0.985] transition-transform">
-            <div class="parallax-wrap rounded-[16px] overflow-hidden aspect-[4/5] bg-obsidian mb-4 relative">
+        <article class="bento-card arch-bento !p-5 group flex flex-col justify-between hover:border-ink transition-colors">
+          <a href={sec.href} class="block">
+            <div class="parallax-wrap rounded-[14px] overflow-hidden aspect-[4/3] bg-canvas border border-hairline mb-5 relative">
               <Image 
                 src={sec.image} 
                 alt={sec.imageAlt}
                 widths={[500, 900]}
-                sizes="(max-width: 640px) 76vw, (max-width: 1024px) 46vw, 24vw"
+                sizes="(max-width: 768px) 100vw, 31vw"
                 class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 loading="lazy"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-void-canvas/95 via-void-canvas/25 to-transparent pointer-events-none"></div>
-
-              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.06em] text-fog pointer-events-none">
-                <span>{sec.num}</span>
-                <span>{sec.tag}</span>
-              </div>
-
-              <div class="absolute bottom-4 left-4 right-4 pointer-events-none">
-                <h3 class="font-display text-[20px] font-semibold tracking-[0.04em] text-pure-white leading-snug m-0">
-                  {sec.name}
-                </h3>
-              </div>
             </div>
 
-            <p class="font-sans text-[14.5px] leading-[1.5] text-ash m-0 px-1">
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted mb-2">
+              <span>{sec.num}</span>
+              <span>{sec.tag}</span>
+            </div>
+
+            <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink mb-2.5 group-hover:text-ember-dot transition-colors">
+              {sec.name}
+            </h3>
+
+            <p class="font-sans text-[14.5px] leading-relaxed text-ink-secondary m-0">
               {sec.tradeOff}
             </p>
           </a>
@@ -102,30 +89,5 @@ const sectors = [
       ))}
     </div>
 
-    <div class="lg:hidden mt-4 flex items-center justify-between gap-4">
-      <div class="flex-1 h-[2px] rounded-full bg-iron-edge overflow-hidden">
-        <div id="sectorsProgress" class="h-full bg-phosphor-mint w-1/4 transition-all duration-150"></div>
-      </div>
-      <span class="font-sans text-[11px] uppercase tracking-[0.06em] text-graphite shrink-0">
-        Swipe Sectors &rarr;
-      </span>
-    </div>
-
   </div>
 </section>
-
-<script is:inline>
-  (function () {
-    const rail = document.getElementById('sectorsRail');
-    const progress = document.getElementById('sectorsProgress');
-    if (rail && progress) {
-      rail.addEventListener('scroll', () => {
-        const maxScroll = rail.scrollWidth - rail.clientWidth;
-        if (maxScroll > 0) {
-          const pct = Math.min(100, Math.max(25, ((rail.scrollLeft / maxScroll) * 75) + 25));
-          progress.style.width = `${pct}%`;
-        }
-      }, { passive: true });
-    }
-  })();
-</script>

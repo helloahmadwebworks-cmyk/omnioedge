@@ -99,26 +99,26 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
         showCredibilityStrip={false}
       />
 
-      <!-- Sector Dynamics (Dark Surface) -->
-      <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border text-pure-white overflow-hidden">
+      <!-- Sector Dynamics -->
+      <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-hidden">
         <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div class="max-w-[820px] mb-12 pb-10 border-b border-iron-edge">
-            <span class="harness-eyebrow block mb-4">
+          <div class="max-w-[820px] mb-12 pb-10 border-b border-hairline">
+            <span class="arch-eyebrow block mb-4">
               SECTOR DYNAMICS
             </span>
-            <h2 class="harness-heading">
+            <h2 class="arch-heading">
               {data.marketReality}
             </h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {data.challenges.map((c: any, idx: number) => (
-              <div class="harness-card space-y-3">
-                <span class="font-mono text-xs text-phosphor-mint block">
-                  0{idx + 1}
+              <div class="arch-bento space-y-3">
+                <span class="font-mono text-xs text-ember-dot font-medium block">
+                  (0{idx + 1})
                 </span>
-                <h3 class="font-display text-xl font-semibold tracking-[0.03em] text-pure-white leading-snug m-0">{c.title}</h3>
-                <p class="font-sans text-[14.5px] text-ash leading-relaxed m-0">{c.desc}</p>
+                <h3 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink leading-snug m-0">{c.title}</h3>
+                <p class="font-sans text-[14.5px] text-ink-secondary leading-relaxed m-0">{c.desc}</p>
               </div>
             ))}
           </div>
@@ -127,28 +127,28 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
 
       <!-- Engineered Solutions -->
       {data.strategicSolutions && (
-        <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border">
+        <section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
           <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
             <div class="max-w-[760px] mb-12">
-              <span class="harness-eyebrow !text-steel-iris block mb-3">
+              <span class="arch-eyebrow block mb-3">
                 ENGINEERED SOLUTIONS
               </span>
-              <h2 class="harness-heading">
+              <h2 class="arch-heading">
                 How we build defensible advantage for {data.name}.
               </h2>
             </div>
 
-            <div class="border-t border-iron-edge divide-y divide-iron-edge">
+            <div class="border-t border-b border-hairline divide-y divide-hairline">
               {data.strategicSolutions.map((sol: any, idx: number) => (
                 <div class="py-7 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-baseline">
-                  <div class="lg:col-span-2 font-mono text-xs text-phosphor-mint">
-                    SOLUTION 0{idx + 1}
+                  <div class="lg:col-span-2 font-mono text-xs text-ember-dot font-medium">
+                    SOLUTION (0{idx + 1})
                   </div>
                   <div class="lg:col-span-4">
-                    <h3 class="font-display text-xl text-pure-white font-semibold tracking-[0.03em] m-0">{sol.title}</h3>
+                    <h3 class="font-display text-xl text-ink font-semibold tracking-[-0.02em] m-0">{sol.title}</h3>
                   </div>
                   <div class="lg:col-span-6">
-                    <p class="font-sans text-ash text-[15px] leading-relaxed m-0">{sol.desc}</p>
+                    <p class="font-sans text-ink-secondary text-[15px] leading-relaxed m-0">{sol.desc}</p>
                   </div>
                 </div>
               ))}
@@ -183,26 +183,26 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
         showCredibilityStrip={false}
       />
 
-      <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border text-pure-white">
+      <section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
         <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div class="harness-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="arch-bento p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div class="lg:col-span-6 space-y-4">
-              <span class="harness-eyebrow block">
+              <span class="arch-eyebrow block">
                 REGIONAL MARKET CONTEXT
               </span>
-              <h2 class="harness-heading-sm !text-3xl sm:!text-4xl">
+              <h2 class="arch-heading !text-3xl sm:!text-4xl">
                 {data.marketContext}
               </h2>
             </div>
             <div class="lg:col-span-6 space-y-4">
-              <span class="harness-eyebrow !text-steel-iris block">
+              <span class="arch-eyebrow block">
                 ACTIVE PRACTICES IN {data.city.toUpperCase()}
               </span>
-              <ul class="border-t border-iron-edge divide-y divide-iron-edge">
+              <ul class="border-t border-hairline divide-y divide-hairline">
                 {data.keyPractices.map((prac: string) => (
-                  <li class="py-4 flex items-center justify-between font-sans text-[15px] text-pure-white">
+                  <li class="py-4 flex items-center justify-between font-sans text-[15px] text-ink">
                     <span>{prac}</span>
-                    <span class="harness-badge-verdant">ACTIVE</span>
+                    <span class="arch-pill-tag !text-[10px] !text-status-green">ACTIVE</span>
                   </li>
                 ))}
               </ul>
@@ -236,13 +236,13 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
 
       <!-- Metrics Highlight -->
       {data.metrics && (
-        <section class="py-16 bg-void-canvas border-t border-b border-steel-border text-pure-white">
+        <section class="py-16 bg-canvas border-t border-b border-hairline">
           <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center md:text-left">
               {data.metrics.map((m: any) => (
-                <div class="harness-card">
-                  <span class="block font-display text-3xl sm:text-4xl font-light text-phosphor-mint mb-1">{m.value}</span>
-                  <span class="text-xs font-mono uppercase tracking-[0.06em] text-graphite">{m.label}</span>
+                <div class="arch-bento">
+                  <span class="block font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-ink mb-1">{m.value}</span>
+                  <span class="text-[11px] font-mono uppercase tracking-[0.06em] text-ink-muted">{m.label}</span>
                 </div>
               ))}
             </div>
@@ -251,38 +251,38 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
       )}
 
       <!-- Challenge, Architecture & Impact -->
-      <section class="py-20 lg:py-24 bg-void-canvas" id="case-details">
+      <section class="py-20 lg:py-24 bg-canvas" id="case-details">
         <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-iron-edge">
-            <div class="lg:col-span-6 harness-card space-y-4">
-              <span class="harness-eyebrow block">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-hairline">
+            <div class="lg:col-span-6 arch-bento space-y-4">
+              <span class="arch-eyebrow block">
                 01 / THE CHALLENGE
               </span>
-              <h3 class="harness-heading-sm m-0">
+              <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink m-0">
                 Initial bottlenecks &amp; commercial friction
               </h3>
-              <p class="font-sans text-ash text-[15.5px] leading-relaxed m-0">
+              <p class="font-sans text-ink-secondary text-[15.5px] leading-relaxed m-0">
                 {data.challenge}
               </p>
             </div>
-            <div class="lg:col-span-6 harness-card space-y-4">
-              <span class="harness-eyebrow !text-steel-iris block">
+            <div class="lg:col-span-6 arch-bento space-y-4">
+              <span class="arch-eyebrow block">
                 02 / ENGINEERED ARCHITECTURE
               </span>
-              <h3 class="harness-heading-sm m-0">
+              <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink m-0">
                 Targeted intervention &amp; systems delivery
               </h3>
-              <p class="font-sans text-ash text-[15.5px] leading-relaxed m-0">
+              <p class="font-sans text-ink-secondary text-[15.5px] leading-relaxed m-0">
                 {data.architecture}
               </p>
             </div>
           </div>
 
           <div class="pt-12 max-w-[820px]">
-            <span class="harness-eyebrow block mb-3">
+            <span class="arch-eyebrow block mb-3">
               03 / COMMERCIAL OUTCOME &amp; APPLICATION
             </span>
-            <p class="font-display text-2xl sm:text-3xl font-light text-pure-white leading-snug m-0">
+            <p class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink leading-snug m-0">
               &ldquo;{data.businessImpact}&rdquo;
             </p>
           </div>

@@ -1,65 +1,97 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Harness.io Mission Control Motion (Clean, Linear, Zero Bounce, strict reduced-motion compliance)
+// Clleancode-Inspired Swiss-Architectural Motion System (gsap.matchMedia + SplitText Character Scrub)
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
   (window as any).gsap = gsap;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-      initResponsiveGSAP();
+      initArchitecturalMotion();
     });
   } else {
-    initResponsiveGSAP();
+    initArchitecturalMotion();
   }
 
   document.addEventListener('astro:page-load', () => {
-    initResponsiveGSAP();
+    initArchitecturalMotion();
     ScrollTrigger.refresh();
   });
 }
 
 let mm: gsap.MatchMedia | null = null;
 
+function splitElementChars(el: HTMLElement): HTMLElement[] {
+  if (el.dataset.splitDone === 'true') {
+    return Array.from(el.querySelectorAll('.split-char')) as HTMLElement[];
+  }
+
+  const rawText = (el.textContent || '').trim();
+  if (!rawText) return [];
+
+  el.setAttribute('aria-label', rawText);
+  el.textContent = '';
+
+  const chars: HTMLElement[] = [];
+  const words = rawText.split(/\s+/);
+
+  words.forEach((word, wIdx) => {
+    const wordSpan = document.createElement('span');
+    wordSpan.className = 'split-word';
+    wordSpan.setAttribute('aria-hidden', 'true');
+
+    for (const ch of Array.from(word)) {
+      const charSpan = document.createElement('span');
+      charSpan.className = 'split-char';
+      charSpan.textContent = ch;
+      wordSpan.appendChild(charSpan);
+      chars.push(charSpan);
+    }
+
+    el.appendChild(wordSpan);
+    if (wIdx < words.length - 1) {
+      el.appendChild(document.createTextNode(' '));
+    }
+  });
+
+  el.dataset.splitDone = 'true';
+  return chars;
+}
+
 function animateStrokeDraw(el: SVGGeometryElement, triggerEl?: Element | null) {
   const len = el.getTotalLength();
   gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
 
-  const animConfig: gsap.TweenVars = {
+  const cfg: gsap.TweenVars = {
     strokeDashoffset: 0,
-    duration: 1.15,
+    duration: 1.1,
     ease: 'power2.out',
     clearProps: 'strokeDasharray,strokeDashoffset',
   };
 
   if (triggerEl) {
-    animConfig.scrollTrigger = {
+    cfg.scrollTrigger = {
       trigger: triggerEl,
       start: 'top 86%',
       once: true,
     };
-  } else {
-    animConfig.delay = 0.25;
   }
 
-  gsap.to(el, animConfig);
+  gsap.to(el, cfg);
 }
 
-export function initResponsiveGSAP() {
+export function initArchitecturalMotion() {
   if (typeof window === 'undefined') return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) {
-    gsap.set(
-      'h1, h2, h3, p, .hero-fade, .hero-artifact, .ledger-row, .step-card, .division-silo, .programme-card',
-      {
-        opacity: 1,
-        visibility: 'visible',
-        y: 0,
-        clearProps: 'all',
-      }
-    );
+    gsap.set('.hero-fade, .bento-card, .ledger-row, .division-silo, .split-char', {
+      opacity: 1,
+      visibility: 'visible',
+      y: 0,
+      clearProps: 'all',
+    });
     return;
   }
 
@@ -70,12 +102,13 @@ export function initResponsiveGSAP() {
 
   mm = gsap.matchMedia();
 
-  const setupChoreography = (opts: { yHero: number; ySection: number; duration: number }) => {
-    const heroParts = document.querySelectorAll('.hero-fade');
-    if (heroParts.length > 0) {
+  const setupChoreography = (opts: { yShift: number; duration: number }) => {
+    // 1. Hero Entrance (immediate on load)
+    const heroItems = document.querySelectorAll('.hero-fade');
+    if (heroItems.length > 0) {
       gsap.fromTo(
-        heroParts,
-        { y: opts.yHero, opacity: 0 },
+        heroItems,
+        { y: opts.yShift, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -87,39 +120,38 @@ export function initResponsiveGSAP() {
       );
     }
 
-    const artifacts = document.querySelectorAll('.hero-artifact');
-    if (artifacts.length > 0) {
+    // 2. Character-by-Character ScrollTrigger Opacity Scrub on .split-scrub
+    document.querySelectorAll<HTMLElement>('.split-scrub').forEach((heading) => {
+      const chars = splitElementChars(heading);
+      if (chars.length === 0) return;
+
       gsap.fromTo(
-        artifacts,
-        { y: opts.ySection, opacity: 0 },
+        chars,
+        { opacity: 0.16 },
         {
-          y: 0,
           opacity: 1,
-          duration: opts.duration + 0.1,
-          stagger: 0.08,
-          delay: 0.12,
-          ease: 'power3.out',
-          clearProps: 'opacity,transform',
+          stagger: 0.02,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 88%',
+            end: 'top 36%',
+            scrub: 0.35,
+          },
         }
       );
-    }
-
-    document.querySelectorAll('.hero-draw-line').forEach((node) => {
-      if (node instanceof SVGGeometryElement) {
-        animateStrokeDraw(node, null);
-      }
     });
 
-    const animateSection = (selector: string, targetSelector: string) => {
-      const section = document.querySelector(selector);
-      if (!section) return;
-
-      const items = section.querySelectorAll(targetSelector);
-      if (items.length === 0) return;
+    // 3. Bento Card & Ledger Staggers (once: true, non-blocking)
+    const revealGroup = (selector: string, targets: string) => {
+      const sec = document.querySelector(selector);
+      if (!sec) return;
+      const els = sec.querySelectorAll(targets);
+      if (els.length === 0) return;
 
       gsap.fromTo(
-        items,
-        { y: opts.ySection, opacity: 0 },
+        els,
+        { y: opts.yShift, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -128,7 +160,7 @@ export function initResponsiveGSAP() {
           ease: 'power3.out',
           clearProps: 'all',
           scrollTrigger: {
-            trigger: section,
+            trigger: sec,
             start: 'top 88%',
             once: true,
           },
@@ -136,15 +168,16 @@ export function initResponsiveGSAP() {
       );
     };
 
-    animateSection('#reality', 'h2, .ledger-row');
-    animateSection('#method', 'h2, .step-card');
-    animateSection('#deliverables', 'h2, .harness-mint-card, .harness-card');
-    animateSection('#capabilities', 'h2, .division-silo');
-    animateSection('#programmes', 'h2, .programme-card');
-    animateSection('#sectors', 'h2, article');
-    animateSection('#about', 'h2, .harness-card, .commitment-row');
-    animateSection('#contact', 'h2, .harness-card');
+    revealGroup('#reality', '.bento-card');
+    revealGroup('#method', '.ledger-row');
+    revealGroup('#programmes', '.bento-card');
+    revealGroup('#capabilities', '.division-silo');
+    revealGroup('#sectors', '.bento-card');
+    revealGroup('#deliverables', '.bento-card');
+    revealGroup('#about', '.arch-bento, .ledger-row');
+    revealGroup('#contact', '.arch-bento');
 
+    // 4. Trace Report Highlight Stroke Draw
     document.querySelectorAll('.hand-circle-path').forEach((node) => {
       if (node instanceof SVGGeometryElement) {
         animateStrokeDraw(node, node.closest('#deliverables') || node);
@@ -153,10 +186,10 @@ export function initResponsiveGSAP() {
   };
 
   mm.add('(min-width: 768px)', () => {
-    setupChoreography({ yHero: 20, ySection: 18, duration: 0.62 });
+    setupChoreography({ yShift: 20, duration: 0.62 });
   });
 
   mm.add('(max-width: 767px)', () => {
-    setupChoreography({ yHero: 14, ySection: 12, duration: 0.5 });
+    setupChoreography({ yShift: 12, duration: 0.48 });
   });
 }

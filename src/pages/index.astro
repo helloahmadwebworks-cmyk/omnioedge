@@ -1,12 +1,13 @@
 ---
-// index.astro - OmnioEdge Flagship in Harness.io Style System (Preserving 100% Copy, Divisions, Capabilities & SEO)
+// index.astro - OmnioEdge Swiss-Architectural Flagship Rhythm (Preserving 100% Copy, Divisions, Capabilities & SEO)
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import ProblemSection from '../components/sections/ProblemSection.astro';
 import MethodSection from '../components/sections/MethodSection.astro';
-import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
+import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
 import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
+import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
 import FounderSection from '../components/sections/FounderSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
@@ -18,27 +19,30 @@ const seo = constructMetadata({
 ---
 
 <MarketingLayout seo={seo}>
-  <!-- Paper White (#ffffff): Steep Asymmetric Collage Hero + 3 Floating Artifacts -->
+  <!-- Hero + Dual-Row Monochrome Enterprise Ticker -->
   <Hero collage={true} />
 
-  <!-- Fog White (#fafafb): The Reality (3 Unboxed Horizontal Hairline Rows) -->
+  <!-- Manifesto Scroll Scrub + Kinetic Marquee + 6 Architectural Bento Cards -->
   <ProblemSection />
 
-  <!-- Paper White (#ffffff): 4-Step Inline Method -->
+  <!-- SplitText Scrub Header + Numbered (01)-(04) Method Ledger -->
   <MethodSection />
 
-  <!-- Paper White (#ffffff): Single Accent Blush Peach Card (#fbe1d1) + Floating Trace Report Artifact -->
-  <DeliverablesPreview />
+  <!-- Kinetic Sub-Banner + 4 Flagship Growth Programmes -->
+  <FlagshipProgrammesStrip />
 
-  <!-- Fog White (#fafafb) -> Paper White (#ffffff): 4 Divisions (48 Capabilities) & 4 Flagship Programmes -->
+  <!-- Numbered (01)-(04) Divisions & All 48+ Capabilities Directory -->
   <DivisionsLedger />
 
-  <!-- Fog White (#fafafb): Scroll-Snap Vertical 4:5 Editorial Sectors Strip -->
+  <!-- SplitText Scrub Transition + 3 Priority UAE Sectors -->
   <IndustriesSection />
 
-  <!-- Paper White (#ffffff): Founder Governance & 5 Operating Commitments -->
+  <!-- UAE Edge Notes & Inspectable Diagnostic Artifacts -->
+  <DeliverablesPreview />
+
+  <!-- Founder Governance & 5 Operating Commitments -->
   <FounderSection />
 
-  <!-- Paper White (#ffffff): Mist Gray Asynchronous Edge Audit Form -->
+  <!-- Architectural Async Edge Audit Intake & WhatsApp Fallback -->
   <ContactSection />
 </MarketingLayout>

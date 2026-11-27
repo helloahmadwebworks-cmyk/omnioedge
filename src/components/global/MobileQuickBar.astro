@@ -1,5 +1,5 @@
 ---
-// MobileQuickBar.astro - Harness Hardware Pill Action Bar (Filled White Pill + Ghost White Pill on #0d0e12)
+// MobileQuickBar.astro - Architectural Sticky Quick Action Bar (md:hidden)
 import { siteConfig } from '../../lib/site-config';
 ---
 
@@ -8,20 +8,26 @@ import { siteConfig } from '../../lib/site-config';
   class="md:hidden fixed bottom-3 inset-x-4 z-40 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out"
   aria-label="Quick executive actions"
 >
-  <div class="rounded-[800px] bg-carbon-plate border border-fog/50 p-1.5 flex items-center gap-2">
+  <div class="rounded-full bg-surface border border-hairline shadow-[0_12px_32px_rgba(17,17,17,0.1)] p-1.5 flex items-center gap-2">
     <a 
       href="#contact" 
-      class="flex-1 btn-primary min-h-[44px] !text-[13.5px] flex items-center justify-center"
+      class="flex-1 btn-roll btn-roll-primary min-h-[44px] !text-[13.5px] flex items-center justify-center"
     >
-      <span>Edge Audit</span>
+      <span class="btn-roll-track">
+        <span class="btn-roll-label">Edge Audit</span>
+        <span class="btn-roll-label-dup" aria-hidden="true">Edge Audit</span>
+      </span>
     </a>
     <a 
       href={siteConfig.whatsappUrl} 
       target="_blank" 
       rel="noopener noreferrer"
-      class="flex-1 btn-secondary min-h-[44px] !text-[13.5px] flex items-center justify-center"
+      class="flex-1 btn-roll btn-roll-secondary min-h-[44px] !text-[13.5px] flex items-center justify-center"
     >
-      <span>WhatsApp</span>
+      <span class="btn-roll-track">
+        <span class="btn-roll-label">WhatsApp</span>
+        <span class="btn-roll-label-dup" aria-hidden="true">WhatsApp</span>
+      </span>
     </a>
   </div>
 </div>

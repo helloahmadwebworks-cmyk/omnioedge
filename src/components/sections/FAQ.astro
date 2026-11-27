@@ -37,27 +37,27 @@ const {
 } = Astro.props;
 ---
 
-<section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border" id="faq">
+<section class="py-20 lg:py-24 bg-canvas border-t border-hairline" id="faq">
   <div class="max-w-[960px] mx-auto px-5 sm:px-8">
     <div class="mb-12">
-      <span class="harness-eyebrow block mb-4">
+      <span class="arch-eyebrow block mb-4">
         {eyebrow}
       </span>
-      <h2 class="harness-heading">
+      <h2 class="arch-heading">
         {title}
       </h2>
     </div>
 
-    <div class="border-t border-iron-edge divide-y divide-iron-edge">
+    <div class="border-t border-hairline divide-y divide-hairline">
       {faqs.map((faq, index) => (
         <details class="py-6 group cursor-pointer" open={index === 0}>
-          <summary class="flex items-center justify-between gap-6 font-display text-lg sm:text-xl tracking-[0.03em] text-pure-white font-normal list-none select-none">
+          <summary class="flex items-center justify-between gap-6 font-display text-lg sm:text-xl tracking-[-0.02em] text-ink font-semibold list-none select-none">
             <span>{faq.question}</span>
-            <span class="text-graphite group-open:text-phosphor-mint group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none shrink-0">
+            <span class="text-ink-muted group-open:text-ember-dot group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none shrink-0">
               +
             </span>
           </summary>
-          <div class="pt-4 text-ash text-[15px] leading-relaxed max-w-[65ch] font-sans">
+          <div class="pt-4 text-ink-secondary text-[15px] leading-relaxed max-w-[65ch] font-sans">
             <p class="m-0">{faq.answer}</p>
           </div>
         </details>

@@ -44,47 +44,47 @@ const criteria = [
 ];
 ---
 
-<section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border" id="comparison">
+<section class="py-20 lg:py-24 bg-canvas border-t border-hairline" id="comparison">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
     <div class="max-w-[780px] mb-12">
-      <span class="harness-eyebrow block mb-4">
+      <span class="arch-eyebrow block mb-4">
         {eyebrow}
       </span>
-      <h2 class="harness-heading mb-4">
+      <h2 class="arch-heading mb-4">
         {title}
       </h2>
-      <p class="font-sans text-ash text-[16px] leading-relaxed m-0">
+      <p class="font-sans text-ink-secondary text-[16px] leading-relaxed m-0">
         How OmnioEdge compares against conventional UAE digital agencies and independent freelancers on commercial accountability.
       </p>
     </div>
 
-    <!-- Carbon Plate Comparison Deck (1px #d9dae5 Fog Border, 20px Radius, Zero Shadow) -->
-    <div class="overflow-x-auto harness-card p-6 sm:p-8">
+    <!-- Swiss Architectural Comparison Table Card (#FFFFFF + 1px #E4E4E2 Border) -->
+    <div class="overflow-x-auto arch-bento p-6 sm:p-8">
       <div class="min-w-[820px]">
-        <div class="grid grid-cols-12 gap-6 pb-5 border-b border-iron-edge items-end font-mono text-[11px] uppercase tracking-[0.06em]">
-          <div class="col-span-3 text-graphite font-medium">Criterion</div>
-          <div class="col-span-3 text-graphite font-medium">Traditional UAE Agency</div>
-          <div class="col-span-2 text-graphite font-medium">Freelancers</div>
-          <div class="col-span-4 text-pure-white font-medium flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-phosphor-mint"></span>
+        <div class="grid grid-cols-12 gap-6 pb-5 border-b border-ink items-end font-mono text-[11px] uppercase tracking-[0.06em]">
+          <div class="col-span-3 text-ink-muted font-medium">Criterion</div>
+          <div class="col-span-3 text-ink-muted font-medium">Traditional UAE Agency</div>
+          <div class="col-span-2 text-ink-muted font-medium">Freelancers</div>
+          <div class="col-span-4 text-ink font-semibold flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-ember-dot"></span>
             <span>OmnioEdge (Whole-Business Partner)</span>
           </div>
         </div>
 
-        <div class="divide-y divide-iron-edge">
+        <div class="divide-y divide-hairline">
           {criteria.map((row) => (
             <div class="grid grid-cols-12 gap-6 py-6 items-start">
-              <div class="col-span-3 font-display text-[17px] tracking-[0.03em] text-pure-white font-normal leading-snug">
+              <div class="col-span-3 font-display text-[17px] tracking-[-0.02em] text-ink font-semibold leading-snug">
                 {row.criterion}
               </div>
-              <div class="col-span-3 font-sans text-[14px] text-graphite leading-relaxed">
+              <div class="col-span-3 font-sans text-[14px] text-ink-secondary leading-relaxed">
                 {row.agency}
               </div>
-              <div class="col-span-2 font-sans text-[14px] text-graphite leading-relaxed">
+              <div class="col-span-2 font-sans text-[14px] text-ink-secondary leading-relaxed">
                 {row.freelancer}
               </div>
-              <div class="col-span-4 font-sans text-[14.5px] text-ash font-normal leading-relaxed pl-4 border-l border-phosphor-mint">
+              <div class="col-span-4 font-sans text-[14.5px] text-ink font-medium leading-relaxed pl-4 border-l border-ember-dot">
                 {row.omnioedge}
               </div>
             </div>

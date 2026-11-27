@@ -1,81 +1,81 @@
 ---
-// DivisionsLedger.astro - Harness Carbon Plate Division Silos (#0d0e12 + 1px #d9dae5 border, 20px radius, zero shadow)
-import FlagshipProgrammesStrip from './FlagshipProgrammesStrip.astro';
+// DivisionsLedger.astro - Numbered (01)-(04) Swiss Architectural Capability Directory across 4 Core Divisions (All 48+ Capabilities)
 import { getFourPillars } from '../../lib/cms/four-pillars';
 
 const divisions = getFourPillars();
 ---
 
-<section class="bg-void-canvas border-t border-steel-border pt-20 lg:pt-24" id="capabilities">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 pb-20 lg:pb-24">
+<section class="bg-canvas border-t border-hairline py-20 lg:py-28" id="capabilities">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <!-- Section Header -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+    <!-- Section Title -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
       <div class="max-w-[780px]">
-        <span class="harness-eyebrow block mb-4">
-          03 / Capabilities &middot; 4 Core Divisions
+        <span class="arch-eyebrow block mb-4">
+          04 / CAPABILITIES DIRECTORY &middot; 4 CORE DIVISIONS
         </span>
-        <h2 class="harness-heading mb-5">
+        <h2 class="arch-heading mb-4">
           Four connected disciplines. <br class="hidden sm:inline" />
-          <span class="text-ash">Concentrated on one advantage.</span>
+          <span class="text-ink-secondary">Concentrated on one advantage.</span>
         </h2>
-        <p class="font-sans text-[16px] leading-[1.5] text-ash max-w-[54ch] m-0">
-          Every website build, Shopify Plus storefront, UAE SEO campaign, creative shoot, and AI integration serves your Edge Map — never sold in disconnected silos.
+        <p class="font-sans text-[16.5px] leading-[1.58] text-ink-secondary max-w-[56ch] m-0">
+          Every website build, Shopify Plus storefront, UAE SEO campaign, creative shoot, and AI integration serves your Edge Map &mdash; never sold in disconnected silos.
         </p>
       </div>
 
-      <a href="/services/" class="btn-secondary shrink-0 self-start lg:self-end min-h-[48px]">
-        <span>Browse Full Directory</span>
-        <span>&rarr;</span>
+      <a href="/services/" class="btn-roll btn-roll-secondary shrink-0 self-start lg:self-end min-h-[48px]">
+        <span class="btn-roll-track">
+          <span class="btn-roll-label">Browse Full Directory &rarr;</span>
+          <span class="btn-roll-label-dup" aria-hidden="true">Browse Full Directory &rarr;</span>
+        </span>
       </a>
     </div>
 
-    <!-- 4 Carbon Plate Cards (#0d0e12 + 1px #d9dae5 Fog Border, 20px radius) -->
-    <div class="space-y-6">
+    <!-- Numbered (01)-(04) Architectural Division Splits -->
+    <div class="border-t border-b border-hairline divide-y divide-hairline">
       {divisions.map((div) => (
-        <article class="division-silo harness-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <article class="division-silo py-12 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
-          <!-- Left 4 Cols: Division Identity -->
+          <!-- Left 4 Cols: Monospace Index (01), Division Title & Summary -->
           <div class="lg:col-span-4 space-y-4">
-            <div class="flex items-center justify-between gap-3">
-              <span class="harness-badge-signal">Division {div.number}</span>
-              <span class="font-mono text-[11px] text-graphite">{div.services.length} capabilities</span>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm font-medium text-ink-muted">
+                ({div.number})
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+                {div.services.length} capabilities
+              </span>
             </div>
 
-            <h3 class="harness-heading-sm m-0">
-              <a href={div.overviewHref} class="hover:text-current-blue transition-colors">{div.title}</a>
+            <h3 class="font-display text-3xl sm:text-[32px] font-semibold tracking-[-0.025em] text-ink m-0">
+              <a href={div.overviewHref} class="hover:text-ember-dot transition-colors">{div.title}</a>
             </h3>
 
-            <p class="font-sans text-[15px] leading-[1.5] text-ash m-0">
+            <p class="font-sans text-[15px] leading-[1.58] text-ink-secondary m-0">
               {div.lead}
             </p>
 
             <div class="pt-1">
-              <a href={div.overviewHref} class="harness-link">
-                <span>Explore {div.title} &rarr;</span>
+              <a href={div.overviewHref} class="arch-link">
+                <span>Explore {div.title}</span>
+                <span>&rarr;</span>
               </a>
             </div>
           </div>
 
-          <!-- Right 8 Cols: Nested Obsidian Feed Container (#141418, 16px radius) with 1px #2e3038 Dividers -->
-          <div class="lg:col-span-8 harness-nested !p-5 sm:!p-6">
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 divide-y divide-iron-edge">
+          <!-- Right 8 Cols: Interactive Capability Tags Linking to All Dedicated SEO Service Pages -->
+          <div class="lg:col-span-8">
+            <div class="flex flex-wrap gap-2.5">
               {div.services.map((srv) => (
-                <li class="border-b border-iron-edge">
-                  <a 
-                    href={`/services/${srv.divisionSlug}/${srv.slug}/`}
-                    class="min-h-[46px] py-2.5 flex items-center justify-between gap-3 group"
-                  >
-                    <span class="font-sans text-[14px] font-normal text-ash group-hover:text-current-blue leading-snug transition-colors">
-                      {srv.name}
-                    </span>
-                    <span class="text-[12px] text-cinder group-hover:text-signal-blue shrink-0 transition-colors">
-                      &rarr;
-                    </span>
-                  </a>
-                </li>
+                <a 
+                  href={`/services/${srv.divisionSlug}/${srv.slug}/`}
+                  class="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-4 py-2.5 text-[13.5px] font-sans font-medium text-ink hover:border-ink hover:bg-ink hover:text-surface transition-all duration-200 group"
+                >
+                  <span>{srv.name}</span>
+                  <span class="font-mono text-[11px] text-ink-muted group-hover:text-surface/80">&rarr;</span>
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
 
         </article>
@@ -83,6 +83,4 @@ const divisions = getFourPillars();
     </div>
 
   </div>
-
-  <FlagshipProgrammesStrip />
 </section>

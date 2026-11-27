@@ -1,84 +1,82 @@
 ---
-// MethodSection.astro - Harness Carbon Plate Workflow Grid (#0d0e12, 1px #d9dae5 border, #141418 Obsidian strips)
+// MethodSection.astro - SplitText Scrubbed Header + Numbered (01)-(04) Architectural Ledger with Partner Disclosure
 const steps = [
   {
-    num: '01',
+    num: '(01)',
     name: 'Edge Audit',
-    deliverable: '1-Page Edge Map · 3 ranked moves',
-    outcome: 'We study how your business earns, converts, and loses margin before recommending a single build or campaign.',
+    deliverable: '1-Page Edge Map · 3 Ranked Moves',
+    governance: 'Direct diagnosis by Seemant (14 days)',
+    outcome: 'We study unit margins, positioning drag, checkout leakage, and technical bottlenecks before proposing a single dirham of build spend.',
   },
   {
-    num: '02',
+    num: '(02)',
     name: 'Omni Plan',
-    deliverable: 'Fixed written scope & price',
-    outcome: 'Exact deliverables, delivery windows, and named specialists set in writing upfront with zero open-ended billing.',
+    deliverable: 'Fixed Written Scope & Price',
+    governance: 'Milestones & contributors signed upfront',
+    outcome: 'Exact deliverables, delivery windows, client-owned accounts, and named technical specialists fixed in writing before work starts.',
   },
   {
-    num: '03',
+    num: '(03)',
     name: 'Build',
-    deliverable: 'Web, search, AI & ERP systems',
-    outcome: 'Hands-on implementation governed directly by Seemant alongside in-house AI engineers and disclosed specialist partners.',
+    deliverable: 'Web, Search, AI & ERP Delivery',
+    governance: 'In-house AI & automations + disclosed partners (Algoscale & Insighto.ai)',
+    outcome: 'Senior execution uniting storefronts, technical SEO/GEO, bilingual creative, and Odoo/Zoho integrations under one roof.',
   },
   {
-    num: '04',
+    num: '(04)',
     name: 'Trace Report',
-    deliverable: 'Source-to-revenue telemetry',
-    outcome: 'Plain-language monthly reporting tying digital touchpoints and spend cleanly to verified customer accounts.',
+    deliverable: 'Monthly Source-to-Revenue Statement',
+    governance: 'Plain-language closed-account attribution',
+    outcome: 'Every dirham traced from initial search query or campaign click cleanly through CRM stages to verified commercial revenue.',
   },
 ];
 ---
 
-<section class="bg-void-canvas border-t border-steel-border py-20 lg:py-24" id="method">
+<section class="bg-canvas border-t border-hairline py-20 lg:py-28" id="method">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <div class="max-w-[820px] mb-12 lg:mb-14">
-      <span class="harness-eyebrow !text-steel-iris block mb-4">
-        02 / The Method
+    <!-- SplitText Scrubbed Header -->
+    <div class="max-w-[840px] mb-14 lg:mb-16">
+      <span class="arch-eyebrow block mb-4">
+        02 / THE METHOD
       </span>
-      <h2 class="harness-heading mb-5">
-        One disciplined method. <br class="hidden sm:inline" />
-        <span class="text-ash">Verifiable outcomes at every stage.</span>
+      <h2 class="split-scrub arch-heading mb-5">
+        Built for Seamless Execution
       </h2>
-      <p class="font-sans text-[16px] leading-[1.5] text-ash max-w-[54ch] m-0">
-        We never bill for vague discovery or junior account layers. Every engagement runs through a clear four-stage sequence tied to written milestones.
+      <p class="font-sans text-[17px] leading-[1.58] text-ink-secondary max-w-[54ch] m-0">
+        One disciplined four-stage operating sequence connecting forensic diagnosis, fixed written pricing, and verifiable commercial proof.
       </p>
     </div>
 
-    <!-- 4 Carbon Plate Cards (1px #d9dae5 border, 20px radius, zero shadow) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pb-12">
+    <!-- Numbered (01)-(04) Architectural Horizontal Ledger Rows -->
+    <div class="border-t border-b border-hairline divide-y divide-hairline">
       {steps.map((st) => (
-        <div class="step-card harness-card flex flex-col justify-between">
-          <div>
-            <span class="font-display text-[36px] font-light tracking-[0.056em] leading-none text-pure-white block mb-4">
+        <article class="ledger-row py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-baseline">
+          <div class="lg:col-span-2">
+            <span class="font-mono text-sm font-medium text-ink-muted block">
               {st.num}
             </span>
-            <h3 class="font-display text-[22px] font-semibold tracking-[0.04em] text-pure-white leading-snug mb-3">
+          </div>
+          <div class="lg:col-span-3">
+            <h3 class="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-ink m-0">
               {st.name}
             </h3>
-            <p class="font-sans text-[15px] leading-[1.5] text-ash m-0 mb-5">
+          </div>
+          <div class="lg:col-span-4">
+            <p class="font-sans text-[15.5px] leading-[1.58] text-ink-secondary m-0">
               {st.outcome}
             </p>
           </div>
-          <div class="harness-nested !p-3 !rounded-[12px] font-mono text-[12px] text-graphite">
-            {st.deliverable}
+          <div class="lg:col-span-3 lg:text-right space-y-1">
+            <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink font-medium block">
+              {st.deliverable}
+            </span>
+            <span class="font-sans text-[13px] text-ink-muted block">
+              {st.governance}
+            </span>
           </div>
-        </div>
+        </article>
       ))}
-    </div>
-
-    <!-- Bottom Operating Strip with Signal Blue Link Affordance -->
-    <div class="pt-8 border-t border-iron-edge flex flex-col md:flex-row items-baseline md:items-center justify-between gap-4 font-sans text-[14px] text-graphite">
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span class="text-pure-white font-medium">Operating standard:</span>
-        <span>Whole business studied before proposal</span>
-        <span>&middot;</span>
-        <span>We advise you on what not to buy</span>
-        <span>&middot;</span>
-        <span>Complete client asset ownership</span>
-      </div>
-      <a href="#contact" class="harness-link shrink-0">
-        <span>Request an Edge Audit &rarr;</span>
-      </a>
     </div>
 
   </div>

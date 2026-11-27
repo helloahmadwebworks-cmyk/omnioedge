@@ -1,55 +1,64 @@
 ---
-// Footer.astro - Harness Midnight Mission Control Footer (#070707 Void Canvas, #ffffff Headers, #aeaeb7 Links)
+// Footer.astro - Clean Swiss-Architectural Multi-Column Footer (#F8F8F7 Canvas + 1px #E4E4E2 Divider)
 import { siteConfig } from '../../lib/site-config';
 ---
 
-<footer class="bg-void-canvas border-t border-steel-border pt-16 pb-24 md:py-20 text-ash">
+<footer class="bg-canvas border-t border-hairline pt-16 pb-24 md:py-20 text-ink-secondary">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <!-- Top 4-Column Structure: Identity, Navigation, Governance, Contact -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start pb-14 border-b border-iron-edge">
+    <!-- Top Multi-Column Architecture -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start pb-14 border-b border-hairline">
       
-      <div class="md:col-span-6 space-y-4">
-        <a href="/" class="wm text-xl" aria-label="OmnioEdge home">
-          Omn<span class="d">ı<b></b></span>o<i>Edge</i>
+      <div class="md:col-span-5 space-y-4">
+        <a href="/" class="wm" aria-label="OmnioEdge home">
+          Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-ember-dot">.</span>
         </a>
-        <p class="font-sans text-ash text-[14.5px] max-w-[45ch] leading-relaxed m-0">
+        <p class="font-sans text-ink-secondary text-[14.5px] max-w-[44ch] leading-relaxed m-0">
           Whole-business growth partner. We study how your business earns and converts before recommending a single move, bringing brand, web, search, and intelligent engineering together under one accountable partner.
         </p>
-        <p class="font-display text-[17px] font-light tracking-[0.04em] text-phosphor-mint m-0">
+        <p class="font-display text-[15px] font-semibold tracking-[-0.01em] text-ink m-0">
           Everything considered. One edge.
         </p>
       </div>
 
-      <!-- Column 1: Navigation (Geist 14px weight 500 header, 13-14px #aeaeb7 links) -->
-      <div class="md:col-span-3 space-y-3 font-sans text-[14px]">
-        <span class="text-pure-white font-medium block mb-3">
+      <div class="md:col-span-2 space-y-3 font-sans text-[14px]">
+        <span class="arch-eyebrow block mb-3">
           Navigation
         </span>
-        <ul class="space-y-3 text-graphite font-normal">
-          <li><a href="/#reality" class="hover:text-pure-white transition-colors">The Reality</a></li>
-          <li><a href="/how-we-work/" class="hover:text-pure-white transition-colors">How We Work</a></li>
-          <li><a href="/services/" class="hover:text-pure-white transition-colors">Capabilities Registry</a></li>
-          <li><a href="/insights/" class="hover:text-pure-white transition-colors">Edge Notes</a></li>
-          <li><a href="/#sectors" class="hover:text-pure-white transition-colors">Sectors &amp; Trade-offs</a></li>
-          <li><a href="/about/" class="hover:text-pure-white transition-colors">About OmnioEdge</a></li>
-          <li><a href="/contact/" class="hover:text-pure-white transition-colors">Start Here</a></li>
+        <ul class="space-y-2.5 text-ink-secondary">
+          <li><a href="/#reality" class="hover:text-ink transition-colors">The Reality</a></li>
+          <li><a href="/how-we-work/" class="hover:text-ink transition-colors">Method</a></li>
+          <li><a href="/services/" class="hover:text-ink transition-colors">Capabilities</a></li>
+          <li><a href="/#programmes" class="hover:text-ink transition-colors">Programmes</a></li>
+          <li><a href="/insights/" class="hover:text-ink transition-colors">Insights</a></li>
+          <li><a href="/about/" class="hover:text-ink transition-colors">About</a></li>
         </ul>
       </div>
 
-      <!-- Column 2: Commercial Governance & Contact -->
+      <div class="md:col-span-2 space-y-3 font-sans text-[14px]">
+        <span class="arch-eyebrow block mb-3">
+          4 Divisions
+        </span>
+        <ul class="space-y-2.5 text-ink-secondary">
+          <li><a href="/services/web-design-development/" class="hover:text-ink transition-colors">Web &amp; Commerce</a></li>
+          <li><a href="/services/digital-marketing-seo/" class="hover:text-ink transition-colors">Search &amp; Marketing</a></li>
+          <li><a href="/services/ui-ux-branding/" class="hover:text-ink transition-colors">Brand &amp; Content</a></li>
+          <li><a href="/services/mobile-apps-software/" class="hover:text-ink transition-colors">Data, AI &amp; Tech</a></li>
+        </ul>
+      </div>
+
       <div class="md:col-span-3 space-y-2.5 font-sans text-[14px]">
-        <span class="text-pure-white font-medium block mb-3">
+        <span class="arch-eyebrow block mb-3">
           Governance &amp; Contact
         </span>
-        <p class="text-pure-white font-medium m-0">{siteConfig.legalName}</p>
-        <p class="text-[13px] text-graphite m-0">{siteConfig.jurisdiction}</p>
-        <p class="text-[13px] text-cinder m-0">Licence: {siteConfig.licenceNumber}</p>
-        <div class="pt-3 space-y-2 text-[13.5px]">
-          <a href={`mailto:${siteConfig.email}`} class="text-graphite hover:text-pure-white block transition-colors">
+        <p class="text-ink font-semibold m-0">{siteConfig.legalName}</p>
+        <p class="text-[13px] text-ink-secondary m-0">{siteConfig.jurisdiction}</p>
+        <p class="font-mono text-[11px] text-ink-muted m-0">Licence: {siteConfig.licenceNumber}</p>
+        <div class="pt-3 space-y-1.5 text-[13.5px]">
+          <a href={`mailto:${siteConfig.email}`} class="text-ink hover:text-ember-dot block transition-colors">
             {siteConfig.email}
           </a>
-          <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-verdant-edge hover:text-pure-white block transition-colors">
+          <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-ink-secondary hover:text-ink block transition-colors">
             {siteConfig.whatsappDisplay} (WhatsApp) &rarr;
           </a>
         </div>
@@ -57,15 +66,15 @@ import { siteConfig } from '../../lib/site-config';
 
     </div>
 
-    <!-- Bottom Bar: Cinder Copyright (#60606c) + Governance Links -->
-    <div class="pt-8 flex flex-col sm:flex-row items-baseline justify-between gap-4 text-[13px] font-sans text-cinder">
+    <!-- Bottom Legal Row -->
+    <div class="pt-8 flex flex-col sm:flex-row items-baseline justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
       <div>
         &copy; {new Date().getFullYear()} {siteConfig.legalName} All rights reserved.
       </div>
-      <div class="flex flex-wrap items-center gap-6 text-graphite">
-        <a href="/privacy-policy/" class="hover:text-pure-white transition-colors">Privacy Policy (UAE PDPL)</a>
-        <a href="/llms.txt" class="hover:text-pure-white transition-colors">llms.txt</a>
-        <a href="#top" class="hover:text-pure-white transition-colors">Back to top &uarr;</a>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="/privacy-policy/" class="hover:text-ink transition-colors">Privacy Policy (UAE PDPL)</a>
+        <a href="/llms.txt" class="hover:text-ink transition-colors">llms.txt</a>
+        <a href="#top" class="hover:text-ink transition-colors">Back to top &uarr;</a>
       </div>
     </div>
 
