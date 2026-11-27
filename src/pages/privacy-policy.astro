@@ -13,37 +13,34 @@ const breadcrumbs = [{ name: 'Privacy Policy', url: '/privacy-policy/' }];
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
-  <section class="py-16 sm:py-24 lg:py-32 bg-dune">
+  <section class="py-16 sm:py-24 bg-void-canvas">
     <div class="max-w-[820px] mx-auto px-5 sm:px-8">
       
-      <div class="pb-10 mb-12 border-b border-sand/70">
-        <div class="flex items-center gap-2.5 mb-4">
-          <span class="w-2 h-2 rounded-full bg-tide"></span>
-          <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-            LEGAL GOVERNANCE &bull; UAE PDPL COMPLIANCE
-          </span>
-        </div>
-        <h1 class="font-serif text-[clamp(2.2rem,6vw,3.5rem)] leading-[1.08] font-normal text-harbour-ink mb-4">
+      <div class="pb-10 mb-12 border-b border-iron-edge">
+        <span class="harness-eyebrow block mb-4">
+          LEGAL GOVERNANCE &bull; UAE PDPL COMPLIANCE
+        </span>
+        <h1 class="harness-heading mb-4">
           Privacy Policy
         </h1>
-        <p class="font-mono text-xs text-slate-light m-0">
+        <p class="font-mono text-xs text-graphite m-0">
           {siteConfig.legalName} &bull; Jurisdiction: {siteConfig.jurisdiction} &bull; Licence No: {siteConfig.licenceNumber} &bull; Effective Date: March 2026
         </p>
       </div>
 
-      <div class="space-y-10 font-sans text-slate text-base sm:text-[17px] leading-relaxed">
+      <div class="space-y-10 font-sans text-ash text-[16px] leading-relaxed">
         
-        <div>
-          <h2 class="font-serif text-2xl sm:text-3xl text-harbour-ink font-normal mb-3">
+        <div class="harness-card">
+          <h2 class="harness-heading-sm !text-2xl mb-3">
             1. Data Controller &amp; Regulatory Framework
           </h2>
           <p class="m-0">
-            This Privacy Policy explains how <strong>{siteConfig.legalName}</strong> (&ldquo;OmnioEdge&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) collects, processes, and protects personal data in compliance with <strong>UAE Federal Decree-Law No. 45 of 2021 regarding the Protection of Personal Data (PDPL)</strong> and applicable executive regulations.
+            This Privacy Policy explains how <strong class="text-pure-white">{siteConfig.legalName}</strong> (&ldquo;OmnioEdge&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) collects, processes, and protects personal data in compliance with <strong class="text-pure-white">UAE Federal Decree-Law No. 45 of 2021 regarding the Protection of Personal Data (PDPL)</strong> and applicable executive regulations.
           </p>
         </div>
 
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl text-harbour-ink font-normal mb-3">
+          <h2 class="harness-heading-sm !text-2xl mb-3">
             2. Edge Audit &amp; Project Scoping Submissions
           </h2>
           <p class="mb-3">
@@ -55,7 +52,7 @@ const breadcrumbs = [{ name: 'Privacy Policy', url: '/privacy-policy/' }];
         </div>
 
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl text-harbour-ink font-normal mb-3">
+          <h2 class="harness-heading-sm !text-2xl mb-3">
             3. WhatsApp Business &amp; Direct Communications
           </h2>
           <p class="m-0">
@@ -64,7 +61,7 @@ const breadcrumbs = [{ name: 'Privacy Policy', url: '/privacy-policy/' }];
         </div>
 
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl text-harbour-ink font-normal mb-3">
+          <h2 class="harness-heading-sm !text-2xl mb-3">
             4. CRM Architecture &amp; Privacy-Aware Trace Reporting
           </h2>
           <p class="m-0">
@@ -73,7 +70,7 @@ const breadcrumbs = [{ name: 'Privacy Policy', url: '/privacy-policy/' }];
         </div>
 
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl text-harbour-ink font-normal mb-3">
+          <h2 class="harness-heading-sm !text-2xl mb-3">
             5. Confidentiality &amp; Partner Governance
           </h2>
           <p class="m-0">
@@ -82,7 +79,7 @@ const breadcrumbs = [{ name: 'Privacy Policy', url: '/privacy-policy/' }];
         </div>
 
         <div>
-          <h2 class="font-serif text-2xl sm:text-3xl text-harbour-ink font-normal mb-3">
+          <h2 class="harness-heading-sm !text-2xl mb-3">
             6. Your Rights Under the UAE PDPL
           </h2>
           <p class="mb-3">
@@ -96,13 +93,13 @@ const breadcrumbs = [{ name: 'Privacy Policy', url: '/privacy-policy/' }];
           </ul>
         </div>
 
-        <div class="pt-8 border-t border-sand/70">
-          <h2 class="font-serif text-2xl sm:text-3xl text-harbour-ink font-normal mb-3">
+        <div class="pt-8 border-t border-iron-edge">
+          <h2 class="harness-heading-sm !text-2xl mb-3">
             7. Data Protection Contact
           </h2>
           <p class="m-0">
             To exercise any data protection right or raise a confidentiality enquiry, please write directly to founder {siteConfig.founder} at{' '}
-            <a href={`mailto:${siteConfig.email}`} class="text-tide-deep font-semibold hover:underline">
+            <a href={`mailto:${siteConfig.email}`} class="harness-link">
               {siteConfig.email}
             </a>.
           </p>

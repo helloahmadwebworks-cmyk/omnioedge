@@ -39,33 +39,30 @@ const operatingRules = [
 ];
 ---
 
-<section class="py-24 lg:py-32 bg-dune">
-  <div class="max-w-[1240px] mx-auto px-6">
-    <div class="max-w-[780px] mb-16">
-      <div class="flex items-center gap-2.5 mb-4">
-        <span class="w-2 h-2 rounded-full bg-tide"></span>
-        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-          {eyebrow}
-        </span>
-      </div>
-      <h2 class="font-serif text-4xl sm:text-5xl text-harbour-ink font-normal leading-[1.1]">
+<section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="max-w-[780px] mb-12">
+      <span class="harness-eyebrow !text-steel-iris block mb-4">
+        {eyebrow}
+      </span>
+      <h2 class="harness-heading">
         {headline}
       </h2>
     </div>
 
-    <div class="border-t border-sand/70 divide-y divide-sand/60">
+    <div class="grid grid-cols-1 gap-4">
       {operatingRules.map((rule) => (
-        <div class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
-          <div class="lg:col-span-2 font-serif italic text-3xl text-tide/80">
+        <div class="harness-card grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-baseline">
+          <div class="lg:col-span-2 font-mono text-sm text-phosphor-mint">
             {rule.num}
           </div>
           <div class="lg:col-span-4">
-            <h3 class="font-serif text-2xl text-harbour-ink font-normal m-0">
+            <h3 class="font-display text-[20px] font-semibold tracking-[0.04em] text-pure-white m-0">
               {rule.heading}
             </h3>
           </div>
           <div class="lg:col-span-6">
-            <p class="font-sans text-slate text-[15.5px] leading-relaxed m-0">
+            <p class="font-sans text-ash text-[15px] leading-relaxed m-0">
               {rule.text}
             </p>
           </div>

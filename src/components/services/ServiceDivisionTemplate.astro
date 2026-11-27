@@ -80,40 +80,36 @@ const schemas = [
     showCredibilityStrip={false}
   />
 
-  <!-- 1. Commercial Problem vs. Fragmented Vendor Trap (Full-Bleed Dark Harbour Ink) -->
-  <section class="py-24 lg:py-32 bg-harbour-ink text-dune overflow-hidden">
-    <div class="max-w-[1240px] mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+  <!-- 1. Commercial Problem vs. Fragmented Vendor Trap -->
+  <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border text-pure-white overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="harness-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div class="lg:col-span-5 space-y-4">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-ember"></span>
-            <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold">
-              THE FRAGMENTED VENDOR TRAP
-            </span>
-          </div>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] leading-[1.1] font-normal text-white">
+          <span class="harness-eyebrow block">
+            THE FRAGMENTED VENDOR TRAP
+          </span>
+          <h2 class="harness-heading-sm !text-[clamp(1.75rem,3.4vw,2.65rem)]">
             Why buying {division.shortTitle} in isolation fails.
           </h2>
-          <p class="font-sans text-slate-300 text-base leading-relaxed">
+          <p class="font-sans text-ash text-[15.5px] leading-relaxed m-0">
             Traditional agencies across Dubai and Abu Dhabi sell isolated deliverables. A polished website or ad campaign fails commercially when positioning, checkout conversion, and CRM attribution remain broken.
           </p>
         </div>
 
-        <div class="lg:col-span-7 space-y-8">
-          <p class="font-serif italic text-xl sm:text-2xl text-slate-200 leading-relaxed border-l-2 border-tide pl-6">
+        <div class="lg:col-span-7 space-y-7">
+          <p class="font-display text-xl sm:text-2xl font-light text-phosphor-mint leading-relaxed border-l-2 border-phosphor-mint pl-5 m-0">
             {division.marketContext}
           </p>
 
-          <!-- UAE & GCC Commercial Context Strip -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-sand/15 font-sans text-sm text-slate-300">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-iron-edge font-sans text-[14px] text-ash">
             <div>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-tide font-semibold block mb-1">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ice-blue block mb-1.5">
                 REGIONAL COMMERCIAL REALITY
               </span>
               Built for multi-currency, Arabic/English buyer expectations and B2B procurement norms across Dubai, Abu Dhabi, Sharjah, and Riyadh.
             </div>
             <div>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-tide font-semibold block mb-1">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ice-blue block mb-1.5">
                 WHOLE-BUSINESS ACCOUNTABILITY
               </span>
               Every {division.shortTitle} build is anchored to unit margins and traced directly to verified revenue rather than vanity clicks.
@@ -125,45 +121,41 @@ const schemas = [
   </section>
 
   <!-- 2. Open Capabilities Showcase in Division -->
-  <section class="py-24 lg:py-32 bg-dune" id="capabilities">
-    <div class="max-w-[1240px] mx-auto px-6">
-      <div class="max-w-[760px] mb-16">
-        <div class="flex items-center gap-2.5 mb-5">
-          <span class="w-2 h-2 rounded-full bg-tide"></span>
-          <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-            CAPABILITY REGISTRY
-          </span>
-        </div>
-        <h2 class="font-serif text-4xl sm:text-5xl text-harbour-ink font-normal leading-[1.1] mb-4">
+  <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border" id="capabilities">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="max-w-[760px] mb-14">
+        <span class="harness-eyebrow block mb-4">
+          CAPABILITY REGISTRY
+        </span>
+        <h2 class="harness-heading mb-4">
           Capabilities in Division {division.number}.
         </h2>
-        <p class="font-sans text-slate text-lg leading-relaxed">
+        <p class="font-sans text-ash text-[16px] leading-relaxed m-0">
           Each service can be executed as a dedicated standalone deliverable or integrated into a connected multi-discipline programme.
         </p>
       </div>
 
-      <!-- Borderless Typographic Grid -->
-      <div class="border-t border-sand/70 divide-y divide-sand/60">
+      <div class="border-t border-iron-edge divide-y divide-iron-edge">
         {division.services.map((srv, idx) => (
-          <div class="py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline group">
-            <div class="lg:col-span-2 font-mono text-xs text-tide font-semibold">
-              {division.number}.0{idx + 1}
-              {srv.isPopular && <span class="text-ember block mt-1">&bull; HIGH DEMAND</span>}
+          <div class="py-7 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-baseline group">
+            <div class="lg:col-span-2 font-mono text-xs text-graphite">
+              <span>{division.number}.0{idx + 1}</span>
+              {srv.isPopular && <span class="harness-badge-verdant ml-2 lg:ml-0 lg:mt-2 inline-block">High Demand</span>}
             </div>
             <div class="lg:col-span-4">
-              <h3 class="font-serif text-2xl sm:text-[28px] text-harbour-ink font-normal leading-snug group-hover:text-ember transition-colors">
+              <h3 class="font-display text-[22px] tracking-[0.03em] text-pure-white font-semibold leading-snug group-hover:text-current-blue transition-colors m-0">
                 <a href={`/services/${division.slug}/${srv.slug}/`}>{srv.name}</a>
               </h3>
             </div>
             <div class="lg:col-span-4">
-              <p class="font-sans text-slate text-[15px] leading-relaxed m-0">
+              <p class="font-sans text-ash text-[15px] leading-relaxed m-0">
                 {srv.shortDesc}
               </p>
             </div>
             <div class="lg:col-span-2 lg:text-right">
               <a 
                 href={`/services/${division.slug}/${srv.slug}/`}
-                class="font-mono text-xs uppercase tracking-wider text-tide-deep font-semibold hover:text-ember transition-colors"
+                class="harness-link"
               >
                 Inspect Scope &rarr;
               </a>
@@ -175,52 +167,52 @@ const schemas = [
   </section>
 
   <!-- 3. Transparent Scope, Timeline & Deliverables Split -->
-  <section class="py-24 lg:py-32 bg-harbour-ink text-dune">
-    <div class="max-w-[1240px] mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <div class="lg:col-span-6 space-y-6">
-          <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block">
+  <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border text-pure-white">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 harness-card space-y-5">
+          <span class="harness-eyebrow block">
             TRANSPARENT SCOPE &amp; DELIVERABLES
           </span>
-          <h3 class="font-serif text-3xl sm:text-4xl text-white font-normal">
+          <h3 class="harness-heading-sm m-0">
             What your team receives
           </h3>
-          <ul class="border-t border-sand/15 divide-y divide-sand/15 text-base font-sans text-slate-200">
+          <ul class="border-t border-iron-edge divide-y divide-iron-edge text-[15px] font-sans text-ash">
             {division.keyDeliverables.map(del => (
-              <li class="py-4 flex items-center gap-4">
-                <span class="w-2 h-2 rounded-full bg-ember shrink-0"></span>
+              <li class="py-3.5 flex items-center gap-3.5">
+                <span class="w-2 h-2 rounded-full bg-verdant-edge shrink-0"></span>
                 <span>{del}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div class="lg:col-span-6 space-y-8">
+        <div class="lg:col-span-6 harness-card space-y-7">
           <div>
-            <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block mb-3">
+            <span class="harness-eyebrow !text-steel-iris block mb-3">
               HONEST TIMELINE &amp; REPORTING EXPECTATIONS
             </span>
-            <h3 class="font-serif text-3xl sm:text-4xl text-white font-normal mb-4">
+            <h3 class="harness-heading-sm mb-3">
               Built for verifiable commercial traction
             </h3>
-            <p class="font-sans text-slate-300 text-base leading-relaxed">
+            <p class="font-sans text-ash text-[15px] leading-relaxed m-0">
               We never offer artificial page-one guarantees. Technical infrastructure fixes, performance upgrades, and AI lead intake deploy within weeks; competitive organic and AI search visibility compounds over 3 to 6 months. Both are reported in our plain-language monthly Trace Report.
             </p>
           </div>
 
-          <div class="pt-6 border-t border-sand/15">
-            <span class="font-mono text-xs uppercase tracking-wider text-slate-400 block mb-3">
+          <div class="pt-5 border-t border-iron-edge">
+            <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-graphite block mb-3">
               PRODUCTION ARCHITECTURE &amp; CLIENT OWNERSHIP
             </span>
-            <div class="flex flex-wrap gap-2.5 mb-6">
+            <div class="flex flex-wrap gap-2 mb-5">
               {division.technologies.map(tech => (
-                <span class="px-3.5 py-1.5 rounded-lg bg-white/10 border border-sand/20 text-white text-xs font-mono">
+                <span class="px-3 py-1.5 rounded-[800px] bg-obsidian border border-fog/40 text-pure-white text-xs font-mono">
                   {tech}
                 </span>
               ))}
             </div>
-            <p class="font-sans text-xs text-slate-300 leading-relaxed border-l-2 border-tide pl-4 m-0">
-              <strong class="text-white">Disclosed Delivery Governance:</strong> Conversational AI intake and workflow automations are developed in-house. Specialised software engineering and data infrastructure are delivered openly with named partners (including Algoscale and Insighto.ai) under fixed scope and single-point founder accountability.
+            <p class="font-sans text-[13.5px] text-graphite leading-relaxed border-l-2 border-phosphor-mint pl-4 m-0">
+              <strong class="text-pure-white font-medium">Disclosed Delivery Governance:</strong> Conversational AI intake and workflow automations are developed in-house. Specialised software engineering and data infrastructure are delivered openly with named partners (including Algoscale and Insighto.ai) under fixed scope and single-point founder accountability.
             </p>
           </div>
         </div>

@@ -1,5 +1,5 @@
 ---
-// IndustriesSection.astro - Scroll-Snap Vertical Editorial Silhouettes (4:5 Portrait) on Fog White (#fafafb)
+// IndustriesSection.astro - Carbon Plate Sector Deck (#0d0e12 + 1px #d9dae5 border, 20px radius)
 import { Image } from 'astro:assets';
 import { generalPhotos } from '../../lib/media/photography';
 
@@ -43,38 +43,35 @@ const sectors = [
 ];
 ---
 
-<section class="bg-fog-white py-20 lg:py-[104px]" id="sectors">
+<section class="bg-void-canvas border-t border-steel-border py-20 lg:py-24" id="sectors">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <!-- Section Header -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
       <div class="max-w-[780px]">
-        <span class="font-sans text-[14px] text-ash-gray uppercase tracking-wider block mb-4">
-          Sectors &amp; Perspective
+        <span class="harness-eyebrow block mb-4">
+          04 / Sectors &amp; Perspective
         </span>
-        <h2 class="font-serif text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.18] tracking-[-0.015em] font-normal text-ink-black mb-4">
+        <h2 class="harness-heading mb-4">
           Built around real commercial trade-offs.
         </h2>
-        <p class="font-sans text-[18px] leading-[1.45] fw-430 text-slate-gray max-w-[54ch] m-0">
+        <p class="font-sans text-[16px] leading-[1.5] text-ash max-w-[54ch] m-0">
           We evaluate each UAE and GCC vertical through the operating trade-offs that govern unit economics, buyer trust, and pricing power.
         </p>
       </div>
-      <a href="/insights/" class="steep-link shrink-0">
-        <span>Read Edge Notes</span>
-        <span>&rarr;</span>
+      <a href="/insights/" class="harness-link shrink-0">
+        <span>Read Edge Notes &rarr;</span>
       </a>
     </div>
 
-    <!-- Clean Scroll-Snap Responsive Strip (Graceful horizontal peek & scroll on all viewports, 4-up balanced grid on wide screens) -->
+    <!-- Responsive Scroll-Snap Deck -> 4-Column Carbon Plate Grid -->
     <div 
       id="sectorsRail"
-      class="flex overflow-x-auto snap-x snap-mandatory gap-6 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 lg:grid lg:grid-cols-4 no-scrollbar"
+      class="flex overflow-x-auto snap-x snap-mandatory gap-5 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 lg:grid lg:grid-cols-4 no-scrollbar"
     >
       {sectors.map((sec) => (
-        <article class="snap-start shrink-0 w-[76vw] sm:w-[46vw] lg:w-auto group flex flex-col justify-between">
+        <article class="snap-start shrink-0 w-[76vw] sm:w-[46vw] lg:w-auto harness-card !p-4 group flex flex-col justify-between hover:border-signal-blue transition-colors">
           <a href={sec.href} class="block active:scale-[0.985] transition-transform">
-            <!-- Vertical 4:5 Editorial Portrait Silhouette (24px radius, zero shadow) -->
-            <div class="parallax-wrap rounded-[24px] overflow-hidden aspect-[4/5] bg-mist-gray mb-5 relative">
+            <div class="parallax-wrap rounded-[16px] overflow-hidden aspect-[4/5] bg-obsidian mb-4 relative">
               <Image 
                 src={sec.image} 
                 alt={sec.imageAlt}
@@ -83,21 +80,21 @@ const sectors = [
                 class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 loading="lazy"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-ink-black/75 via-ink-black/15 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-void-canvas/95 via-void-canvas/25 to-transparent pointer-events-none"></div>
 
-              <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-[12px] font-sans text-white/85 pointer-events-none">
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.06em] text-fog pointer-events-none">
                 <span>{sec.num}</span>
                 <span>{sec.tag}</span>
               </div>
 
-              <div class="absolute bottom-5 left-5 right-5 text-white pointer-events-none">
-                <h3 class="font-serif text-[26px] leading-[1.18] !text-white font-normal m-0">
+              <div class="absolute bottom-4 left-4 right-4 pointer-events-none">
+                <h3 class="font-display text-[20px] font-semibold tracking-[0.04em] text-pure-white leading-snug m-0">
                   {sec.name}
                 </h3>
               </div>
             </div>
 
-            <p class="font-sans text-[15px] leading-[1.5] text-slate-gray m-0">
+            <p class="font-sans text-[14.5px] leading-[1.5] text-ash m-0 px-1">
               {sec.tradeOff}
             </p>
           </a>
@@ -105,12 +102,11 @@ const sectors = [
       ))}
     </div>
 
-    <!-- Subtle Mobile/Tablet Swipe Indicator -->
     <div class="lg:hidden mt-4 flex items-center justify-between gap-4">
-      <div class="flex-1 h-[2px] rounded-full bg-mist-gray overflow-hidden">
-        <div id="sectorsProgress" class="h-full bg-ink-black w-1/4 transition-all duration-150"></div>
+      <div class="flex-1 h-[2px] rounded-full bg-iron-edge overflow-hidden">
+        <div id="sectorsProgress" class="h-full bg-phosphor-mint w-1/4 transition-all duration-150"></div>
       </div>
-      <span class="font-sans text-[12px] text-ash-gray shrink-0">
+      <span class="font-sans text-[11px] uppercase tracking-[0.06em] text-graphite shrink-0">
         Swipe Sectors &rarr;
       </span>
     </div>

@@ -70,37 +70,36 @@ const displayStages: Stage[] = phases && phases.length > 0
   : defaultStages;
 ---
 
-<section class="py-24 lg:py-32 bg-dune border-b border-sand/60" id="process">
-  <div class="max-w-[1240px] mx-auto px-6">
-    <div class="max-w-[780px] mb-16">
-      <div class="flex items-center gap-2.5 mb-4">
-        <span class="w-2 h-2 rounded-full bg-tide"></span>
-        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-          DELIVERY ARCHITECTURE
-        </span>
-      </div>
-      <h2 class="font-serif text-4xl sm:text-5xl text-harbour-ink font-normal leading-[1.1] mb-4">
+<section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border" id="process">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="max-w-[780px] mb-14">
+      <span class="harness-eyebrow !text-steel-iris block mb-4">
+        DELIVERY ARCHITECTURE
+      </span>
+      <h2 class="harness-heading mb-4">
         How we engineer predictable outcomes.
       </h2>
-      <p class="font-sans text-slate text-lg leading-relaxed m-0">
+      <p class="font-sans text-ash text-[16px] leading-relaxed m-0">
         A structured methodology designed to eliminate surprises and connect every technical deliverable directly to verified commercial returns.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-14 border-t border-sand/70 pt-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {displayStages.map((stage) => (
-        <div class="space-y-4">
-          <div class="flex items-baseline justify-between">
-            <span class="font-serif italic text-3xl text-tide/80 leading-none">{stage.number}</span>
-            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-light">{stage.step}</span>
+        <div class="harness-card flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-baseline justify-between">
+              <span class="font-display text-3xl font-light text-phosphor-mint leading-none">{stage.number}</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-graphite">{stage.step}</span>
+            </div>
+            <h3 class="font-display text-[22px] tracking-[0.04em] text-pure-white font-semibold leading-snug m-0">
+              {stage.title}
+            </h3>
+            <p class="font-sans text-ash text-[15px] leading-relaxed m-0">
+              {stage.desc}
+            </p>
           </div>
-          <h3 class="font-serif text-2xl text-harbour-ink font-normal leading-snug m-0">
-            {stage.title}
-          </h3>
-          <p class="font-sans text-slate text-[15px] leading-relaxed m-0">
-            {stage.desc}
-          </p>
-          <div class="pt-3 border-t border-sand/50 font-mono text-[11px] text-tide-deep font-semibold uppercase tracking-wider">
+          <div class="pt-3 border-t border-iron-edge font-mono text-[11px] text-verdant-edge uppercase tracking-[0.06em]">
             Output: {stage.deliverable}
           </div>
         </div>

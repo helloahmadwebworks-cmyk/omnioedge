@@ -93,51 +93,48 @@ const combinedSchemas = [
     showCredibilityStrip={false}
   />
 
-  <!-- 1. Commercial Problem vs. Fragmented Vendor Trap (Full-Bleed Dark Harbour Ink) -->
-  <section class="py-24 lg:py-32 bg-harbour-ink text-dune overflow-hidden">
-    <div class="max-w-[1240px] mx-auto px-6">
+  <!-- 1. Commercial Problem vs Fragmented Vendor Trap -->
+  <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border text-pure-white overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-14 border-b border-sand/15">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pb-12 border-b border-iron-edge">
         <div class="lg:col-span-5 space-y-4">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-ember"></span>
-            <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold">
-              THE FRAGMENTED VENDOR TRAP
-            </span>
-          </div>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-white leading-[1.12]">
+          <span class="harness-eyebrow block">
+            THE FRAGMENTED VENDOR TRAP
+          </span>
+          <h2 class="harness-heading-sm !text-[clamp(1.75rem,3.4vw,2.65rem)]">
             Why standalone {service.title.toLowerCase()} underperforms.
           </h2>
         </div>
 
         <div class="lg:col-span-7 space-y-6">
-          <p class="font-sans text-slate-300 text-lg leading-relaxed m-0">
+          <p class="font-sans text-ash text-[16px] leading-relaxed m-0">
             Buying {service.title.toLowerCase()} from an isolated vendor fails when landing page conversion, commercial positioning, and CRM attribution remain broken. Traffic arrives without closing, or code launches without commercial alignment. OmnioEdge solves the connected whole across Dubai, Abu Dhabi, Sharjah, and Riyadh.
           </p>
           {service.valueProposition && (
-            <p class="font-serif italic text-xl sm:text-2xl text-white leading-snug border-l-2 border-tide pl-5 m-0">
+            <p class="font-display text-xl sm:text-2xl font-light text-phosphor-mint leading-snug border-l-2 border-phosphor-mint pl-5 m-0">
               &ldquo;{service.valueProposition}&rdquo;
             </p>
           )}
         </div>
       </div>
 
-      <!-- Business Problems Solved -->
+      <!-- Business Problems Solved (Carbon Plate Cards) -->
       {service.problemsSolved && service.problemsSolved.length > 0 && (
-        <div class="pt-14">
-          <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block mb-10">
+        <div class="pt-12">
+          <span class="harness-eyebrow !text-steel-iris block mb-8">
             COMMERCIAL FRICTION POINTS WE ELIMINATE
           </span>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {service.problemsSolved.map((item, idx) => (
-              <div class="space-y-4">
-                <span class="font-serif italic text-3xl text-tide/80 block leading-none">
+              <div class="harness-card space-y-3">
+                <span class="font-mono text-xs text-phosphor-mint block">
                   0{idx + 1}
                 </span>
-                <h3 class="font-serif text-xl sm:text-2xl text-white font-normal leading-snug">
+                <h3 class="font-display text-xl text-pure-white font-semibold tracking-[0.03em] leading-snug m-0">
                   {item.problem}
                 </h3>
-                <p class="font-sans text-slate-300 text-sm leading-relaxed m-0">
+                <p class="font-sans text-ash text-[14.5px] leading-relaxed m-0">
                   {item.solution}
                 </p>
               </div>
@@ -150,30 +147,26 @@ const combinedSchemas = [
   </section>
 
   <!-- 2. Transparent Scope, Timeline & Deliverables Split -->
-  <section class="py-24 lg:py-32 bg-dune">
-    <div class="max-w-[1240px] mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+  <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
-        <!-- Left 7 Cols: Concrete Deliverables & Honest Timeline -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="flex items-center gap-2.5 mb-2">
-            <span class="w-2 h-2 rounded-full bg-tide"></span>
-            <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-              TRANSPARENT SCOPE &amp; TIMELINES
-            </span>
-          </div>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] text-harbour-ink font-normal leading-[1.1]">
+          <span class="harness-eyebrow block">
+            TRANSPARENT SCOPE &amp; TIMELINES
+          </span>
+          <h2 class="harness-heading">
             What your team receives in writing.
           </h2>
-          <p class="font-sans text-slate text-base lg:text-lg leading-relaxed max-w-[54ch]">
+          <p class="font-sans text-ash text-[16px] leading-relaxed max-w-[54ch]">
             Technical architecture upgrades and conversion workflows ship within weeks; competitive regional search and AI citation gains compound over 3 to 6 months. Every deliverable transfers cleanly into your company ownership and connects to a monthly plain-language Trace Report.
           </p>
 
           {service.deliverables && service.deliverables.length > 0 && (
-            <ul class="border-t border-sand/70 divide-y divide-sand/60 pt-2">
+            <ul class="border-t border-iron-edge divide-y divide-iron-edge pt-2">
               {service.deliverables.map(del => (
-                <li class="py-4 flex items-center gap-4 font-sans text-base font-medium text-harbour-ink">
-                  <span class="w-2 h-2 rounded-full bg-ember shrink-0"></span>
+                <li class="py-4 flex items-center gap-3.5 font-sans text-[15px] font-medium text-pure-white">
+                  <span class="w-2 h-2 rounded-full bg-verdant-edge shrink-0"></span>
                   <span>{del}</span>
                 </li>
               ))}
@@ -181,45 +174,46 @@ const combinedSchemas = [
           )}
         </div>
 
-        <!-- Right 5 Cols: Photo, UAE Regional Context & Tech Stack -->
-        <div class="lg:col-span-5 space-y-8">
-          <div class="parallax-wrap rounded-2xl overflow-hidden aspect-[4/3] shadow-[0_16px_40px_-10px_rgba(13,43,48,0.12)] bg-sand/30">
-            <Image 
-              src={generalPhotos.strategyTeam}
-              alt="Senior partner technical scoping and UAE architecture review"
-              widths={[600, 1000]}
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
+        <div class="lg:col-span-5 space-y-6">
+          <div class="harness-card !p-3">
+            <div class="parallax-wrap rounded-[16px] overflow-hidden aspect-[4/3] bg-obsidian">
+              <Image 
+                src={generalPhotos.strategyTeam}
+                alt="Senior partner technical scoping and UAE architecture review"
+                widths={[600, 1000]}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
           </div>
 
-          <div class="p-6 rounded-2xl bg-sand/30 border border-sand/70 space-y-2">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-tide font-semibold block">
+          <div class="harness-card space-y-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ice-blue block">
               UAE &amp; GCC COMMERCIAL CONTEXT
             </span>
-            <p class="font-sans text-sm text-harbour-ink leading-relaxed m-0">
+            <p class="font-sans text-[14.5px] text-ash leading-relaxed m-0">
               Tailored for operating realities in Dubai, Abu Dhabi, Sharjah, and Riyadh — spanning bilingual buyer journeys, regional payment &amp; ERP requirements, and enterprise procurement clarity.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-white border border-sand/70 space-y-2">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-ember font-semibold block">
+          <div class="harness-mint-card space-y-2">
+            <span class="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold block">
               DISCLOSED DELIVERY GOVERNANCE
             </span>
-            <p class="font-sans text-xs text-slate leading-relaxed m-0">
-              In-house conversational AI and workflow automation paired openly with named specialist engineering and data infrastructure partners (such as <strong class="text-harbour-ink">Algoscale</strong> and <strong class="text-harbour-ink">Insighto.ai</strong>) under fixed scope and single-point accountability.
+            <p class="font-sans text-[13.5px] leading-relaxed m-0">
+              In-house conversational AI and workflow automation paired openly with named specialist engineering and data infrastructure partners (such as <strong>Algoscale</strong> and <strong>Insighto.ai</strong>) under fixed scope and single-point accountability.
             </p>
           </div>
 
           {service.technologies && service.technologies.length > 0 && (
-            <div>
-              <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block mb-3">
+            <div class="harness-nested">
+              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-graphite block mb-3">
                 PRODUCTION TECHNOLOGIES
               </span>
               <div class="flex flex-wrap gap-2">
                 {service.technologies.map(tech => (
-                  <span class="px-3 py-1.5 rounded-lg bg-white border border-sand/80 text-harbour-ink text-xs font-mono font-medium">
+                  <span class="px-3 py-1 rounded-[800px] bg-carbon-plate border border-fog/45 text-pure-white text-xs font-mono">
                     {tech}
                   </span>
                 ))}

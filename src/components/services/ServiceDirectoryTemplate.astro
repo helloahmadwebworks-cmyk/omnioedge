@@ -35,18 +35,18 @@ const { divisions, seo, breadcrumbs } = Astro.props;
     showCredibilityStrip={false}
   />
 
-  <!-- Alternating Editorial Division Showcase -->
-  <section class="py-20 lg:py-28 bg-dune" id="divisions-list">
-    <div class="max-w-[1240px] mx-auto px-6 space-y-24 lg:space-y-32">
+  <!-- Dark Carbon Plate Division Deck -->
+  <section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border" id="divisions-list">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-12">
       {divisions.map((division, idx) => {
         const photo = getDivisionPhoto(division.slug);
         const isReversed = idx % 2 === 1;
         return (
-          <article class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pt-12 border-t border-sand/70 first:border-t-0 first:pt-0">
+          <article class="harness-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             <!-- Visual Photography Block -->
             <div class={`lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}`}>
-              <a href={`/services/${division.slug}/`} class="block group parallax-wrap rounded-2xl overflow-hidden aspect-[4/5] shadow-[0_20px_50px_-15px_rgba(13,43,48,0.16)] relative bg-sand/30">
+              <a href={`/services/${division.slug}/`} class="block group parallax-wrap rounded-[16px] overflow-hidden aspect-[4/5] relative bg-obsidian border border-iron-edge">
                 <Image 
                   src={photo.image} 
                   alt={photo.alt}
@@ -55,12 +55,12 @@ const { divisions, seo, breadcrumbs } = Astro.props;
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/75 via-transparent to-transparent"></div>
-                <div class="absolute bottom-6 left-6 right-6 text-white">
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-tide font-semibold block mb-1">
+                <div class="absolute inset-0 bg-gradient-to-t from-void-canvas/90 via-void-canvas/20 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-pure-white">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-phosphor-mint block mb-1">
                     DIVISION {division.number} &bull; {division.shortTitle.toUpperCase()}
                   </span>
-                  <span class="font-serif italic text-lg text-white/95 block">
+                  <span class="font-display text-lg text-pure-white block">
                     &ldquo;{division.tagline}&rdquo;
                   </span>
                 </div>
@@ -70,37 +70,37 @@ const { divisions, seo, breadcrumbs } = Astro.props;
             <!-- Open Typography & Capability Links -->
             <div class={`lg:col-span-7 ${isReversed ? 'lg:order-1' : ''}`}>
               <div class="flex items-center gap-3 mb-4">
-                <span class="font-mono text-xs text-tide font-semibold tracking-wider">
-                  [0{idx + 1}] PRACTICE OVERVIEW
+                <span class="harness-badge-signal">
+                  0{idx + 1} Practice Overview
                 </span>
               </div>
 
-              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] leading-[1.1] font-normal text-harbour-ink mb-5">
-                <a href={`/services/${division.slug}/`} class="hover:text-tide-deep transition-colors">
+              <h2 class="harness-heading-sm !text-3xl sm:!text-4xl mb-4">
+                <a href={`/services/${division.slug}/`} class="hover:text-current-blue transition-colors">
                   {division.title}
                 </a>
               </h2>
 
-              <p class="font-sans text-slate text-base lg:text-lg leading-relaxed mb-8 max-w-[56ch]">
+              <p class="font-sans text-ash text-[16px] leading-relaxed mb-7 max-w-[56ch]">
                 {division.description}
               </p>
 
-              <!-- Concrete Services List (Open Hairline Flow, No Cluttered Cards) -->
-              <div class="border-t border-sand/70 divide-y divide-sand/50 mb-8">
+              <!-- Services Feed inside Obsidian Panel -->
+              <div class="harness-nested !p-4 sm:!p-5 divide-y divide-iron-edge mb-8">
                 {division.services.map((srv) => (
                   <a 
                     href={`/services/${division.slug}/${srv.slug}/`}
-                    class="py-3.5 flex items-baseline justify-between gap-4 group hover:pl-2 transition-all"
+                    class="py-3 flex items-baseline justify-between gap-4 group transition-all"
                   >
                     <div>
-                      <span class="font-sans text-[15px] font-semibold text-harbour-ink group-hover:text-ember transition-colors block sm:inline">
+                      <span class="font-sans text-[14.5px] font-medium text-pure-white group-hover:text-current-blue transition-colors block sm:inline">
                         {srv.name}
                       </span>
-                      <span class="hidden sm:inline text-slate-light text-xs ml-3">
+                      <span class="hidden sm:inline text-graphite text-[13px] ml-2">
                         &mdash; {srv.shortDesc}
                       </span>
                     </div>
-                    <span class="font-mono text-xs text-tide-deep group-hover:text-ember shrink-0">
+                    <span class="font-mono text-xs text-graphite group-hover:text-signal-blue shrink-0">
                       &rarr;
                     </span>
                   </a>
@@ -110,9 +110,8 @@ const { divisions, seo, breadcrumbs } = Astro.props;
               <div class="flex flex-wrap items-center justify-between gap-4">
                 <a href={`/services/${division.slug}/`} class="btn-primary">
                   <span>Explore {division.shortTitle}</span>
-                  <span>&rarr;</span>
                 </a>
-                <span class="font-mono text-xs text-slate-light">
+                <span class="font-mono text-xs text-graphite">
                   Sectors: {division.relatedIndustries.slice(0, 3).join(', ')}
                 </span>
               </div>

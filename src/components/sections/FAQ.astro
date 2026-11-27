@@ -37,30 +37,27 @@ const {
 } = Astro.props;
 ---
 
-<section class="py-24 lg:py-32 bg-dune" id="faq">
-  <div class="max-w-[960px] mx-auto px-6">
-    <div class="mb-14">
-      <div class="flex items-center gap-2.5 mb-4">
-        <span class="w-2 h-2 rounded-full bg-tide"></span>
-        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-          {eyebrow}
-        </span>
-      </div>
-      <h2 class="font-serif text-4xl sm:text-5xl text-harbour-ink font-normal leading-[1.1]">
+<section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border" id="faq">
+  <div class="max-w-[960px] mx-auto px-5 sm:px-8">
+    <div class="mb-12">
+      <span class="harness-eyebrow block mb-4">
+        {eyebrow}
+      </span>
+      <h2 class="harness-heading">
         {title}
       </h2>
     </div>
 
-    <div class="border-t border-sand/70 divide-y divide-sand/70">
+    <div class="border-t border-iron-edge divide-y divide-iron-edge">
       {faqs.map((faq, index) => (
-        <details class="py-7 group cursor-pointer" open={index === 0}>
-          <summary class="flex items-center justify-between gap-6 font-serif text-xl sm:text-2xl text-harbour-ink font-normal list-none select-none">
+        <details class="py-6 group cursor-pointer" open={index === 0}>
+          <summary class="flex items-center justify-between gap-6 font-display text-lg sm:text-xl tracking-[0.03em] text-pure-white font-normal list-none select-none">
             <span>{faq.question}</span>
-            <span class="text-tide group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none shrink-0">
+            <span class="text-graphite group-open:text-phosphor-mint group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none shrink-0">
               +
             </span>
           </summary>
-          <div class="pt-4 text-slate text-base leading-relaxed max-w-[65ch] font-sans">
+          <div class="pt-4 text-ash text-[15px] leading-relaxed max-w-[65ch] font-sans">
             <p class="m-0">{faq.answer}</p>
           </div>
         </details>

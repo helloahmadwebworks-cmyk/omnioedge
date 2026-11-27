@@ -44,52 +44,47 @@ const criteria = [
 ];
 ---
 
-<section class="py-24 lg:py-32 bg-dune border-b border-sand/60" id="comparison">
-  <div class="max-w-[1240px] mx-auto px-6">
+<section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border" id="comparison">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <div class="max-w-[780px] mb-16">
-      <div class="flex items-center gap-2.5 mb-4">
-        <span class="w-2 h-2 rounded-full bg-tide"></span>
-        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-          {eyebrow}
-        </span>
-      </div>
-      <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] text-harbour-ink font-normal leading-[1.1] mb-4">
+    <div class="max-w-[780px] mb-12">
+      <span class="harness-eyebrow block mb-4">
+        {eyebrow}
+      </span>
+      <h2 class="harness-heading mb-4">
         {title}
       </h2>
-      <p class="font-sans text-slate text-lg leading-relaxed m-0">
+      <p class="font-sans text-ash text-[16px] leading-relaxed m-0">
         How OmnioEdge compares against conventional UAE digital agencies and independent freelancers on commercial accountability.
       </p>
     </div>
 
-    <!-- Clean Editorial Comparison Matrix (Responsive Layout) -->
-    <div class="overflow-x-auto">
+    <!-- Carbon Plate Comparison Deck (1px #d9dae5 Fog Border, 20px Radius, Zero Shadow) -->
+    <div class="overflow-x-auto harness-card p-6 sm:p-8">
       <div class="min-w-[820px]">
-        <!-- Table Header -->
-        <div class="grid grid-cols-12 gap-6 pb-5 border-b-2 border-harbour-ink items-end font-mono text-xs uppercase tracking-wider">
-          <div class="col-span-3 text-slate-light font-semibold">Criterion</div>
-          <div class="col-span-3 text-slate-light font-semibold">Traditional UAE Agency</div>
-          <div class="col-span-2 text-slate-light font-semibold">Freelancers</div>
-          <div class="col-span-4 text-harbour-ink font-bold flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-ember"></span>
+        <div class="grid grid-cols-12 gap-6 pb-5 border-b border-iron-edge items-end font-mono text-[11px] uppercase tracking-[0.06em]">
+          <div class="col-span-3 text-graphite font-medium">Criterion</div>
+          <div class="col-span-3 text-graphite font-medium">Traditional UAE Agency</div>
+          <div class="col-span-2 text-graphite font-medium">Freelancers</div>
+          <div class="col-span-4 text-pure-white font-medium flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-phosphor-mint"></span>
             <span>OmnioEdge (Whole-Business Partner)</span>
           </div>
         </div>
 
-        <!-- Criteria Rows -->
-        <div class="divide-y divide-sand/70">
+        <div class="divide-y divide-iron-edge">
           {criteria.map((row) => (
-            <div class="grid grid-cols-12 gap-6 py-7 items-start">
-              <div class="col-span-3 font-serif text-xl text-harbour-ink font-normal leading-snug">
+            <div class="grid grid-cols-12 gap-6 py-6 items-start">
+              <div class="col-span-3 font-display text-[17px] tracking-[0.03em] text-pure-white font-normal leading-snug">
                 {row.criterion}
               </div>
-              <div class="col-span-3 font-sans text-sm text-slate-light leading-relaxed">
+              <div class="col-span-3 font-sans text-[14px] text-graphite leading-relaxed">
                 {row.agency}
               </div>
-              <div class="col-span-2 font-sans text-sm text-slate-light leading-relaxed">
+              <div class="col-span-2 font-sans text-[14px] text-graphite leading-relaxed">
                 {row.freelancer}
               </div>
-              <div class="col-span-4 font-sans text-[14.5px] text-harbour-ink font-medium leading-relaxed pl-4 border-l-2 border-tide">
+              <div class="col-span-4 font-sans text-[14.5px] text-ash font-normal leading-relaxed pl-4 border-l border-phosphor-mint">
                 {row.omnioedge}
               </div>
             </div>

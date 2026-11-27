@@ -16,26 +16,23 @@ const {
 } = Astro.props;
 ---
 
-<section class="py-24 lg:py-32 bg-harbour-ink text-dune overflow-hidden">
-  <div class="max-w-[1240px] mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-      <div class="lg:col-span-4 space-y-6">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2 h-2 rounded-full bg-tide"></span>
-          <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold">
-            {eyebrow}
-          </span>
-        </div>
-        <p class="font-serif italic text-2xl sm:text-3xl text-white leading-snug border-l-2 border-tide pl-5">
+<section class="py-20 lg:py-24 bg-void-canvas border-t border-steel-border text-pure-white overflow-hidden">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="harness-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-4 space-y-5">
+        <span class="harness-eyebrow block">
+          {eyebrow}
+        </span>
+        <p class="font-display text-2xl sm:text-3xl font-light tracking-[0.04em] text-phosphor-mint leading-snug border-l-2 border-phosphor-mint pl-5 m-0">
           &ldquo;{quote}&rdquo;
         </p>
       </div>
 
-      <div class="lg:col-span-8 space-y-6">
-        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-white leading-[1.15]">
+      <div class="lg:col-span-8 space-y-5">
+        <h2 class="harness-heading-sm !text-[clamp(1.65rem,3.2vw,2.6rem)]">
           {headline}
         </h2>
-        <p class="font-sans text-slate-300 text-lg leading-relaxed max-w-[60ch] m-0">
+        <p class="font-sans text-ash text-[16px] leading-relaxed max-w-[60ch] m-0">
           {bodyText}
         </p>
       </div>

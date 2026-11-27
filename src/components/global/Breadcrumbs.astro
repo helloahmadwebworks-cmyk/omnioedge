@@ -6,19 +6,19 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumbs" class="py-3.5 border-b border-sand/60 bg-dune">
-  <div class="max-w-[1240px] mx-auto px-6 flex items-center space-x-2 text-[11px] font-mono uppercase tracking-wider text-slate-light overflow-x-auto whitespace-nowrap">
-    <a href="/" class="hover:text-harbour-ink transition-colors font-medium">Home</a>
+<nav aria-label="Breadcrumbs" class="py-3.5 border-b border-steel-border bg-void-canvas">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 flex items-center space-x-2 text-[12px] font-sans uppercase tracking-[0.06em] text-graphite overflow-x-auto whitespace-nowrap">
+    <a href="/" class="hover:text-pure-white transition-colors font-normal">Home</a>
     {
       items.map((item, index) => (
         <>
-          <span class="text-slate-light/50">/</span>
+          <span class="text-cinder">/</span>
           {index === items.length - 1 ? (
-            <span class="text-harbour-ink font-semibold" aria-current="page">
+            <span class="text-pure-white font-medium" aria-current="page">
               {item.name}
             </span>
           ) : (
-            <a href={item.url} class="hover:text-harbour-ink transition-colors font-medium">
+            <a href={item.url} class="hover:text-pure-white transition-colors font-normal">
               {item.name}
             </a>
           )}

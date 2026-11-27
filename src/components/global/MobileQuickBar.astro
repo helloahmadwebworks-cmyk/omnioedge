@@ -1,26 +1,25 @@
 ---
-// MobileQuickBar.astro - Steep Floating Pill Action Bar for Mobile Viewports (md:hidden)
+// MobileQuickBar.astro - Harness Hardware Pill Action Bar (Filled White Pill + Ghost White Pill on #0d0e12)
 import { siteConfig } from '../../lib/site-config';
 ---
 
 <div 
   id="mobileQuickBar" 
-  class="md:hidden fixed bottom-4 inset-x-4 z-40 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out"
+  class="md:hidden fixed bottom-3 inset-x-4 z-40 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out"
   aria-label="Quick executive actions"
 >
-  <div class="rounded-full bg-paper-white p-1.5 shadow-[var(--shadow-subtle-3)] flex items-center gap-2">
+  <div class="rounded-[800px] bg-carbon-plate border border-fog/50 p-1.5 flex items-center gap-2">
     <a 
       href="#contact" 
-      class="flex-1 min-h-[48px] rounded-full bg-ink-black text-paper-white font-sans fw-450 text-[14px] flex items-center justify-center gap-1.5 active:scale-[0.985] transition-all"
+      class="flex-1 btn-primary min-h-[44px] !text-[13.5px] flex items-center justify-center"
     >
       <span>Edge Audit</span>
-      <span>&rarr;</span>
     </a>
     <a 
       href={siteConfig.whatsappUrl} 
       target="_blank" 
       rel="noopener noreferrer"
-      class="flex-1 min-h-[48px] rounded-full border border-ink-black text-ink-black font-sans fw-430 text-[14px] flex items-center justify-center gap-1.5 active:scale-[0.985] transition-all"
+      class="flex-1 btn-secondary min-h-[44px] !text-[13.5px] flex items-center justify-center"
     >
       <span>WhatsApp</span>
     </a>

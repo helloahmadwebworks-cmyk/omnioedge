@@ -12,21 +12,21 @@ const seo = constructMetadata({
 ---
 
 <MarketingLayout seo={seo}>
-  <section class="py-32 lg:py-48 bg-dune text-center">
-    <Container size="narrow">
-      <span class="font-display text-[12px] uppercase tracking-ultra text-ember font-semibold block mb-4">
+  <section class="py-32 lg:py-44 bg-void-canvas text-center">
+    <div class="max-w-[680px] mx-auto px-5">
+      <span class="harness-eyebrow block mb-4">
         [ 404 &bull; PAGE NOT FOUND ]
       </span>
-      <h1 class="font-display text-5xl sm:text-6xl font-medium tracking-tight text-harbour-ink mb-6">
+      <h1 class="harness-display mb-6">
         Page Not Found.
       </h1>
-      <p class="text-slate text-base lg:text-lg max-w-md mx-auto mb-10 leading-relaxed">
+      <p class="text-ash text-base lg:text-lg max-w-md mx-auto mb-10 leading-relaxed">
         The page you are looking for doesn't exist, has been relocated, or the URL may be mistyped.
       </p>
-      <div class="flex items-center justify-center gap-4">
-        <Button href="/" variant="primary">Return to Homepage &rarr;</Button>
-        <Button href="/services/" variant="secondary">Browse All Services</Button>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="btn-primary">Return to Homepage</a>
+        <a href="/services/" class="btn-secondary">Browse All Services</a>
       </div>
-    </Container>
+    </div>
   </section>
 </MarketingLayout>

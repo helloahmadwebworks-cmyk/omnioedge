@@ -15,19 +15,19 @@ const sectorLinks = [
 ];
 ---
 
-<section class="py-16 lg:py-20 bg-dune border-t border-sand/70">
-  <div class="max-w-[1240px] mx-auto px-6">
+<section class="py-16 lg:py-20 bg-void-canvas border-t border-steel-border">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       
       <div class="lg:col-span-6 space-y-4">
-        <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block">
+        <span class="harness-eyebrow block">
           RELATED CAPABILITIES
         </span>
         <div class="flex flex-wrap gap-2.5">
           {capabilityLinks.map(link => (
             <a 
               href={link.href}
-              class="font-sans text-xs sm:text-[13px] font-medium px-3.5 py-2 rounded-lg bg-white border border-sand/80 text-harbour-ink hover:border-tide hover:text-tide-deep transition-colors"
+              class="font-sans text-[13px] font-normal px-3.5 py-2 rounded-[800px] bg-carbon-plate border border-fog/45 text-ash hover:border-signal-blue hover:text-pure-white transition-colors"
             >
               {link.label} &rarr;
             </a>
@@ -36,14 +36,14 @@ const sectorLinks = [
       </div>
 
       <div class="lg:col-span-4 space-y-4">
-        <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block">
+        <span class="harness-eyebrow block">
           CORE SECTORS
         </span>
         <div class="flex flex-wrap gap-2.5">
           {sectorLinks.map(link => (
             <a 
               href={link.href}
-              class="font-sans text-xs sm:text-[13px] font-medium px-3.5 py-2 rounded-lg bg-sand/35 border border-sand/70 text-harbour-ink hover:border-ember hover:text-ember transition-colors"
+              class="font-sans text-[13px] font-normal px-3.5 py-2 rounded-[800px] bg-carbon-plate border border-fog/45 text-ash hover:border-phosphor-mint hover:text-pure-white transition-colors"
             >
               {link.label} &rarr;
             </a>
@@ -52,15 +52,14 @@ const sectorLinks = [
       </div>
 
       <div class="lg:col-span-2 space-y-4">
-        <span class="font-mono text-xs uppercase tracking-wider text-slate-light font-semibold block">
+        <span class="harness-eyebrow !text-graphite block">
           TEARDOWNS
         </span>
         <a 
           href="/insights/"
-          class="font-mono text-xs uppercase tracking-wider text-ember font-semibold hover:underline inline-flex items-center gap-1"
+          class="harness-link"
         >
-          <span>Read Edge Notes</span>
-          <span>&rarr;</span>
+          <span>Read Edge Notes &rarr;</span>
         </a>
       </div>
 
