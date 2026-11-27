@@ -1,29 +1,28 @@
 ---
-// MobileQuickBar.astro - Subtle Smart Glass-Frosted Sticky Bottom Bar (md:hidden)
-// Slides up after Hero and hides cleanly when #contact or footer enters view.
+// MobileQuickBar.astro - Steep Floating Pill Action Bar for Mobile Viewports (md:hidden)
+import { siteConfig } from '../../lib/site-config';
 ---
 
 <div 
   id="mobileQuickBar" 
-  class="md:hidden fixed bottom-3 inset-x-4 z-40 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out"
+  class="md:hidden fixed bottom-4 inset-x-4 z-40 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out"
   aria-label="Quick executive actions"
 >
-  <div class="rounded-2xl bg-harbour-ink/92 backdrop-blur-md border border-sand/20 shadow-[0_12px_32px_rgba(13,43,48,0.35)] p-2 flex items-center gap-2">
+  <div class="rounded-full bg-paper-white p-1.5 shadow-[var(--shadow-subtle-3)] flex items-center gap-2">
     <a 
       href="#contact" 
-      class="flex-1 min-h-[48px] rounded-xl bg-deep-ember hover:bg-[#922C0E] active:scale-[0.985] text-white font-sans font-semibold text-[13.5px] flex items-center justify-center gap-1.5 transition-all"
+      class="flex-1 min-h-[48px] rounded-full bg-ink-black text-paper-white font-sans fw-450 text-[14px] flex items-center justify-center gap-1.5 active:scale-[0.985] transition-all"
     >
       <span>Edge Audit</span>
       <span>&rarr;</span>
     </a>
     <a 
-      href="https://wa.me/971551556206" 
+      href={siteConfig.whatsappUrl} 
       target="_blank" 
       rel="noopener noreferrer"
-      class="flex-1 min-h-[48px] rounded-xl bg-white/10 border border-sand/20 active:scale-[0.985] text-white font-sans font-semibold text-[13.5px] flex items-center justify-center gap-1.5 transition-all"
+      class="flex-1 min-h-[48px] rounded-full border border-ink-black text-ink-black font-sans fw-430 text-[14px] flex items-center justify-center gap-1.5 active:scale-[0.985] transition-all"
     >
       <span>WhatsApp</span>
-      <span class="text-tide">&bull;</span>
     </a>
   </div>
 </div>
@@ -56,7 +55,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Hide automatically when #contact or footer enters the viewport
     const targets = [document.getElementById('contact'), document.querySelector('footer')].filter(Boolean);
     if ('IntersectionObserver' in window && targets.length > 0) {
       const visibleSet = new Set();

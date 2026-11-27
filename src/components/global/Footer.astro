@@ -1,57 +1,57 @@
 ---
-// Footer.astro - Architectural Master Footer using Centralised Site Governance
+// Footer.astro - Steep Whisper-Quiet Footer on Fog White with Centralised Governance
 import { siteConfig } from '../../lib/site-config';
 ---
 
-<footer class="bg-dune border-t border-sand/70 pt-14 pb-24 md:py-16 lg:py-24 text-slate">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+<footer class="bg-fog-white border-t border-hairline pt-16 pb-24 md:py-20 text-slate-gray">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <!-- Top Row: Wordmark, Philosophy & Direct Channels -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start pb-14 border-b border-sand/70">
+    <!-- Top Row: Wordmark, Navigation & Legal Governance -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start pb-14 border-b border-hairline">
       
-      <!-- Wordmark & Philosophy -->
+      <!-- Wordmark & Thesis -->
       <div class="md:col-span-6 space-y-4">
         <a href="/" class="wm text-xl tracking-tight" aria-label="OmnioEdge home">
           Omn<span class="d">ı<b></b></span>o<i>Edge</i>
         </a>
-        <p class="font-sans text-slate text-base max-w-[45ch] leading-relaxed font-normal">
+        <p class="font-sans text-slate-gray text-[15px] max-w-[44ch] leading-relaxed m-0">
           Whole-business growth partner. We study how your business earns and converts before recommending a single move, bringing brand, web, search, and intelligent engineering together under one accountable partner.
         </p>
-        <p class="font-serif italic text-lg text-harbour-ink m-0">
+        <p class="font-serif italic text-[19px] text-ink-black m-0">
           Everything considered. One edge.
         </p>
       </div>
 
-      <!-- Quick Navigation -->
-      <div class="md:col-span-3 space-y-3 font-sans text-sm">
-        <span class="font-mono text-xs uppercase tracking-wider text-harbour-ink font-semibold block mb-2">
-          NAVIGATION
+      <!-- Navigation -->
+      <div class="md:col-span-3 space-y-3 font-sans text-[15px]">
+        <span class="font-sans text-[14px] text-ash-gray block mb-2">
+          Navigation
         </span>
-        <ul class="space-y-2 font-normal">
-          <li><a href="/#reality" class="hover:text-ember transition-colors">The Reality</a></li>
-          <li><a href="/how-we-work/" class="hover:text-ember transition-colors">How We Work (Method)</a></li>
-          <li><a href="/services/" class="hover:text-ember transition-colors">Capabilities Registry</a></li>
-          <li><a href="/insights/" class="hover:text-ember transition-colors">Edge Notes (Teardowns)</a></li>
-          <li><a href="/#sectors" class="hover:text-ember transition-colors">Sectors &amp; Trade-offs</a></li>
-          <li><a href="/about/" class="hover:text-ember transition-colors">About OmnioEdge</a></li>
-          <li><a href="/contact/" class="hover:text-ember transition-colors">Start Here</a></li>
+        <ul class="space-y-2.5 text-ink-black">
+          <li><a href="/#reality" class="hover:underline underline-offset-4">The Reality</a></li>
+          <li><a href="/how-we-work/" class="hover:underline underline-offset-4">How We Work</a></li>
+          <li><a href="/services/" class="hover:underline underline-offset-4">Capabilities Registry</a></li>
+          <li><a href="/insights/" class="hover:underline underline-offset-4">Edge Notes</a></li>
+          <li><a href="/#sectors" class="hover:underline underline-offset-4">Sectors &amp; Trade-offs</a></li>
+          <li><a href="/about/" class="hover:underline underline-offset-4">About OmnioEdge</a></li>
+          <li><a href="/contact/" class="hover:underline underline-offset-4">Start Here</a></li>
         </ul>
       </div>
 
       <!-- Commercial Governance & Contact -->
-      <div class="md:col-span-3 space-y-3 font-sans text-sm">
-        <span class="font-mono text-xs uppercase tracking-wider text-harbour-ink font-semibold block mb-2">
-          GOVERNANCE &amp; CONTACT
+      <div class="md:col-span-3 space-y-2.5 font-sans text-[15px]">
+        <span class="font-sans text-[14px] text-ash-gray block mb-2">
+          Governance &amp; Contact
         </span>
-        <p class="text-harbour-ink font-semibold m-0">{siteConfig.legalName}</p>
-        <p class="text-xs text-slate-light m-0">{siteConfig.jurisdiction}</p>
-        <p class="text-xs text-slate-light font-mono m-0">Licence: {siteConfig.licenceNumber}</p>
-        <div class="pt-3 space-y-1 font-mono text-xs">
-          <a href={`mailto:${siteConfig.email}`} class="text-ember font-medium hover:underline block">
+        <p class="text-ink-black fw-450 m-0">{siteConfig.legalName}</p>
+        <p class="text-[14px] text-slate-gray m-0">{siteConfig.jurisdiction}</p>
+        <p class="text-[13px] text-ash-gray m-0">Licence: {siteConfig.licenceNumber}</p>
+        <div class="pt-3 space-y-1.5 text-[14px]">
+          <a href={`mailto:${siteConfig.email}`} class="text-ink-black fw-430 hover:underline underline-offset-4 block">
             {siteConfig.email}
           </a>
-          <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-tide-deep font-semibold hover:underline block">
-            {siteConfig.whatsappDisplay} (WhatsApp)
+          <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-slate-gray hover:text-ink-black hover:underline underline-offset-4 block">
+            {siteConfig.whatsappDisplay} (WhatsApp) &rarr;
           </a>
         </div>
       </div>
@@ -59,14 +59,14 @@ import { siteConfig } from '../../lib/site-config';
     </div>
 
     <!-- Bottom Row: Copyright, UAE PDPL Privacy Policy & AI Discovery -->
-    <div class="pt-8 flex flex-col sm:flex-row items-baseline justify-between gap-4 text-xs font-mono text-slate-light">
+    <div class="pt-8 flex flex-col sm:flex-row items-baseline justify-between gap-4 text-[14px] font-sans text-ash-gray">
       <div>
         &copy; {new Date().getFullYear()} {siteConfig.legalName} All rights reserved.
       </div>
       <div class="flex flex-wrap items-center gap-6">
-        <a href="/privacy-policy/" class="hover:text-harbour-ink transition-colors">Privacy Policy (UAE PDPL)</a>
-        <a href="/llms.txt" class="hover:text-harbour-ink transition-colors">llms.txt</a>
-        <a href="#top" class="hover:text-harbour-ink transition-colors">Back to top &uarr;</a>
+        <a href="/privacy-policy/" class="hover:text-ink-black hover:underline underline-offset-4 transition-colors">Privacy Policy (UAE PDPL)</a>
+        <a href="/llms.txt" class="hover:text-ink-black hover:underline underline-offset-4 transition-colors">llms.txt</a>
+        <a href="#top" class="hover:text-ink-black hover:underline underline-offset-4 transition-colors">Back to top &uarr;</a>
       </div>
     </div>
 

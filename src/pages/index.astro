@@ -1,9 +1,10 @@
 ---
-// index.astro - OmnioEdge Flagship Visual Advisory Experience (7 Clean Editorial Chapters)
+// index.astro - OmnioEdge Flagship in Steep Editorial Aesthetic (76% Paper White + Fog White + Single Blush Peach Highlight)
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import ProblemSection from '../components/sections/ProblemSection.astro';
 import MethodSection from '../components/sections/MethodSection.astro';
+import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
 import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
 import FounderSection from '../components/sections/FounderSection.astro';
@@ -17,24 +18,27 @@ const seo = constructMetadata({
 ---
 
 <MarketingLayout seo={seo}>
-  <!-- Chapter 02: Editorial Hero: Bold Headline + Warm Dubai Executive Visual + Clear CTA -->
-  <Hero />
+  <!-- Paper White (#ffffff): Steep Asymmetric Collage Hero + 3 Floating Artifacts -->
+  <Hero collage={true} />
 
-  <!-- Chapter 03: The Reality ("Growth bought in pieces"): Full-Bleed Dark Harbour Ink Statement Section -->
+  <!-- Fog White (#fafafb): The Reality (3 Unboxed Horizontal Hairline Rows) -->
   <ProblemSection />
 
-  <!-- Chapter 04: The Method (4 Clean Steps): Open, Borderless Horizontal Flow -->
+  <!-- Paper White (#ffffff): 4-Step Inline Method -->
   <MethodSection />
 
-  <!-- Chapter 05: Capabilities (4 Divisions): Clean Asymmetric Split with Interactive Visual Swap -->
+  <!-- Paper White (#ffffff): Single Accent Blush Peach Card (#fbe1d1) + Floating Trace Report Artifact -->
+  <DeliverablesPreview />
+
+  <!-- Fog White (#fafafb) -> Paper White (#ffffff): 4 Divisions (48 Capabilities) & 4 Flagship Programmes -->
   <DivisionsLedger />
 
-  <!-- Chapter 06: Sectors & Perspective: 3-Photo Visual Sector Showcase -->
+  <!-- Fog White (#fafafb): Scroll-Snap Vertical 4:5 Editorial Sectors Strip -->
   <IndustriesSection />
 
-  <!-- Chapter 06 (Cont.): Founder: Seemant's Editorial Portrait & 5 Operating Commitments -->
+  <!-- Paper White (#ffffff): Founder Governance & 5 Operating Commitments -->
   <FounderSection />
 
-  <!-- Chapter 07: Executive Invitation: Warm, High-Contrast Closing CTA Banner -->
+  <!-- Paper White (#ffffff): Mist Gray Asynchronous Edge Audit Form -->
   <ContactSection />
 </MarketingLayout>

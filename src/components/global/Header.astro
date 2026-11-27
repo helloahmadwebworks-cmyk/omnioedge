@@ -1,78 +1,85 @@
 ---
-// Header.astro - Architectural Navigation with Clean Wordmark, 4-Division Desktop MegaMenu & Full-Screen Mobile Drawer
+// Header.astro - Steep Whisper-Quiet Top Bar + 4-Division MegaMenu + Ink Black Architectural Mobile Drawer
 import MegaMenu from './MegaMenu.astro';
 import { getFourPillars } from '../../lib/cms/four-pillars';
 import { flagshipProgrammes } from '../../lib/cms/programmes';
+import { siteConfig } from '../../lib/site-config';
 
 const divisions = getFourPillars();
 ---
 
-<header class="sticky top-0 z-40 w-full bg-dune/95 backdrop-blur-md border-b border-sand/60 transition-all duration-300">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10 h-18 lg:h-20 flex items-center justify-between gap-4">
+<header class="sticky top-0 z-40 w-full bg-paper-white/95">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
     
-    <!-- Signature OmnioEdge Wordmark with Optically Aligned Ember Dot -->
-    <a href="/" class="wm text-[1.35rem] lg:text-xl tracking-tight shrink-0" aria-label="OmnioEdge home">
+    <!-- Wordmark Left (Ink Black #17191c) -->
+    <a href="/" class="wm text-[1.35rem] tracking-tight shrink-0" aria-label="OmnioEdge home">
       Omn<span class="d">ı<b></b></span>o<i>Edge</i>
     </a>
 
-    <!-- Desktop Navigation Links (1024px+) -->
-    <nav class="hidden lg:flex items-center space-x-8 text-[14px] font-sans font-medium text-slate">
-      <a class="hover:text-harbour-ink transition-colors" href="/#reality">The Reality</a>
-      <a class="hover:text-harbour-ink transition-colors" href="/how-we-work/">How We Work</a>
+    <!-- Whisper-Quiet Center Navigation Links (1024px+) -->
+    <nav class="hidden lg:flex items-center gap-8 text-[16px] font-sans font-normal text-ink-black" aria-label="Primary Navigation">
+      <a class="py-0.5 hover:opacity-65 transition-opacity" href="/#reality">The Reality</a>
+      <a class="py-0.5 hover:opacity-65 transition-opacity" href="/how-we-work/">How We Work</a>
       <div class="relative group">
-        <a class="hover:text-harbour-ink transition-colors flex items-center gap-1 cursor-pointer" href="/services/" id="megaMenuTrigger">
+        <a class="py-0.5 hover:opacity-65 transition-opacity inline-flex items-center gap-1 cursor-pointer" href="/services/" id="megaMenuTrigger">
           <span>Capabilities</span>
-          <span class="text-[10px] text-tide transition-transform group-hover:rotate-180">&darr;</span>
+          <span class="text-[11px] text-slate-gray transition-transform duration-200 group-hover:translate-y-0.5">&darr;</span>
         </a>
       </div>
-      <a class="hover:text-harbour-ink transition-colors" href="/insights/">Edge Notes</a>
+      <a class="py-0.5 hover:opacity-65 transition-opacity" href="/insights/">Edge Notes</a>
     </nav>
 
-    <!-- Right Action CTA & Mobile Menu Toggle -->
-    <div class="flex items-center gap-3">
+    <!-- Far Right: Secondary Text Link + Filled Ink-Black Pill CTA & Clean Mobile Toggle -->
+    <div class="flex items-center gap-5">
       <a 
-        href="#contact" 
-        class="hidden lg:inline-flex btn-primary text-[13px] !py-2.5 !px-5 magnetic-btn active:scale-[0.985]"
+        href="/contact/" 
+        class="hidden lg:inline-flex text-[16px] font-sans font-normal text-ink-black hover:underline underline-offset-4 py-1"
       >
-        <span>Start with an Edge Audit</span>
-        <span class="text-xs">&rarr;</span>
+        Contact
       </a>
 
-      <!-- Mobile & Tablet Menu Toggle Button (48px min tap target) -->
+      <a 
+        href="#contact" 
+        class="hidden lg:inline-flex btn-primary text-[15px] !py-2.5 !px-5"
+      >
+        <span>Start with an Edge Audit</span>
+      </a>
+
+      <!-- Mobile & Tablet Menu Toggle (48px+ touch target, zero intrusive red CTA button) -->
       <button 
         id="mobileMenuToggle" 
         type="button" 
-        class="lg:hidden min-h-[48px] px-4 rounded-xl border border-sand bg-white/70 text-harbour-ink hover:bg-sand/30 active:scale-[0.985] transition-all flex items-center gap-2" 
+        class="lg:hidden min-h-[48px] px-4 rounded-full border border-ink-black/15 bg-paper-white text-ink-black hover:bg-mist-gray active:scale-[0.985] transition-all flex items-center gap-2" 
         aria-label="Open Navigation Menu"
         aria-expanded="false"
       >
-        <span class="w-1.5 h-1.5 rounded-full bg-ember"></span>
-        <span class="font-mono text-xs uppercase tracking-wider font-semibold">Menu</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ink-black"></span>
+        <span class="font-sans text-[14px] fw-450">Menu</span>
       </button>
     </div>
   </div>
 
-  <!-- Desktop Mega Menu Dropdown (lg+) -->
+  <!-- Desktop Mega Menu Overlay (lg+) -->
   <MegaMenu />
 </header>
 
-<!-- Architectural Full-Screen Mobile & Tablet Drawer (< 1024px) -->
+<!-- Architectural Full-Screen Ink Black Mobile & Tablet Drawer (< 1024px) -->
 <div 
   id="mobileDrawer" 
-  class="fixed inset-0 z-50 bg-harbour-ink text-dune hidden flex-col justify-between overflow-y-auto"
+  class="drawer-ink fixed inset-0 z-50 bg-ink-black text-paper-white hidden flex-col justify-between overflow-y-auto"
   role="dialog"
   aria-modal="true"
   aria-label="Mobile Navigation"
 >
   <!-- Top Drawer Header -->
-  <div class="sticky top-0 z-20 bg-harbour-ink/95 backdrop-blur-md px-5 sm:px-8 h-18 flex items-center justify-between border-b border-sand/15 shrink-0">
-    <a href="/" class="wm text-[1.35rem] tracking-tight !text-white mobile-drawer-link" aria-label="OmnioEdge home">
+  <div class="sticky top-0 z-20 bg-ink-black/95 px-5 sm:px-8 h-20 flex items-center justify-between border-b border-white/10 shrink-0">
+    <a href="/" class="wm text-[1.35rem] tracking-tight !text-paper-white mobile-drawer-link" aria-label="OmnioEdge home">
       Omn<span class="d">ı<b></b></span>o<i>Edge</i>
     </a>
     <button 
       id="mobileMenuClose" 
       type="button" 
-      class="min-h-[48px] px-4 rounded-xl border border-sand/25 text-white font-mono text-xs uppercase tracking-wider font-semibold active:scale-[0.985] transition-all"
+      class="min-h-[48px] px-4 rounded-full border border-white/20 text-paper-white font-sans text-[14px] fw-430 active:scale-[0.985] transition-all"
       aria-label="Close Navigation Menu"
     >
       Close &times;
@@ -83,46 +90,46 @@ const divisions = getFourPillars();
   <div class="px-5 sm:px-8 py-6 space-y-8 flex-grow">
     
     <!-- Quick Primary Links -->
-    <nav class="divide-y divide-sand/15 border-b border-sand/15">
-      <a href="/#reality" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-serif text-2xl text-white active:scale-[0.985] transition-transform">
+    <nav class="divide-y divide-white/10 border-b border-white/10">
+      <a href="/#reality" class="mobile-drawer-item mobile-drawer-link min-h-[54px] flex items-center justify-between font-serif text-2xl text-paper-white active:scale-[0.985] transition-transform">
         <span>The Reality</span>
-        <span class="font-mono text-xs text-tide">&rarr;</span>
+        <span class="text-sm text-blush-peach">&rarr;</span>
       </a>
-      <a href="/how-we-work/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-serif text-2xl text-white active:scale-[0.985] transition-transform">
+      <a href="/how-we-work/" class="mobile-drawer-item mobile-drawer-link min-h-[54px] flex items-center justify-between font-serif text-2xl text-paper-white active:scale-[0.985] transition-transform">
         <span>How We Work</span>
-        <span class="font-mono text-xs text-tide">&rarr;</span>
+        <span class="text-sm text-blush-peach">&rarr;</span>
       </a>
-      <a href="/insights/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-serif text-2xl text-white active:scale-[0.985] transition-transform">
+      <a href="/insights/" class="mobile-drawer-item mobile-drawer-link min-h-[54px] flex items-center justify-between font-serif text-2xl text-paper-white active:scale-[0.985] transition-transform">
         <span>Edge Notes (Teardowns)</span>
-        <span class="font-mono text-xs text-tide">&rarr;</span>
+        <span class="text-sm text-blush-peach">&rarr;</span>
       </a>
-      <a href="/services/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-serif text-2xl text-white active:scale-[0.985] transition-transform">
+      <a href="/services/" class="mobile-drawer-item mobile-drawer-link min-h-[54px] flex items-center justify-between font-serif text-2xl text-paper-white active:scale-[0.985] transition-transform">
         <span>Full Capability Directory</span>
-        <span class="font-mono text-xs text-tide">&rarr;</span>
+        <span class="text-sm text-blush-peach">&rarr;</span>
       </a>
     </nav>
 
     <!-- 4 Core Divisions Expandable Accordions -->
     <div class="space-y-3 mobile-drawer-item">
-      <span class="font-mono text-[11px] uppercase tracking-wider text-tide font-semibold block mb-2">
-        4 CORE PRACTICE DIVISIONS
+      <span class="font-sans text-[13px] tracking-wide uppercase text-ash-gray block mb-2">
+        4 Core Practice Divisions
       </span>
 
-      <div class="divide-y divide-sand/15 border-t border-b border-sand/15">
+      <div class="divide-y divide-white/10 border-t border-b border-white/10">
         {divisions.map((div) => (
           <details class="group">
             <summary class="min-h-[56px] flex items-center justify-between gap-4 cursor-pointer list-none select-none py-3 active:scale-[0.99] transition-transform">
               <div class="flex items-baseline gap-3">
-                <span class="font-mono text-xs text-tide font-semibold">{div.number}</span>
-                <span class="font-serif text-xl text-white">{div.title}</span>
+                <span class="font-mono text-xs text-blush-peach">{div.number}</span>
+                <span class="font-serif text-xl text-paper-white">{div.title}</span>
               </div>
-              <span class="text-tide text-xl font-light group-open:rotate-45 transition-transform duration-200">+</span>
+              <span class="text-blush-peach text-xl font-light group-open:rotate-45 transition-transform duration-200">+</span>
             </summary>
 
             <div class="pb-5 pl-7 space-y-1">
               <a 
                 href={div.overviewHref} 
-                class="mobile-drawer-link min-h-[44px] flex items-center justify-between font-mono text-xs uppercase tracking-wider text-ember font-semibold border-b border-sand/10 pb-2 mb-2"
+                class="mobile-drawer-link min-h-[48px] flex items-center justify-between font-sans text-xs uppercase tracking-wider text-blush-peach border-b border-white/10 pb-2 mb-2"
               >
                 <span>{div.title} Overview</span>
                 <span>&rarr;</span>
@@ -130,10 +137,10 @@ const divisions = getFourPillars();
               {div.services.map((srv) => (
                 <a 
                   href={`/services/${srv.divisionSlug}/${srv.slug}/`}
-                  class="mobile-drawer-link min-h-[44px] flex items-center justify-between font-sans text-[14px] text-slate-300 hover:text-white py-1.5"
+                  class="mobile-drawer-link min-h-[48px] flex items-center justify-between font-sans text-[14.5px] text-white/80 hover:text-paper-white py-1.5"
                 >
                   <span>{srv.name}</span>
-                  <span class="text-xs text-tide">&rarr;</span>
+                  <span class="text-xs text-blush-peach">&rarr;</span>
                 </a>
               ))}
             </div>
@@ -144,20 +151,20 @@ const divisions = getFourPillars();
 
     <!-- 4 Flagship Cross-Discipline Programmes -->
     <div class="space-y-3 mobile-drawer-item pb-4">
-      <span class="font-mono text-[11px] uppercase tracking-wider text-ember font-semibold block">
-        4 FLAGSHIP PROGRAMMES
+      <span class="font-sans text-[13px] tracking-wide uppercase text-ash-gray block">
+        4 Flagship Programmes
       </span>
       <div class="grid grid-cols-1 gap-2.5">
         {flagshipProgrammes.map((prog) => (
           <a 
             href={`/programmes/${prog.slug}/`}
-            class="mobile-drawer-link min-h-[48px] px-4 py-3 rounded-xl bg-white/5 border border-sand/15 flex items-center justify-between active:scale-[0.985] transition-all"
+            class="mobile-drawer-link min-h-[52px] px-4 py-3.5 rounded-2xl bg-white/[0.06] flex items-center justify-between active:scale-[0.985] transition-all"
           >
             <div>
-              <span class="font-serif text-lg text-white block leading-snug">{prog.number}. {prog.title}</span>
-              <span class="font-mono text-[10px] text-slate-300 block">{prog.tagline}</span>
+              <span class="font-serif text-lg text-paper-white block leading-snug">{prog.number}. {prog.title}</span>
+              <span class="font-sans text-[12px] text-white/65 block">{prog.tagline}</span>
             </div>
-            <span class="text-tide text-sm shrink-0 ml-3">&rarr;</span>
+            <span class="text-blush-peach text-sm shrink-0 ml-3">&rarr;</span>
           </a>
         ))}
       </div>
@@ -166,21 +173,21 @@ const divisions = getFourPillars();
   </div>
 
   <!-- Persistent Bottom Action Anchors -->
-  <div class="sticky bottom-0 z-20 bg-harbour-ink/95 backdrop-blur-md px-5 sm:px-8 py-4 border-t border-sand/15 grid grid-cols-2 gap-3 shrink-0">
+  <div class="sticky bottom-0 z-20 bg-ink-black/95 px-5 sm:px-8 py-4 border-t border-white/10 grid grid-cols-2 gap-3 shrink-0">
     <a 
       href="#contact" 
-      class="mobile-drawer-link min-h-[52px] rounded-xl bg-deep-ember hover:bg-[#922C0E] active:scale-[0.985] text-white font-sans font-semibold text-sm flex items-center justify-center gap-1.5 transition-all text-center px-3"
+      class="mobile-drawer-link min-h-[52px] rounded-full bg-paper-white text-ink-black font-sans fw-450 text-sm flex items-center justify-center gap-1.5 active:scale-[0.985] transition-all text-center px-3"
     >
       <span>Edge Audit</span>
       <span>&rarr;</span>
     </a>
     <a 
-      href="https://wa.me/971551556206" 
+      href={siteConfig.whatsappUrl} 
       target="_blank" 
       rel="noopener noreferrer"
-      class="min-h-[52px] rounded-xl bg-white/10 border border-sand/25 active:scale-[0.985] text-white font-sans font-semibold text-sm flex items-center justify-center gap-1.5 transition-all text-center px-3"
+      class="min-h-[52px] rounded-full border border-white/25 text-paper-white font-sans fw-450 text-sm flex items-center justify-center gap-1.5 active:scale-[0.985] transition-all text-center px-3"
     >
-      <span>WhatsApp Seemant</span>
+      <span>WhatsApp {siteConfig.founder}</span>
     </a>
   </div>
 </div>
@@ -201,8 +208,8 @@ const divisions = getFourPillars();
       if (window.gsap) {
         window.gsap.fromTo(
           drawer.querySelectorAll('.mobile-drawer-item'),
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: 'power3.out', clearProps: 'all' }
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.38, stagger: 0.045, ease: 'power3.out', clearProps: 'all' }
         );
       }
     };

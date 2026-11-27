@@ -1,85 +1,67 @@
 ---
-// ContactSection.astro - Server/CRM-Wired Edge Audit Intake + One-Tap WhatsApp Continuation
+// ContactSection.astro - Steep Mist Gray (24px) Surface + Crisp White 16px Inputs + Async /api/contact + WhatsApp Pre-Fill
 import { siteConfig } from '../../lib/site-config';
 ---
 
-<section class="contact-section py-16 sm:py-22 lg:py-32 bg-dune overflow-x-clip" id="contact">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+<section class="bg-paper-white py-20 lg:py-[104px]" id="contact">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <!-- Full-Bleed Executive Invitation Banner -->
-    <div class="rounded-3xl bg-harbour-ink text-dune p-6 sm:p-12 lg:p-20 shadow-[0_30px_70px_-15px_rgba(13,43,48,0.35)] relative overflow-hidden">
-      
-      <div class="absolute -right-32 -bottom-32 w-96 h-96 rounded-full bg-tide/10 blur-3xl pointer-events-none"></div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start relative z-10">
+    <!-- Flat Mist Gray Card Surface (#f2f2f3, 24px radius, ZERO shadow) -->
+    <div class="steep-card p-7 sm:p-12 lg:p-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
-        <!-- Left 6 Cols: Commanding Executive Call -->
+        <!-- Left 6 Cols: Editorial Call & Direct Executive Channels -->
         <div class="lg:col-span-6 flex flex-col justify-between h-full">
           <div>
-            <div class="flex items-center gap-2.5 mb-4 sm:mb-6">
-              <span class="w-2 h-2 rounded-full bg-ember"></span>
-              <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold">
-                06 / START HERE
-              </span>
-            </div>
+            <span class="font-sans text-[14px] text-ash-gray uppercase tracking-wider block mb-4">
+              Start Here
+            </span>
 
-            <h2 class="font-serif text-[clamp(2.2rem,6.5vw,3.625rem)] leading-[1.08] font-normal text-white mb-5 sm:mb-6">
+            <h2 class="font-serif text-[clamp(2.25rem,4.8vw,3.75rem)] leading-[1.15] tracking-[-0.015em] font-normal text-ink-black mb-5">
               Everything considered. <br />
-              <span class="italic text-slate-300">One edge.</span>
+              <span class="italic">One edge.</span>
             </h2>
 
-            <p class="font-sans text-slate-300 text-base sm:text-lg lg:text-[19px] leading-relaxed mb-8 sm:mb-10 max-w-[46ch] font-normal">
-              Share your business and the one commercial friction you most want to resolve. We reply within one working day with a straight assessment of whether an Edge Audit makes commercial sense.
+            <p class="font-sans text-[17px] leading-[1.5] text-slate-gray mb-8 max-w-[46ch]">
+              Share your website and the one commercial friction you most want to resolve. {siteConfig.founder} replies within one working day with an honest view on whether an Edge Audit fits.
             </p>
 
-            <div class="space-y-3.5 pt-6 border-t border-sand/20 text-sm font-sans text-slate-300">
-              <div class="flex items-start gap-3">
-                <span class="text-tide font-bold">&bull;</span>
-                <span>Direct review by {siteConfig.founder} (16 years UAE commercial operator experience).</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <span class="text-tide font-bold">&bull;</span>
-                <span>One-page Edge Map diagnosing bottlenecks across positioning, demand, and technical architecture.</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <span class="text-tide font-bold">&bull;</span>
-                <span>Zero sales pressure. If we are not the right fit for your stage, we tell you immediately.</span>
-              </div>
+            <div class="space-y-3 pt-6 border-t border-black/8 text-[15px] font-sans text-slate-gray">
+              <p class="m-0">&bull; Direct diagnostic review by {siteConfig.founder} (16 years UAE business).</p>
+              <p class="m-0">&bull; 1-page Edge Map diagnosing positioning, demand, and technical bottlenecks.</p>
+              <p class="m-0">&bull; Zero sales pressure — straight counsel if we are not the right fit.</p>
             </div>
           </div>
 
-          <!-- Direct Executive Channels -->
-          <div class="pt-8 mt-8 sm:pt-10 sm:mt-10 border-t border-sand/20 text-xs font-mono text-slate-300">
-            <span class="block mb-3 text-white font-medium uppercase tracking-wider">
-              PREFER A DIRECT CONVERSATION?
-            </span>
-            <div class="flex flex-wrap items-center gap-5">
+          <div class="pt-8 mt-8 border-t border-black/8 text-[14px] font-sans">
+            <span class="text-ash-gray block mb-2.5">Prefer a direct conversation?</span>
+            <div class="flex flex-wrap items-center gap-6">
               <a 
                 href={siteConfig.whatsappUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="text-ember hover:underline font-semibold text-sm min-h-[44px] inline-flex items-center"
+                class="steep-link text-[15px]"
               >
-                Message on WhatsApp &rarr;
+                <span>Message on WhatsApp</span>
+                <span>&rarr;</span>
               </a>
-              <span class="text-sand/30">&bull;</span>
-              <a href={`mailto:${siteConfig.email}`} class="text-slate-200 hover:text-white hover:underline text-sm font-sans min-h-[44px] inline-flex items-center">
+              <a href={`mailto:${siteConfig.email}`} class="text-slate-gray hover:text-ink-black hover:underline underline-offset-4">
                 {siteConfig.email}
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Right 6 Cols: Async Server-Wired Intake Form -->
-        <div class="lg:col-span-6 bg-white/[0.04] p-5 sm:p-8 lg:p-10 rounded-2xl border border-sand/20 backdrop-blur-xs">
-          <form id="edgeAuditForm" class="space-y-5" novalidate>
+        <!-- Right 6 Cols: Crisp 16px Inputs on Paper White -->
+        <div class="lg:col-span-6">
+          <form id="edgeAuditForm" class="space-y-4" novalidate>
             
-            <!-- Spam Protection Honeypot -->
+            <!-- Anti-Spam Honeypot -->
             <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
             <div>
-              <label for="contactName" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2 font-medium">
-                Your Name <span class="text-ember">*</span>
+              <label for="contactName" class="block font-sans text-[14px] fw-450 text-ink-black mb-1.5">
+                Your Name <span class="text-sienna-brown">*</span>
               </label>
               <input 
                 type="text" 
@@ -87,14 +69,14 @@ import { siteConfig } from '../../lib/site-config';
                 name="name" 
                 required 
                 placeholder="e.g. Tariq Al Mansoori"
-                class="w-full min-h-[52px] px-4 py-3 rounded-xl bg-harbour-ink/90 border border-sand/30 text-white placeholder-slate-400 font-sans text-base focus:outline-none focus:border-tide transition-colors"
+                class="w-full min-h-[52px] px-4 py-3 rounded-[16px] bg-paper-white border border-[#ececec] text-ink-black placeholder-smoke-gray font-sans text-[16px] focus:outline-none focus:border-ink-black transition-colors"
               />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="contactEmail" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2 font-medium">
-                  Work Email <span class="text-ember">*</span>
+                <label for="contactEmail" class="block font-sans text-[14px] fw-450 text-ink-black mb-1.5">
+                  Work Email <span class="text-sienna-brown">*</span>
                 </label>
                 <input 
                   type="email" 
@@ -102,12 +84,12 @@ import { siteConfig } from '../../lib/site-config';
                   name="email" 
                   required 
                   placeholder="tariq@company.ae"
-                  class="w-full min-h-[52px] px-4 py-3 rounded-xl bg-harbour-ink/90 border border-sand/30 text-white placeholder-slate-400 font-sans text-base focus:outline-none focus:border-tide transition-colors"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-[16px] bg-paper-white border border-[#ececec] text-ink-black placeholder-smoke-gray font-sans text-[16px] focus:outline-none focus:border-ink-black transition-colors"
                 />
               </div>
 
               <div>
-                <label for="contactCompany" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2 font-medium">
+                <label for="contactCompany" class="block font-sans text-[14px] fw-450 text-ink-black mb-1.5">
                   Company &amp; Website
                 </label>
                 <input 
@@ -115,32 +97,32 @@ import { siteConfig } from '../../lib/site-config';
                   id="contactCompany" 
                   name="company" 
                   placeholder="Company LLC · company.ae"
-                  class="w-full min-h-[52px] px-4 py-3 rounded-xl bg-harbour-ink/90 border border-sand/30 text-white placeholder-slate-400 font-sans text-base focus:outline-none focus:border-tide transition-colors"
+                  class="w-full min-h-[52px] px-4 py-3 rounded-[16px] bg-paper-white border border-[#ececec] text-ink-black placeholder-smoke-gray font-sans text-[16px] focus:outline-none focus:border-ink-black transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label for="contactChallenge" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2 font-medium">
-                The one friction point you most want to resolve
+              <label for="contactChallenge" class="block font-sans text-[14px] fw-450 text-ink-black mb-1.5">
+                The one commercial friction you most want to resolve
               </label>
               <textarea 
                 id="contactChallenge" 
                 name="message" 
                 rows="3" 
-                placeholder="e.g. Inbound traffic is not converting to enterprise accounts; need a clear search acquisition strategy..."
-                class="w-full min-h-[104px] px-4 py-3.5 rounded-xl bg-harbour-ink/90 border border-sand/30 text-white placeholder-slate-400 font-sans text-base focus:outline-none focus:border-tide transition-colors resize-none"
+                placeholder="e.g. Inbound traffic is not converting into enterprise accounts; need a clearer search and CRM architecture..."
+                class="w-full min-h-[104px] px-4 py-3.5 rounded-[16px] bg-paper-white border border-[#ececec] text-ink-black placeholder-smoke-gray font-sans text-[16px] focus:outline-none focus:border-ink-black transition-colors resize-none"
               ></textarea>
             </div>
 
             <div>
-              <label for="contactPref" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2 font-medium">
+              <label for="contactPref" class="block font-sans text-[14px] fw-450 text-ink-black mb-1.5">
                 Preferred Contact Method
               </label>
               <select 
                 id="contactPref" 
                 name="objective"
-                class="w-full min-h-[52px] px-4 py-3 rounded-xl bg-harbour-ink/90 border border-sand/30 text-white font-sans text-base focus:outline-none focus:border-tide transition-colors"
+                class="w-full min-h-[52px] px-4 py-3 rounded-[16px] bg-paper-white border border-[#ececec] text-ink-black font-sans text-[16px] focus:outline-none focus:border-ink-black transition-colors"
               >
                 <option value="Email">Preferred contact: Work Email</option>
                 <option value="WhatsApp">Preferred contact: WhatsApp (UAE &amp; GCC)</option>
@@ -148,51 +130,51 @@ import { siteConfig } from '../../lib/site-config';
               </select>
             </div>
 
-            <!-- Inline Validation / Error Banner -->
-            <div id="formErrorBox" class="hidden p-3.5 rounded-xl bg-ember/20 border border-ember/50 text-white text-sm font-sans" role="alert"></div>
+            <!-- Inline Error State -->
+            <div id="formErrorBox" class="hidden p-3.5 rounded-[16px] bg-blush-peach text-sienna-brown text-[14px] font-sans" role="alert"></div>
 
             <div class="pt-2">
               <button 
                 id="edgeAuditSubmitBtn"
                 type="submit" 
-                class="btn-primary w-full min-h-[54px] !bg-white !text-harbour-ink hover:!bg-dune active:scale-[0.985] justify-center text-base font-semibold py-4 shadow-md disabled:opacity-60 disabled:cursor-wait"
+                class="btn-primary w-full min-h-[52px] justify-center disabled:opacity-60 disabled:cursor-wait"
               >
                 <span id="edgeAuditBtnLabel">Request an Edge Audit</span>
                 <span>&rarr;</span>
               </button>
             </div>
 
-            <p class="text-center text-[12px] font-mono text-slate-400 pt-2 m-0">
-              Response promised within 1 working day &bull; Handled under <a href="/privacy-policy/" class="underline hover:text-white">UAE PDPL</a>
+            <p class="text-center text-[13px] font-sans text-slate-gray pt-1 m-0">
+              Reply within 1 working day &middot; Handled under <a href="/privacy-policy/" class="underline hover:text-ink-black">UAE PDPL</a>
             </p>
 
           </form>
 
           <!-- Confirmation State Panel -->
-          <div id="formSuccessPanel" class="hidden space-y-6 py-4" aria-live="polite">
-            <div class="w-10 h-10 rounded-full bg-tide/25 border border-tide flex items-center justify-center text-white font-bold">
+          <div id="formSuccessPanel" class="hidden bg-paper-white p-8 rounded-[20px] shadow-[var(--shadow-subtle-3)] space-y-6" aria-live="polite">
+            <div class="w-10 h-10 rounded-full bg-blush-peach text-sienna-brown flex items-center justify-center font-bold">
               &#10003;
             </div>
 
-            <div class="space-y-3">
-              <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block">
-                REQUEST RECEIVED
+            <div class="space-y-2">
+              <span class="font-sans text-[13px] text-ash-gray uppercase tracking-wider block">
+                Request Received
               </span>
-              <h3 class="font-serif text-3xl text-white font-normal leading-snug m-0">
+              <h3 class="font-serif text-[28px] text-ink-black font-normal leading-snug m-0">
                 Thank you. Your Edge Audit is queued.
               </h3>
-              <p id="formSuccessMessage" class="font-sans text-slate-300 text-base leading-relaxed m-0">
+              <p id="formSuccessMessage" class="font-sans text-slate-gray text-[15.5px] leading-relaxed m-0">
                 Your Edge Audit request has been received. {siteConfig.founder} will review your website and reply within one working day.
               </p>
             </div>
 
-            <div class="pt-4 border-t border-sand/20 space-y-3">
+            <div class="pt-4 border-t border-hairline space-y-3">
               <a 
                 id="whatsappContinueBtn"
                 href={siteConfig.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-primary w-full min-h-[52px] !bg-deep-ember !text-white hover:!bg-[#922C0E] justify-center text-base font-semibold"
+                class="btn-primary w-full min-h-[52px] justify-center"
               >
                 <span>Continue on WhatsApp</span>
                 <span>&rarr;</span>
@@ -200,7 +182,7 @@ import { siteConfig } from '../../lib/site-config';
               <button 
                 id="resetFormBtn"
                 type="button" 
-                class="w-full min-h-[44px] text-xs font-mono uppercase tracking-wider text-slate-300 hover:text-white transition-colors"
+                class="w-full min-h-[44px] text-[14px] font-sans text-slate-gray hover:text-ink-black transition-colors"
               >
                 Submit another enquiry
               </button>

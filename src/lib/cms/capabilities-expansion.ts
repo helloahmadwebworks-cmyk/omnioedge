@@ -484,6 +484,67 @@ const expandedSpecs: ExpandedSpec[] = [
     seoDescription: 'Enterprise data engineering, cloud ETL pipelines, and custom internal portals in the UAE delivered under fixed written scope.',
     faqQuestion: 'Who executes specialist data engineering and complex ETL builds?',
     faqAnswer: 'All architecture is governed directly by Seemant and OmnioEdge, with specialist data engineering delivered transparently alongside our named technical partner Algoscale under one fixed agreement.'
+  },
+  // =========================================================================
+  // ADDITIONAL STANDALONE MARKETING, STUDIO & BRANDING CAPABILITIES
+  // =========================================================================
+  {
+    slug: 'social-media-marketing',
+    parentCategory: 'digital-marketing-seo',
+    title: 'Social Media Marketing & Executive Account Management',
+    shortDesc: 'Consistent editorial content systems, bilingual UAE social publishing, and community conversion.',
+    category: 'Digital Marketing & SEO',
+    eyebrow: 'PRACTICE 02 / SOCIAL MEDIA MARKETING',
+    summary: 'Structured social media marketing and executive channel governance across LinkedIn, Instagram, TikTok, and X for UAE brands—pairing clear commercial positioning with bilingual English/Arabic publishing and measurable funnel attribution.',
+    valueProposition: 'Random posting chases vanity impressions without building authority. We run disciplined editorial calendars anchored to buyer education and direct inquiry capture.',
+    problemTitle: 'Generic Templates & Unmeasured Social Retainers',
+    problemSolution: 'Every content pillar maps to product margin, buyer objections, and direct CRM attribution inside your monthly Trace Report.',
+    deliverables: ['Monthly Bilingual Editorial Calendar', 'Platform-Native Reels, Carousels & LinkedIn Posts', 'Community Management & DM Qualification SOPs', 'Channel-Level Inquiry & Pipeline Attribution'],
+    technologies: ['Instagram & Meta Business Suite', 'LinkedIn Company & Founder Workflows', 'TikTok Creative Studio', 'Trace CRM Tagging'],
+    relatedIndustries: ['Retail & Ecommerce', 'Luxury & Jewellery', 'Real Estate', 'Professional Services'],
+    seoTitle: 'Social Media Marketing Agency Dubai UAE | OmnioEdge',
+    seoDescription: 'Commercial social media marketing in Dubai and the UAE connecting executive storytelling and bilingual content directly to qualified leads.',
+    isPopular: true,
+    faqQuestion: 'How do you connect social media activity to actual business inquiries?',
+    faqAnswer: 'Every campaign pairs platform-native storytelling with tracked landing pathways and conversational DM/WhatsApp handoffs logged inside your monthly Trace Report.'
+  },
+  {
+    slug: 'product-photography-studio',
+    parentCategory: 'ui-ux-branding',
+    title: 'Commercial Product Photography & Studio Shoots',
+    shortDesc: 'High-resolution e-commerce packshots, jewellery macro shoots, and campaign art direction in Dubai.',
+    category: 'UI/UX Design & Branding',
+    eyebrow: 'PRACTICE 03 / STUDIO PHOTOGRAPHY',
+    summary: 'Bespoke commercial product photography and visual art direction in Dubai for luxury retail, jewellery, beauty, FMCG, and D2C brands—engineered to lift storefront trust, reduce product returns, and feed digital storefronts.',
+    valueProposition: 'Stock mockups destroy luxury pricing power before a shopper reads a word. Tactile, colour-accurate studio photography raises conversion across PDPs and marketplaces.',
+    problemTitle: 'Inconsistent Lighting & Low-Trust Product Presentation',
+    problemSolution: 'We direct studio shoots with strict shadow, colour, and crop specifications ready for Shopify Plus, Amazon.ae, Noon, and print catalogues.',
+    deliverables: ['Full E-Commerce Packshot & Hero Gallery Suite', 'Macro Luxury, Jewellery & Packaging Imagery', 'Editorial Lifestyle Scene Direction (Dubai Studio)', 'WebP/AVIF & Print CMYK Master Deliverables'],
+    technologies: ['Medium-Format Studio Lighting', 'Colour-Calibrated Capture', 'Shopify PDP Optimization', 'Adobe Lightroom & Photoshop'],
+    relatedIndustries: ['Luxury & Jewellery', 'Retail & Ecommerce', 'Fashion & Beauty', 'Food & Beverage'],
+    seoTitle: 'Commercial Product Photography Dubai UAE | OmnioEdge',
+    seoDescription: 'Bespoke e-commerce product photography, jewellery shoots, and editorial art direction in Dubai tailored for conversion.',
+    faqQuestion: 'Do we receive full commercial licensing and uncompressed master files?',
+    faqAnswer: 'Yes. You own full commercial rights to all edited web-ready assets, social crops, and print masters with zero ongoing royalty restrictions.'
+  },
+  {
+    slug: 'outdoor-promotional-branding',
+    parentCategory: 'ui-ux-branding',
+    title: 'Outdoor, Signage & Promotional Branding',
+    shortDesc: 'Out-of-home billboards, luxury packaging systems, showroom wayfinding, and corporate promotional kits.',
+    category: 'UI/UX Design & Branding',
+    eyebrow: 'PRACTICE 03 / OUTDOOR & PROMOTIONAL BRANDING',
+    summary: 'Cohesive physical brand expression across Dubai and the GCC—covering outdoor OOH billboard creative, showroom signage and wayfinding, custom luxury packaging, and executive corporate gifting programmes.',
+    valueProposition: 'When physical signage, packaging, and digital storefront speak different visual languages, buyer confidence fractures. Unified branding turns every physical touchpoint into authority.',
+    problemTitle: 'Fragmented Print Vendors & Off-Brand Physical Materials',
+    problemSolution: 'We supply print-ready artwork specifications, structural dielines, and vendor supervision aligned strictly to your digital design system.',
+    deliverables: ['OOH Billboard & Fleet Livery Visual Systems', 'Showroom Wayfinding & Fascia Signage Specs', 'Structural Luxury Packaging & Unboxing Dielines', 'Corporate Gifting & Trade Promotional Kits'],
+    technologies: ['Print Production Preflight', 'Structural CAD Dielines', 'Bilingual Arabic/English Typography', 'DM / RTA Layout Compliance'],
+    relatedIndustries: ['Real Estate', 'Retail & Ecommerce', 'Luxury & Jewellery', 'Distribution & Trading'],
+    seoTitle: 'Outdoor, Signage & Promotional Branding Dubai UAE | OmnioEdge',
+    seoDescription: 'Outdoor OOH creative, showroom signage, luxury packaging, and promotional branding in Dubai aligned to corporate identity standards.',
+    faqQuestion: 'Do you coordinate final print proofs with UAE signage and packaging suppliers?',
+    faqAnswer: 'Yes. We prepare press-ready bilingual artwork, verify Pantone/CMYK proofing tolerances, and inspect physical samples prior to production run sign-off.'
   }
 ];
 

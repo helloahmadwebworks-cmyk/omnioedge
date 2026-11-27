@@ -2,52 +2,139 @@
 
 @theme {
   /* ========================================================================= */
-  /* OMNIOEDGE INTERNATIONAL EDITORIAL DESIGN TOKENS                           */
+  /* STEEP DESIGN SYSTEM TOKENS — OMNIOEDGE FLAGSHIP                           */
   /* ========================================================================= */
-  --color-harbour-ink: #0D2B30;     /* Deep architectural anchor */
-  --color-dune: #FAF8F5;            /* Warm Alabaster / Ivory luxury canvas */
-  --color-alabaster: #FAF8F5;       /* Warm Alabaster */
-  --color-white: #FFFFFF;           /* Luminous surface */
-  --color-apricot: #F6D9C4;         /* Warm callout tone */
-  --color-sand: #EAE3D6;            /* Whisper hairline rules */
-  --color-slate: #2F3E42;           /* Editorial body text */
-  --color-slate-light: #64748B;     /* Subtext & metadata */
-  --color-slate-dark: #CBD5E1;      /* High contrast text on Harbour Ink */
-  --color-tide: #2A7F83;            /* Architectural accents & active signals */
-  --color-tide-deep: #1E666A;       /* Deep teal for links */
-  --color-ember: #D4532B;           /* Signature Ember point */
-  --color-deep-ember: #B23A15;      /* Primary CTA button tone */
+  --color-ink-black: #17191c;
+  --color-paper-white: #ffffff;
+  --color-mist-gray: #f2f2f3;
+  --color-fog-white: #fafafb;
+  --color-slate-gray: #777b86;
+  --color-ash-gray: #979799;
+  --color-smoke-gray: #a3a6af;
+  --color-blush-peach: #fbe1d1;
+  --color-sienna-brown: #5d2a1a;
+  --color-hairline: #e8e8ea;
 
-  /* Hairline Border Rules */
-  --color-rule: rgba(42, 127, 131, 0.22);
-  --color-rule-subtle: rgba(13, 43, 48, 0.08);
-  --color-rule-dark: rgba(250, 248, 245, 0.14);
+  /* Compatibility Semantic Mappings for Secondary Templates */
+  --color-harbour-ink: #17191c;
+  --color-dune: #ffffff;
+  --color-alabaster: #fafafb;
+  --color-white: #ffffff;
+  --color-apricot: #fbe1d1;
+  --color-sand: #e8e8ea;
+  --color-slate: #777b86;
+  --color-slate-light: #979799;
+  --color-slate-dark: #d4d6dc;
+  --color-tide: #5d2a1a;
+  --color-tide-deep: #17191c;
+  --color-ember: #17191c;
+  --color-deep-ember: #17191c;
 
-  /* Typography Hierarchy */
-  --font-display: 'Newsreader', Georgia, serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Typography Families */
+  --font-signifier: 'Signifier', 'Source Serif 4', ui-serif, Georgia, serif;
+  --font-sohne: 'Sohne', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-signifier);
+  --font-serif: var(--font-signifier);
+  --font-sans: var(--font-sohne);
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Typography — Exact Steep Scale */
+  --text-caption: 15px;
+  --leading-caption: 1.5;
+  --text-body: 17px;
+  --leading-body: 1.35;
+  --text-body-lg: 20px;
+  --leading-body-lg: 1.35;
+  --text-subheading: 22px;
+  --leading-subheading: 1.5;
+  --text-heading-sm: 26px;
+  --leading-heading-sm: 1.18;
+  --tracking-heading-sm: -0.23px;
+  --text-heading: 44px;
+  --leading-heading: 1.3;
+  --tracking-heading: -0.66px;
+  --text-heading-lg: 64px;
+  --leading-heading-lg: 1.3;
+  --tracking-heading-lg: -0.96px;
+  --text-display: 90px;
+  --leading-display: 1.3;
+  --tracking-display: -2.25px;
+
+  /* Spacing Scale (4px unit) */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-124: 124px;
+  --spacing-128: 128px;
+  --spacing-160: 160px;
+
+  /* Border Radius */
+  --radius-sm: 0.01px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-2xl-2: 20px;
+  --radius-3xl: 24px;
+
+  /* Shadows */
+  --shadow-subtle: oklab(0 0 0 / 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 4px 24px 0px;
+  --shadow-subtle-2: oklab(0 0 0 / 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 8px 40px 0px;
+  --shadow-subtle-3: rgba(4, 23, 43, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px;
 }
 
 :root {
-  --ink: #0D2B30;
-  --dune: #FAF8F5;
-  --sand: #EAE3D6;
-  --sl: #2F3E42;
-  --tide: #2A7F83;
-  --td: #1E666A;
-  --em: #D4532B;
-  --de: #B23A15;
-  --font-display: 'Newsreader', Georgia, serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Steep Core Tokens */
+  --color-ink-black: #17191c;
+  --color-paper-white: #ffffff;
+  --color-mist-gray: #f2f2f3;
+  --color-fog-white: #fafafb;
+  --color-slate-gray: #777b86;
+  --color-ash-gray: #979799;
+  --color-smoke-gray: #a3a6af;
+  --color-blush-peach: #fbe1d1;
+  --color-sienna-brown: #5d2a1a;
+
+  --surface-canvas: #ffffff;
+  --surface-card-mist: #f2f2f3;
+  --surface-section-fog: #fafafb;
+  --surface-accent-blush: #fbe1d1;
+  --surface-elevated-white: #ffffff;
+
+  --font-signifier: 'Signifier', 'Source Serif 4', ui-serif, Georgia, serif;
+  --font-sohne: 'Sohne', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-signifier);
+  --font-serif: var(--font-signifier);
+  --font-sans: var(--font-sohne);
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --page-max-width: 1200px;
+  --section-gap: 80px;
+  --card-padding: 20px;
+  --element-gap: 8px;
+
+  --radius-cards: 24px;
+  --radius-images: 12px;
+  --radius-inputs: 16px;
+  --radius-buttons: 9999px;
+  --radius-smallcards: 16px;
+  --radius-elevatedcards: 20px;
+
+  --shadow-subtle: oklab(0 0 0 / 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 4px 24px 0px;
+  --shadow-subtle-2: oklab(0 0 0 / 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 8px 40px 0px;
+  --shadow-subtle-3: rgba(4, 23, 43, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px;
 }
 
 ::selection {
-  background-color: #0D2B30;
-  color: #FAF8F5;
+  background-color: #fbe1d1;
+  color: #5d2a1a;
 }
 
 /* Hide scrollbars cleanly for horizontal touch rails */
@@ -62,8 +149,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
-  background-color: var(--dune);
-  color: var(--ink);
+  background-color: var(--color-paper-white);
+  color: var(--color-ink-black);
   overflow-x: clip;
   overflow-y: auto;
   -webkit-font-smoothing: antialiased;
@@ -72,87 +159,104 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  background-color: var(--dune);
-  color: var(--sl);
+  font-family: var(--font-sohne);
+  font-weight: 400;
+  background-color: var(--color-paper-white);
+  color: var(--color-ink-black);
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.5;
   overflow-x: clip;
 }
 
-/* Headings: Commanding Magazine-Style Grandeur */
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
-  margin: 0 0 0.5em;
-  color: var(--ink);
+/* ========================================================================= */
+/* SIGNIFIER EDITORIAL SERIF RULES (WEIGHT STRICTLY 400 AT EVERY SCALE)      */
+/* ========================================================================= */
+h1, h2 {
+  font-family: var(--font-signifier);
+  font-weight: 400 !important;
+  line-height: 1.18;
+  margin: 0 0 0.45em;
+  color: var(--color-ink-black);
 }
+
+h3, h4 {
+  font-family: var(--font-sohne);
+  font-weight: 480;
+  line-height: 1.25;
+  margin: 0 0 0.4em;
+  color: var(--color-ink-black);
+}
+
+.font-serif,
+.font-display {
+  font-family: var(--font-signifier);
+  font-weight: 400;
+}
+
+/* Sohne fine-grained weight helpers */
+.fw-430 { font-weight: 430; }
+.fw-450 { font-weight: 450; }
+.fw-480 { font-weight: 480; }
 
 p {
   margin: 0 0 1em;
   max-width: 65ch;
 }
 
-/* Full-bleed Dark Section Styling */
+/* Secondary Template Ink-Black Surface Support */
 .bg-harbour-ink {
-  background-color: var(--ink) !important;
-  color: #FAF8F5 !important;
+  background-color: #17191c !important;
+  color: #ffffff !important;
 }
 
 .bg-harbour-ink h1,
 .bg-harbour-ink h2,
 .bg-harbour-ink h3,
 .bg-harbour-ink h4 {
-  color: #FFFFFF !important;
+  color: #ffffff !important;
   opacity: 1 !important;
 }
 
 .bg-harbour-ink p {
-  color: #CBD5E1 !important;
+  color: #c7cad1 !important;
   opacity: 1 !important;
 }
 
 .bg-harbour-ink .text-slate,
 .bg-harbour-ink .text-slate-light {
-  color: #94A3B8 !important;
+  color: #a3a6af !important;
 }
 
-/* Subtle Architectural Paper Texture */
-.paper-texture {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.025;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+.bg-harbour-ink .text-tide,
+.bg-harbour-ink .text-tide-deep {
+  color: #fbe1d1 !important;
+}
+
+.bg-harbour-ink .border-tide {
+  border-color: #fbe1d1 !important;
 }
 
 /* ========================================================================= */
-/* OMNIOEDGE SIGNATURE WORDMARK                                              */
+/* OMNIOEDGE SIGNATURE WORDMARK (WEIGHTLESS INK BLACK)                       */
 /* ========================================================================= */
 .wm {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 1.45rem;
+  font-family: var(--font-sohne);
+  font-weight: 500;
+  font-size: 1.38rem;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  color: var(--ink);
+  color: var(--color-ink-black);
   letter-spacing: -0.025em;
   display: inline-flex;
   align-items: baseline;
 }
 
 .wm i {
-  font-family: var(--font-serif);
+  font-family: var(--font-signifier);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .wm .d {
@@ -160,51 +264,82 @@ p {
   display: inline-block;
 }
 
-/* Signature Ember dot on the dotless ı — optically locked across viewports */
+/* Optically locked dot on dotless ı */
 .wm .d b {
   position: absolute;
   left: 50%;
   top: 0.08em;
-  width: 0.17em;
-  height: 0.17em;
+  width: 0.16em;
+  height: 0.16em;
   border-radius: 50%;
-  background: var(--em);
+  background: var(--color-ink-black);
   transform: translateX(-50%);
   pointer-events: none;
 }
 
-.bg-harbour-ink .wm {
-  color: #FFFFFF;
+.bg-harbour-ink .wm,
+.drawer-ink .wm {
+  color: #ffffff;
+}
+
+.bg-harbour-ink .wm .d b,
+.drawer-ink .wm .d b {
+  background: #fbe1d1;
 }
 
 /* ========================================================================= */
-/* COMMANDING EXECUTIVE BUTTONS (Inside @layer components so utilities win)  */
+/* STEEP TACTILE PRIMITIVES (PILL BUTTONS, SURFACES & FLOATING ARTIFACTS)    */
 /* ========================================================================= */
 @layer components {
+  /* Pill Button — Filled (#17191c solid lozenge, zero shadow) */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.94rem;
-    letter-spacing: 0.01em;
-    border: 0;
-    border-radius: 999px;
-    padding: 14px 28px;
+    gap: 0.5rem;
+    font-family: var(--font-sohne);
+    font-weight: 430;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    border: 1px solid #17191c;
+    border-radius: 9999px;
+    padding: 13px 22px;
     text-decoration: none;
     cursor: pointer;
-    background-color: var(--de);
-    color: #FFFFFF !important;
-    box-shadow: 0 4px 16px -2px rgba(178, 58, 21, 0.35);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #17191c;
+    color: #ffffff !important;
+    box-shadow: none;
+    transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .btn-primary:hover {
-    background-color: #922C0E;
-    box-shadow: 0 6px 20px -2px rgba(178, 58, 21, 0.45);
-    transform: translateY(-1.5px);
+    background-color: #2c3036;
+  }
+
+  /* Pill Button — Ghost (1px hairline border, transparent fill, zero shadow) */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-sohne);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1;
+    border: 1px solid #17191c;
+    border-radius: 9999px;
+    padding: 13px 22px;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: transparent;
+    color: #17191c;
+    box-shadow: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #f2f2f3;
   }
 
   .btn-primary:active,
@@ -212,49 +347,66 @@ p {
     transform: scale(0.985);
   }
 
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.94rem;
-    border: 1px solid var(--sand);
-    border-radius: 999px;
-    padding: 13px 26px;
-    text-decoration: none;
-    cursor: pointer;
-    background-color: transparent;
-    color: var(--ink);
-    transition: all 0.25s ease;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--tide);
-    background-color: rgba(42, 127, 131, 0.06);
-    color: var(--tide-deep);
-  }
-
   .bg-harbour-ink .btn-primary {
-    background-color: #FFFFFF;
-    color: var(--ink) !important;
-    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #17191c !important;
   }
 
   .bg-harbour-ink .btn-primary:hover {
-    background-color: var(--dune);
-    box-shadow: 0 6px 24px rgba(255, 255, 255, 0.3);
+    background-color: #f2f2f3;
   }
 
   .bg-harbour-ink .btn-secondary {
-    border-color: rgba(250, 248, 245, 0.25);
-    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
   }
 
   .bg-harbour-ink .btn-secondary:hover {
-    border-color: #FFFFFF;
+    border-color: #ffffff;
     background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  /* Text Link with Inline Arrow (Underline on hover only) */
+  .steep-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-sohne);
+    font-size: 16px;
+    font-weight: 430;
+    color: #17191c;
+    text-decoration: none;
+    padding: 4px 0;
+  }
+
+  .steep-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Neutral Card (#f2f2f3, 24px radius, zero shadow, zero border) */
+  .steep-card {
+    background-color: #f2f2f3;
+    border-radius: 24px;
+    box-shadow: none;
+    border: none;
+  }
+
+  /* Accent Blush Peach Card (#fbe1d1 + #5d2a1a, 24px radius, zero shadow) */
+  .steep-peach-card {
+    background-color: #fbe1d1;
+    color: #5d2a1a;
+    border-radius: 24px;
+    box-shadow: none;
+    border: none;
+  }
+
+  /* Floating Product Artifact (#ffffff, 20px radius, subtle 10% shadow + hairline) */
+  .steep-artifact {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: var(--shadow-subtle-3);
   }
 }
 
@@ -263,21 +415,16 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--em);
+  outline: 2px solid #17191c;
   outline-offset: 3px;
 }
 
 /* ========================================================================= */
-/* EDITORIAL PHOTOGRAPHY, PARALLAX & CURTAIN REVEALS                         */
+/* EDITORIAL MOTION & SIGNATURE HAND-DRAWN SIENNA STROKE                     */
 /* ========================================================================= */
 .parallax-wrap {
   overflow: hidden;
   position: relative;
-}
-
-.parallax-img {
-  will-change: transform;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .curtain-reveal {
@@ -285,9 +432,6 @@ select:focus-visible {
   will-change: clip-path;
 }
 
-/* ========================================================================= */
-/* SIGNATURE HAND-DRAWN EMBER CIRCLE                                         */
-/* ========================================================================= */
 .hand-circle-wrap {
   position: relative;
   display: inline-block;
@@ -297,23 +441,20 @@ select:focus-visible {
 .hand-circle-svg {
   position: absolute;
   left: -12%;
-  top: -20%;
+  top: -22%;
   width: 124%;
-  height: 140%;
+  height: 144%;
   pointer-events: none;
 }
 
 .hand-circle-path {
   fill: none;
-  stroke: var(--em);
-  stroke-width: 2.4;
+  stroke: #5d2a1a;
+  stroke-width: 2.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* ========================================================================= */
-/* ACCESSIBILITY & REDUCED MOTION                                            */
-/* ========================================================================= */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

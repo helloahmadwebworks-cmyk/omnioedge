@@ -1,305 +1,84 @@
 ---
-// DivisionsLedger.astro - Self-Hosted <Image /> Responsive Capabilities Showcase + 4 Flagship Programmes
-import { Image } from 'astro:assets';
+// DivisionsLedger.astro - Open Typographic Capability Registry Grids (All 48 Capabilities across 4 Divisions) + 4 Flagship Programmes
 import FlagshipProgrammesStrip from './FlagshipProgrammesStrip.astro';
-import { generalPhotos } from '../../lib/media/photography';
+import { getFourPillars } from '../../lib/cms/four-pillars';
 
-const capabilities = [
-  {
-    id: 'web-commerce',
-    num: '01',
-    name: 'Web & Commerce',
-    lead: 'Corporate flagships, high-converting storefronts, B2B distributor portals, regional BNPL checkouts, and compliant edge hosting.',
-    image: generalPhotos.webCommerce,
-    imageAlt: 'High-performance digital commerce and web engineering',
-    services: [
-      { label: 'Corporate Websites', href: '/services/web-design-development/custom-website-development/' },
-      { label: 'Custom Ecommerce & Shopify Plus', href: '/services/ecommerce-development/shopify-plus-development/' },
-      { label: 'B2B Wholesale Portals', href: '/services/ecommerce-development/b2b-wholesale-distributor-portals/' },
-      { label: 'CRO & Tabby/Tamara Checkout', href: '/services/ecommerce-development/cro-uae-checkout-engineering/' },
-      { label: 'Site Migrations & Speed', href: '/services/web-design-development/website-migration-performance-engineering/' },
-      { label: 'Marketplaces & Real Estate', href: '/services/web-design-development/custom-marketplaces-booking-platforms/' },
-      { label: 'Hosting & UAE PDPL Security', href: '/services/hosting-cloud-care/managed-hosting-uae-pdpl-compliance/' },
-    ],
-    link: '/services/web-design-development/',
-    allLabel: 'Explore Web & Commerce',
-  },
-  {
-    id: 'search-marketing',
-    num: '02',
-    name: 'Search & Marketing',
-    lead: 'Technical SEO, AI search (GEO/AEO), bilingual Arabic/English campaigns, Google/Meta/TikTok ads, ABM outbound, and retention.',
-    image: generalPhotos.searchMarketing,
-    imageAlt: 'Search intelligence, generative search optimisation and commercial acquisition',
-    services: [
-      { label: 'Technical SEO & GEO (AI Search)', href: '/services/digital-marketing-seo/geo-ai-search-optimization/' },
-      { label: 'Google Ads (PPC & SEM)', href: '/services/digital-marketing-seo/google-ads-ppc/' },
-      { label: 'Meta, TikTok & YouTube Ads', href: '/services/digital-marketing-seo/meta-tiktok-youtube-advertising/' },
-      { label: 'Bilingual Arabic/English Search', href: '/services/digital-marketing-seo/bilingual-arabic-english-seo-campaigns/' },
-      { label: 'WhatsApp & Email Retention', href: '/services/digital-marketing-seo/whatsapp-email-lifecycle-marketing/' },
-      { label: 'ABM & B2B Outbound Systems', href: '/services/digital-marketing-seo/abm-b2b-outbound-systems/' },
-      { label: 'App Store Optimisation (ASO)', href: '/services/digital-marketing-seo/app-store-optimisation-aso/' },
-    ],
-    link: '/services/digital-marketing-seo/',
-    allLabel: 'Explore Search & Marketing',
-  },
-  {
-    id: 'brand-content',
-    num: '03',
-    name: 'Brand & Content',
-    lead: 'Brand strategy, dual-script Arabic/English identity, boardroom profiles, trade show collateral, founder LinkedIn, and commercial video.',
-    image: generalPhotos.brandContent,
-    imageAlt: 'Editorial brand architecture, typography and executive storytelling',
-    services: [
-      { label: 'Brand Strategy & Positioning', href: '/services/ui-ux-branding/brand-identity-design/' },
-      { label: 'UI/UX Design Systems & Figma', href: '/services/ui-ux-branding/ui-ux-design/' },
-      { label: 'Corporate Profiles & Pitch Decks', href: '/services/ui-ux-branding/corporate-profiles-pitch-decks/' },
-      { label: 'Bilingual Arabic/English Brand', href: '/services/ui-ux-branding/bilingual-arabic-english-brand-adaptation/' },
-      { label: 'GITEX & Trade Show Branding', href: '/services/ui-ux-branding/exhibition-event-retail-branding/' },
-      { label: 'Founder LinkedIn Ghostwriting', href: '/services/ui-ux-branding/founder-thought-leadership-linkedin/' },
-      { label: 'Commercial Video & Reels', href: '/services/ui-ux-branding/commercial-video-product-reels/' },
-    ],
-    link: '/services/ui-ux-branding/',
-    allLabel: 'Explore Brand & Content',
-  },
-  {
-    id: 'data-technology',
-    num: '04',
-    name: 'Data, AI & Technology',
-    lead: 'Power BI dashboards, in-house WhatsApp & Voice AI agents, Odoo/Zoho/HubSpot CRM, ERP sync, and custom ETL data pipelines.',
-    image: generalPhotos.dataTechnology,
-    imageAlt: 'Intelligent AI automation, software integrations and business intelligence',
-    services: [
-      { label: 'Power BI & Executive Analytics', href: '/services/mobile-apps-software/power-bi-looker-executive-dashboards/' },
-      { label: 'WhatsApp AI Sales & Support', href: '/services/mobile-apps-software/whatsapp-ai-sales-support-agents/' },
-      { label: 'AI Voice Qualification Agents', href: '/services/mobile-apps-software/ai-voice-agents-call-qualification/' },
-      { label: 'Odoo, Zoho & HubSpot CRM', href: '/services/mobile-apps-software/crm-implementation-odoo-zoho-hubspot/' },
-      { label: 'ERP, Noon & Amazon Sync', href: '/services/mobile-apps-software/erp-accounting-marketplace-integrations/' },
-      { label: 'Data Engineering & ETL Portals', href: '/services/mobile-apps-software/data-engineering-etl-internal-portals/' },
-      { label: 'Custom Apps & SaaS Builds', href: '/services/mobile-apps-software/custom-saas-software/' },
-    ],
-    link: '/services/mobile-apps-software/',
-    allLabel: 'Explore Data & Technology',
-  },
-];
+const divisions = getFourPillars();
 ---
 
-<section class="capabilities-section pt-16 sm:pt-20 lg:pt-32 bg-dune overflow-x-clip" id="capabilities">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10 pb-16 sm:pb-20 lg:pb-32">
+<section class="bg-fog-white pt-20 lg:pt-[104px]" id="capabilities">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 pb-20 lg:pb-24">
     
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-20">
+    <!-- Section Title -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-20">
       <div class="max-w-[780px]">
-        <div class="flex items-center gap-2.5 mb-4 sm:mb-6">
-          <span class="w-2 h-2 rounded-full bg-tide"></span>
-          <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-            03 / WHAT WE DO &bull; CAPABILITIES
-          </span>
-        </div>
-        <h2 class="font-serif text-[clamp(2.25rem,6.5vw,3.75rem)] leading-[1.08] font-normal text-harbour-ink mb-4 sm:mb-6">
+        <span class="font-sans text-[14px] text-ash-gray uppercase tracking-wider block mb-4">
+          Capabilities &middot; 4 Core Divisions
+        </span>
+        <h2 class="font-serif text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.18] tracking-[-0.015em] font-normal text-ink-black mb-5">
           Four connected disciplines. <br class="hidden sm:inline" />
-          <span class="italic text-tide-deep">Concentrated on one advantage.</span>
+          <span class="italic">Concentrated on one advantage.</span>
         </h2>
-        <p class="font-sans text-slate text-base sm:text-lg lg:text-[20px] leading-relaxed max-w-[54ch] m-0 font-normal">
-          Every capability below serves the single commercial edge diagnosed in your Edge Audit—never sold in disconnected silos.
+        <p class="font-sans text-[18px] leading-[1.45] fw-430 text-slate-gray max-w-[54ch] m-0">
+          Every website build, Shopify Plus storefront, UAE SEO campaign, creative shoot, and AI integration serves your Edge Map — never sold in disconnected silos.
         </p>
       </div>
 
-      <a href="/services/" class="btn-secondary shrink-0 self-start lg:self-end min-h-[48px] active:scale-[0.985]">
+      <a href="/services/" class="btn-secondary shrink-0 self-start lg:self-end min-h-[48px]">
         <span>Browse Full Directory</span>
-        <span>&rarr;</span>
       </a>
     </div>
 
-    <!-- MOBILE & TABLET VIEW (< 1024px): TOUCH-FIRST VISUAL EDITORIAL BLOCKS -->
-    <div class="lg:hidden space-y-12">
-      {capabilities.map((item) => (
-        <article class="space-y-5 pb-10 border-b border-sand/70 last:border-b-0 last:pb-0">
-          <a href={item.link} class="block parallax-wrap rounded-2xl overflow-hidden aspect-[16/10] shadow-[0_14px_32px_-10px_rgba(13,43,48,0.16)] bg-sand/30 relative active:scale-[0.99] transition-transform">
-            <Image 
-              src={item.image} 
-              alt={item.imageAlt}
-              widths={[640, 1024]}
-              sizes="100vw"
-              class="w-full h-full object-cover object-center"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/75 via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 text-white flex items-baseline justify-between">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-white/95 font-semibold">
-                {item.num} / {item.name.toUpperCase()}
-              </span>
-            </div>
-          </a>
-
-          <div class="space-y-3">
-            <h3 class="font-serif text-3xl text-harbour-ink font-normal leading-snug m-0">
-              {item.name}
-            </h3>
-            <p class="font-sans text-slate text-[15px] leading-relaxed m-0">
-              {item.lead}
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-2">
-            {item.services.map(srv => (
-              <a 
-                href={srv.href}
-                class="font-sans text-[12.5px] font-medium px-3.5 py-2 rounded-xl bg-white border border-sand/80 text-harbour-ink active:scale-[0.98] transition-all"
-              >
-                {srv.label}
-              </a>
-            ))}
-          </div>
-
-          <a 
-            href={item.link}
-            class="min-h-[48px] inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-tide-deep font-semibold active:scale-[0.985] transition-transform"
-          >
-            <span>Explore all capabilities</span>
-            <span>&rarr;</span>
-          </a>
-        </article>
-      ))}
-    </div>
-
-    <!-- DESKTOP VIEW (1024px+): INTERACTIVE ASYMMETRIC HOVER SPLIT -->
-    <div class="hidden lg:grid grid-cols-12 gap-16 items-start">
-      
-      <div class="col-span-6 space-y-4" id="capabilitiesHoverList">
-        {capabilities.map((item, index) => (
-          <div 
-            class={`capability-item cursor-pointer p-8 rounded-2xl transition-all duration-300 border-b border-sand/70 active:scale-[0.99] ${index === 0 ? 'bg-sand/30 border-l-2 border-l-tide' : 'hover:bg-sand/20'}`}
-            data-target={item.id}
-          >
-            <div class="flex items-baseline justify-between mb-2">
-              <span class="font-mono text-xs text-tide font-semibold tracking-wider">
-                [{item.num}] DIVISION
-              </span>
-              <a href={item.link} class="text-xs font-mono text-tide-deep hover:underline font-semibold">
-                View all capabilities &rarr;
-              </a>
-            </div>
-
-            <h3 class="font-serif text-3xl text-harbour-ink font-normal leading-snug mb-2">
-              {item.name}
-            </h3>
-
-            <p class="font-sans text-slate text-[15px] leading-relaxed mb-5 font-normal">
-              {item.lead}
-            </p>
-
-            <div class="flex flex-wrap gap-2 pt-2">
-              {item.services.map(srv => (
-                <a 
-                  href={srv.href}
-                  class="font-sans text-[12px] font-medium px-3 py-1.5 rounded-lg bg-white/85 hover:bg-harbour-ink hover:text-white text-harbour-ink border border-sand/80 transition-colors"
-                >
-                  {srv.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div class="col-span-6 sticky top-28">
-        <div class="space-y-6">
+    <!-- Open Typographic Division Grid Separated by Hairlines -->
+    <div class="divide-y divide-hairline border-t border-b border-hairline">
+      {divisions.map((div) => (
+        <div class="division-silo py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
-          <div class="parallax-wrap rounded-2xl overflow-hidden aspect-[4/3] shadow-[0_20px_50px_-15px_rgba(13,43,48,0.16)] bg-sand/30 relative">
-            {capabilities.map((item, index) => (
-              <Image 
-                id={`cap-img-${item.id}`}
-                src={item.image} 
-                alt={item.imageAlt}
-                widths={[800, 1200]}
-                sizes="48vw"
-                class={`capability-photo absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-in-out ${index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
-                loading="lazy"
-              />
-            ))}
-            <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/70 via-transparent to-transparent pointer-events-none z-20"></div>
-            <div class="absolute bottom-6 left-6 right-6 z-30 text-white pointer-events-none">
-              <span id="capActiveLabel" class="font-mono text-xs text-white/90 uppercase tracking-wider block">
-                01 / WEB &amp; COMMERCE
-              </span>
+          <!-- Left 4 Cols: Division Identity, Brief & Overview Link -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="flex items-center justify-between text-[13px] font-sans text-ash-gray">
+              <span>Division {div.number} &middot; {div.services.length} capabilities</span>
+            </div>
+            <h3 class="font-serif text-[30px] sm:text-[36px] leading-[1.18] font-normal text-ink-black m-0">
+              <a href={div.overviewHref} class="hover:underline underline-offset-4">{div.title}</a>
+            </h3>
+            <p class="font-sans text-[15.5px] leading-[1.5] text-slate-gray m-0">
+              {div.lead}
+            </p>
+            <div class="pt-1">
+              <a href={div.overviewHref} class="steep-link text-[15px]">
+                <span>Explore {div.title}</span>
+                <span>&rarr;</span>
+              </a>
             </div>
           </div>
 
-          <div class="pt-2 flex items-center justify-between">
-            <span class="font-sans text-sm text-slate">
-              Fixed scope, written milestones, and single-point partner accountability.
-            </span>
-            <a 
-              id="capActiveLink"
-              href="/services/web-design-development/"
-              class="text-tide-deep font-semibold text-sm hover:underline inline-flex items-center gap-1.5 shrink-0"
-            >
-              <span>Explore Division</span>
-              <span>&rarr;</span>
-            </a>
+          <!-- Right 8 Cols: Open Typographic Grid of Every Individual Capability -->
+          <div class="lg:col-span-8">
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 border-t border-hairline lg:border-t-0 pt-6 lg:pt-0">
+              {div.services.map((srv) => (
+                <li class="border-b border-hairline/80">
+                  <a 
+                    href={`/services/${srv.divisionSlug}/${srv.slug}/`}
+                    class="min-h-[48px] py-2.5 flex items-center justify-between gap-3 group"
+                  >
+                    <span class="font-sans text-[15px] fw-430 text-ink-black group-hover:underline underline-offset-4 leading-snug">
+                      {srv.name}
+                    </span>
+                    <span class="text-[13px] text-ash-gray group-hover:text-ink-black group-hover:translate-x-0.5 transition-all shrink-0">
+                      &rarr;
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
         </div>
-      </div>
-
+      ))}
     </div>
+
   </div>
 
-  <FlagshipProgrammesStrip dark={true} />
+  <FlagshipProgrammesStrip />
 </section>
-
-<script is:inline>
-  const capData = {
-    'web-commerce': {
-      label: '01 / WEB & COMMERCE',
-      link: '/services/web-design-development/',
-    },
-    'search-marketing': {
-      label: '02 / SEARCH & MARKETING',
-      link: '/services/digital-marketing-seo/',
-    },
-    'brand-content': {
-      label: '03 / BRAND & CONTENT',
-      link: '/services/ui-ux-branding/',
-    },
-    'data-technology': {
-      label: '04 / DATA, AI & TECHNOLOGY',
-      link: '/services/mobile-apps-software/',
-    },
-  };
-
-  const items = document.querySelectorAll('.capability-item');
-  const photos = document.querySelectorAll('.capability-photo');
-  const activeLabel = document.getElementById('capActiveLabel');
-  const activeLink = document.getElementById('capActiveLink');
-
-  items.forEach(item => {
-    item.addEventListener('mouseenter', () => {
-      const target = item.getAttribute('data-target');
-      if (!target) return;
-
-      items.forEach(i => {
-        i.classList.remove('bg-sand/30', 'border-l-2', 'border-l-tide');
-        i.classList.add('hover:bg-sand/20');
-      });
-      item.classList.add('bg-sand/30', 'border-l-2', 'border-l-tide');
-      item.classList.remove('hover:bg-sand/20');
-
-      photos.forEach(photo => {
-        if (photo.id === `cap-img-${target}`) {
-          photo.classList.remove('opacity-0', 'z-0');
-          photo.classList.add('opacity-100', 'z-10');
-        } else {
-          photo.classList.remove('opacity-100', 'z-10');
-          photo.classList.add('opacity-0', 'z-0');
-        }
-      });
-
-      const data = capData[target];
-      if (data && activeLabel && activeLink) {
-        activeLabel.textContent = data.label;
-        activeLink.setAttribute('href', data.link);
-      }
-    });
-  });
-</script>

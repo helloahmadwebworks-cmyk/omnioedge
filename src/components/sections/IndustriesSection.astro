@@ -1,5 +1,5 @@
 ---
-// IndustriesSection.astro - Self-Hosted <Image /> 3-Photo Editorial Gallery
+// IndustriesSection.astro - Scroll-Snap Vertical Editorial Silhouettes (4:5 Portrait) on Fog White (#fafafb)
 import { Image } from 'astro:assets';
 import { generalPhotos } from '../../lib/media/photography';
 
@@ -7,83 +7,97 @@ const sectors = [
   {
     num: '01',
     name: 'Retail & Ecommerce',
-    tag: 'UNIT ECONOMICS & MARGINS',
+    tag: 'Unit Economics & Margins',
     image: generalPhotos.retailSpace,
-    imageAlt: 'High-end modern flagship retail space with architectural lighting',
+    imageAlt: 'Architectural UAE flagship retail interior showcasing modern retail clarity',
     href: '/industries/retail/',
-    tradeOff: 'Where does margin leak between performance ad spend, marketplace commissions on Amazon/Noon, and checkout friction?',
+    tradeOff: 'Where does contribution margin leak between paid ad spend, Amazon/Noon commissions, and checkout drop-off?',
   },
   {
     num: '02',
     name: 'Distribution & Trading',
-    tag: 'WORKING CAPITAL & CHANNELS',
+    tag: 'Working Capital & Portals',
     image: generalPhotos.logisticsPort,
-    imageAlt: 'Modern global logistics and maritime distribution hub at dusk',
+    imageAlt: 'UAE maritime logistics and B2B trading infrastructure hub',
     href: '/industries/logistics/',
-    tradeOff: 'Which product lines, accounts, and regional channels are genuinely profitable versus creating operational drag?',
+    tradeOff: 'Which product lines, credit accounts, and B2B portals grow net cash flow versus tying up working capital?',
   },
   {
     num: '03',
     name: 'Professional Services',
-    tag: 'PIPELINE & PRICING POWER',
+    tag: 'Pipeline & Pricing Power',
     image: generalPhotos.professionalServices,
-    imageAlt: 'Executive corporate advisory boardroom with expansive glass architecture',
+    imageAlt: 'Calm executive advisory suite designed for high-trust client conversations',
     href: '/industries/legal/',
-    tradeOff: 'Why do referrals convert today, and how do you build a predictable, repeatable second source of enterprise demand?',
+    tradeOff: 'Why do founder referrals close reliably today, and how do you engineer a predictable digital pipeline?',
+  },
+  {
+    num: '04',
+    name: 'Real Estate & Hospitality',
+    tag: 'Lead Quality & Conversion',
+    image: generalPhotos.luxuryArchitecture,
+    imageAlt: 'Contemporary architectural facade across Dubai commercial districts',
+    href: '/industries/real-estate/',
+    tradeOff: 'How do you qualify serious buyer inquiries ahead of generic portal noise using bilingual speed and CRM speed?',
   },
 ];
 ---
 
-<section class="industries-section py-16 sm:py-20 lg:py-32 bg-dune overflow-x-clip" id="sectors">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+<section class="bg-fog-white py-20 lg:py-[104px]" id="sectors">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
     
-    <div class="max-w-[800px] mb-10 sm:mb-14 lg:mb-20">
-      <div class="flex items-center gap-2.5 mb-4 sm:mb-6">
-        <span class="w-2 h-2 rounded-full bg-tide"></span>
-        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
-          04 / SECTORS &amp; PERSPECTIVE
+    <!-- Section Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16">
+      <div class="max-w-[780px]">
+        <span class="font-sans text-[14px] text-ash-gray uppercase tracking-wider block mb-4">
+          Sectors &amp; Perspective
         </span>
+        <h2 class="font-serif text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.18] tracking-[-0.015em] font-normal text-ink-black mb-4">
+          Built around real commercial trade-offs.
+        </h2>
+        <p class="font-sans text-[18px] leading-[1.45] fw-430 text-slate-gray max-w-[54ch] m-0">
+          We evaluate each UAE and GCC vertical through the operating trade-offs that govern unit economics, buyer trust, and pricing power.
+        </p>
       </div>
-      <h2 class="font-serif text-[clamp(2.15rem,6.5vw,3.75rem)] leading-[1.08] font-normal text-harbour-ink mb-4 sm:mb-6">
-        Built around real commercial trade-offs.
-      </h2>
-      <p class="font-sans text-slate text-base sm:text-lg lg:text-[20px] leading-relaxed max-w-[54ch] m-0 font-normal">
-        We evaluate each vertical through the operator trade-offs that determine operating margins, net cash flow, and sustained pricing power.
-      </p>
+      <a href="/insights/" class="steep-link shrink-0">
+        <span>Read Edge Notes</span>
+        <span>&rarr;</span>
+      </a>
     </div>
 
+    <!-- Clean Scroll-Snap Responsive Strip (Graceful horizontal peek & scroll on all viewports, 4-up balanced grid on wide screens) -->
     <div 
       id="sectorsRail"
-      class="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none gap-5 md:gap-8 lg:gap-10 -mx-5 px-5 md:mx-0 md:px-0 pb-4 md:pb-0 md:grid-cols-3 no-scrollbar"
+      class="flex overflow-x-auto snap-x snap-mandatory gap-6 -mx-5 px-5 lg:mx-0 lg:px-0 pb-4 lg:pb-0 lg:grid lg:grid-cols-4 no-scrollbar"
     >
       {sectors.map((sec) => (
-        <article class="snap-center shrink-0 w-[82vw] sm:w-[68vw] md:w-auto group flex flex-col justify-between">
+        <article class="snap-start shrink-0 w-[76vw] sm:w-[46vw] lg:w-auto group flex flex-col justify-between">
           <a href={sec.href} class="block active:scale-[0.985] transition-transform">
-            <div class="parallax-wrap rounded-2xl overflow-hidden aspect-[4/5] shadow-[0_16px_40px_-10px_rgba(13,43,48,0.12)] bg-sand/30 mb-5 relative">
+            <!-- Vertical 4:5 Editorial Portrait Silhouette (24px radius, zero shadow) -->
+            <div class="parallax-wrap rounded-[24px] overflow-hidden aspect-[4/5] bg-mist-gray mb-5 relative">
               <Image 
                 src={sec.image} 
                 alt={sec.imageAlt}
                 widths={[500, 900]}
-                sizes="(max-width: 768px) 82vw, 31vw"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                sizes="(max-width: 640px) 76vw, (max-width: 1024px) 46vw, 24vw"
+                class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 loading="lazy"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/80 via-transparent to-transparent pointer-events-none"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-ink-black/75 via-ink-black/15 to-transparent pointer-events-none"></div>
 
-              <div class="absolute top-4 left-4 z-10">
-                <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-harbour-ink/85 text-white/95 backdrop-blur-xs">
-                  {sec.num} &bull; {sec.tag}
-                </span>
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-[12px] font-sans text-white/85 pointer-events-none">
+                <span>{sec.num}</span>
+                <span>{sec.tag}</span>
               </div>
 
-              <div class="absolute bottom-5 left-5 right-5 text-white z-10 pointer-events-none">
-                <h3 class="font-serif text-2xl lg:text-[26px] text-white font-normal leading-snug m-0">
+              <div class="absolute bottom-5 left-5 right-5 text-white pointer-events-none">
+                <h3 class="font-serif text-[26px] leading-[1.18] !text-white font-normal m-0">
                   {sec.name}
                 </h3>
               </div>
             </div>
 
-            <p class="font-sans text-slate text-[15px] leading-relaxed m-0 font-normal">
+            <p class="font-sans text-[15px] leading-[1.5] text-slate-gray m-0">
               {sec.tradeOff}
             </p>
           </a>
@@ -91,11 +105,12 @@ const sectors = [
       ))}
     </div>
 
-    <div class="md:hidden mt-4 flex items-center justify-between gap-4">
-      <div class="flex-1 h-[2px] rounded-full bg-sand/60 overflow-hidden">
-        <div id="sectorsProgress" class="h-full bg-tide w-1/3 transition-all duration-150"></div>
+    <!-- Subtle Mobile/Tablet Swipe Indicator -->
+    <div class="lg:hidden mt-4 flex items-center justify-between gap-4">
+      <div class="flex-1 h-[2px] rounded-full bg-mist-gray overflow-hidden">
+        <div id="sectorsProgress" class="h-full bg-ink-black w-1/4 transition-all duration-150"></div>
       </div>
-      <span class="font-mono text-[10px] uppercase tracking-wider text-slate-light shrink-0">
+      <span class="font-sans text-[12px] text-ash-gray shrink-0">
         Swipe Sectors &rarr;
       </span>
     </div>
@@ -111,7 +126,7 @@ const sectors = [
       rail.addEventListener('scroll', () => {
         const maxScroll = rail.scrollWidth - rail.clientWidth;
         if (maxScroll > 0) {
-          const pct = Math.min(100, Math.max(33, ((rail.scrollLeft / maxScroll) * 67) + 33));
+          const pct = Math.min(100, Math.max(25, ((rail.scrollLeft / maxScroll) * 75) + 25));
           progress.style.width = `${pct}%`;
         }
       }, { passive: true });
