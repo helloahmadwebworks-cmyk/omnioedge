@@ -1,4 +1,4 @@
-// Zero-dependency WebGL2 GLSL Commercial Topography Shader with 2D Canvas Fallback
+// Dramatic High-Contrast WebGL2 GLSL Commercial Topography Shader with 2D Fallback
 
 const VERTEX_SHADER = `#version 300 es
 in vec2 a_pos;
@@ -37,11 +37,11 @@ float noise(vec2 p) {
 
 float fbm(vec2 p) {
   float v = 0.0;
-  float a = 0.5;
-  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-  for (int i = 0; i < 4; i++) {
+  float a = 0.52;
+  mat2 rot = mat2(0.82, 0.57, -0.57, 0.82);
+  for (int i = 0; i < 5; i++) {
     v += a * noise(p);
-    p = rot * p * 2.04 + vec2(1.7, 9.2);
+    p = rot * p * 2.05 + vec2(2.3, 7.1);
     a *= 0.5;
   }
   return v;
@@ -52,54 +52,57 @@ void main() {
   vec2 st = (v_uv - 0.5) * aspect;
   vec2 mousePos = (u_mouse - 0.5) * aspect;
 
-  // Tactile gravitational lens distortion around cursor
+  // Dramatic gravitational cursor ripple & vortex bend
   vec2 toMouse = st - mousePos;
   float dist = length(toMouse);
-  float lensRadius = 0.42;
-  float lensStrength = exp(-dist * dist / (lensRadius * lensRadius)) * (0.08 + u_velocity * 0.14);
-  vec2 warpedSt = st - toMouse * lensStrength;
+  float ripple = sin(dist * 16.0 - u_time * 3.0) * exp(-dist * 3.2) * (0.04 + u_velocity * 0.09);
+  float lensPull = exp(-dist * dist * 5.5) * (0.14 + u_velocity * 0.24);
+  vec2 warpedSt = st - toMouse * lensPull + normalize(toMouse + 0.0001) * ripple;
 
-  // Drift field with time + subtle scroll elevation shift
-  vec2 q = warpedSt * 2.15 + vec2(u_time * 0.08, -u_time * 0.06 + u_scroll * 0.35);
-  float field = fbm(q);
-  float ridge = fbm(q + vec2(field * 1.4, -field * 0.9));
+  // Deep sculptural ridge terrain
+  vec2 q = warpedSt * 2.35 + vec2(u_time * 0.075, -u_time * 0.055 + u_scroll * 0.45);
+  float baseField = fbm(q);
+  float ridge = fbm(q + vec2(baseField * 1.65, -baseField * 1.25));
+  float elevation = ridge + exp(-dist * dist * 4.5) * (0.28 + u_velocity * 0.16);
 
-  // Add focal elevation bump around pointer
-  float elevation = ridge + exp(-dist * dist * 6.0) * 0.24;
-
-  // Topographic iso-contour filaments
-  float freq = 18.0;
+  // Crisp high-frequency wireframe filaments
+  float freq = 22.0;
   float contours = abs(fract(elevation * freq) - 0.5);
-  float lineMask = smoothstep(0.09, 0.015, contours);
+  float thinFilament = smoothstep(0.085, 0.012, contours);
 
-  // Highlight every 4th major filament in Deep Ember (#D94E1F)
-  float majorContours = abs(fract(elevation * (freq * 0.25)) - 0.5);
-  float emberMask = smoothstep(0.065, 0.01, majorContours);
+  // Luminous Deep Ember iso-contour crests (every 3rd peak)
+  float crest = abs(fract(elevation * (freq * 0.333)) - 0.5);
+  float emberCrest = smoothstep(0.075, 0.008, crest);
 
   // Palette colors
   vec3 obsidian = vec3(0.043, 0.051, 0.055);     // #0B0D0E
   vec3 slateRidge = vec3(0.118, 0.133, 0.149);   // #1E2226
   vec3 deepEmber = vec3(0.851, 0.306, 0.122);    // #D94E1F
-  vec3 alabasterMist = vec3(0.965, 0.957, 0.937);
+  vec3 emberBright = vec3(1.0, 0.48, 0.24);
+  vec3 mist = vec3(0.965, 0.957, 0.937);
 
-  // Subtle base terrain shading
-  vec3 col = mix(obsidian, slateRidge, smoothstep(0.28, 0.78, elevation));
+  vec3 col = mix(obsidian, slateRidge * 1.25, smoothstep(0.24, 0.82, elevation));
 
-  // Crisp slate filaments
-  col = mix(col, mix(slateRidge * 1.9, alabasterMist, 0.18), lineMask * 0.55);
+  // Fine silvery slate filaments
+  col = mix(col, mix(slateRidge * 2.1, mist, 0.22), thinFilament * 0.55);
 
-  // Luminous Ember contour filaments enhanced by cursor proximity & velocity
-  float emberGlow = emberMask * (0.55 + exp(-dist * dist * 5.2) * (0.65 + u_velocity * 0.5));
-  col = mix(col, deepEmber, clamp(emberGlow, 0.0, 0.95));
+  // Dramatic Deep Ember luminous contour lines intensifying near pointer & scroll velocity
+  float proximityEnergy = exp(-dist * dist * 3.8) * (0.95 + u_velocity * 0.85);
+  vec3 filamentColor = mix(deepEmber, emberBright, clamp(proximityEnergy * 0.6, 0.0, 1.0));
+  col = mix(col, filamentColor, clamp(emberCrest * (0.72 + proximityEnergy), 0.0, 1.0));
 
-  // Subtle coordinate grid overlay
-  vec2 grid = abs(fract(st * 4.0) - 0.5);
-  float gridLine = smoothstep(0.015, 0.0, min(grid.x, grid.y));
-  col += alabasterMist * gridLine * 0.03;
+  // Subtle ambient cursor radial aura
+  col += deepEmber * exp(-dist * dist * 6.5) * (0.12 + u_velocity * 0.18);
 
-  // Smooth obsidian edge vignette
-  float vig = smoothstep(0.95, 0.28, length(v_uv - 0.5));
-  col = mix(obsidian, col, 0.55 + vig * 0.45);
+  // Architectural coordinate grid hairline
+  vec2 grid = abs(fract(st * 3.5) - 0.5);
+  float gridLine = smoothstep(0.012, 0.0, min(grid.x, grid.y));
+  col += mist * gridLine * 0.028;
+
+  // Editorial vignette keeping left copy zone ultra-crisp
+  float leftLegibility = smoothstep(0.0, 0.62, v_uv.x);
+  float edgeVignette = smoothstep(1.05, 0.25, length(v_uv - 0.5));
+  col = mix(obsidian, col, (0.58 + leftLegibility * 0.42) * (0.62 + edgeVignette * 0.38));
 
   outColor = vec4(col, 1.0);
 }`;
@@ -120,10 +123,10 @@ function mount2DFallback(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
   let rafId = 0;
-  let targetX = 0.54;
-  let targetY = 0.46;
-  let curX = 0.54;
-  let curY = 0.46;
+  let targetX = 0.6;
+  let targetY = 0.5;
+  let curX = 0.6;
+  let curY = 0.5;
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -145,29 +148,29 @@ function mount2DFallback(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
   window.addEventListener('resize', resize, { passive: true });
 
   const draw = (ms: number) => {
-    const t = ms * 0.0005;
+    const t = ms * 0.00055;
     curX += (targetX - curX) * 0.07;
     curY += (targetY - curY) * 0.07;
-    const w = canvas.clientWidth || 480;
-    const h = canvas.clientHeight || 520;
+    const w = canvas.clientWidth || 1200;
+    const h = canvas.clientHeight || 800;
     ctx.fillStyle = '#0B0D0E';
     ctx.fillRect(0, 0, w, h);
 
-    for (let i = 0; i < 16; i++) {
-      const p = i / 15;
-      const baseY = h * (0.2 + p * 0.62);
+    for (let i = 0; i < 20; i++) {
+      const p = i / 19;
+      const baseY = h * (0.14 + p * 0.72);
       ctx.beginPath();
-      for (let s = 0; s <= 40; s++) {
-        const u = s / 40;
+      for (let s = 0; s <= 48; s++) {
+        const u = s / 48;
         const x = u * w;
         const d = Math.hypot(x - curX * w, baseY - curY * h);
-        const ridge = Math.exp(-(d * d) / (w * w * 0.14)) * 46;
-        const y = baseY - ridge + Math.sin(u * 5.2 + t + i * 0.35) * 12;
+        const ridge = Math.exp(-(d * d) / (w * w * 0.12)) * 64;
+        const y = baseY - ridge + Math.sin(u * 5.6 + t + i * 0.4) * 16;
         if (s === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = i % 4 === 0 ? 'rgba(217, 78, 31, 0.65)' : 'rgba(246, 244, 239, 0.14)';
-      ctx.lineWidth = i % 4 === 0 ? 1.4 : 1;
+      ctx.strokeStyle = i % 3 === 0 ? 'rgba(217, 78, 31, 0.78)' : 'rgba(246, 244, 239, 0.14)';
+      ctx.lineWidth = i % 3 === 0 ? 1.6 : 1;
       ctx.stroke();
     }
 
@@ -176,7 +179,7 @@ function mount2DFallback(canvas: HTMLCanvasElement, reducedMotion: boolean): () 
     }
   };
 
-  if (reducedMotion) draw(1000);
+  if (reducedMotion) draw(1200);
   else rafId = window.requestAnimationFrame(draw);
 
   return () => {
@@ -225,14 +228,14 @@ export function mountTopographyShader(
   const uTime = gl.getUniformLocation(program, 'u_time');
   const uScroll = gl.getUniformLocation(program, 'u_scroll');
 
-  let targetX = 0.56;
+  let targetX = 0.62;
   let targetY = 0.48;
-  let curX = 0.56;
+  let curX = 0.62;
   let curY = 0.48;
-  let velocity = 0;
+  let velocity = 0.15;
   let scrollVal = 0;
   let rafId = 0;
-  let lastPx = 0.56;
+  let lastPx = 0.62;
   let lastPy = 0.48;
 
   const resize = () => {
@@ -251,7 +254,7 @@ export function mountTopographyShader(
     const ny = Math.max(0, Math.min(1, 1.0 - (e.clientY - rect.top) / rect.height));
     const dx = nx - lastPx;
     const dy = ny - lastPy;
-    velocity = Math.min(1.6, velocity + Math.hypot(dx, dy) * 7.5);
+    velocity = Math.min(1.8, velocity + Math.hypot(dx, dy) * 9.0);
     lastPx = nx;
     lastPy = ny;
     targetX = nx;
@@ -259,16 +262,16 @@ export function mountTopographyShader(
   };
 
   const onScroll = () => {
-    scrollVal = Math.min(2.0, window.scrollY / 700);
+    scrollVal = Math.min(2.2, window.scrollY / 650);
   };
 
-  canvas.parentElement?.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
 
   const render = (nowMs: number) => {
-    curX += (targetX - curX) * 0.08;
-    curY += (targetY - curY) * 0.08;
+    curX += (targetX - curX) * 0.085;
+    curY += (targetY - curY) * 0.085;
     velocity *= 0.92;
 
     gl.useProgram(program);
@@ -292,7 +295,7 @@ export function mountTopographyShader(
 
   return () => {
     if (rafId) window.cancelAnimationFrame(rafId);
-    canvas.parentElement?.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', resize);
     window.removeEventListener('scroll', onScroll);
     gl.deleteProgram(program);

@@ -1,5 +1,5 @@
 ---
-// Hero.astro - Kinetic Editorial Split + Interactive Commercial Topography Canvas & Sleek Single-Row Ticker
+// Hero.astro - Full-Bleed WebGL2 Topography Stage + Scroll-Splitting Kinetic Typography & Subpage Header
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { generalPhotos, resolvePhoto } from '../../lib/media/photography';
@@ -59,116 +59,107 @@ const isDefaultHomeHeadline = headline === 'See the whole business.' && italicHe
 ---
 
 {collage ? (
-  <section class="relative bg-canvas pt-10 pb-0 sm:pt-14 lg:pt-16 overflow-x-clip" id="top" data-header-section="light">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pb-14 lg:pb-20">
-        
-        <!-- Left Column (55%): Mixed-Font Gallery Editorial Typography -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="hero-fade">
-            <span class="arch-eyebrow inline-flex items-center gap-2 text-ink-muted">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#D94E1F]"></span>
-              <span>{eyebrow}</span>
+  <section 
+    class="relative min-h-[100svh] bg-[#0B0D0E] text-[#F6F4EF] flex flex-col justify-between overflow-hidden" 
+    id="top" 
+    data-header-section="dark"
+    data-cursor="INTERACT"
+  >
+    <!-- 100% Full-Bleed WebGL2 GLSL Topography Stage -->
+    <canvas 
+      data-topography-canvas 
+      class="absolute inset-0 w-full h-full block z-0 pointer-events-none"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- Editorial Scrim Gradient for Crisp Copy Contrast -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0B0D0E]/55 via-transparent to-[#0B0D0E]/85 pointer-events-none z-[1]"></div>
+
+    <!-- Top Metadata Bar inside Full-Viewport Stage -->
+    <div class="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-8 pt-6 sm:pt-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="overflow-hidden">
+        <span class="hero-line inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F6F4EF]/80">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D94E1F] animate-pulse"></span>
+          <span>{eyebrow}</span>
+        </span>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 pointer-events-none">
+        <span class="rounded-full bg-[#15181A]/80 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F6F4EF]/90">
+          Dubai &amp; GCC
+        </span>
+        <span class="rounded-full bg-[#15181A]/80 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F6F4EF]/90">
+          Fixed Scope
+        </span>
+        <span class="rounded-full bg-[#D94E1F]/20 backdrop-blur-md border border-[#D94E1F]/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F6F4EF]">
+          16 Yrs Operator-Led
+        </span>
+      </div>
+    </div>
+
+    <!-- Centre: Monumental Scroll-Splitting Kinetic Headline -->
+    <div class="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-8 py-10 sm:py-14 my-auto">
+      <h1 class="arch-display !text-[#F6F4EF] mb-8" data-hero-display>
+        {isDefaultHomeHeadline ? (
+          <>
+            <span class="block overflow-hidden">
+              <span class="hero-line block" data-hero-split="left">
+                See the whole business.
+              </span>
             </span>
-          </div>
-
-          <h1 class="arch-display max-w-[15ch] mb-0" data-velocity-skew>
-            {isDefaultHomeHeadline ? (
-              <>
-                <span class="hero-fade block">See the whole business.</span>
-                <span class="hero-fade block mt-1">
-                  Find the <em class="font-serif-editorial italic font-light text-ink underline decoration-[#D94E1F] decoration-2 underline-offset-[10px]">edge</em> that matters.
-                </span>
-              </>
-            ) : (
-              <>
-                <span class="hero-fade block">{headline}</span>
-                {italicHeadline && (
-                  <span class="hero-fade block font-serif-editorial italic font-light mt-1 text-ink-secondary">{italicHeadline}</span>
-                )}
-              </>
+            <span class="block overflow-hidden mt-1.5 sm:mt-2">
+              <span class="hero-line block" data-hero-split="right">
+                Find the <em class="font-serif-editorial italic font-light text-[#F6F4EF] underline decoration-[#D94E1F] decoration-[3px] underline-offset-[12px]">edge</em> that matters.
+              </span>
+            </span>
+          </>
+        ) : (
+          <>
+            <span class="block overflow-hidden">
+              <span class="hero-line block" data-hero-split="left">{headline}</span>
+            </span>
+            {italicHeadline && (
+              <span class="block overflow-hidden mt-1.5 sm:mt-2">
+                <span class="hero-line block font-serif-editorial italic font-light text-[#F6F4EF]/85" data-hero-split="right">{italicHeadline}</span>
+              </span>
             )}
-          </h1>
+          </>
+        )}
+      </h1>
 
-          <p class="hero-fade font-sans text-[17px] sm:text-[18.5px] leading-[1.58] text-ink-secondary max-w-[50ch] pt-1 mb-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-2">
+        <div class="lg:col-span-6 overflow-hidden">
+          <p class="hero-line font-sans text-[16.5px] sm:text-[18.5px] leading-[1.58] text-[#F6F4EF]/80 max-w-[52ch] m-0">
             {supportingText}
           </p>
+        </div>
 
-          <!-- Dual Magnetic Rolling Pill CTAs -->
-          <div class="hero-fade flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
-            <a href={primaryCtaLink} data-magnetic data-cursor="AUDIT ↗" class="btn-roll btn-roll-primary min-h-[52px] w-full sm:w-auto">
+        <div class="lg:col-span-6 flex flex-col sm:flex-row sm:items-center lg:justify-end gap-3.5 hero-fade">
+          <a href={primaryCtaLink} data-magnetic data-cursor="AUDIT ↗" class="btn-roll btn-roll-ember min-h-[54px] w-full sm:w-auto">
+            <span class="btn-roll-track">
+              <span class="btn-roll-label">{primaryCtaText} &rarr;</span>
+              <span class="btn-roll-label-dup" aria-hidden="true">{primaryCtaText} &rarr;</span>
+            </span>
+          </a>
+          {secondaryCtaText && (
+            <a href={secondaryCtaLink} data-magnetic data-cursor="INTERACT" class="btn-roll btn-roll-ghost-dark min-h-[54px] w-full sm:w-auto">
               <span class="btn-roll-track">
-                <span class="btn-roll-label">{primaryCtaText} &rarr;</span>
-                <span class="btn-roll-label-dup" aria-hidden="true">{primaryCtaText} &rarr;</span>
+                <span class="btn-roll-label">{secondaryCtaText}</span>
+                <span class="btn-roll-label-dup" aria-hidden="true">{secondaryCtaText}</span>
               </span>
             </a>
-            {secondaryCtaText && (
-              <a href={secondaryCtaLink} data-magnetic data-cursor="INTERACT" class="btn-roll btn-roll-secondary min-h-[52px] w-full sm:w-auto">
-                <span class="btn-roll-track">
-                  <span class="btn-roll-label">{secondaryCtaText}</span>
-                  <span class="btn-roll-label-dup" aria-hidden="true">{secondaryCtaText}</span>
-                </span>
-              </a>
-            )}
-          </div>
+          )}
         </div>
-
-        <!-- Right Column (45%): Interactive WebGL2 Commercial Topography Sculpture -->
-        <div class="lg:col-span-5 hero-fade">
-          <div data-cursor="INTERACT" class="relative rounded-[24px] bg-[#0B0D0E] border border-white/10 overflow-hidden aspect-[4/4.35] sm:aspect-[4/3.8] lg:aspect-[4/4.6] shadow-[0_24px_60px_rgba(11,13,14,0.12)]">
-            
-            <!-- Generative Architectural Wireframe Contour Canvas -->
-            <canvas 
-              data-topography-canvas 
-              class="absolute inset-0 w-full h-full block"
-              aria-hidden="true"
-            ></canvas>
-
-            <!-- Top Header Chrome inside Viewport -->
-            <div class="relative z-10 flex items-center justify-between px-5 pt-5 pointer-events-none">
-              <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#F6F4EF]/85 bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-full px-3 py-1.5">
-                OMNIOEDGE &middot; COMMERCIAL TOPOGRAPHY
-              </span>
-              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#D94E1F]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#D94E1F] animate-pulse"></span>
-                <span>LIVE MODEL</span>
-              </span>
-            </div>
-
-            <!-- Subtle Horizon Tag -->
-            <div class="relative z-10 px-5 pt-3 pointer-events-none">
-              <span class="font-mono text-[10px] tracking-[0.08em] text-white/40 uppercase block">
-                LAT 25.2048&deg; N &middot; LON 55.2708&deg; E
-              </span>
-            </div>
-
-            <!-- Bottom Glassmorphic Architectural Badges (Non-overlapping pinned footer) -->
-            <div class="absolute inset-x-4 bottom-4 z-10 flex flex-wrap items-center gap-2 pointer-events-none">
-              <span class="rounded-full bg-[#15181A]/85 backdrop-blur-md border border-white/15 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#F6F4EF]">
-                Dubai &amp; GCC
-              </span>
-              <span class="rounded-full bg-[#15181A]/85 backdrop-blur-md border border-white/15 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#F6F4EF]">
-                Fixed Scope
-              </span>
-              <span class="rounded-full bg-[#D94E1F]/20 backdrop-blur-md border border-[#D94E1F]/40 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#F6F4EF]">
-                16 Yrs Operator-Led
-              </span>
-            </div>
-
-          </div>
-        </div>
-
       </div>
     </div>
 
     <!-- Bottom Edge: Sleek Single-Row Ticker Strip -->
-    <div class="border-t border-hairline bg-surface/60 py-4 overflow-hidden" aria-label="Supported UAE markets and enterprise platforms">
+    <div class="relative z-10 border-t border-white/12 bg-[#0B0D0E]/75 backdrop-blur-md py-4 overflow-hidden" aria-label="Supported UAE markets and enterprise platforms">
       <div class="marquee-viewport">
         <div class="marquee-track items-center">
           {[...tickerItems, ...tickerItems, ...tickerItems].map((item) => (
             <div class="flex items-center gap-5 px-5 shrink-0">
-              <span class="font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-secondary whitespace-nowrap font-medium">
+              <span class="font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#F6F4EF]/80 whitespace-nowrap font-medium">
                 {item}
               </span>
               <span class="w-1 h-1 rounded-full bg-[#D94E1F] shrink-0"></span>
@@ -206,7 +197,7 @@ const isDefaultHomeHeadline = headline === 'See the whole business.' && italicHe
           </p>
 
           <div class="hero-fade flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 mb-8">
-            <a href={primaryCtaLink} data-magnetic class="btn-roll btn-roll-primary min-h-[48px] w-full sm:w-auto">
+            <a href={primaryCtaLink} data-magnetic data-cursor="AUDIT ↗" class="btn-roll btn-roll-primary min-h-[48px] w-full sm:w-auto">
               <span class="btn-roll-track">
                 <span class="btn-roll-label">{primaryCtaText} &rarr;</span>
                 <span class="btn-roll-label-dup" aria-hidden="true">{primaryCtaText} &rarr;</span>

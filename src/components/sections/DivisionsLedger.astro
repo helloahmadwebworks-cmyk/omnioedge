@@ -1,41 +1,57 @@
 ---
-// DivisionsLedger.astro - Visual Split Capabilities Exhibition with GSAP Flip Shared-Element Morphing
+// DivisionsLedger.astro - Full-Width Interactive Capabilities Rows + 3D Gyro-Tilted Floating Dark Glass Portal Card (380x460)
 import { getFourPillars } from '../../lib/cms/four-pillars';
 
 const divisions = getFourPillars();
 
-const stageMeta = [
+const portalScreens = [
   {
     index: '01',
-    label: 'COMMERCE & WEB ARCHITECTURE',
-    metric: '0.6s LCP · ZERO TEMPLATE BLOAT',
-    stack: ['Shopify Plus Headless', 'Custom Corporate Builds', 'Odoo / Zoho Two-Way Sync', 'Tabby & Tamara Native'],
+    title: 'WEB & COMMERCE ENGINE',
+    stat: '0.6s LCP · ZERO BLOAT',
+    metrics: [
+      { k: 'Storefront Stack', v: 'Shopify Plus Headless' },
+      { k: 'Payment Rails', v: 'Tabby / Tamara / Apple' },
+      { k: 'ERP Sync', v: 'Odoo & Zoho Two-Way' },
+    ],
   },
   {
     index: '02',
-    label: 'DEMAND & AI CITATION RADAR',
-    metric: 'BILINGUAL AR/EN · GEO + SEO',
-    stack: ['Generative Engine Optimisation', 'UAE Technical SEO Audit', 'Paid Search Margin Controls', 'High-Intent B2B Capture'],
+    title: 'SEARCH & AI CITATION RADAR',
+    stat: 'BILINGUAL AR/EN · GEO + SEO',
+    metrics: [
+      { k: 'AI Overview Rank', v: 'Cited #1 UAE Schema' },
+      { k: 'GEO Coverage', v: 'ChatGPT & Perplexity' },
+      { k: 'Margin Guardrail', v: '-34% Wasted Clicks' },
+    ],
   },
   {
     index: '03',
-    label: 'EDITORIAL AUTHORITY & BRAND',
-    metric: 'BESPOKE TYPOGRAPHIC SYSTEMS',
-    stack: ['Commercial Positioning', 'Bilingual Design Language', 'Executive Pitch Collateral', 'UI/UX Conversion Flows'],
+    title: 'BRAND & EXECUTIVE STORY',
+    stat: 'TYPOGRAPHIC AUTHORITY',
+    metrics: [
+      { k: 'Positioning', v: 'Category Leader Framing' },
+      { k: 'Language Parity', v: '1:1 Arabic & English' },
+      { k: 'UI Systems', v: 'Custom Component Tokens' },
+    ],
   },
   {
     index: '04',
-    label: 'DATA, AI AGENTS & TELEMETRY',
-    metric: 'ALGOSCALE + INSIGHTO.AI GOVERNANCE',
-    stack: ['WhatsApp Qualification AI', 'Power BI Trace Pipelines', 'Voice AI Call Routing', 'UAE PDPL First-Party CRM'],
+    title: 'DATA, AI AGENTS & TELEMETRY',
+    stat: 'ALGOSCALE + INSIGHTO.AI',
+    metrics: [
+      { k: 'WhatsApp AI', v: '4s Lead Qualification' },
+      { k: 'Voice AI Routing', v: 'Insighto.ai Enterprise' },
+      { k: 'Data Pipelines', v: 'Algoscale ETL & BI' },
+    ],
   },
 ];
 ---
 
-<section class="bg-canvas py-24 lg:py-32 border-b border-hairline" id="capabilities" data-header-section="light">
+<section class="bg-canvas py-24 lg:py-32 border-b border-hairline relative" id="capabilities" data-header-section="light">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     
-    <!-- Section Title -->
+    <!-- Header -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-20">
       <div class="max-w-[820px]">
         <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
@@ -47,7 +63,7 @@ const stageMeta = [
         </h2>
       </div>
 
-      <a href="/services/" data-magnetic class="btn-roll btn-roll-secondary shrink-0 self-start lg:self-end min-h-[48px]">
+      <a href="/services/" data-magnetic data-cursor="INTERACT" class="btn-roll btn-roll-secondary shrink-0 self-start lg:self-end min-h-[48px]">
         <span class="btn-roll-track">
           <span class="btn-roll-label">Explore All 48 Capabilities &rarr;</span>
           <span class="btn-roll-label-dup" aria-hidden="true">Explore All 48 Capabilities &rarr;</span>
@@ -55,190 +71,111 @@ const stageMeta = [
       </a>
     </div>
 
-    <!-- 2-Column Interactive Split Showcase with GSAP Flip Active Frame -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-      
-      <!-- Left 7 Cols: Interactive Division Rows -->
-      <div class="lg:col-span-7 border-t border-b border-hairline divide-y divide-hairline" data-division-accordion>
-        {divisions.map((div, idx) => (
-          <article 
-            class={`cap-division-row relative py-8 pl-5 pr-2 cursor-pointer transition-opacity duration-300 ${idx === 0 ? 'opacity-100' : 'opacity-80 hover:opacity-100'}`}
-            data-cap-index={idx}
-            data-cursor="INTERACT"
-          >
-            <!-- Shared Flip Layout Indicator Slot -->
-            <div class="absolute inset-0 pointer-events-none" data-flip-frame-slot>
-              {idx === 0 && (
-                <div 
-                  data-flip-id="active-division-frame" 
-                  class="w-full h-full border-l-2 border-[#D94E1F] bg-[#D94E1F]/[0.035] rounded-r-[18px]"
-                  aria-hidden="true"
-                ></div>
-              )}
+    <!-- Giant Full-Width Interactive Editorial Division Rows -->
+    <div class="border-t border-b border-hairline divide-y divide-hairline" data-division-accordion>
+      {divisions.map((div, idx) => (
+        <article 
+          class="cap-division-row relative py-8 lg:py-10 transition-colors cursor-pointer"
+          data-cap-index={idx}
+          data-cursor="3D PREVIEW"
+        >
+          <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+            <div class="flex items-baseline gap-4 sm:gap-7">
+              <span class="font-mono text-xs sm:text-sm text-[#D94E1F] font-medium shrink-0">({div.number})</span>
+              <h3 class="font-display text-[clamp(2.25rem,4.8vw,4.25rem)] font-medium tracking-[-0.035em] leading-[1.02] text-ink m-0 hover:text-[#D94E1F] transition-colors">
+                {div.title}
+              </h3>
             </div>
 
-            <div class="relative z-10 flex items-baseline justify-between gap-4 mb-3">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono text-xs text-[#D94E1F] font-medium">({div.number})</span>
-                <h3 class="font-display text-[30px] sm:text-[40px] lg:text-[44px] font-medium tracking-[-0.03em] leading-[1.04] text-ink m-0">
-                  {div.title}
-                </h3>
-              </div>
-              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted shrink-0">
-                {div.services.length} Services
+            <div class="flex items-center gap-6 shrink-0">
+              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                {div.services.length} Capabilities
+              </span>
+              <span class="cap-toggle-sign font-mono text-lg text-ink">
+                {idx === 0 ? '−' : '+'}
               </span>
             </div>
+          </div>
 
-            <div class={`cap-division-body relative z-10 overflow-hidden ${idx === 0 ? 'block' : 'hidden'}`}>
-              <p class="font-sans text-[15.5px] leading-[1.58] text-ink-secondary max-w-[54ch] mb-5 pt-2">
-                {div.lead}
-              </p>
+          <div class={`cap-division-body overflow-hidden pt-6 md:pl-14 ${idx === 0 ? '' : 'hidden'}`}>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-5 space-y-4">
+                <p class="font-sans text-[16px] leading-[1.58] text-ink-secondary m-0">
+                  {div.lead}
+                </p>
+                <a href={div.overviewHref} class="arch-link text-[14.5px]">
+                  <span>Explore all {div.services.length} {div.title} capabilities</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
 
               <!-- Top 4 Flagship Capabilities Only -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {div.services.slice(0, 4).map((srv) => (
                   <a 
                     href={`/services/${srv.divisionSlug}/${srv.slug}/`}
-                    class="rounded-[12px] border border-hairline bg-surface px-4 py-3 text-[13.5px] font-medium text-ink hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors flex items-center justify-between gap-2"
+                    class="rounded-[14px] border border-hairline bg-surface px-4 py-3.5 text-[14px] font-medium text-ink hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors flex items-center justify-between gap-2"
                   >
                     <span class="truncate">{srv.name}</span>
                     <span class="font-mono text-[11px] shrink-0">&rarr;</span>
                   </a>
                 ))}
               </div>
-
-              <a href={div.overviewHref} class="arch-link text-[14px]">
-                <span>Explore all {div.services.length} {div.title} capabilities</span>
-                <span>&rarr;</span>
-              </a>
             </div>
-          </article>
-        ))}
-      </div>
-
-      <!-- Right 5 Cols: Sticky 4:5 Dark Obsidian Interactive Architectural Viewport -->
-      <div class="lg:col-span-5 lg:sticky lg:top-28">
-        <div 
-          class="rounded-[24px] bg-[#0B0D0E] text-[#F6F4EF] border border-white/12 p-6 sm:p-8 aspect-[4/4.6] flex flex-col justify-between relative overflow-hidden"
-          data-flip-stage-frame
-        >
-          
-          {stageMeta.map((meta, idx) => (
-            <div 
-              class={`cap-stage-panel absolute inset-0 p-6 sm:p-8 flex flex-col justify-between ${idx === 0 ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-              data-cap-panel={idx}
-            >
-              <!-- Stage Header -->
-              <div class="flex items-center justify-between border-b border-white/12 pb-4">
-                <span class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#D94E1F]">
-                  {meta.index} &middot; {meta.label}
-                </span>
-                <span class="w-2 h-2 rounded-full bg-[#D94E1F]"></span>
-              </div>
-
-              <!-- Bespoke Visual Artifact per Division -->
-              <div class="my-auto py-6">
-                {idx === 0 && (
-                  <div class="space-y-4">
-                    <div class="rounded-[16px] bg-[#15181A] border border-white/12 p-5 space-y-3">
-                      <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-white/55">
-                        <span>CONVERSION PIPELINE</span>
-                        <span class="text-[#D94E1F]">+38% LIFT MODEL</span>
-                      </div>
-                      <div class="grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
-                        <div class="rounded-lg bg-[#0B0D0E] border border-white/10 py-3 px-2">
-                          <span class="text-white/50 block">INGRESS</span>
-                          <span class="text-[#F6F4EF] font-medium">0.6s SSR</span>
-                        </div>
-                        <div class="rounded-lg bg-[#0B0D0E] border border-[#D94E1F]/50 py-3 px-2">
-                          <span class="text-[#D94E1F] block">CHECKOUT</span>
-                          <span class="text-[#F6F4EF] font-medium">Tabby / Apple</span>
-                        </div>
-                        <div class="rounded-lg bg-[#0B0D0E] border border-white/10 py-3 px-2">
-                          <span class="text-white/50 block">ERP SYNC</span>
-                          <span class="text-[#F6F4EF] font-medium">Odoo / Zoho</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {idx === 1 && (
-                  <div class="rounded-[16px] bg-[#15181A] border border-white/12 p-5 space-y-3">
-                    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-white/55">
-                      <span>AI CITATION RADAR (GEO)</span>
-                      <span class="text-[#D94E1F]">ACTIVE INDEXING</span>
-                    </div>
-                    <div class="space-y-2 font-mono text-[11px]">
-                      <div class="flex items-center justify-between rounded bg-[#0B0D0E] px-3 py-2 border border-white/10">
-                        <span>Google AI Overviews (UAE)</span>
-                        <span class="text-[#D94E1F]">CITED #1</span>
-                      </div>
-                      <div class="flex items-center justify-between rounded bg-[#0B0D0E] px-3 py-2 border border-white/10">
-                        <span>Perplexity / ChatGPT Search</span>
-                        <span class="text-white/75">STRUCTURED</span>
-                      </div>
-                      <div class="flex items-center justify-between rounded bg-[#0B0D0E] px-3 py-2 border border-white/10">
-                        <span>Arabic / English hreflang</span>
-                        <span class="text-white/75">1:1 PARITY</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {idx === 2 && (
-                  <div class="rounded-[16px] bg-[#15181A] border border-white/12 p-5 space-y-4">
-                    <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-white/55 block">
-                      TYPOGRAPHIC AUTHORITY SYSTEM
-                    </span>
-                    <p class="font-serif-editorial italic text-3xl text-[#F6F4EF] leading-tight m-0">
-                      Clarity commands margin before price is ever discussed.
-                    </p>
-                    <div class="flex items-center gap-2 font-mono text-[10px] text-white/60">
-                      <span class="px-2.5 py-1 rounded border border-white/15">AR / EN SYSTEM</span>
-                      <span class="px-2.5 py-1 rounded border border-[#D94E1F]/50 text-[#D94E1F]">DESIGN TOKENS</span>
-                    </div>
-                  </div>
-                )}
-
-                {idx === 3 && (
-                  <div class="rounded-[16px] bg-[#15181A] border border-white/12 p-5 space-y-3">
-                    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-white/55">
-                      <span>APPLIED AI &amp; TRACE PIPELINE</span>
-                      <span class="text-[#D94E1F]">24/7 UAE INTAKE</span>
-                    </div>
-                    <div class="space-y-2 text-[12px] font-sans text-white/80">
-                      <div class="p-3 rounded bg-[#0B0D0E] border border-white/10">
-                        WhatsApp Lead Qualifier &rarr; Zoho CRM Deal Created (4s)
-                      </div>
-                      <div class="p-3 rounded bg-[#0B0D0E] border border-white/10">
-                        Power BI Attribution &rarr; Algoscale ETL &middot; Insighto.ai Voice
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <!-- Stage Footer -->
-              <div class="border-t border-white/12 pt-4 space-y-2">
-                <span class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/60 block">
-                  {meta.metric}
-                </span>
-                <div class="flex flex-wrap gap-1.5">
-                  {meta.stack.map((item) => (
-                    <span class="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-[#F6F4EF]/85">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-
-        </div>
-      </div>
-
+          </div>
+        </article>
+      ))}
     </div>
 
+  </div>
+
+  <!-- 3D Gyro-Tilted Floating Dark Glass Portal Card (Desktop 1024px+ Hover Follow) -->
+  <div 
+    id="capFloatingPortal"
+    aria-hidden="true"
+    style="transform-style: preserve-3d; perspective: 1000px;"
+    class="hidden lg:flex fixed top-0 left-0 z-50 w-[380px] h-[460px] rounded-[24px] bg-[#0B0D0E]/92 backdrop-blur-xl border border-white/20 p-6 flex-col justify-between pointer-events-none opacity-0 -translate-x-1/2 -translate-y-1/2 shadow-[0_32px_90px_rgba(0,0,0,0.5)]"
+  >
+    {portalScreens.map((scr, idx) => (
+      <div 
+        data-portal-panel={idx}
+        class={`absolute inset-0 p-6 flex flex-col justify-between transition-opacity duration-300 ${idx === 0 ? 'opacity-100' : 'opacity-0'}`}
+      >
+        <div class="flex items-center justify-between border-b border-white/12 pb-3.5">
+          <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D94E1F]">
+            DIVISION {scr.index} &middot; LIVE TELEMETRY
+          </span>
+          <span class="w-2 h-2 rounded-full bg-[#D94E1F] animate-pulse"></span>
+        </div>
+
+        <div class="space-y-4 my-auto">
+          <h4 class="font-display text-2xl font-medium tracking-[-0.02em] !text-[#F6F4EF] m-0">
+            {scr.title}
+          </h4>
+
+          <!-- Animated Telemetry Vector Box -->
+          <div class="rounded-[16px] bg-[#15181A] border border-white/12 p-4 space-y-2.5">
+            {scr.metrics.map((m) => (
+              <div class="flex items-baseline justify-between gap-2 border-b border-white/8 last:border-b-0 pb-2 last:pb-0 font-mono text-[10.5px]">
+                <span class="text-white/50 uppercase">{m.k}</span>
+                <span class="text-[#F6F4EF] font-medium text-right">{m.v}</span>
+              </div>
+            ))}
+          </div>
+
+          <!-- Animated Signal Bar Visualization -->
+          <div class="grid grid-cols-12 gap-1 items-end h-10 pt-2">
+            {[42, 68, 55, 84, 72, 95, 62, 88, 76, 92, 80, 100].map((pct) => (
+              <div class="bg-[#D94E1F]/70 rounded-sm" style={`height: ${pct}%;`}></div>
+            ))}
+          </div>
+        </div>
+
+        <div class="border-t border-white/12 pt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-white/60">
+          <span>{scr.stat}</span>
+          <span class="text-[#D94E1F]">3D PORTAL &rarr;</span>
+        </div>
+      </div>
+    ))}
   </div>
 </section>

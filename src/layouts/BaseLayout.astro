@@ -26,6 +26,45 @@ const globalSchemas = [
   <SEOHead seo={seo} />
   <body class="bg-canvas text-ink font-sans antialiased selection:bg-[#D94E1F] selection:text-white relative min-h-screen flex flex-col justify-between">
     <SchemaMarkup schema={globalSchemas} />
+
+    <!-- Session-Aware Opening Architectural Curtain (0.85s Entrance, Synchronously Bypassed on Subsequent Pages & Reduced Motion) -->
+    <div 
+      id="archCurtain"
+      class="fixed inset-0 z-[200] bg-[#0B0D0E] text-[#F6F4EF] flex flex-col items-center justify-center pointer-events-none"
+      aria-hidden="true"
+    >
+      <div class="text-center space-y-5 px-6">
+        <span class="wm !text-3xl sm:!text-4xl !text-[#F6F4EF] tracking-[-0.035em] block">
+          Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
+        </span>
+        <div class="w-44 sm:w-56 h-[2px] bg-white/15 mx-auto overflow-hidden rounded-full">
+          <div id="archCurtainBar" class="h-full w-0 bg-[#D94E1F]"></div>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var curtain = document.getElementById('archCurtain');
+        if (!curtain) return;
+        var seen = false;
+        try { seen = sessionStorage.getItem('omnio_curtain_seen') === '1'; } catch (e) {}
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (seen || reduced) {
+          curtain.style.display = 'none';
+          curtain.setAttribute('data-curtain-skip', '1');
+        } else {
+          // Failsafe guarantee in case external scripts stall
+          setTimeout(function () {
+            if (curtain && curtain.style.display !== 'none') {
+              curtain.style.clipPath = 'inset(0 0 100% 0)';
+              setTimeout(function () { curtain.style.display = 'none'; }, 400);
+            }
+          }, 1400);
+        }
+      })();
+    </script>
+
     <EditorialCursor />
     <slot />
     <script src="../scripts/animations.ts"></script>

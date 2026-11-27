@@ -4,12 +4,20 @@ import { Flip } from 'gsap/Flip';
 import Lenis from 'lenis';
 import { mountTopographyShader } from './topography-shader';
 
-// Awwwards / Locomotive Editorial Motion & WebGL2 Shader System
+// Flagship Awwwards Creative Motion Engine (Curtain + Split Hero + 3D Card Stack + Horizontal Pin + 3D Portal + Laser X-Ray + Lenis Velocity)
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, Flip);
   (window as any).gsap = gsap;
 
-  const boot = () => initEditorialMotion();
+  const boot = () => {
+    initFlagshipMotion();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        ScrollTrigger.refresh();
+      });
+    }
+  };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
@@ -17,7 +25,7 @@ if (typeof window !== 'undefined') {
   }
 
   document.addEventListener('astro:page-load', () => {
-    initEditorialMotion();
+    initFlagshipMotion();
     ScrollTrigger.refresh();
   });
 }
@@ -28,23 +36,110 @@ let lenisTickerFn: ((time: number) => void) | null = null;
 let shaderCleanup: (() => void) | null = null;
 let headerScrollCleanup: (() => void) | null = null;
 let cursorCleanup: (() => void) | null = null;
+let portalCleanup: (() => void) | null = null;
+
+function runOpeningCurtainAndHeroEntrance(reducedMotion: boolean) {
+  const curtain = document.getElementById('archCurtain');
+  const bar = document.getElementById('archCurtainBar');
+  const heroLines = document.querySelectorAll('.hero-line');
+  const heroFades = document.querySelectorAll('.hero-fade');
+
+  if (reducedMotion || !curtain || curtain.getAttribute('data-curtain-skip') === '1') {
+    if (curtain) curtain.style.display = 'none';
+    if (!reducedMotion && heroLines.length > 0) {
+      gsap.fromTo(
+        heroLines,
+        { yPercent: 110 },
+        { yPercent: 0, duration: 0.85, stagger: 0.1, ease: 'expo.out', clearProps: 'transform' }
+      );
+      gsap.fromTo(
+        heroFades,
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.75, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' }
+      );
+    }
+    return;
+  }
+
+  try { sessionStorage.setItem('omnio_curtain_seen', '1'); } catch {}
+
+  const tl = gsap.timeline();
+  if (bar) {
+    tl.to(bar, { width: '100%', duration: 0.34, ease: 'power2.inOut' });
+  }
+  tl.to(curtain, {
+    clipPath: 'inset(0 0 100% 0)',
+    duration: 0.5,
+    ease: 'expo.inOut',
+    onComplete: () => {
+      curtain.style.display = 'none';
+    },
+  });
+
+  if (heroLines.length > 0) {
+    tl.fromTo(
+      heroLines,
+      { yPercent: 110 },
+      { yPercent: 0, duration: 0.88, stagger: 0.1, ease: 'expo.out', clearProps: 'transform' },
+      '-=0.25'
+    );
+  }
+  if (heroFades.length > 0) {
+    tl.fromTo(
+      heroFades,
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.75, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' },
+      '-=0.6'
+    );
+  }
+}
+
+function initHeroScrollSplitting() {
+  const heroEl = document.getElementById('top');
+  const leftLine = document.querySelector<HTMLElement>('[data-hero-split="left"]');
+  const rightLine = document.querySelector<HTMLElement>('[data-hero-split="right"]');
+  if (!heroEl || (!leftLine && !rightLine)) return;
+
+  if (leftLine) {
+    gsap.to(leftLine, {
+      xPercent: -18,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroEl,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.4,
+      },
+    });
+  }
+
+  if (rightLine) {
+    gsap.to(rightLine, {
+      xPercent: 18,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: heroEl,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.4,
+      },
+    });
+  }
+}
 
 function splitElementCharsPreservingMarkup(el: HTMLElement): HTMLElement[] {
   if (el.dataset.splitDone === 'true') {
     return Array.from(el.querySelectorAll('.split-char')) as HTMLElement[];
   }
-
   const rawLabel = (el.textContent || '').trim();
   if (!rawLabel) return [];
   el.setAttribute('aria-label', rawLabel);
 
   const chars: HTMLElement[] = [];
-
   const processTextNode = (textNode: Text, parent: Node) => {
     const content = textNode.textContent || '';
     const tokens = content.split(/(\s+)/);
     const frag = document.createDocumentFragment();
-
     tokens.forEach((tok) => {
       if (!tok) return;
       if (/^\s+$/.test(tok)) {
@@ -63,23 +158,284 @@ function splitElementCharsPreservingMarkup(el: HTMLElement): HTMLElement[] {
         frag.appendChild(wordSpan);
       }
     });
-
     parent.replaceChild(frag, textNode);
   };
 
   const walk = (node: Node) => {
     Array.from(node.childNodes).forEach((child) => {
-      if (child.nodeType === Node.TEXT_NODE) {
-        processTextNode(child as Text, node);
-      } else if (child.nodeType === Node.ELEMENT_NODE) {
-        walk(child);
+      if (child.nodeType === Node.TEXT_NODE) processTextNode(child as Text, node);
+      else if (child.nodeType === Node.ELEMENT_NODE) walk(child);
+    });
+  };
+  walk(el);
+  el.dataset.splitDone = 'true';
+  return chars;
+}
+
+function init3DStackingMonoliths() {
+  const pinEl = document.querySelector<HTMLElement>('[data-reality-pin]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-stack-card]'));
+  const statusEl = document.querySelector<HTMLElement>('[data-stack-status]');
+  if (!pinEl || cards.length < 3) return;
+
+  gsap.set(cards[0], { yPercent: 0, scale: 1, y: 0, rotateX: 0, filter: 'brightness(1)', zIndex: 1 });
+  gsap.set(cards[1], { yPercent: 110, scale: 1, y: 0, rotateX: 0, filter: 'brightness(1)', zIndex: 2 });
+  gsap.set(cards[2], { yPercent: 110, scale: 1, y: 0, rotateX: 0, filter: 'brightness(1)', zIndex: 3 });
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: pinEl,
+      pin: true,
+      scrub: 0.6,
+      start: 'top 9%',
+      end: '+=2100',
+      anticipatePin: 1,
+      onUpdate: (self) => {
+        if (!statusEl) return;
+        const p = self.progress;
+        if (p < 0.35) statusEl.textContent = 'CARD 01 OF 03 · SILOED DECISIONS';
+        else if (p < 0.72) statusEl.textContent = 'CARD 02 OF 03 · FRAGMENTED ACCOUNTABILITY';
+        else statusEl.textContent = 'CARD 03 OF 03 · UNIFIED EDGE SYSTEM';
+      },
+    },
+  });
+
+  // Transition 1: Card 02 locks over Card 01
+  tl.to(cards[1], { yPercent: 0, ease: 'none', duration: 1 }, 0)
+    .to(cards[0], { scale: 0.88, y: -36, rotateX: -6, filter: 'brightness(0.45)', ease: 'none', duration: 1 }, 0);
+
+  // Transition 2: Card 03 locks over Card 02
+  tl.to(cards[2], { yPercent: 0, ease: 'none', duration: 1 }, 1)
+    .to(cards[1], { scale: 0.88, y: -36, rotateX: -6, filter: 'brightness(0.45)', ease: 'none', duration: 1 }, 1)
+    .to(cards[0], { scale: 0.8, y: -56, filter: 'brightness(0.25)', ease: 'none', duration: 1 }, 1);
+}
+
+function initPinnedHorizontalMethod(lenisVelocityState: { current: number }) {
+  const section = document.getElementById('method');
+  const track = document.querySelector<HTMLElement>('[data-method-track]');
+  const counterEl = document.querySelector<HTMLElement>('[data-method-counter]');
+  const progressBar = document.querySelector<HTMLElement>('[data-method-progress]');
+  const parallaxBoxes = Array.from(document.querySelectorAll<HTMLElement>('[data-method-parallax]'));
+  if (!section || !track) return;
+
+  const skewTo = gsap.quickTo(track, 'skewX', { duration: 0.35, ease: 'power3.out' });
+  let skewResetCall: gsap.core.Tween | null = null;
+
+  gsap.to(track, {
+    xPercent: -75,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: section,
+      pin: true,
+      scrub: 0.8,
+      start: 'top top',
+      end: '+=3000',
+      anticipatePin: 1,
+      onUpdate: (self) => {
+        const idx = Math.min(4, Math.max(1, Math.floor(self.progress * 3.99) + 1));
+        if (counterEl) counterEl.textContent = `STEP 0${idx} / 04`;
+        if (progressBar) progressBar.style.width = `${25 + self.progress * 75}%`;
+
+        // Velocity skewX bounded between -5deg and 5deg
+        const vSkew = gsap.utils.clamp(-5, 5, lenisVelocityState.current * -0.18);
+        skewTo(vSkew);
+        if (skewResetCall) skewResetCall.kill();
+        skewResetCall = gsap.delayedCall(0.14, () => skewTo(0));
+      },
+    },
+  });
+
+  // Subtle inner artifact parallax synchronized with scroll
+  parallaxBoxes.forEach((box, idx) => {
+    gsap.fromTo(
+      box,
+      { x: 26 },
+      {
+        x: -22,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: '+=3000',
+          scrub: true,
+        },
+        delay: idx * 0.02,
+      }
+    );
+  });
+}
+
+function initCapabilitiesPortalAndFlip(): () => void {
+  const accordion = document.querySelector<HTMLElement>('[data-division-accordion]');
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.cap-division-row'));
+  const portal = document.getElementById('capFloatingPortal');
+  const portalPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-portal-panel]'));
+  if (!accordion || rows.length === 0) return () => {};
+
+  // 1. Click-to-expand accordion via GSAP Flip
+  rows.forEach((row) => {
+    if (row.dataset.flipBound === 'true') return;
+    row.dataset.flipBound = 'true';
+
+    row.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement | null)?.closest('a')) return;
+      const state = Flip.getState(rows);
+      const body = row.querySelector<HTMLElement>('.cap-division-body');
+      const sign = row.querySelector<HTMLElement>('.cap-toggle-sign');
+      if (!body) return;
+
+      const isHidden = body.classList.contains('hidden');
+      rows.forEach((r) => {
+        const b = r.querySelector<HTMLElement>('.cap-division-body');
+        const s = r.querySelector<HTMLElement>('.cap-toggle-sign');
+        if (r === row && isHidden) {
+          b?.classList.remove('hidden');
+          if (s) s.textContent = '−';
+        } else {
+          b?.classList.add('hidden');
+          if (s) s.textContent = '+';
+        }
+      });
+
+      Flip.from(state, {
+        duration: 0.52,
+        ease: 'power3.inOut',
+        nested: true,
+        onComplete: () => ScrollTrigger.refresh(),
+      });
+    });
+  });
+
+  // 2. Desktop 3D Gyro-Tilted Floating Dark Glass Portal Card (380x460)
+  if (!portal || !window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
+    return () => {};
+  }
+
+  gsap.set(portal, { xPercent: -50, yPercent: -50 });
+  const xTo = gsap.quickTo(portal, 'x', { duration: 0.28, ease: 'power3.out' });
+  const yTo = gsap.quickTo(portal, 'y', { duration: 0.28, ease: 'power3.out' });
+  const rotYTo = gsap.quickTo(portal, 'rotateY', { duration: 0.35, ease: 'power3.out' });
+  const rotXTo = gsap.quickTo(portal, 'rotateX', { duration: 0.35, ease: 'power3.out' });
+  let settleTimer: number | null = null;
+  let lastX = 0;
+  let lastY = 0;
+
+  const switchPanel = (index: number) => {
+    portalPanels.forEach((panel, i) => {
+      if (i === index) {
+        panel.classList.add('opacity-100');
+        panel.classList.remove('opacity-0');
+      } else {
+        panel.classList.remove('opacity-100');
+        panel.classList.add('opacity-0');
       }
     });
   };
 
-  walk(el);
-  el.dataset.splitDone = 'true';
-  return chars;
+  const onEnterRow = (e: Event) => {
+    const idx = Number((e.currentTarget as HTMLElement).dataset.capIndex || 0);
+    switchPanel(idx);
+    gsap.to(portal, { opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out' });
+  };
+
+  const onMoveAccordion = (e: PointerEvent) => {
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+    // Offset smoothly right-of-cursor keeping row titles legible
+    const clampedX = Math.min(window.innerWidth - 220, Math.max(220, e.clientX + 210));
+    const clampedY = Math.min(window.innerHeight - 250, Math.max(250, e.clientY));
+    xTo(clampedX);
+    yTo(clampedY);
+
+    rotYTo(gsap.utils.clamp(-12, 12, dx * 0.45));
+    rotXTo(gsap.utils.clamp(-8, 8, dy * -0.45));
+
+    if (settleTimer) window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      rotYTo(0);
+      rotXTo(0);
+    }, 120);
+  };
+
+  const onLeaveAccordion = () => {
+    gsap.to(portal, { opacity: 0, scale: 0.94, duration: 0.25, ease: 'power2.in' });
+    rotYTo(0);
+    rotXTo(0);
+  };
+
+  rows.forEach((row) => row.addEventListener('pointerenter', onEnterRow));
+  accordion.addEventListener('pointermove', onMoveAccordion, { passive: true });
+  accordion.addEventListener('pointerleave', onLeaveAccordion);
+
+  return () => {
+    if (settleTimer) window.clearTimeout(settleTimer);
+    rows.forEach((row) => row.removeEventListener('pointerenter', onEnterRow));
+    accordion.removeEventListener('pointermove', onMoveAccordion);
+    accordion.removeEventListener('pointerleave', onLeaveAccordion);
+  };
+}
+
+function initDraggableLaserSplitCurtain() {
+  document.querySelectorAll<HTMLElement>('[data-split-curtain]').forEach((stage) => {
+    if (stage.dataset.splitBound === 'true') return;
+    stage.dataset.splitBound = 'true';
+
+    const state = { pct: 52 };
+    const syncSplit = () => {
+      stage.style.setProperty('--split', `${state.pct.toFixed(2)}%`);
+    };
+
+    const pctTo = gsap.quickTo(state, 'pct', {
+      duration: 0.14,
+      ease: 'power2.out',
+      onUpdate: syncSplit,
+    });
+
+    let isDragging = false;
+    let introTween: gsap.core.Timeline | null = null;
+
+    const updateFromClientX = (clientX: number) => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = Math.max(6, Math.min(94, ((clientX - rect.left) / rect.width) * 100));
+      if (introTween) introTween.kill();
+      pctTo(pct);
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      stage.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (isDragging || e.pointerType === 'mouse') {
+        updateFromClientX(e.clientX);
+      }
+    });
+
+    stage.addEventListener('pointerup', (e) => {
+      isDragging = false;
+      try { stage.releasePointerCapture(e.pointerId); } catch {}
+    });
+
+    // Gentle introductory oscillation once on viewport entry so interactivity is obvious
+    ScrollTrigger.create({
+      trigger: stage,
+      start: 'top 80%',
+      once: true,
+      onEnter: () => {
+        introTween = gsap.timeline();
+        introTween
+          .to(state, { pct: 60, duration: 0.65, ease: 'power2.inOut', onUpdate: syncSplit })
+          .to(state, { pct: 42, duration: 0.75, ease: 'power2.inOut', onUpdate: syncSplit })
+          .to(state, { pct: 52, duration: 0.6, ease: 'power2.out', onUpdate: syncSplit });
+      },
+    });
+  });
 }
 
 function initHeaderThemeAdaptive(): () => void {
@@ -90,14 +446,12 @@ function initHeaderThemeAdaptive(): () => void {
     const probeY = Math.min(window.innerHeight * 0.25, 42);
     const sections = document.querySelectorAll<HTMLElement>('[data-header-section]');
     let activeTheme = 'light';
-
     sections.forEach((sec) => {
       const rect = sec.getBoundingClientRect();
       if (rect.top <= probeY && rect.bottom > probeY) {
         activeTheme = sec.dataset.headerSection || 'light';
       }
     });
-
     header.setAttribute('data-header-theme', activeTheme);
   };
 
@@ -115,13 +469,11 @@ function initEditorialCursor(): () => void {
   const cursor = document.getElementById('editorialCursor');
   const labelEl = document.getElementById('editorialCursorLabel');
   if (!cursor || !labelEl) return () => {};
+  if (!window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) return () => {};
 
-  if (!window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
-    return () => {};
-  }
-
-  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.28, ease: 'power3.out' });
-  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.28, ease: 'power3.out' });
+  gsap.set(cursor, { xPercent: -50, yPercent: -50 });
+  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.25, ease: 'power3.out' });
+  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.25, ease: 'power3.out' });
 
   const onMove = (e: PointerEvent) => {
     xTo(e.clientX);
@@ -144,348 +496,24 @@ function initEditorialCursor(): () => void {
     }
   };
 
-  const onLeaveWindow = () => {
-    cursor.style.opacity = '0';
-  };
-  const onEnterWindow = () => {
-    cursor.style.opacity = '1';
-  };
+  const onLeave = () => { cursor.style.opacity = '0'; };
+  const onEnter = () => { cursor.style.opacity = '1'; };
 
   window.addEventListener('pointermove', onMove, { passive: true });
   document.addEventListener('mouseover', onOver, { passive: true });
-  document.addEventListener('mouseleave', onLeaveWindow);
-  document.addEventListener('mouseenter', onEnterWindow);
+  document.addEventListener('mouseleave', onLeave);
+  document.addEventListener('mouseenter', onEnter);
 
   return () => {
     window.removeEventListener('pointermove', onMove);
     document.removeEventListener('mouseover', onOver);
-    document.removeEventListener('mouseleave', onLeaveWindow);
-    document.removeEventListener('mouseenter', onEnterWindow);
+    document.removeEventListener('mouseleave', onLeave);
+    document.removeEventListener('mouseenter', onEnter);
   };
 }
 
-function initCapabilitiesFlip() {
-  const rows = Array.from(document.querySelectorAll<HTMLElement>('.cap-division-row'));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('.cap-stage-panel'));
-  const indicator = document.querySelector<HTMLElement>('[data-flip-id="active-division-frame"]');
-  const stageFrame = document.querySelector<HTMLElement>('[data-flip-stage-frame]');
-  if (rows.length === 0 || panels.length === 0) return;
-
-  let activeIdx = 0;
-
-  const activate = (targetIdx: number) => {
-    if (targetIdx === activeIdx) return;
-    activeIdx = targetIdx;
-
-    const flipTargets: Element[] = [];
-    if (indicator) flipTargets.push(indicator);
-    if (stageFrame) flipTargets.push(stageFrame);
-    const state = flipTargets.length > 0 ? Flip.getState(flipTargets) : null;
-
-    rows.forEach((row, i) => {
-      const body = row.querySelector<HTMLElement>('.cap-division-body');
-      const slot = row.querySelector<HTMLElement>('[data-flip-frame-slot]');
-      if (i === targetIdx) {
-        row.classList.add('opacity-100');
-        row.classList.remove('opacity-80');
-        if (body) body.classList.remove('hidden');
-        if (indicator && slot && indicator.parentElement !== slot) {
-          slot.appendChild(indicator);
-        }
-      } else {
-        row.classList.remove('opacity-100');
-        row.classList.add('opacity-80');
-        if (body) body.classList.add('hidden');
-      }
-    });
-
-    panels.forEach((panel, i) => {
-      if (i === targetIdx) {
-        panel.classList.remove('pointer-events-none');
-        panel.classList.add('pointer-events-auto');
-        gsap.fromTo(
-          panel,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', overwrite: true }
-        );
-      } else {
-        panel.classList.add('pointer-events-none');
-        panel.classList.remove('pointer-events-auto');
-        gsap.to(panel, { opacity: 0, y: -8, duration: 0.25, ease: 'power2.in', overwrite: true });
-      }
-    });
-
-    if (state) {
-      Flip.from(state, {
-        duration: 0.65,
-        ease: 'expo.inOut',
-        absolute: true,
-        nested: true,
-        onComplete: () => ScrollTrigger.refresh(),
-      });
-    }
-  };
-
-  rows.forEach((row, i) => {
-    if (row.dataset.flipBound === 'true') return;
-    row.dataset.flipBound = 'true';
-
-    row.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement | null)?.closest('a')) return;
-      activate(i);
-    });
-  });
-}
-
-function initMethodFlip() {
-  const list = document.querySelector<HTMLElement>('[data-method-list]');
-  if (!list) return;
-
-  const items = Array.from(list.querySelectorAll<HTMLElement>('[data-method-item]'));
-  items.forEach((item) => {
-    const trigger = item.querySelector<HTMLButtonElement>('[data-method-trigger]');
-    const body = item.querySelector<HTMLElement>('[data-method-body]');
-    const numEl = item.querySelector<HTMLElement>('.method-num');
-    const statusLabel = item.querySelector<HTMLElement>('.method-status-label');
-    if (!trigger || !body || trigger.dataset.methodBound === 'true') return;
-    trigger.dataset.methodBound = 'true';
-
-    trigger.addEventListener('click', () => {
-      const state = Flip.getState(items);
-      const isOpen = item.dataset.open === 'true';
-      const nextOpen = !isOpen;
-
-      item.dataset.open = nextOpen ? 'true' : 'false';
-      trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-
-      if (nextOpen) {
-        body.classList.remove('hidden');
-        if (numEl) {
-          numEl.classList.add('text-[#D94E1F]');
-          numEl.classList.remove('text-ink');
-        }
-        if (statusLabel) {
-          statusLabel.textContent = 'Artifact −';
-          statusLabel.classList.add('text-[#D94E1F]');
-          statusLabel.classList.remove('text-ink-muted');
-        }
-      } else {
-        body.classList.add('hidden');
-        if (numEl) {
-          numEl.classList.remove('text-[#D94E1F]');
-          numEl.classList.add('text-ink');
-        }
-        if (statusLabel) {
-          statusLabel.textContent = 'Artifact +';
-          statusLabel.classList.remove('text-[#D94E1F]');
-          statusLabel.classList.add('text-ink-muted');
-        }
-      }
-
-      Flip.from(state, {
-        duration: 0.52,
-        ease: 'power3.inOut',
-        nested: true,
-        onComplete: () => ScrollTrigger.refresh(),
-      });
-    });
-  });
-}
-
-function initOpticalXRayLoupes() {
-  document.querySelectorAll<HTMLElement>('[data-xray-stage]').forEach((stage) => {
-    if (stage.dataset.xrayBound === 'true') return;
-    stage.dataset.xrayBound = 'true';
-
-    const stateProxy = { x: 50, y: 50, r: 0 };
-    const syncCssVars = () => {
-      stage.style.setProperty('--loupe-x', `${stateProxy.x.toFixed(2)}%`);
-      stage.style.setProperty('--loupe-y', `${stateProxy.y.toFixed(2)}%`);
-      stage.style.setProperty('--loupe-r', `${stateProxy.r.toFixed(1)}px`);
-    };
-
-    const xTo = gsap.quickTo(stateProxy, 'x', { duration: 0.16, ease: 'power3.out', onUpdate: syncCssVars });
-    const yTo = gsap.quickTo(stateProxy, 'y', { duration: 0.16, ease: 'power3.out', onUpdate: syncCssVars });
-    const rTo = gsap.quickTo(stateProxy, 'r', { duration: 0.24, ease: 'power3.out', onUpdate: syncCssVars });
-
-    stage.addEventListener('pointerenter', () => {
-      if (stage.dataset.xrayLocked === 'true') return;
-      stage.classList.add('is-hovering');
-      rTo(90);
-    });
-
-    stage.addEventListener('pointermove', (e) => {
-      if (stage.dataset.xrayLocked === 'true') return;
-      const rect = stage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const px = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-      const py = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-      xTo(px);
-      yTo(py);
-      rTo(90);
-    });
-
-    stage.addEventListener('pointerleave', () => {
-      stage.classList.remove('is-hovering');
-      rTo(0);
-    });
-
-    const toggleBtn = stage.querySelector<HTMLButtonElement>('[data-xray-toggle]');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const locked = stage.dataset.xrayLocked === 'true';
-        stage.dataset.xrayLocked = locked ? 'false' : 'true';
-        toggleBtn.textContent = locked ? 'Inspect X-Ray' : 'Close X-Ray';
-      });
-    }
-  });
-}
-
-function initRealityInteractiveStage() {
-  const chapters = Array.from(document.querySelectorAll<HTMLElement>('.reality-chapter'));
-  const stageBox = document.querySelector<HTMLElement>('[data-reality-stage]');
-  if (chapters.length === 0 || !stageBox) return;
-
-  const titleEl = stageBox.querySelector<HTMLElement>('[data-stage-title]');
-  const badgeEl = stageBox.querySelector<HTMLElement>('[data-stage-badge]');
-  const captionEl = stageBox.querySelector<HTMLElement>('[data-stage-caption]');
-  const orbitEl = document.getElementById('svgUnifiedOrbit');
-  const lines = [
-    document.getElementById('vecLine1'),
-    document.getElementById('vecLine2'),
-    document.getElementById('vecLine3'),
-    document.getElementById('vecLine4'),
-  ];
-  const nodeWeb = document.getElementById('svgNodeWeb');
-  const nodeSearch = document.getElementById('svgNodeSearch');
-  const nodeBrand = document.getElementById('svgNodeBrand');
-  const nodeData = document.getElementById('svgNodeData');
-
-  const states = [
-    {
-      title: 'STATE 01 · SILOED VENDOR NODES',
-      badge: 'UNLINKED',
-      caption: 'Disconnected agencies optimize channels in isolation.',
-      orbitOpacity: '0.22',
-      lineColor: 'rgba(255,255,255,0.2)',
-      lineDash: '5 5',
-      transforms: ['translate(-14, -10)', 'translate(14, -12)', 'translate(-10, 12)', 'translate(12, 10)'],
-    },
-    {
-      title: 'STATE 02 · ACCOUNTABILITY LEAKAGE',
-      badge: 'MISALIGNED',
-      caption: 'Leads drop between junior handoffs, unowned domains, and spreadsheets.',
-      orbitOpacity: '0.52',
-      lineColor: 'rgba(255,255,255,0.42)',
-      lineDash: '3 3',
-      transforms: ['translate(-6, -4)', 'translate(6, -5)', 'translate(-4, 5)', 'translate(5, 4)'],
-    },
-    {
-      title: 'STATE 03 · UNIFIED OMNIOEDGE SYSTEM',
-      badge: 'CONNECTED',
-      caption: 'Four divisions lock around one Edge Map with source-to-revenue telemetry.',
-      orbitOpacity: '1',
-      lineColor: '#D94E1F',
-      lineDash: 'none',
-      transforms: ['translate(0, 0)', 'translate(0, 0)', 'translate(0, 0)', 'translate(0, 0)'],
-    },
-  ];
-
-  const applyState = (stepIdx: number) => {
-    const s = states[stepIdx] || states[0];
-    chapters.forEach((ch, idx) => {
-      const lbl = ch.querySelector('.chapter-label');
-      if (idx === stepIdx) {
-        ch.classList.add('border-[#D94E1F]/60', 'bg-[#15181A]');
-        ch.classList.remove('border-white/12', 'bg-[#15181A]/60');
-        if (lbl) {
-          lbl.classList.add('text-[#D94E1F]');
-          lbl.classList.remove('text-white/60');
-        }
-      } else {
-        ch.classList.remove('border-[#D94E1F]/60', 'bg-[#15181A]');
-        ch.classList.add('border-white/12', 'bg-[#15181A]/60');
-        if (lbl) {
-          lbl.classList.remove('text-[#D94E1F]');
-          lbl.classList.add('text-white/60');
-        }
-      }
-    });
-
-    if (titleEl) titleEl.textContent = s.title;
-    if (badgeEl) {
-      const textSpan = badgeEl.querySelector('span:last-child');
-      if (textSpan) textSpan.textContent = s.badge;
-    }
-    if (captionEl) captionEl.textContent = s.caption;
-    if (orbitEl) orbitEl.setAttribute('opacity', s.orbitOpacity);
-    lines.forEach((ln) => {
-      if (!ln) return;
-      ln.setAttribute('stroke', s.lineColor);
-      if (s.lineDash === 'none') ln.removeAttribute('stroke-dasharray');
-      else ln.setAttribute('stroke-dasharray', s.lineDash);
-    });
-    if (nodeWeb) nodeWeb.setAttribute('transform', s.transforms[0]);
-    if (nodeSearch) nodeSearch.setAttribute('transform', s.transforms[1]);
-    if (nodeBrand) nodeBrand.setAttribute('transform', s.transforms[2]);
-    if (nodeData) nodeData.setAttribute('transform', s.transforms[3]);
-  };
-
-  chapters.forEach((ch, idx) => {
-    ch.addEventListener('click', () => applyState(idx));
-    ScrollTrigger.create({
-      trigger: ch,
-      start: 'top 58%',
-      end: 'bottom 42%',
-      onEnter: () => applyState(idx),
-      onEnterBack: () => applyState(idx),
-    });
-  });
-
-  applyState(0);
-}
-
-function initClipPathApertures() {
-  const obsidianEl = document.querySelector<HTMLElement>('[data-clip-aperture="obsidian"]');
-  if (obsidianEl) {
-    gsap.fromTo(
-      obsidianEl,
-      { clipPath: 'inset(4% 4% 4% 4% round 32px)' },
-      {
-        clipPath: 'inset(0% 0% 0% 0% round 0px)',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: obsidianEl,
-          start: 'top 85%',
-          end: 'top 15%',
-          scrub: 0.8,
-        },
-      }
-    );
-  }
-
-  const footerEl = document.querySelector<HTMLElement>('[data-clip-aperture="footer"]');
-  if (footerEl) {
-    gsap.fromTo(
-      footerEl,
-      { clipPath: 'inset(4% 4% 0% 4% round 28px)' },
-      {
-        clipPath: 'inset(0% 0% 0% 0% round 0px)',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: footerEl,
-          start: 'top 94%',
-          end: 'top 52%',
-          scrub: 0.7,
-        },
-      }
-    );
-  }
-}
-
-function initMagneticButtons() {
-  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+function initMagneticControls() {
+  document.querySelectorAll<HTMLElement>('[data-magnetic], .btn-roll-primary').forEach((el) => {
     if (el.dataset.magBound === 'true') return;
     el.dataset.magBound = 'true';
 
@@ -494,8 +522,8 @@ function initMagneticButtons() {
 
     el.addEventListener('pointermove', (e) => {
       const rect = el.getBoundingClientRect();
-      const relX = (e.clientX - rect.left - rect.width / 2) * 0.16;
-      const relY = (e.clientY - rect.top - rect.height / 2) * 0.2;
+      const relX = gsap.utils.clamp(-14, 14, ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 28);
+      const relY = gsap.utils.clamp(-14, 14, ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 28);
       xTo(relX);
       yTo(relY);
     });
@@ -505,6 +533,25 @@ function initMagneticButtons() {
       yTo(0);
     });
   });
+}
+
+function initClipPathFooter() {
+  const footerEl = document.querySelector<HTMLElement>('[data-clip-aperture="footer"]');
+  if (!footerEl) return;
+  gsap.fromTo(
+    footerEl,
+    { clipPath: 'inset(6% 4% 0% 4% round 32px)' },
+    {
+      clipPath: 'inset(0% 0% 0% 0% round 0px)',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: footerEl,
+        start: 'top 94%',
+        end: 'top 52%',
+        scrub: 0.7,
+      },
+    }
+  );
 }
 
 function teardownLenis() {
@@ -518,12 +565,13 @@ function teardownLenis() {
   }
 }
 
-export function initEditorialMotion() {
+export function initFlagshipMotion() {
   if (typeof window === 'undefined') return;
 
   if (shaderCleanup) shaderCleanup();
   if (headerScrollCleanup) headerScrollCleanup();
   if (cursorCleanup) cursorCleanup();
+  if (portalCleanup) portalCleanup();
   teardownLenis();
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -532,59 +580,62 @@ export function initEditorialMotion() {
     shaderCleanup = mountTopographyShader(topoCanvas, { reducedMotion: prefersReducedMotion });
   }
   headerScrollCleanup = initHeaderThemeAdaptive();
-  initCapabilitiesFlip();
-  initMethodFlip();
-  initOpticalXRayLoupes();
 
+  // Reduced motion safety: disable pins/curtains & display stacked monoliths in natural flow
   if (prefersReducedMotion) {
-    gsap.set('.hero-fade, .method-item, .cap-division-row, .split-char, [data-clip-aperture]', {
+    runOpeningCurtainAndHeroEntrance(true);
+    const viewport = document.querySelector<HTMLElement>('[data-stack-viewport]');
+    if (viewport) viewport.style.height = 'auto';
+    document.querySelectorAll<HTMLElement>('[data-stack-card]').forEach((card) => {
+      card.style.position = 'relative';
+      card.style.marginBottom = '24px';
+    });
+    gsap.set('.hero-line, .hero-fade, .split-char, [data-clip-aperture]', {
       opacity: 1,
-      visibility: 'visible',
       y: 0,
+      yPercent: 0,
       clipPath: 'none',
       clearProps: 'all',
     });
     return;
   }
 
+  runOpeningCurtainAndHeroEntrance(false);
   cursorCleanup = initEditorialCursor();
+  portalCleanup = initCapabilitiesPortalAndFlip();
+  initDraggableLaserSplitCurtain();
 
   if (mm) mm.revert();
   ScrollTrigger.getAll().forEach((t) => t.kill());
 
   mm = gsap.matchMedia();
+  const lenisVelocityState = { current: 0 };
 
-  // Desktop (1024px+): Lenis Smooth Scroll + Velocity Typography Skew + Magnetic CTAs
+  // Desktop (1024px+): Lenis Smooth Scroll + 400vw Horizontal Method Pin + Velocity Skew + Magnetic Elastic CTAs
   mm.add('(min-width: 1024px)', () => {
     lenisInstance = new Lenis({
-      duration: 1.05,
+      duration: 1.08,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
 
     const skewTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-velocity-skew]')).map((el) => ({
-      skewTo: gsap.quickTo(el, 'skewY', { duration: 0.45, ease: 'power3.out' }),
-      xTo: gsap.quickTo(el, 'x', { duration: 0.55, ease: 'power3.out' }),
+      skewTo: gsap.quickTo(el, 'skewY', { duration: 0.42, ease: 'power3.out' }),
     }));
-    let settleCall: gsap.core.Tween | null = null;
+    let resetVelCall: gsap.core.Tween | null = null;
 
     lenisInstance.on('scroll', (e: { velocity?: number }) => {
-      ScrollTrigger.update();
       const vel = e.velocity || 0;
-      const clampedSkew = gsap.utils.clamp(-2.2, 2.2, vel * 0.085);
-      const clampedDrift = gsap.utils.clamp(-8, 8, vel * 0.25);
+      lenisVelocityState.current = vel;
+      ScrollTrigger.update();
 
-      skewTargets.forEach((t) => {
-        t.skewTo(clampedSkew);
-        t.xTo(clampedDrift);
-      });
+      const clampedSkew = gsap.utils.clamp(-3.2, 3.2, vel * 0.11);
+      skewTargets.forEach((t) => t.skewTo(clampedSkew));
 
-      if (settleCall) settleCall.kill();
-      settleCall = gsap.delayedCall(0.14, () => {
-        skewTargets.forEach((t) => {
-          t.skewTo(0);
-          t.xTo(0);
-        });
+      if (resetVelCall) resetVelCall.kill();
+      resetVelCall = gsap.delayedCall(0.14, () => {
+        lenisVelocityState.current = 0;
+        skewTargets.forEach((t) => t.skewTo(0));
       });
     });
 
@@ -594,47 +645,35 @@ export function initEditorialMotion() {
     gsap.ticker.add(lenisTickerFn);
     gsap.ticker.lagSmoothing(0);
 
-    initMagneticButtons();
-    setupSharedScrollChoreography({ yShift: 20, duration: 0.72 });
+    initMagneticControls();
+    initHeroScrollSplitting();
+    init3DStackingMonoliths();
+    initPinnedHorizontalMethod(lenisVelocityState);
+    initClipPathFooter();
+    setupManifestoScrubs();
 
     return () => {
-      if (settleCall) settleCall.kill();
+      if (resetVelCall) resetVelCall.kill();
       teardownLenis();
     };
   });
 
-  // Tablet & Mobile (< 1024px): Native 60fps Touch Scroll
+  // Tablet & Mobile (< 1024px): Native 60fps Scroll + 3D Stack Pin + Scroll-Snap Method Cards
   mm.add('(max-width: 1023px)', () => {
-    setupSharedScrollChoreography({ yShift: 12, duration: 0.5 });
+    initHeroScrollSplitting();
+    init3DStackingMonoliths();
+    setupManifestoScrubs();
   });
 }
 
-function setupSharedScrollChoreography(opts: { yShift: number; duration: number }) {
-  // 1. Hero Entrance
-  const heroItems = document.querySelectorAll('.hero-fade');
-  if (heroItems.length > 0) {
-    gsap.fromTo(
-      heroItems,
-      { y: opts.yShift, opacity: 0.05 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: opts.duration,
-        stagger: 0.06,
-        ease: 'expo.out',
-        clearProps: 'transform,opacity',
-      }
-    );
-  }
-
-  // 2. Character-by-Character Scrubbed Statements
+function setupManifestoScrubs() {
   document.querySelectorAll<HTMLElement>('.split-scrub').forEach((heading) => {
     const chars = splitElementCharsPreservingMarkup(heading);
     if (chars.length === 0) return;
 
     gsap.fromTo(
       chars,
-      { opacity: 0.24 },
+      { opacity: 0.22 },
       {
         opacity: 1,
         stagger: 0.018,
@@ -642,35 +681,10 @@ function setupSharedScrollChoreography(opts: { yShift: number; duration: number 
         scrollTrigger: {
           trigger: heading,
           start: 'top 88%',
-          end: 'top 38%',
+          end: 'top 36%',
           scrub: 0.35,
         },
       }
     );
-  });
-
-  // 3. Scroll-Scrubbed Clip-Path Apertures (#reality & footer)
-  initClipPathApertures();
-
-  // 4. Obsidian Reality SVG Interactive Scroll Observer
-  initRealityInteractiveStage();
-
-  // 5. Hand-Drawn Ember SVG Circle on Trace Report
-  document.querySelectorAll('.hand-circle-path').forEach((node) => {
-    if (node instanceof SVGGeometryElement) {
-      const len = node.getTotalLength();
-      gsap.set(node, { strokeDasharray: len, strokeDashoffset: len });
-      gsap.to(node, {
-        strokeDashoffset: 0,
-        duration: 1.1,
-        ease: 'power2.out',
-        clearProps: 'strokeDasharray,strokeDashoffset',
-        scrollTrigger: {
-          trigger: node.closest('[data-method-item]') || node,
-          start: 'top 90%',
-          once: true,
-        },
-      });
-    }
   });
 }

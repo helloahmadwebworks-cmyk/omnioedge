@@ -142,8 +142,8 @@ h3, h4 {
 .arch-display {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(3rem, 6.8vw, 6.1rem);
-  line-height: 0.98;
+  font-size: clamp(3.25rem, 8.8vw, 8.5rem);
+  line-height: 0.94;
   letter-spacing: -0.035em;
   color: #111214;
 }
@@ -603,6 +603,24 @@ button:focus-visible {
 .xray-trace-stage.is-hovering .xray-lens-ring {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+}
+
+/* Draggable Laser X-Ray Split Curtain */
+.split-curtain-stage {
+  position: relative;
+  --split: 52%;
+  touch-action: none;
+}
+
+.split-curtain-overlay {
+  clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);
+  will-change: clip-path;
+}
+
+.split-curtain-handle {
+  left: var(--split, 52%);
+  transform: translateX(-50%);
+  will-change: left;
 }
 
 @media (prefers-reduced-motion: reduce) {

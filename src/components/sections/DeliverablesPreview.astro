@@ -1,233 +1,171 @@
 ---
-// DeliverablesPreview.astro - Honest UAE Edge Notes & Inspectable Diagnostic Artifacts (Zero Fabricated Client Studies)
+// DeliverablesPreview.astro - Full-Stage Direct Draggable "Laser X-Ray" Split Curtain + Authentic UAE Edge Notes Teardowns
 import { caseStudiesData } from '../../lib/cms/mock-data';
 
-const edgeMoves = [
-  {
-    rank: '01',
-    area: 'Positioning & Pricing',
-    move: 'Shift from hourly commodity billing to a fixed-scope, outcome-governed digital growth system.',
-    impact: 'Eliminates price comparison against low-tier template vendors.',
-  },
-  {
-    rank: '02',
-    area: 'Attribution Telemetry',
-    move: 'Unify search acquisition, checkout performance, and CRM pipeline inside one Trace Report.',
-    impact: 'Reallocates ad spend strictly toward verified closed accounts.',
-  },
-  {
-    rank: '03',
-    area: 'Applied AI Intake',
-    move: 'Deploy in-house conversational qualification integrated directly into WhatsApp and sales calendars.',
-    impact: 'Cuts weekend UAE/GCC buyer response latency from hours to seconds.',
-  },
+const baseRows = [
+  { channel: 'Organic Search & AI Citations', note: 'Google UAE + AI Overviews discovery', revenue: 'AED 184,000' },
+  { channel: 'Inbound Concierge & CRM Intake', note: 'Calendar bookings & qualified briefs', revenue: 'AED 142,000' },
+  { channel: 'Executive Relationship & Outbound', note: 'Fixed-scope UAE & GCC mandates', revenue: 'AED 154,000' },
 ];
 
-const traceRows = [
-  {
-    channel: 'Organic Search & AI Citations (GEO)',
-    volume: '42 qualified inquiries · 66.7% ICP fit',
-    revenue: 'AED 184,000',
-  },
-  {
-    channel: 'In-House WhatsApp & Web AI Agent',
-    volume: '28 scored accounts · 82.1% calendar hand-off',
-    revenue: 'AED 142,000',
-  },
-  {
-    channel: 'Founder Network & ABM Outbound',
-    volume: '14 executive introductions · written scope',
-    revenue: 'AED 154,000',
-  },
+const xrayRows = [
+  { channel: 'GEO Search Node · Schema Parity', note: '42 verified SQLs · 66.7% ICP Fit', revenue: 'AED 184,000', tag: '+22.4% SHARE' },
+  { channel: 'WhatsApp AI Agent · 4s SLA', note: 'In-house webhook -> Zoho Deal sync', revenue: 'AED 142,000', tag: '82.1% HANDOFF' },
+  { channel: 'Wasted Ad-Spend Eliminated', note: 'Non-ICP broad-match leakage recovered', revenue: '+AED 112,000', tag: '-34% WASTE' },
 ];
 
-const teardownBenchmarks = Object.values(caseStudiesData);
+const teardowns = Object.values(caseStudiesData);
 ---
 
-<section class="bg-canvas border-t border-hairline py-20 lg:py-28" id="deliverables">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+<section class="bg-canvas py-24 lg:py-32 border-b border-hairline" id="deliverables" data-header-section="light">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
-    <div class="max-w-[780px] mb-12 lg:mb-14">
-      <span class="arch-eyebrow block mb-4">
-        06 / UAE EDGE NOTES &amp; DIAGNOSTIC ARTIFACTS
-      </span>
-      <h2 class="arch-heading mb-4">
-        Proof, in one transparent format.
-      </h2>
-      <p class="font-sans text-[16.5px] leading-[1.58] text-ink-secondary max-w-[58ch] m-0">
-        We never invent client logos or testimonials. Inspect our real working sheets &mdash; the 1-page Edge Map diagnostic and the monthly Trace Report &mdash; alongside our open UAE architecture teardowns.
-      </p>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+      <div class="max-w-[820px]">
+        <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
+          05 / TRACE REPORT &middot; LIVE DIAGNOSTIC X-RAY CURTAIN
+        </span>
+        <h2 class="arch-heading mb-3" data-velocity-skew>
+          Proof, in one <em class="font-serif-editorial italic font-light">inspectable</em> curtain.
+        </h2>
+        <p class="font-sans text-[16px] leading-[1.58] text-ink-secondary max-w-[56ch] m-0">
+          Drag the glowing Ember laser across our illustrative <strong class="text-ink">AED 480,000 Trace Report</strong> to compare headline executive reporting against forensic source-to-revenue telemetry.
+        </p>
+      </div>
+
+      <span class="arch-pill-tag shrink-0">Drag &amp; Touch Enabled &middot; 21-Day Payback Model</span>
     </div>
 
-    <!-- Two Architectural Working Sheets -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
-      
-      <!-- Sheet 01: Edge Map Methodology -->
-      <article class="bento-card arch-bento lg:col-span-7 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pb-4 mb-6 border-b border-hairline">
-            <span class="text-ink font-medium">EDGE MAP &middot; STAGE 01 DIAGNOSTIC</span>
-            <span>14-DAY TURNAROUND</span>
-          </div>
-
-          <h3 class="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-ink leading-snug mb-3">
-            How Seemant diagnoses your entire commercial system first.
-          </h3>
-          <p class="font-sans text-[15px] leading-relaxed text-ink-secondary mb-6 max-w-[52ch]">
-            Every engagement starts by studying where margin leaks between customer acquisition, storefront conversion, ERP fulfilment, and retention across UAE and GCC operations.
-          </p>
-
-          <div class="divide-y divide-hairline border-t border-b border-hairline">
-            {edgeMoves.map((item) => (
-              <div class="py-4 space-y-1">
-                <div class="flex items-baseline gap-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                  <span class="text-ember-dot font-medium">MOVE {item.rank}</span>
-                  <span>&middot;</span>
-                  <span>{item.area}</span>
-                </div>
-                <p class="font-sans text-[15px] font-medium text-ink leading-snug m-0">
-                  {item.move}
-                </p>
-                <p class="font-sans text-[13.5px] text-ink-secondary leading-normal m-0">
-                  {item.impact}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div class="pt-5 text-[13px] font-sans text-ink-secondary leading-relaxed">
-          <strong class="text-ink">Disclosed Delivery:</strong>
-          Conversational AI agents and automations are built in-house; specialist software, cloud ETL, and voice AI are delivered transparently alongside named partners <strong class="text-ink">Algoscale</strong> and <strong class="text-ink">Insighto.ai</strong>.
-        </div>
-      </article>
-
-      <!-- Sheet 02: Trace Report Model -->
-      <aside class="bento-card arch-bento lg:col-span-5 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pb-4 mb-6 border-b border-hairline">
-            <span class="text-ink font-medium">TRACE REPORT &middot; STAGE 04</span>
-            <span class="inline-flex items-center gap-1.5 text-status-green font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-status-green"></span>
-              <span>90-DAY MODEL</span>
+    <!-- Full-Width Direct Draggable Laser X-Ray Split Curtain -->
+    <div 
+      class="split-curtain-stage rounded-[28px] border border-hairline bg-surface overflow-hidden shadow-[0_24px_70px_rgba(17,18,20,0.08)] mb-16 select-none"
+      data-split-curtain
+      data-cursor="DRAG X-RAY"
+      role="region"
+      aria-label="Interactive Before and After Trace Report X-Ray Split Comparison"
+    >
+      <!-- BASE LAYER: Clean Executive Paper Statement (#FFFFFF Alabaster) -->
+      <div class="p-6 sm:p-10 lg:p-12 bg-surface text-ink min-h-[420px] sm:min-h-[440px] flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-5">
+          <div>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-muted block">
+              EXECUTIVE BOARD SUMMARY &middot; STAGE 04 VIEW
             </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink m-0 mt-1">
+              AED 480,000 Recovered Margin &middot; 21-Day Payback
+            </h3>
           </div>
+          <span class="arch-pill-tag">Board View</span>
+        </div>
 
-          <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink leading-snug mb-2">
-            Source-to-Revenue Reconciliation
-          </h3>
-          <p class="font-sans text-[14px] text-ink-secondary leading-relaxed mb-6">
-            Illustrative model tying channel spend directly to signed commercial accounts &mdash; zero vanity clicks.
-          </p>
-
-          <div class="divide-y divide-hairline border-t border-b border-hairline mb-6">
-            {traceRows.map((row) => (
-              <div class="py-3">
-                <div class="flex items-baseline justify-between gap-3">
-                  <span class="font-sans text-[14px] font-medium text-ink">{row.channel}</span>
-                  <span class="font-mono text-[13px] font-medium text-ink shrink-0">{row.revenue}</span>
-                </div>
-                <span class="font-sans text-[12px] text-ink-muted block">{row.volume}</span>
+        <div class="divide-y divide-hairline my-6">
+          {baseRows.map((row) => (
+            <div class="py-4 flex items-baseline justify-between gap-4">
+              <div>
+                <span class="font-sans text-[15.5px] font-medium text-ink block">{row.channel}</span>
+                <span class="font-sans text-[13px] text-ink-secondary block">{row.note}</span>
               </div>
-            ))}
-          </div>
+              <span class="font-mono text-[15px] font-medium text-ink shrink-0">{row.revenue}</span>
+            </div>
+          ))}
+        </div>
 
-          <!-- Highlight Metric inside Interactive SVG Optical X-Ray Loupe Box -->
-          <div 
-            class="xray-trace-stage rounded-[16px] border border-hairline bg-canvas overflow-hidden p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 select-none"
-            data-xray-stage
-            data-xray-locked="false"
-            data-cursor="X-RAY"
+        <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+          <span>100% Client Account Ownership</span>
+          <span class="text-[#15803D] font-medium">PAYBACK: 21 WORKING DAYS</span>
+        </div>
+      </div>
+
+      <!-- OVERLAY LAYER: Forensic Dark Obsidian X-Ray Telemetry (#0B0D0E, Clipped by --split) -->
+      <div 
+        class="split-curtain-overlay absolute inset-0 z-10 bg-[#0B0D0E] text-[#F6F4EF] p-6 sm:p-10 lg:p-12 flex flex-col justify-between pointer-events-none"
+        data-split-overlay
+      >
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5">
+          <div>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#D94E1F] block">
+              ATTRIBUTION X-RAY TELEMETRY &middot; UNDER THE HOOD
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] !text-[#F6F4EF] m-0 mt-1">
+              Forensic Channel Nodes &amp; Ad-Waste Recovery
+            </h3>
+          </div>
+          <span class="rounded-full border border-[#D94E1F] bg-[#D94E1F]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#D94E1F]">
+            21-DAY PAYBACK VERIFIED
+          </span>
+        </div>
+
+        <div class="divide-y divide-white/10 my-6">
+          {xrayRows.map((row) => (
+            <div class="py-4 flex items-baseline justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span class="font-sans text-[15.5px] font-medium text-[#F6F4EF]">{row.channel}</span>
+                  <span class="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#D94E1F] border border-[#D94E1F]/40 rounded px-1.5 py-0.5">{row.tag}</span>
+                </div>
+                <span class="font-mono text-[12px] text-white/60 block mt-0.5">{row.note}</span>
+              </div>
+              <span class="font-mono text-[15px] font-medium text-[#D94E1F] shrink-0">{row.revenue}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="pt-4 border-t border-white/12 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-white/65">
+          <span>Disclosed Stack: In-House AI + Algoscale ETL + Insighto.ai Voice</span>
+          <span class="text-[#F6F4EF]">AD WASTE: -34% ELIMINATED</span>
+        </div>
+      </div>
+
+      <!-- Tactile Glowing #D94E1F Laser Split Line & Draggable Center Pill -->
+      <div 
+        class="split-curtain-handle absolute top-0 bottom-0 z-20 w-[2px] bg-[#D94E1F] shadow-[0_0_24px_#D94E1F] pointer-events-none flex items-center justify-center"
+        data-split-handle
+      >
+        <div class="pointer-events-auto cursor-ew-resize rounded-full bg-[#0B0D0E] border-2 border-[#D94E1F] px-3.5 py-2 text-[#F6F4EF] font-mono text-[10px] uppercase tracking-[0.1em] whitespace-nowrap shadow-[0_10px_30px_rgba(217,78,31,0.45)] flex items-center gap-1.5">
+          <span>&rlarr; DRAG X-RAY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authentic Self-Audit & Illustrative UAE Sector Teardowns (Zero Fabricated Claims) -->
+    <div class="pt-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="arch-eyebrow block mb-2 text-[#D94E1F]">
+            OPEN UAE EDGE NOTES
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink m-0">
+            Self-audits &amp; illustrative UAE market teardowns.
+          </h3>
+        </div>
+        <a href="/insights/" class="arch-link shrink-0">
+          <span>All Insights &rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {teardowns.map((item) => (
+          <a 
+            href={`/case-studies/${item.slug}/`}
+            class="rounded-[20px] border border-hairline bg-surface p-6 flex flex-col justify-between group hover:border-ink transition-colors"
           >
             <div>
-              <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted block mb-2">
-                Modelled Contract Pipeline
+              <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-muted block mb-2">
+                {item.timeline} &middot; {item.industry}
               </span>
-              <div class="hand-circle-wrap font-display text-[28px] font-semibold tracking-[-0.02em] leading-none text-ink">
-                <span>AED 480,000</span>
-                <svg class="hand-circle-svg" viewBox="0 0 100 50" aria-hidden="true">
-                  <path class="hand-circle-path" d="M14 33C8 10 34 2 56 4C82 6 96 24 84 40C70 54 28 54 12 40C2 30 10 14 30 8" />
-                </svg>
-              </div>
+              <h4 class="font-display text-[19px] font-medium tracking-[-0.02em] text-ink leading-snug mb-2 group-hover:text-[#D94E1F] transition-colors">
+                {item.client}
+              </h4>
+              <p class="font-sans text-[14px] text-ink-secondary leading-relaxed m-0 mb-4">
+                {item.heroTitle}
+              </p>
             </div>
-
-            <div class="sm:text-right font-mono text-[10.5px] uppercase tracking-[0.06em] space-y-2">
-              <span class="text-[#15803D] font-medium block">PAYBACK: 21 WORKING DAYS</span>
-              <span class="text-ink-muted block">Plain-language monthly brief</span>
-              <button 
-                type="button" 
-                data-xray-toggle 
-                class="lg:hidden rounded-full border border-ink/20 bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink cursor-pointer relative z-20"
-              >
-                Inspect X-Ray
-              </button>
-            </div>
-
-            <!-- Hidden High-Contrast Obsidian Diagnostic X-Ray Layer -->
-            <div class="xray-overlay absolute inset-0 z-10 bg-[#0B0D0E] text-[#F6F4EF] p-5 flex flex-col justify-between pointer-events-none" data-xray-overlay>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#D94E1F]">
-                  DIAGNOSTIC X-RAY TELEMETRY
-                </span>
-                <span class="rounded border border-[#D94E1F] px-2 py-0.5 font-mono text-[9.5px] text-[#D94E1F] uppercase">
-                  21-DAY PAYBACK VERIFIED
-                </span>
-              </div>
-              <div class="grid grid-cols-3 gap-2 font-mono text-[10px]">
-                <div class="rounded bg-[#15181A] border border-white/15 p-2">
-                  <span class="text-white/50 block">GEO NODE</span>
-                  <span class="text-[#D94E1F] font-medium">AED 184K</span>
-                </div>
-                <div class="rounded bg-[#15181A] border border-white/15 p-2">
-                  <span class="text-white/50 block">AI INTAKE</span>
-                  <span class="text-[#F6F4EF] font-medium">4s SLA</span>
-                </div>
-                <div class="rounded bg-[#15181A] border border-white/15 p-2">
-                  <span class="text-white/50 block">RECOVERY</span>
-                  <span class="text-[#D94E1F] font-medium">+AED 112K</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="xray-lens-ring absolute z-20 rounded-full border border-[#D94E1F]/80 pointer-events-none" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <div class="pt-5 mt-5 border-t border-hairline flex items-center justify-between text-[13px] font-sans">
-          <span class="text-ink-muted">100% client account ownership</span>
-          <a href={`mailto:seemant@omnioedge.com?subject=Sample%20Trace%20Report%20Inspection`} class="arch-link">
-            <span>Inspect sample</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-      </aside>
-
-    </div>
-
-    <!-- Self-Audit & Illustrative UAE Sector Teardowns Strip -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {teardownBenchmarks.map((item) => (
-        <a 
-          href={`/case-studies/${item.slug}/`}
-          class="arch-bento !p-6 flex flex-col justify-between group hover:border-ink transition-colors"
-        >
-          <div>
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted block mb-2">
-              {item.timeline} &middot; {item.industry}
+            <span class="arch-link text-[13.5px]">
+              <span>Read Teardown &rarr;</span>
             </span>
-            <h3 class="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink leading-snug mb-2 group-hover:text-ember-dot transition-colors">
-              {item.client}
-            </h3>
-            <p class="font-sans text-[14px] text-ink-secondary leading-relaxed m-0 mb-4">
-              {item.heroTitle}
-            </p>
-          </div>
-          <span class="arch-link text-[13.5px]">
-            <span>Read Teardown</span>
-            <span>&rarr;</span>
-          </span>
-        </a>
-      ))}
+          </a>
+        ))}
+      </div>
     </div>
 
   </div>
