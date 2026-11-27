@@ -22,7 +22,7 @@ const { showPortrait = true } = Astro.props;
           <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
             06 / EXECUTIVE STUDIO &middot; START HERE
           </span>
-          <h2 class="arch-heading mb-4">
+          <h2 class="arch-heading mb-4" data-velocity-skew>
             Everything considered.<br />
             <em class="font-serif-editorial italic font-light text-ink-secondary">One edge.</em>
           </h2>
@@ -178,6 +178,7 @@ const { showPortrait = true } = Astro.props;
               id="edgeAuditSubmitBtn"
               type="submit" 
               data-magnetic
+              data-cursor="AUDIT ↗"
               class="btn-roll btn-roll-primary w-full min-h-[54px] justify-center disabled:opacity-60 disabled:cursor-wait"
             >
               <span class="btn-roll-track">

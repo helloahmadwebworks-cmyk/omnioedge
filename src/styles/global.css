@@ -539,6 +539,72 @@ button:focus-visible {
   position: relative;
 }
 
+/* ========================================================================= */
+/* CONTEXTUAL MAGNETIC EDITORIAL CURSOR & OPTICAL X-RAY LOUPE               */
+/* ========================================================================= */
+@media (pointer: fine) and (min-width: 1024px) {
+  .editorial-cursor {
+    display: flex;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    transition:
+      width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      padding 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      opacity 0.2s ease;
+    will-change: transform;
+  }
+
+  .editorial-cursor.is-active {
+    width: auto;
+    height: 30px;
+    padding: 0 13px;
+    background-color: #0B0D0E;
+    border: 1px solid #D94E1F;
+    box-shadow: 0 8px 24px rgba(11, 13, 14, 0.28);
+  }
+
+  .editorial-cursor.is-active #editorialCursorLabel {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.xray-trace-stage {
+  position: relative;
+  --loupe-x: 50%;
+  --loupe-y: 50%;
+  --loupe-r: 0px;
+}
+
+.xray-overlay {
+  clip-path: circle(var(--loupe-r) at var(--loupe-x) var(--loupe-y));
+  will-change: clip-path;
+}
+
+.xray-trace-stage[data-xray-locked="true"] .xray-overlay {
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.xray-lens-ring {
+  left: var(--loupe-x);
+  top: var(--loupe-y);
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.xray-trace-stage.is-hovering .xray-lens-ring {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
@@ -548,5 +614,8 @@ button:focus-visible {
   }
   .marquee-track {
     animation: none !important;
+  }
+  .editorial-cursor {
+    display: none !important;
   }
 }

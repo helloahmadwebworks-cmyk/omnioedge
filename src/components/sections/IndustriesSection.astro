@@ -43,7 +43,7 @@ const sectors = [
         <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
           05 / PRIORITY UAE SECTORS
         </span>
-        <h2 class="arch-heading m-0">
+        <h2 class="arch-heading m-0" data-velocity-skew>
           Designed for <em class="font-serif-editorial italic font-light">Different Sectors</em>.<br />
           Built Around Commercial Accountability.
         </h2>
@@ -58,6 +58,7 @@ const sectors = [
       {sectors.map((sec) => (
         <a 
           href={sec.href}
+          data-cursor="EXPAND +"
           class="group relative shrink-0 lg:shrink snap-center w-[84vw] sm:w-[62vw] lg:w-auto lg:flex-1 lg:hover:flex-[1.6] h-[440px] sm:h-[480px] lg:h-[540px] rounded-[24px] overflow-hidden bg-[#0B0D0E] transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] block"
         >
           <!-- High-Resolution Curated Sector Photography (Always Eager Loaded, Opacity 1) -->

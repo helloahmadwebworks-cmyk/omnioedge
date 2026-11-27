@@ -1,5 +1,5 @@
 ---
-// MethodSection.astro - Sculptural Horizontal Index on Sunlit Alabaster (#F6F4EF) with Interactive Deliverable Artifact Drawers
+// MethodSection.astro - Sculptural Horizontal Index with GSAP Flip Reflow + Stage 04 Optical Diagnostic X-Ray Loupe
 const steps = [
   {
     num: '01',
@@ -49,6 +49,16 @@ const traceRows = [
 ---
 
 <section class="bg-canvas py-24 lg:py-32 border-b border-hairline" id="method" data-header-section="light">
+  <!-- Inline Optical Edge Refraction Filter for SVG X-Ray Loupe -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="opticalRefractFilter" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     
     <!-- Header -->
@@ -57,133 +67,209 @@ const traceRows = [
         <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
           02 / THE METHOD
         </span>
-        <h2 class="arch-heading m-0">
+        <h2 class="arch-heading m-0" data-velocity-skew>
           Built for <em class="font-serif-editorial italic font-light">Seamless</em> Execution.
         </h2>
       </div>
       <p class="font-sans text-[16px] leading-[1.58] text-ink-secondary max-w-[44ch] m-0">
-        Four sequential stages from commercial diagnosis to monthly source-to-revenue proof. Click or hover any stage to inspect the live deliverable artifact.
+        Four sequential stages from commercial diagnosis to monthly source-to-revenue proof. Click any stage to inspect its deliverable artifact.
       </p>
     </div>
 
-    <!-- Sculptural Full-Width Index Rows -->
-    <div class="border-t border-b border-hairline divide-y divide-hairline">
-      {steps.map((st, idx) => (
-        <details class="method-item group py-7 lg:py-9 transition-colors" open={idx === 0 || idx === 3}>
-          <summary class="list-none cursor-pointer select-none grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-            <div class="lg:col-span-2 flex items-center justify-between lg:justify-start gap-4">
-              <span class="font-serif-editorial italic font-light text-[clamp(2.75rem,4.5vw,4.15rem)] leading-none text-ink group-open:text-[#D94E1F] transition-colors">
-                {st.num}
-              </span>
-              <span class="lg:hidden font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted border border-hairline rounded-full px-3 py-1">
-                Inspect &plus;
-              </span>
-            </div>
+    <!-- Sculptural Full-Width Index Rows with GSAP Flip Physical Reflow -->
+    <div class="border-t border-b border-hairline divide-y divide-hairline" data-method-list>
+      {steps.map((st, idx) => {
+        const isInitiallyOpen = idx === 0 || idx === 3;
+        return (
+          <div class="method-item py-7 lg:py-9" data-method-item data-open={isInitiallyOpen ? 'true' : 'false'}>
+            <button
+              type="button"
+              data-method-trigger
+              data-cursor="INTERACT"
+              aria-expanded={isInitiallyOpen ? 'true' : 'false'}
+              class="w-full text-left cursor-pointer select-none grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center bg-transparent border-0 p-0"
+            >
+              <div class="lg:col-span-2 flex items-center justify-between lg:justify-start gap-4">
+                <span class={`method-num font-serif-editorial italic font-light text-[clamp(2.75rem,4.5vw,4.15rem)] leading-none transition-colors ${isInitiallyOpen ? 'text-[#D94E1F]' : 'text-ink'}`}>
+                  {st.num}
+                </span>
+                <span class="lg:hidden font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted border border-hairline rounded-full px-3 py-1">
+                  {isInitiallyOpen ? 'Close −' : 'Inspect +'}
+                </span>
+              </div>
 
-            <div class="lg:col-span-3">
-              <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink m-0">
-                {st.name}
-              </h3>
-              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted block mt-1">
-                {st.deliverable}
-              </span>
-            </div>
+              <div class="lg:col-span-3">
+                <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink m-0">
+                  {st.name}
+                </h3>
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted block mt-1">
+                  {st.deliverable}
+                </span>
+              </div>
 
-            <div class="lg:col-span-5">
-              <p class="font-sans text-[15.5px] leading-[1.58] text-ink-secondary m-0">
-                {st.outcome}
-              </p>
-            </div>
+              <div class="lg:col-span-5">
+                <p class="font-sans text-[15.5px] leading-[1.58] text-ink-secondary m-0">
+                  {st.outcome}
+                </p>
+              </div>
 
-            <div class="lg:col-span-2 hidden lg:flex items-center justify-end gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted group-hover:text-ink transition-colors">
-              <span class="group-open:hidden">Artifact &plus;</span>
-              <span class="hidden group-open:inline text-[#D94E1F]">Artifact &minus;</span>
-            </div>
-          </summary>
+              <div class="lg:col-span-2 hidden lg:flex items-center justify-end gap-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors">
+                <span class={`method-status-label ${isInitiallyOpen ? 'text-[#D94E1F]' : 'text-ink-muted'}`}>
+                  {isInitiallyOpen ? 'Artifact −' : 'Artifact +'}
+                </span>
+              </div>
+            </button>
 
-          <!-- Expandable Concrete Deliverable Drawer -->
-          <div class="pt-7 lg:pl-[16.666%] lg:pr-4">
-            <div class="rounded-[20px] border border-hairline bg-surface p-6 sm:p-8">
-              {st.artifactType === 'edge-map' && (
-                <div class="space-y-4">
-                  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
-                    <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium">
-                      EDGE MAP DIAGNOSTIC &middot; 14-DAY TURNAROUND
-                    </span>
-                    <span class="font-mono text-[11px] text-ink-muted">{st.governance}</span>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {edgeMoves.map((move) => (
-                      <div class="rounded-[14px] bg-canvas border border-hairline p-4 space-y-1.5">
-                        <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#D94E1F] font-medium block">{move.rank}</span>
-                        <p class="font-sans text-[14.5px] font-medium text-ink m-0">{move.title}</p>
-                        <p class="font-sans text-[13px] text-ink-secondary leading-normal m-0">{move.detail}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {st.artifactType === 'omni-plan' && (
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div class="space-y-1">
-                    <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#D94E1F] block">WRITTEN COMMERCIAL SPECIFICATION</span>
-                    <p class="font-sans text-[15px] text-ink font-medium m-0">
-                      Every milestone, delivery week, technical contributor, and AED investment locked in writing prior to kick-off.
-                    </p>
-                  </div>
-                  <span class="arch-pill-tag shrink-0">Zero Retainer Drift</span>
-                </div>
-              )}
-
-              {st.artifactType === 'build' && (
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div class="space-y-1">
-                    <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#D94E1F] block">DISCLOSED PARTNER GOVERNANCE</span>
-                    <p class="font-sans text-[15px] text-ink-secondary m-0">
-                      Conversational AI agents and automations are engineered in-house; specialist software, cloud ETL, and voice AI are delivered transparently alongside named partners <strong class="text-ink">Algoscale</strong> and <strong class="text-ink">Insighto.ai</strong>.
-                    </p>
-                  </div>
-                  <span class="arch-pill-tag shrink-0">Client Owns Code &amp; Accounts</span>
-                </div>
-              )}
-
-              {st.artifactType === 'trace-report' && (
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                  <div class="lg:col-span-7 divide-y divide-hairline border-t border-b border-hairline">
-                    {traceRows.map((row) => (
-                      <div class="py-3 flex items-baseline justify-between gap-4">
-                        <div>
-                          <span class="font-sans text-[14px] font-medium text-ink block">{row.channel}</span>
-                          <span class="font-sans text-[12px] text-ink-muted block">{row.volume}</span>
+            <!-- Expandable Deliverable Body -->
+            <div class={`method-body pt-7 lg:pl-[16.666%] lg:pr-4 ${isInitiallyOpen ? '' : 'hidden'}`} data-method-body>
+              <div class="rounded-[20px] border border-hairline bg-surface p-6 sm:p-8">
+                {st.artifactType === 'edge-map' && (
+                  <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
+                      <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium">
+                        EDGE MAP DIAGNOSTIC &middot; 14-DAY TURNAROUND
+                      </span>
+                      <span class="font-mono text-[11px] text-ink-muted">{st.governance}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {edgeMoves.map((move) => (
+                        <div class="rounded-[14px] bg-canvas border border-hairline p-4 space-y-1.5">
+                          <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#D94E1F] font-medium block">{move.rank}</span>
+                          <p class="font-sans text-[14.5px] font-medium text-ink m-0">{move.title}</p>
+                          <p class="font-sans text-[13px] text-ink-secondary leading-normal m-0">{move.detail}</p>
                         </div>
-                        <span class="font-mono text-[13.5px] font-medium text-ink shrink-0">{row.revenue}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {st.artifactType === 'omni-plan' && (
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                      <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#D94E1F] block">WRITTEN COMMERCIAL SPECIFICATION</span>
+                      <p class="font-sans text-[15px] text-ink font-medium m-0">
+                        Every milestone, delivery week, technical contributor, and AED investment locked in writing prior to kick-off.
+                      </p>
+                    </div>
+                    <span class="arch-pill-tag shrink-0">Zero Retainer Drift</span>
+                  </div>
+                )}
+
+                {st.artifactType === 'build' && (
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                      <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#D94E1F] block">DISCLOSED PARTNER GOVERNANCE</span>
+                      <p class="font-sans text-[15px] text-ink-secondary m-0">
+                        Conversational AI agents and automations are engineered in-house; specialist software, cloud ETL, and voice AI are delivered transparently alongside named partners <strong class="text-ink">Algoscale</strong> and <strong class="text-ink">Insighto.ai</strong>.
+                      </p>
+                    </div>
+                    <span class="arch-pill-tag shrink-0">Client Owns Code &amp; Accounts</span>
+                  </div>
+                )}
+
+                {st.artifactType === 'trace-report' && (
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <div class="lg:col-span-6 divide-y divide-hairline border-t border-b border-hairline flex flex-col justify-center">
+                      {traceRows.map((row) => (
+                        <div class="py-3.5 flex items-baseline justify-between gap-4">
+                          <div>
+                            <span class="font-sans text-[14px] font-medium text-ink block">{row.channel}</span>
+                            <span class="font-sans text-[12px] text-ink-muted block">{row.volume}</span>
+                          </div>
+                          <span class="font-mono text-[13.5px] font-medium text-ink shrink-0">{row.revenue}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <!-- Interactive SVG Optical "Diagnostic X-Ray" Loupe Box -->
+                    <div 
+                      class="lg:col-span-6 xray-trace-stage rounded-[18px] border border-hairline bg-canvas overflow-hidden min-h-[240px] flex flex-col justify-between p-6 select-none"
+                      data-xray-stage
+                      data-xray-locked="false"
+                      data-cursor="X-RAY"
+                    >
+                      <!-- Top Normal Layer -->
+                      <div class="flex items-center justify-between gap-3">
+                        <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-muted">
+                          90-DAY ILLUSTRATIVE TRACE PIPELINE
+                        </span>
+                        <button 
+                          type="button" 
+                          data-xray-toggle 
+                          class="lg:hidden rounded-full border border-ink/20 bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink cursor-pointer z-20"
+                        >
+                          Inspect X-Ray
+                        </button>
                       </div>
-                    ))}
-                  </div>
-                  <div class="lg:col-span-5 rounded-[16px] bg-[#0B0D0E] text-[#F6F4EF] p-6 space-y-4">
-                    <span class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/60 block">
-                      90-DAY ILLUSTRATIVE TRACE PIPELINE
-                    </span>
-                    <div class="hand-circle-wrap font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#F6F4EF] leading-none">
-                      <span>AED 480,000</span>
-                      <svg class="hand-circle-svg" viewBox="0 0 100 50" aria-hidden="true">
-                        <path class="hand-circle-path" d="M14 33C8 10 34 2 56 4C82 6 96 24 84 40C70 54 28 54 12 40C2 30 10 14 30 8" />
-                      </svg>
+
+                      <div class="my-4">
+                        <div class="hand-circle-wrap font-display text-4xl sm:text-[42px] font-medium tracking-[-0.03em] text-ink leading-none">
+                          <span>AED 480,000</span>
+                          <svg class="hand-circle-svg" viewBox="0 0 100 50" aria-hidden="true">
+                            <path class="hand-circle-path" d="M14 33C8 10 34 2 56 4C82 6 96 24 84 40C70 54 28 54 12 40C2 30 10 14 30 8" />
+                          </svg>
+                        </div>
+                        <span class="hidden lg:block font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-muted mt-3">
+                          Hover with optical loupe to inspect attribution telemetry &rarr;
+                        </span>
+                      </div>
+
+                      <div class="flex items-center justify-between pt-3 border-t border-hairline font-mono text-[10.5px] uppercase tracking-[0.08em]">
+                        <span class="text-[#15803D] font-medium">PAYBACK: 21 WORKING DAYS</span>
+                        <a href="mailto:seemant@omnioedge.com?subject=Sample%20Trace%20Report" class="text-ink hover:text-[#D94E1F] transition-colors z-20 relative">
+                          Inspect sample &rarr;
+                        </a>
+                      </div>
+
+                      <!-- Hidden High-Contrast #0B0D0E Diagnostic X-Ray Layer Revealed by Loupe -->
+                      <div class="xray-overlay absolute inset-0 z-10 bg-[#0B0D0E] text-[#F6F4EF] p-6 flex flex-col justify-between pointer-events-none" data-xray-overlay>
+                        <div class="flex items-center justify-between">
+                          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#D94E1F]">
+                            X-RAY DIAGNOSTIC TELEMETRY
+                          </span>
+                          <span class="rounded border border-[#D94E1F] px-2 py-0.5 font-mono text-[9.5px] text-[#D94E1F] uppercase tracking-[0.08em]">
+                            21-DAY PAYBACK VERIFIED
+                          </span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 font-mono text-[10px] my-3">
+                          <div class="rounded bg-[#15181A] border border-white/15 p-2.5">
+                            <span class="text-white/50 block">GEO NODE</span>
+                            <span class="text-[#D94E1F] font-medium text-[12px]">AED 184K</span>
+                            <span class="text-white/60 block text-[9px]">42 SQLs</span>
+                          </div>
+                          <div class="rounded bg-[#15181A] border border-white/15 p-2.5">
+                            <span class="text-white/50 block">AI AGENT</span>
+                            <span class="text-[#F6F4EF] font-medium text-[12px]">AED 142K</span>
+                            <span class="text-white/60 block text-[9px]">4s SLA</span>
+                          </div>
+                          <div class="rounded bg-[#15181A] border border-white/15 p-2.5">
+                            <span class="text-white/50 block">AD RECOVERY</span>
+                            <span class="text-[#D94E1F] font-medium text-[12px]">+AED 112K</span>
+                            <span class="text-white/60 block text-[9px]">-34% Waste</span>
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t border-white/15 pt-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-white/70">
+                          <span>ATTRIBUTION PARITY: 100%</span>
+                          <span class="text-[#D94E1F]">CLOSED-DEAL RECONCILED</span>
+                        </div>
+                      </div>
+
+                      <!-- Translucent Optical Refracting Ring -->
+                      <div 
+                        class="xray-lens-ring absolute z-20 rounded-full border border-[#D94E1F]/80 pointer-events-none shadow-[0_0_24px_rgba(217,78,31,0.22)]"
+                        style="backdrop-filter: url(#opticalRefractFilter) contrast(1.06);"
+                        aria-hidden="true"
+                      ></div>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-white/12 font-mono text-[10.5px] uppercase tracking-[0.08em]">
-                      <span class="text-[#D94E1F]">PAYBACK: 21 WORKING DAYS</span>
-                      <a href="mailto:seemant@omnioedge.com?subject=Sample%20Trace%20Report" class="text-[#F6F4EF] hover:text-[#D94E1F] transition-colors">
-                        Inspect sample &rarr;
-                      </a>
-                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
-        </details>
-      ))}
+        );
+      })}
     </div>
 
   </div>

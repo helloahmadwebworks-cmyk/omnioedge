@@ -73,7 +73,7 @@ const isDefaultHomeHeadline = headline === 'See the whole business.' && italicHe
             </span>
           </div>
 
-          <h1 class="arch-display max-w-[15ch] mb-0">
+          <h1 class="arch-display max-w-[15ch] mb-0" data-velocity-skew>
             {isDefaultHomeHeadline ? (
               <>
                 <span class="hero-fade block">See the whole business.</span>
@@ -97,14 +97,14 @@ const isDefaultHomeHeadline = headline === 'See the whole business.' && italicHe
 
           <!-- Dual Magnetic Rolling Pill CTAs -->
           <div class="hero-fade flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
-            <a href={primaryCtaLink} data-magnetic class="btn-roll btn-roll-primary min-h-[52px] w-full sm:w-auto">
+            <a href={primaryCtaLink} data-magnetic data-cursor="AUDIT ↗" class="btn-roll btn-roll-primary min-h-[52px] w-full sm:w-auto">
               <span class="btn-roll-track">
                 <span class="btn-roll-label">{primaryCtaText} &rarr;</span>
                 <span class="btn-roll-label-dup" aria-hidden="true">{primaryCtaText} &rarr;</span>
               </span>
             </a>
             {secondaryCtaText && (
-              <a href={secondaryCtaLink} data-magnetic class="btn-roll btn-roll-secondary min-h-[52px] w-full sm:w-auto">
+              <a href={secondaryCtaLink} data-magnetic data-cursor="INTERACT" class="btn-roll btn-roll-secondary min-h-[52px] w-full sm:w-auto">
                 <span class="btn-roll-track">
                   <span class="btn-roll-label">{secondaryCtaText}</span>
                   <span class="btn-roll-label-dup" aria-hidden="true">{secondaryCtaText}</span>
@@ -114,9 +114,9 @@ const isDefaultHomeHeadline = headline === 'See the whole business.' && italicHe
           </div>
         </div>
 
-        <!-- Right Column (45%): Interactive Commercial Topography Sculpture -->
+        <!-- Right Column (45%): Interactive WebGL2 Commercial Topography Sculpture -->
         <div class="lg:col-span-5 hero-fade">
-          <div class="relative rounded-[24px] bg-[#0B0D0E] border border-white/10 overflow-hidden aspect-[4/4.35] sm:aspect-[4/3.8] lg:aspect-[4/4.6] shadow-[0_24px_60px_rgba(11,13,14,0.12)]">
+          <div data-cursor="INTERACT" class="relative rounded-[24px] bg-[#0B0D0E] border border-white/10 overflow-hidden aspect-[4/4.35] sm:aspect-[4/3.8] lg:aspect-[4/4.6] shadow-[0_24px_60px_rgba(11,13,14,0.12)]">
             
             <!-- Generative Architectural Wireframe Contour Canvas -->
             <canvas 

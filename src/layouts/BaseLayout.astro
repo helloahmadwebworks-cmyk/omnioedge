@@ -1,6 +1,7 @@
 ---
 import SEOHead from '../components/global/SEOHead.astro';
 import SchemaMarkup from '../components/global/SchemaMarkup.astro';
+import EditorialCursor from '../components/ui/EditorialCursor.astro';
 import { buildOrganizationSchema, buildProfessionalServiceSchema, buildWebSiteSchema } from '../lib/seo/schema';
 import type { SEOData } from '../types/content';
 import '../styles/global.css';
@@ -25,6 +26,7 @@ const globalSchemas = [
   <SEOHead seo={seo} />
   <body class="bg-canvas text-ink font-sans antialiased selection:bg-[#D94E1F] selection:text-white relative min-h-screen flex flex-col justify-between">
     <SchemaMarkup schema={globalSchemas} />
+    <EditorialCursor />
     <slot />
     <script src="../scripts/animations.ts"></script>
   </body>
