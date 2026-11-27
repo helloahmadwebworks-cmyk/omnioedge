@@ -1,15 +1,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import cloudflare from '@astrojs/cloudflare';
+import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://omnioedge.com',
   output: 'static',
-  adapter: cloudflare({
-    imageService: 'compile',
-  }),
+  adapter: vercel(),
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/api/'),

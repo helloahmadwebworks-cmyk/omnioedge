@@ -2,9 +2,9 @@ import type { APIRoute } from 'astro';
 import { validateContactForm } from '../../lib/validation/forms';
 import { siteConfig } from '../../lib/site-config';
 
-export const prerender = false; // Executed on request via Cloudflare Workers adapter
+export const prerender = false; // Executed on request via Vercel Serverless Function
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     const data = await request.json();
 
@@ -28,15 +28,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     const lead = validation.data;
     const timestamp = new Date().toISOString();
-    let cfEnv: Record<string, any> = {};
-    try {
-      const cfWorkers = await import('cloudflare:workers');
-      cfEnv = (cfWorkers?.env as Record<string, any>) || {};
-    } catch {
-      cfEnv = {};
-    }
-    const resendApiKey = import.meta.env.RESEND_API_KEY || cfEnv.RESEND_API_KEY;
-    const crmWebhookUrl = import.meta.env.CRM_WEBHOOK_URL || cfEnv.CRM_WEBHOOK_URL;
+    const resendApiKey = import.meta.env.RESEND_API_KEY || process.env.RESEND_API_KEY;
+    const crmWebhookUrl = import.meta.env.CRM_WEBHOOK_URL || process.env.CRM_WEBHOOK_URL;
 
     const leadSummaryText = [
       `Name: ${lead.name || 'Not provided'}`,
