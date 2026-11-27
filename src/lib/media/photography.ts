@@ -1,0 +1,114 @@
+// Self-Hosted Optimised Editorial Photography Library (Rendered via astro:assets <Image />)
+import type { ImageMetadata } from 'astro';
+
+import dubaiSkyline from '../../assets/editorial/dubai-skyline.jpg';
+import architectureGlass from '../../assets/editorial/architecture-glass.jpg';
+import boardroom from '../../assets/editorial/boardroom.jpg';
+import webCommerce from '../../assets/editorial/web-commerce.jpg';
+import searchMarketing from '../../assets/editorial/search-marketing.jpg';
+import brandContent from '../../assets/editorial/brand-content.jpg';
+import dataTechnology from '../../assets/editorial/data-technology.jpg';
+import retailSpace from '../../assets/editorial/retail-space.jpg';
+import logisticsPort from '../../assets/editorial/logistics-port.jpg';
+import professionalServices from '../../assets/editorial/professional-services.jpg';
+import founderPortrait from '../../assets/editorial/founder-portrait.jpg';
+import strategyTeam from '../../assets/editorial/strategy-team.jpg';
+import cloudInfrastructure from '../../assets/editorial/cloud-infrastructure.jpg';
+import clinicalPrecision from '../../assets/editorial/clinical-precision.jpg';
+import luxuryArchitecture from '../../assets/editorial/luxury-architecture.jpg';
+import luxuryCraft from '../../assets/editorial/luxury-craft.jpg';
+
+export const generalPhotos = {
+  dubaiSkyline,
+  architecture: architectureGlass,
+  boardroom,
+  executiveLeadership: boardroom,
+  strategyTeam,
+  founderPortrait,
+  webCommerce,
+  searchMarketing,
+  brandContent,
+  dataTechnology,
+  retailSpace,
+  logisticsPort,
+  professionalServices,
+  cloudInfrastructure,
+  clinicalPrecision,
+  luxuryArchitecture,
+  luxuryCraft,
+} as const;
+
+export type PhotoKey = keyof typeof generalPhotos;
+
+export const divisionPhotos: Record<string, { image: ImageMetadata; alt: string }> = {
+  'ui-ux-branding': {
+    image: brandContent,
+    alt: 'Editorial brand strategy, typography, and tactile design studio',
+  },
+  'web-design-development': {
+    image: webCommerce,
+    alt: 'High-performance digital architecture and web engineering platform',
+  },
+  'ecommerce-development': {
+    image: retailSpace,
+    alt: 'Modern flagship luxury commerce and retail storefront architecture',
+  },
+  'mobile-apps-software': {
+    image: dataTechnology,
+    alt: 'Custom enterprise software systems, AI agents, and cloud integrations',
+  },
+  'digital-marketing-seo': {
+    image: searchMarketing,
+    alt: 'Search intelligence, answer-engine visibility, and attribution telemetry',
+  },
+  'hosting-cloud-care': {
+    image: cloudInfrastructure,
+    alt: 'Cloudflare edge infrastructure, security hardening, and telemetry monitoring',
+  },
+};
+
+export const industryPhotos: Record<string, { image: ImageMetadata; alt: string }> = {
+  retail: {
+    image: retailSpace,
+    alt: 'Modern retail interior with warm architectural lighting',
+  },
+  logistics: {
+    image: logisticsPort,
+    alt: 'Global maritime distribution and supply chain logistics hub',
+  },
+  finance: {
+    image: architectureGlass,
+    alt: 'Modern financial centre tower architecture in Dubai',
+  },
+  healthcare: {
+    image: clinicalPrecision,
+    alt: 'Advanced clinical environment and healthcare precision engineering',
+  },
+  'real-estate': {
+    image: luxuryArchitecture,
+    alt: 'Contemporary luxury residential and commercial architecture',
+  },
+  legal: {
+    image: professionalServices,
+    alt: 'Executive boardroom and modern advisory suite',
+  },
+  'jewellery-luxury': {
+    image: luxuryCraft,
+    alt: 'Bespoke luxury craftsmanship and flagship presentation',
+  },
+};
+
+export function getDivisionPhoto(slug: string): { image: ImageMetadata; alt: string } {
+  return divisionPhotos[slug] || { image: architectureGlass, alt: 'OmnioEdge Digital Architecture' };
+}
+
+export function getIndustryPhoto(slug: string): { image: ImageMetadata; alt: string } {
+  return industryPhotos[slug] || { image: boardroom, alt: 'OmnioEdge Commercial Sector Advisory' };
+}
+
+export function resolvePhoto(keyOrFallback?: string): ImageMetadata {
+  if (keyOrFallback && keyOrFallback in generalPhotos) {
+    return generalPhotos[keyOrFallback as PhotoKey];
+  }
+  return boardroom;
+}

@@ -1,0 +1,22 @@
+---
+// ProofStrip.astro - Single horizontal facts strip below Hero
+const commitments = [
+  'Founder-led and UAE-based, built for the GCC and beyond',
+  'The whole business studied before any recommendation',
+  'Named specialists and partners, never hidden handoffs',
+  'Fixed scope and price agreed before work starts',
+];
+---
+
+<div class="proof-strip bg-harbour-ink text-dune border-b border-sand/20 py-4 overflow-hidden">
+  <div class="max-w-[1160px] mx-auto px-6">
+    <div class="flex flex-wrap items-center justify-between gap-y-3 gap-x-8 text-[13.5px] font-sans font-medium text-dune">
+      {commitments.map((item) => (
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-tide shrink-0"></span>
+          <span class="text-[#F2EDE3] tracking-tight">{item}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

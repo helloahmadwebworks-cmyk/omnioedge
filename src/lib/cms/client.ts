@@ -1,5 +1,6 @@
 import { servicesData as legacyServicesData, industriesData, locationsData, caseStudiesData, articlesData, genericPagesData } from './mock-data';
 import { serviceDivisionsData, detailedServicesData } from './services-registry';
+import { flagshipProgrammes } from './programmes';
 import type { ServiceData, ServiceDivisionData, IndustryData, LocationData, CaseStudyData, ArticleData, GenericPageData } from '../../types/content';
 
 export interface CMSStory<T = any> {
@@ -129,6 +130,15 @@ export class CMSClient {
         slug: `services/${service.slug}`,
         type: 'service',
         data: service
+      });
+    }
+
+    // 3b. Four Flagship Cross-Discipline Programmes -> /programmes/:slug
+    for (const prog of flagshipProgrammes) {
+      routes.push({
+        slug: `programmes/${prog.slug}`,
+        type: 'programme',
+        data: prog.serviceData
       });
     }
 

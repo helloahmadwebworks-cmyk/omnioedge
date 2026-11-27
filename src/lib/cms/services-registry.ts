@@ -1,4 +1,5 @@
 import type { ServiceDivisionData, ServiceData } from '../../types/content';
+import { expandedDetailedServices, additionalDivisionServices } from './capabilities-expansion';
 
 export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
   'ui-ux-branding': {
@@ -7,8 +8,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     title: 'UI/UX Design & Branding',
     shortTitle: 'Design & Branding',
     tagline: 'Distinctive Visual Identity & Conversion-Focused Interfaces',
-    description: 'We help ambitious brands articulate who they are and design digital product experiences that convert visitors into loyal clients. Combining strategic positioning with modern design systems.',
-    marketContext: 'In crowded international markets, generic templates destroy trust. We create custom brand guidelines, intuitive design tokens, and user journeys that command authority and eliminate friction.',
+    description: 'As a brand strategy agency in Dubai focused on corporate brand positioning in the UAE, we help ambitious brands articulate who they are and design digital product experiences that convert visitors into loyal clients.',
+    marketContext: 'In crowded regional markets across Dubai and Abu Dhabi, generic templates erode trust. We establish clear corporate brand positioning in the UAE, bespoke guidelines, and tactile user journeys.',
     keyDeliverables: [
       'Comprehensive Brand Identity & Guidelines',
       'Figma Design Systems & Shared Component Libraries',
@@ -40,8 +41,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
       { slug: 'wireframing-prototyping', name: 'Wireframing & Interactive Prototyping', shortDesc: 'Clickable high-fidelity Figma prototypes for user validation and executive alignment.' },
     ],
     seo: {
-      title: 'UI/UX Design & Brand Identity Agency | OMNIOEDGE',
-      description: 'Strategic branding, bespoke visual identity systems, and high-conversion UI/UX design for ambitious international businesses.'
+      title: 'Brand Strategy Agency Dubai & Positioning UAE | OmnioEdge',
+      description: 'Senior brand strategy agency in Dubai shaping corporate brand positioning in the UAE, bespoke visual identities, and conversion-focused UI/UX.'
     }
   },
 
@@ -51,8 +52,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     title: 'Web Design & Development',
     shortTitle: 'Web Development',
     tagline: 'High-Performance Corporate Flagships & Web Platforms',
-    description: 'We engineer bespoke corporate websites and web platforms built on modern decoupled frameworks. Sub-second load times, clean code, responsive layouts, and effortless content management.',
-    marketContext: 'Sluggish, template-heavy corporate websites lose qualified leads before the page even finishes loading. We deliver lightning-fast digital flagships that perform flawlessly on every screen.',
+    description: 'Operating as a senior web design agency in Dubai and custom website development company in Dubai, we engineer corporate websites on modern decoupled frameworks with sub-second load times and clean governance.',
+    marketContext: 'Sluggish, template-heavy websites lose qualified enterprise leads before the page loads. As a specialist web design agency in Dubai, we build digital flagships that convert consistently.',
     keyDeliverables: [
       'Custom Corporate Website Architecture',
       'Headless CMS Integration (Storyblok / WordPress / Webflow)',
@@ -85,8 +86,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
       { slug: 'landing-page-systems', name: 'High-Conversion Landing Page Systems', shortDesc: 'Modular, fast-loading landing pages designed to maximize paid campaign ROI.' },
     ],
     seo: {
-      title: 'Enterprise Web Design & Development Agency | OMNIOEDGE',
-      description: 'High-performance corporate web development, headless CMS platforms, and custom digital flagships built for speed and conversion.'
+      title: 'Web Design Agency & Website Development Dubai | OmnioEdge',
+      description: 'Senior web design agency in Dubai and custom website development company building fast corporate digital flagships aligned to revenue growth.'
     }
   },
 
@@ -96,8 +97,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     title: 'E-Commerce Development',
     shortTitle: 'E-Commerce',
     tagline: 'High-Velocity Digital Storefronts Built for Revenue Scale',
-    description: 'We build high-converting e-commerce stores on Shopify Plus, WooCommerce, and headless commerce stacks. Engineered for instant mobile checkout, ERP integration, and multi-currency international sales.',
-    marketContext: 'Every millisecond of checkout delay erodes customer conversion. We eliminate checkout friction, automate fulfillment pipelines, and design storefronts that drive higher average order value.',
+    description: 'An ecommerce development company in Dubai delivering bespoke ecommerce website development on Shopify Plus, WooCommerce, and headless stacks engineered for mobile checkout speed and multi-currency UAE/GCC sales.',
+    marketContext: 'Every millisecond of checkout delay erodes customer conversion. As a specialised ecommerce development company in Dubai, we eliminate checkout friction and unite storefront performance with contribution margin.',
     keyDeliverables: [
       'Shopify Plus & Custom Theme Architecture',
       'Headless Storefronts with Sub-Second Checkout',
@@ -129,8 +130,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
       { slug: 'ecommerce-conversion-cro', name: 'E-Commerce Conversion Optimisation (CRO)', shortDesc: 'Data-driven funnel audits, checkout friction reduction, and A/B test engineering.' },
     ],
     seo: {
-      title: 'E-Commerce Web Development & Shopify Plus Experts | OMNIOEDGE',
-      description: 'High-converting e-commerce web development, Shopify Plus engineering, and headless storefronts built to scale revenue.'
+      title: 'Ecommerce Development Company Dubai & Stores | OmnioEdge',
+      description: 'Ecommerce development company in Dubai engineering custom ecommerce website development, headless checkouts, and profitable marketplace scale.'
     }
   },
 
@@ -140,8 +141,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     title: 'Mobile Applications & Software',
     shortTitle: 'Apps & Software',
     tagline: 'Custom Software, Mobile Apps & Enterprise Automation',
-    description: 'We develop native and cross-platform mobile apps, cloud-native SaaS platforms, and internal business tools. Built with robust API architectures, automated workflows, and bank-grade data security.',
-    marketContext: 'Off-the-shelf software rarely fits proprietary commercial processes. We build custom applications that automate manual operations, delight end-users, and scale with your enterprise.',
+    description: 'Combining custom web application development in the UAE, ecommerce app development in Dubai, in-house AI chatbots, Power BI dashboards, and business process automation into reliable enterprise systems.',
+    marketContext: 'Off-the-shelf software rarely matches proprietary trading and distribution workflows. Whether acting as a Power BI consultant in Dubai or an AI chatbot development company in the UAE, we build systems that eliminate manual drag.',
     keyDeliverables: [
       'iOS & Android Applications (React Native / Flutter)',
       'Custom SaaS & Web Application Development',
@@ -173,8 +174,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
       { slug: 'workflow-api-automation', name: 'API Architecture & Workflow Automation', shortDesc: 'Custom middleware connecting disparate enterprise software into automated pipelines.' },
     ],
     seo: {
-      title: 'Mobile App Development & Custom Software Studio | OMNIOEDGE',
-      description: 'Enterprise mobile app engineering (iOS & Android), custom SaaS development, and API workflow automation.'
+      title: 'AI Chatbots, Power BI & App Development Dubai | OmnioEdge',
+      description: 'In-house AI chatbot development company in the UAE, Power BI consultant in Dubai, and bespoke business process automation for UAE companies.'
     }
   },
 
@@ -184,8 +185,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     title: 'Digital Marketing & SEO',
     shortTitle: 'Marketing & SEO',
     tagline: 'High-Intent Search Acquisition & Performance Growth',
-    description: 'We engineer integrated digital acquisition engines that capture qualified commercial demand. Enterprise technical SEO, Generative Engine Optimization (GEO), paid search, and conversion architecture.',
-    marketContext: 'Most marketing agencies generate vanity impressions that never translate into qualified sales pipeline. We focus exclusively on high-intent search visibility and measurable commercial return.',
+    description: 'Acting as a commercial SEO agency in Dubai and search engine marketing Dubai partner, we unite technical SEO consulting, local SEO services, B2B LinkedIn acquisition, and AI search optimisation (GEO).',
+    marketContext: 'Most agencies in Dubai sell monthly SEO packages built on vanity keyword counts. As an accountable SEO agency in Dubai, we connect search visibility directly to verified sales revenue in our Trace Report.',
     keyDeliverables: [
       'Comprehensive Technical SEO Audits & Remediation',
       'High-Intent Keyword Architecture & Content Strategy',
@@ -217,8 +218,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
       { slug: 'geo-ai-search-optimization', name: 'Generative Engine Optimization (GEO)', shortDesc: 'Positioning your brand as the cited authority across ChatGPT, Perplexity, and AI search.' },
     ],
     seo: {
-      title: 'Technical SEO & Digital Marketing Agency | OMNIOEDGE',
-      description: 'Enterprise technical SEO, Generative Engine Optimization (GEO), and high-intent Google Ads management for commercial growth.'
+      title: 'SEO Agency in Dubai & Search Marketing UAE | OmnioEdge',
+      description: 'Commercial SEO agency in Dubai and search engine marketing partner unifying technical SEO, paid acquisition, and plain-language Trace Reports.'
     }
   },
 
@@ -624,8 +625,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'Shopify & Shopify Plus Engineering',
     category: 'E-Commerce Development',
     eyebrow: 'PRACTICE 03 / SHOPIFY PLUS',
-    summary: 'We build enterprise Shopify Plus digital flagships engineered for conversion speed and global scale. Custom Liquid themes, Checkout Extensibility, ERP integrations, and headless Hydrogen setups.',
-    valueProposition: 'Clunky off-the-shelf themes bloated with apps cause slow checkout and low mobile conversions. We build streamlined, bespoke Shopify Plus stores that scale revenue effortlessly.',
+    summary: 'As Shopify experts in Dubai and experienced Shopify developers in the UAE, we build enterprise Shopify Plus storefronts engineered for conversion velocity, checkout extensions, ERP sync, and headless Hydrogen.',
+    valueProposition: 'Clunky off-the-shelf themes bloated with apps cause slow checkout and low mobile conversions. Our Shopify developers in the UAE engineer streamlined, custom Shopify Plus stores that scale margin.',
     targetAudience: ['Established E-Commerce Brands', 'Retailers Expanding Direct-to-Consumer (DTC)', 'Wholesale B2B Sellers'],
     problemsSolved: [
       { problem: 'Sluggish Store Speeds Due to Excessive Apps', solution: 'We hard-code custom functionality directly into theme architecture, eliminating 80% of third-party apps.' },
@@ -651,8 +652,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaTitle: 'Scale your online revenue with Shopify Plus.',
     ctaButtonText: 'Discuss Your Shopify Project',
     seo: {
-      title: 'Shopify Plus Development Agency & E-Commerce Experts | OMNIOEDGE',
-      description: 'Custom Shopify Plus web development, enterprise theme engineering, and high-conversion e-commerce flagships.'
+      title: 'Shopify Experts Dubai & Shopify Developers UAE | OmnioEdge',
+      description: 'Experienced Shopify experts in Dubai and Shopify developers in the UAE building custom Shopify Plus themes, headless stores, and ERP webhooks.'
     }
   },
 
@@ -773,8 +774,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'iOS & Android App Development',
     category: 'Mobile Applications & Software',
     eyebrow: 'PRACTICE 04 / MOBILE APPS',
-    summary: 'We build native and cross-platform mobile applications for iOS and Android on React Native and Flutter. Fluid micro-animations, offline data synchronization, and frictionless biometric authentication.',
-    valueProposition: 'Mobile apps establish direct, permanent presence on your customers’ home screens. We build mobile experiences with native performance and rock-solid reliability.',
+    summary: 'Native iOS, Android, and ecommerce app development in Dubai built on React Native and Flutter. Fluid micro-animations, offline data sync, and biometric checkout.',
+    valueProposition: 'Mobile apps establish direct presence on your buyers’ devices. We deliver custom ecommerce app development in Dubai and operational field apps with native 60fps performance.',
     targetAudience: ['Mobile-First Startups', 'Enterprises Launching Customer Apps', 'Service Providers Automating Field Operations'],
     problemsSolved: [
       { problem: 'High Cost of Building Two Separate Codebases', solution: 'We use React Native or Flutter to deliver native 60fps performance on both iOS and Android from one unified codebase.' },
@@ -800,8 +801,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaTitle: 'Bring your mobile application concept to life.',
     ctaButtonText: 'Discuss Your Mobile App Project',
     seo: {
-      title: 'iOS & Android Mobile App Development Agency | OMNIOEDGE',
-      description: 'Native and cross-platform mobile app development on React Native and Flutter for iOS and Android.'
+      title: 'Ecommerce App Development Dubai & Mobile Apps | OmnioEdge',
+      description: 'Custom iOS, Android, and ecommerce app development in Dubai built on React Native and Flutter with ERP sync and seamless biometric checkout.'
     }
   },
 
@@ -811,7 +812,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'Custom SaaS & Enterprise Software Development',
     category: 'Mobile Applications & Software',
     eyebrow: 'PRACTICE 04 / SAAS ENGINEERING',
-    summary: 'We architect cloud-native SaaS platforms and custom enterprise software from the ground up. Multi-tenant database security, Stripe billing engines, automated client onboarding, and high-concurrency APIs.',
+    summary: 'We deliver custom web application development in the UAE and cloud-native SaaS engineering from first principles: multi-tenant database security, billing automation, and resilient APIs.',
     valueProposition: 'Building proprietary software creates immense enterprise equity. We build scalable, modern software architectures that you own 100% with zero licensing dependencies.',
     targetAudience: ['SaaS Founders', 'Enterprises Replacing Legacy Systems', 'Businesses Commercializing Internal IP'],
     problemsSolved: [
@@ -836,8 +837,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaTitle: 'Build scalable, proprietary enterprise software.',
     ctaButtonText: 'Request a Software Consultation',
     seo: {
-      title: 'Custom SaaS & Enterprise Software Development Company | OMNIOEDGE',
-      description: 'Cloud-native SaaS development, custom enterprise software engineering, and multi-tenant database platforms.'
+      title: 'Custom Web Application Development UAE & SaaS | OmnioEdge',
+      description: 'Bespoke custom web application development in the UAE and multi-tenant SaaS engineering designed for security, speed, and full IP ownership.'
     }
   },
 
@@ -847,7 +848,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'Customer & Business B2B Portals',
     category: 'Mobile Applications & Software',
     eyebrow: 'PRACTICE 04 / B2B PORTALS',
-    summary: 'Automate high-friction client interactions with custom-built customer portals. Real-time account management, secure invoice settlement, file sharing, and self-service reporting.',
+    summary: 'Custom B2B customer portals combined with senior Power BI consultant governance in Dubai—unifying real-time inventory, invoice settlement, and commercial telemetry.',
     valueProposition: 'Client satisfaction drops when customers have to wait for manual emails. Self-service portals empower customers to manage accounts 24/7 while freeing up internal staff.',
     targetAudience: ['B2B Wholesale Companies', 'Professional Service Firms', 'Financial & Wealth Institutions'],
     problemsSolved: [
@@ -871,8 +872,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaTitle: 'Streamline client management with a modern portal.',
     ctaButtonText: 'Plan Your B2B Portal',
     seo: {
-      title: 'Custom B2B Customer Portal Development | OMNIOEDGE',
-      description: 'Self-service client portals, B2B account dashboards, and automated customer management software.'
+      title: 'B2B Customer Portals & Power BI Consultant Dubai | OmnioEdge',
+      description: 'Senior Power BI consultant in Dubai and custom B2B portal engineering unifying real-time executive telemetry, ERP inventory, and self-service.'
     }
   },
 
@@ -882,7 +883,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'API Architecture & Workflow Automation',
     category: 'Mobile Applications & Software',
     eyebrow: 'PRACTICE 04 / AUTOMATION',
-    summary: 'Eliminate manual data entry and connect disconnected enterprise software into a unified, automated data pipeline. Custom REST/GraphQL APIs, webhook bridges, and automated business workflows.',
+    summary: 'Eliminate manual clerical work through bespoke business process automation in Dubai and in-house AI chatbot development across the UAE—connecting CRM, ERP, and WhatsApp in real time.',
     valueProposition: 'Data trapped in isolated silos creates clerical errors and operational drag. We build secure API middleware that keeps your CRM, ERP, and web applications in perfect real-time sync.',
     targetAudience: ['Chief Operating Officers', 'IT Directors', 'High-Growth Operations Teams'],
     problemsSolved: [
@@ -907,8 +908,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaTitle: 'Eliminate manual operational drag with custom API automation.',
     ctaButtonText: 'Discuss Your Automation Requirements',
     seo: {
-      title: 'Enterprise API Development & Workflow Automation | OMNIOEDGE',
-      description: 'Custom API architecture, webhook middleware, and automated workflow integrations connecting enterprise software.'
+      title: 'Business Process Automation & AI Agents Dubai | OmnioEdge',
+      description: 'Bespoke business process automation in Dubai and in-house AI chatbot development across the UAE connecting CRM, ERP, and WhatsApp in real time.'
     }
   },
 
@@ -921,7 +922,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'Enterprise Technical SEO & Audits',
     category: 'Digital Marketing & SEO',
     eyebrow: 'PRACTICE 05 / TECHNICAL SEO',
-    summary: 'We treat SEO as a rigorous engineering discipline. Deep code-level technical audits, crawl budget optimization, indexation cleanups, Core Web Vitals remediation, and semantic schema markup.',
+    summary: 'Providing hands-on SEO consulting in Dubai led by an experienced SEO expert in Dubai. We execute deep code-level audits, crawl budget remediation, Core Web Vitals fixes, and semantic schema.',
     valueProposition: 'Search engines cannot rank what their crawlers cannot parse. We eliminate technical roadblocks, ensuring Google, Bing, and AI search engines index and prioritize your highest-value pages.',
     targetAudience: ['Enterprise Web Managers', 'Marketing Directors', 'Companies Seeing Organic Traffic Plateaus'],
     problemsSolved: [
@@ -948,8 +949,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaTitle: 'Eliminate technical roadblocks holding back your organic traffic.',
     ctaButtonText: 'Request an Enterprise SEO Audit',
     seo: {
-      title: 'Enterprise Technical SEO Agency & Audits | OMNIOEDGE',
-      description: 'Technical SEO audits, Core Web Vitals engineering, schema markup, and crawl optimization for enterprise websites.'
+      title: 'SEO Consulting Dubai & Technical SEO Expert | OmnioEdge',
+      description: 'Code-level SEO consulting in Dubai led by an experienced SEO expert resolving crawl blocks, Core Web Vitals, and semantic schema bottlenecks.'
     }
   },
 
@@ -959,7 +960,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'Local, GCC & International Search Authority',
     category: 'Digital Marketing & SEO',
     eyebrow: 'PRACTICE 05 / SEARCH AUTHORITY',
-    summary: 'Dominate high-value search queries across the UAE, GCC, and key international markets. Multilingual hreflang optimization, Google Business Profile dominance, and local citation authority.',
+    summary: 'A specialist local SEO agency in Dubai delivering bilingual English and Arabic local SEO services across Dubai, Abu Dhabi, Sharjah, Riyadh, and the wider GCC.',
     valueProposition: 'High-intent buyers search locally when ready to hire or purchase. We ensure your business ranks in the top 3 positions for high-commercial-value regional searches.',
     targetAudience: ['Companies Expanding Across GCC', 'Professional Service Firms', 'Multi-Location Businesses'],
     problemsSolved: [
@@ -984,8 +985,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaTitle: 'Dominate local and regional search in your industry.',
     ctaButtonText: 'Plan Regional Search Strategy',
     seo: {
-      title: 'Local & International SEO Services (UAE & GCC) | OMNIOEDGE',
-      description: 'Regional search engine optimization, Google Map Pack ranking, and multilingual international SEO strategies.'
+      title: 'Local SEO Services & Local SEO Agency Dubai | OmnioEdge',
+      description: 'Dedicated local SEO agency in Dubai delivering bilingual English and Arabic local SEO services across Dubai, Abu Dhabi, Sharjah, and the GCC.'
     }
   },
 
@@ -1031,7 +1032,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'Generative Engine Optimization (GEO)',
     category: 'Digital Marketing & SEO',
     eyebrow: 'PRACTICE 05 / AI SEARCH',
-    summary: 'Position your business as the cited authority across AI search engines: ChatGPT Search, Perplexity AI, Google AI Overviews, and Gemini. Fact-dense structured citations, entity graph building, and digital PR.',
+    summary: 'Delivering Generative Engine Optimisation in the UAE and AI search optimisation in Dubai so your brand earns trusted citations across ChatGPT Search, Perplexity AI, and Google AI Overviews.',
     valueProposition: 'Modern decision-makers no longer click through ten blue Google links — they ask AI search engines for recommendations. We engineer your brand footprint so AI models cite and recommend your services.',
     targetAudience: ['Innovative Enterprise Brands', 'Tech Leaders', 'High-Value Professional Services'],
     problemsSolved: [
@@ -1056,8 +1057,8 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaTitle: 'Future-proof your search acquisition for the AI era.',
     ctaButtonText: 'Request a GEO Visibility Assessment',
     seo: {
-      title: 'Generative Engine Optimization (GEO) Agency | OMNIOEDGE',
-      description: 'Generative Engine Optimization (GEO), AI search visibility (ChatGPT & Perplexity), and semantic entity authority engineering.'
+      title: 'AI Search Optimisation Dubai & GEO Agency UAE | OmnioEdge',
+      description: 'Generative Engine Optimisation (GEO) in the UAE and AI search optimisation in Dubai to earn trusted citations across ChatGPT and AI Overviews.'
     }
   },
 
@@ -1174,3 +1175,11 @@ export const detailedServicesData: Record<string, ServiceData> = {
     }
   }
 };
+
+// Merge all expanded UAE/GCC capabilities into both the detailed registry and division summaries
+Object.assign(detailedServicesData, expandedDetailedServices);
+for (const divSlug of Object.keys(additionalDivisionServices)) {
+  if (serviceDivisionsData[divSlug]) {
+    serviceDivisionsData[divSlug].services.push(...additionalDivisionServices[divSlug]);
+  }
+}

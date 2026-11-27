@@ -1,230 +1,129 @@
 ---
-import Container from '../ui/Container.astro';
-import Badge from '../ui/Badge.astro';
-import Button from '../ui/Button.astro';
+// Hero.astro - Optical Mobile-First Editorial Hero with Self-Hosted <Image /> (Zero CLS, Zero External CDN Dependency)
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { generalPhotos, resolvePhoto } from '../../lib/media/photography';
 
 interface Props {
   eyebrow?: string;
   headline?: string;
-  headlineSecondLine?: string;
+  italicHeadline?: string;
   supportingText?: string;
   primaryCtaText?: string;
   primaryCtaLink?: string;
   secondaryCtaText?: string;
   secondaryCtaLink?: string;
-  metaTags?: string[];
-  variant?: 'flagship' | 'editorial';
-  image?: string;
-  figureCaption?: string;
+  image?: ImageMetadata | string;
+  imageAlt?: string;
+  imageEyebrow?: string;
+  imageCaption?: string;
+  showCredibilityStrip?: boolean;
 }
 
 const {
-  eyebrow = 'FULL-SERVICE DIGITAL AGENCY · TECHNOLOGY · GROWTH',
-  headline = 'Digital Ambition.',
-  headlineSecondLine = 'Engineered Forward.',
-  supportingText = 'From strategy and UI/UX design to modern web engineering and search acquisition, we build connected digital solutions that make businesses dominant.',
-  primaryCtaText = 'Explore Our Services',
-  primaryCtaLink = '#services',
-  secondaryCtaText = 'Start a Project',
-  secondaryCtaLink = '#contact',
-  metaTags = ['6 CORE PRACTICES', 'BUSINESS-FIRST METHOD', 'SENIOR-PARTNER GOVERNANCE', 'FIXED SCOPE & PRICE'],
-  variant = 'flagship',
-  image,
-  figureCaption,
+  eyebrow = 'WHOLE-BUSINESS GROWTH PARTNER • DUBAI, UAE',
+  headline = 'See the whole business.',
+  italicHeadline = 'Find the edge that matters.',
+  supportingText = 'As a whole-business growth partner in Dubai and the UAE, we study how your enterprise earns, converts, and operates before recommending a move — uniting brand, web, search, and applied AI.',
+  primaryCtaText = 'Request an Edge Audit',
+  primaryCtaLink = '#contact',
+  secondaryCtaText = 'See how we work',
+  secondaryCtaLink = '#method',
+  image = generalPhotos.dubaiSkyline,
+  imageAlt = 'Modern Dubai architectural skyline at golden hour reflecting commercial ambition',
+  imageEyebrow = 'DUBAI COMMERCIAL ADVISORY • WHOLE-SYSTEM GROWTH',
+  imageCaption = 'Everything considered. One edge.',
+  showCredibilityStrip = true,
 } = Astro.props;
+
+const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(image) : image;
 ---
 
-<section class="relative pt-14 pb-20 lg:pt-24 lg:pb-32 border-b border-hairline overflow-hidden bg-dune">
-  <!-- Subtle architectural grid texture -->
-  <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-40"></div>
-  
-  <!-- Subtle ambient glow spheres in background -->
-  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-ember/5 rounded-full blur-3xl pointer-events-none"></div>
-
-  <Container className="relative z-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-32 bg-dune overflow-x-clip" id="top">
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
       
-      <!-- Left 7 Cols: Typographic Statement & Strategic Positioning -->
-      <div class="lg:col-span-7 flex flex-col justify-between">
-        <div>
-          {eyebrow && (
-            <div class="hero-badge">
-              <Badge dotColor="ember" className="mb-6">
-                {eyebrow}
-              </Badge>
-            </div>
-          )}
-
-          <h1 class="hero-title font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] font-medium tracking-tighter text-harbour-ink mb-8">
-            <span>{headline}</span> <br />
-            <span class="font-editorial italic font-normal text-harbour-ink/85 tracking-normal text-[1.08em]">
-              {headlineSecondLine}
-            </span>
-          </h1>
-
-          <p class="hero-subtitle text-slate text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-10">
-            {supportingText}
-          </p>
+      <!-- Left 7 Cols: Grand Fluid Display Typography -->
+      <div class="lg:col-span-7 flex flex-col justify-center">
+        <div class="hero-fade flex items-center gap-2.5 mb-4 sm:mb-6">
+          <span class="w-2 h-2 rounded-full bg-ember shrink-0"></span>
+          <span class="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-slate font-medium">
+            {eyebrow}
+          </span>
         </div>
 
-        <!-- Action CTAs -->
-        <div class="hero-ctas flex flex-wrap items-center gap-5 pt-6 border-t border-hairline">
-          {primaryCtaText && (
-            <Button href={primaryCtaLink} variant="primary" size="lg">
-              {primaryCtaText} &darr;
-            </Button>
+        <h1 class="hero-fade font-serif text-[clamp(2.35rem,8.5vw,4.75rem)] leading-[1.08] font-normal tracking-tight text-harbour-ink mb-5 sm:mb-6">
+          {headline}
+          {italicHeadline && (
+            <>
+              <br />
+              <span class="italic text-tide-deep">{italicHeadline}</span>
+            </>
           )}
+        </h1>
+
+        <p class="hero-fade font-sans text-slate text-base sm:text-lg lg:text-[20px] leading-relaxed max-w-[48ch] mb-7 sm:mb-9 font-normal">
+          {supportingText}
+        </p>
+
+        <div class="hero-fade flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 sm:gap-4 mb-8 sm:mb-10">
+          <a href={primaryCtaLink} class="btn-primary min-h-[52px] w-full sm:w-auto justify-center active:scale-[0.985]">
+            <span>{primaryCtaText}</span>
+            <span>&rarr;</span>
+          </a>
           {secondaryCtaText && (
-            <Button href={secondaryCtaLink} variant="secondary" size="lg">
-              {secondaryCtaText} &nearr;
-            </Button>
+            <a href={secondaryCtaLink} class="btn-secondary min-h-[52px] w-full sm:w-auto justify-center active:scale-[0.985]">
+              <span>{secondaryCtaText}</span>
+            </a>
           )}
         </div>
 
-        <!-- Credibility Proof Strip -->
-        {metaTags && metaTags.length > 0 && (
-          <div class="hero-meta mt-12 flex flex-wrap items-center gap-6 sm:gap-8 text-[11px] font-display tracking-widest text-slate-light uppercase">
-            {metaTags.map((tag, i) => (
-              <div class="flex items-center gap-2">
-                <span class={`w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-ember' : i === 1 ? 'bg-tide' : 'bg-harbour-ink'}`}></span>
-                <span class="font-medium">{tag}</span>
-              </div>
-            ))}
+        {showCredibilityStrip && (
+          <div class="hero-fade pt-6 sm:pt-8 border-t border-sand/70 grid grid-cols-3 gap-3 sm:gap-6 font-mono text-[11px] sm:text-xs text-slate-light">
+            <div>
+              <span class="font-bold text-harbour-ink block text-sm sm:text-base font-sans">16 Years</span>
+              <span>UAE Commercial Operator</span>
+            </div>
+            <div>
+              <span class="font-bold text-harbour-ink block text-sm sm:text-base font-sans">Fixed Scope</span>
+              <span>&amp; Price in Writing</span>
+            </div>
+            <div>
+              <span class="font-bold text-harbour-ink block text-sm sm:text-base font-sans">1 Partner</span>
+              <span>Direct Accountability</span>
+            </div>
           </div>
         )}
       </div>
 
-      <!-- Right 5 Cols: Visual Centerpiece — Premium Interactive Browser / Device Mockup -->
-      <div class="hero-visual lg:col-span-5 relative mt-6 lg:mt-0">
-        
-        <!-- Floating Badge 1: Top Right Award -->
-        <div class="hero-float-badge absolute -top-5 -right-3 z-30 hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-hairline shadow-floating text-harbour-ink text-xs font-headline font-semibold">
-          <span class="text-ember text-sm">★</span>
-          <span>Top Digital Partner &bull; UAE &amp; Global</span>
-        </div>
-
-        <!-- Floating Badge 2: Mid Left Performance -->
-        <div class="hero-float-badge absolute top-1/2 -left-6 -translate-y-1/2 z-30 hidden md:flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-harbour-ink border border-harbour-ink shadow-floating text-white text-xs font-headline font-semibold">
-          <span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
-          <span>0.4s Sub-Second Speed</span>
-        </div>
-
-        <!-- Floating Badge 3: Bottom Right Conversion -->
-        <div class="hero-float-badge absolute -bottom-5 right-6 z-30 hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-900 border border-emerald-700 shadow-floating text-emerald-100 text-xs font-display uppercase tracking-wider font-semibold">
-          <span class="text-emerald-400 font-bold">&uarr;</span>
-          <span>+184% Conversion Velocity</span>
-        </div>
-
-        <!-- Main Browser Container Mockup -->
-        <div class="relative p-3 sm:p-4 bg-harbour-ink rounded-3xl border border-harbour-ink shadow-floating text-dune">
-          
-          <!-- Browser Chrome Top Bar -->
-          <div class="flex items-center justify-between px-3 py-2 border-b border-white/10 mb-3 text-xs">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-            </div>
-            <div class="px-4 py-1 rounded-full bg-white/10 text-[10px] font-mono text-white/70 border border-white/10 flex items-center gap-2">
-              <span class="text-emerald-400">🔒</span>
-              <span>omnioedge.com/flagship/live</span>
-            </div>
-            <div class="flex items-center gap-1.5 text-white/40 text-[10px]">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span class="font-mono">LIVE EDGE</span>
-            </div>
+      <!-- Right 5 Cols: Optimised Self-Hosted Editorial Photograph -->
+      <div class="lg:col-span-5 relative">
+        <div class="parallax-wrap rounded-3xl overflow-hidden aspect-[4/5] shadow-[0_24px_50px_-12px_rgba(13,43,48,0.18)] bg-sand/30 relative">
+          <div class="curtain-reveal h-full w-full">
+            <Image 
+              src={resolvedImage} 
+              alt={imageAlt} 
+              widths={[640, 1024, 1400]}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              class="parallax-img w-full h-full object-cover object-center scale-105"
+              loading="eager"
+            />
           </div>
 
-          <!-- Inside Browser: Live Agency Flagship Specimen -->
-          <div class="overflow-hidden rounded-2xl bg-harbour-ink/90 relative p-5 sm:p-6 flex flex-col justify-between border border-white/10 space-y-4">
-            
-            <!-- Specimen Title Bar -->
-            <div class="flex items-center justify-between pb-3 border-b border-white/10">
-              <div>
-                <span class="text-[10px] font-display uppercase tracking-widest text-ember font-semibold block">
-                  OMNIOEDGE ENGINE
-                </span>
-                <span class="font-headline text-base font-semibold text-white">
-                  Connected Growth Architecture
-                </span>
-              </div>
-              <span class="px-2.5 py-1 rounded bg-white/10 text-[10px] font-mono text-white/80">
-                DXB &bull; LON &bull; NYC
-              </span>
-            </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/75 via-transparent to-transparent pointer-events-none"></div>
 
-            <!-- 3 Stat Metrics Gauges -->
-            <div class="grid grid-cols-3 gap-2 sm:gap-3">
-              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                <span class="text-[10px] font-display uppercase tracking-wider text-white/50 block mb-0.5">SPEED</span>
-                <span class="font-headline text-xl sm:text-2xl font-bold text-white">0.4s</span>
-                <span class="text-[9px] text-emerald-400 block font-medium">&bull; 100% Core Vitals</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                <span class="text-[10px] font-display uppercase tracking-wider text-white/50 block mb-0.5">GROWTH</span>
-                <span class="font-headline text-xl sm:text-2xl font-bold text-ember">+184%</span>
-                <span class="text-[9px] text-white/70 block font-medium">&bull; Qualified Pipeline</span>
-              </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                <span class="text-[10px] font-display uppercase tracking-wider text-white/50 block mb-0.5">SLA UPTIME</span>
-                <span class="font-headline text-xl sm:text-2xl font-bold text-tide">99.98%</span>
-                <span class="text-[9px] text-white/70 block font-medium">&bull; Cloudflare Edge</span>
-              </div>
-            </div>
-
-            <!-- 3 Connected Capabilities List -->
-            <div class="space-y-2 pt-1">
-              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between hover:bg-white/10 transition-colors">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-6 h-6 rounded-lg bg-ember/20 text-ember flex items-center justify-center text-xs font-bold font-mono">01</div>
-                  <div>
-                    <span class="text-xs font-headline font-semibold text-white block">UI/UX &amp; Brand Systems</span>
-                    <span class="text-[10px] text-white/60">Figma Tokens &bull; High Conversion UI</span>
-                  </div>
-                </div>
-                <span class="text-xs text-white/50">&rarr;</span>
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between hover:bg-white/10 transition-colors">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-6 h-6 rounded-lg bg-tide/20 text-tide flex items-center justify-center text-xs font-bold font-mono">02</div>
-                  <div>
-                    <span class="text-xs font-headline font-semibold text-white block">Headless Web &amp; E-Commerce</span>
-                    <span class="text-[10px] text-white/60">Astro &bull; Shopify Plus &bull; Decoupled</span>
-                  </div>
-                </div>
-                <span class="text-xs text-white/50">&rarr;</span>
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between hover:bg-white/10 transition-colors">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-6 h-6 rounded-lg bg-white/10 text-white flex items-center justify-center text-xs font-bold font-mono">03</div>
-                  <div>
-                    <span class="text-xs font-headline font-semibold text-white block">Technical SEO &amp; Acquisition</span>
-                    <span class="text-[10px] text-white/60">Google Top 3 &bull; AI Answer Engines</span>
-                  </div>
-                </div>
-                <span class="text-xs text-white/50">&rarr;</span>
-              </div>
-            </div>
-
-            <!-- Bottom Live Heartbeat -->
-            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/70">
-              <span class="font-mono text-[10px]">Zero Vendor Lock-in</span>
-              <span class="text-ember font-semibold">&ldquo;Growth Isn't Accidental&rdquo;</span>
-            </div>
-
+          <div class="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 text-white pointer-events-none">
+            <div class="w-8 h-[2.5px] bg-ember mb-2.5 sm:mb-3"></div>
+            <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/85 m-0">
+              {imageEyebrow}
+            </p>
+            <p class="font-serif italic text-sm text-white/95 m-0 pt-0.5">
+              {imageCaption}
+            </p>
           </div>
-
-          <!-- Bottom Plaque Metadata -->
-          <div class="mt-3 px-2 flex items-center justify-between text-[10px] font-display tracking-widest text-dune-warm/70 uppercase">
-            <span>FIGURE 01 &bull; UNIFIED PLATFORM SPECIMEN</span>
-            <span class="text-white/40">DUBAI &amp; INTERNATIONAL</span>
-          </div>
-
         </div>
       </div>
 
     </div>
-  </Container>
+  </div>
 </section>

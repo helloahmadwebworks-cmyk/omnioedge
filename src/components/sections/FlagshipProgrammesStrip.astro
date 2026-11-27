@@ -1,0 +1,97 @@
+---
+// FlagshipProgrammesStrip.astro - Responsive 4 Flagship Programmes:
+// Mobile (<md): Smooth native CSS scroll-snap horizontal rail with progress track
+// Desktop (md+): Spacious 4-column horizontal flow
+import { flagshipProgrammes } from '../../lib/cms/programmes';
+
+interface Props {
+  eyebrow?: string;
+  headline?: string;
+  dark?: boolean;
+}
+
+const {
+  eyebrow = 'FLAGSHIP CROSS-DISCIPLINE PROGRAMMES',
+  headline = 'Connected engagements built around real commercial milestones.',
+  dark = true,
+} = Astro.props;
+---
+
+<section class={`py-14 sm:py-18 lg:py-24 overflow-x-clip ${dark ? 'bg-harbour-ink text-dune' : 'bg-dune text-harbour-ink border-t border-b border-sand/60'}`} id="programmes">
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+    
+    <div class="max-w-[780px] mb-10 sm:mb-14">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-2 h-2 rounded-full bg-ember"></span>
+        <span class={`font-mono text-xs uppercase tracking-wider font-semibold ${dark ? 'text-tide' : 'text-slate'}`}>
+          {eyebrow}
+        </span>
+      </div>
+      <h2 class={`font-serif text-[clamp(2rem,6vw,2.875rem)] leading-[1.1] font-normal ${dark ? 'text-white' : 'text-harbour-ink'}`}>
+        {headline}
+      </h2>
+    </div>
+
+    <!-- Scroll-Snap Horizontal Rail on Mobile (<768px) -> 4-Column Grid on Tablet/Desktop -->
+    <div 
+      id="programmesRail"
+      class={`flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none gap-4 sm:gap-6 lg:gap-10 -mx-5 px-5 md:mx-0 md:px-0 pb-4 md:pb-0 md:grid-cols-2 lg:grid-cols-4 md:pt-10 md:border-t no-scrollbar ${dark ? 'md:border-sand/15' : 'md:border-sand/70'}`}
+    >
+      {flagshipProgrammes.map((prog) => (
+        <a 
+          href={`/programmes/${prog.slug}/`}
+          class={`snap-center shrink-0 w-[82vw] sm:w-[68vw] md:w-auto p-6 md:p-0 rounded-2xl md:rounded-none border md:border-0 group flex flex-col justify-between space-y-6 active:scale-[0.985] transition-all duration-300 md:hover:-translate-y-1 ${dark ? 'bg-white/[0.04] md:bg-transparent border-sand/15' : 'bg-white md:bg-transparent border-sand/70'}`}
+        >
+          <div>
+            <span class="font-serif italic text-3xl text-tide/80 block leading-none mb-3">
+              {prog.number}
+            </span>
+            <h3 class={`font-serif text-2xl font-normal leading-snug mb-3 group-hover:text-ember transition-colors ${dark ? 'text-white' : 'text-harbour-ink'}`}>
+              {prog.title}
+            </h3>
+            <p class={`font-sans text-[14px] leading-relaxed mb-4 ${dark ? 'text-slate-300' : 'text-slate'}`}>
+              {prog.stackSummary}
+            </p>
+          </div>
+
+          <div class={`pt-4 border-t ${dark ? 'border-sand/15' : 'border-sand/60'}`}>
+            <span class={`font-mono text-[10px] uppercase tracking-wider block mb-1.5 ${dark ? 'text-tide font-semibold' : 'text-tide-deep font-semibold'}`}>
+              OUTCOME: {prog.outcome}
+            </span>
+            <span class={`font-mono text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-1 min-h-[36px] ${dark ? 'text-white group-hover:text-ember' : 'text-harbour-ink group-hover:text-ember'}`}>
+              <span>Inspect Programme</span>
+              <span>&rarr;</span>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Subtle Mobile Swipe Progress Bar -->
+    <div class="md:hidden mt-4 flex items-center justify-between gap-4">
+      <div class={`flex-1 h-[2px] rounded-full overflow-hidden ${dark ? 'bg-white/15' : 'bg-sand/60'}`}>
+        <div id="programmesProgress" class="h-full bg-ember w-1/4 transition-all duration-150"></div>
+      </div>
+      <span class={`font-mono text-[10px] uppercase tracking-wider shrink-0 ${dark ? 'text-slate-300' : 'text-slate-light'}`}>
+        Swipe &rarr;
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const rail = document.getElementById('programmesRail');
+    const progress = document.getElementById('programmesProgress');
+    if (rail && progress) {
+      rail.addEventListener('scroll', () => {
+        const maxScroll = rail.scrollWidth - rail.clientWidth;
+        if (maxScroll > 0) {
+          const pct = Math.min(100, Math.max(25, ((rail.scrollLeft / maxScroll) * 75) + 25));
+          progress.style.width = `${pct}%`;
+        }
+      }, { passive: true });
+    }
+  })();
+</script>

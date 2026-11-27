@@ -1,0 +1,69 @@
+---
+// RelatedCapabilitiesSectors.astro - Natural Internal Link Flow Across Core Capabilities, Sectors & Edge Notes
+const capabilityLinks = [
+  { label: 'Web Design & Development Dubai', href: '/services/web-design-development/' },
+  { label: 'Ecommerce Development Dubai', href: '/services/ecommerce-development/' },
+  { label: 'SEO, GEO & AI Search Dubai', href: '/services/digital-marketing-seo/' },
+  { label: 'Brand Strategy & Positioning UAE', href: '/services/ui-ux-branding/' },
+  { label: 'AI Chatbots, Power BI & Automation', href: '/services/mobile-apps-software/' },
+];
+
+const sectorLinks = [
+  { label: 'Retail & Ecommerce', href: '/industries/retail/' },
+  { label: 'Distribution & Trading', href: '/industries/logistics/' },
+  { label: 'Professional Services', href: '/industries/legal/' },
+];
+---
+
+<section class="py-16 lg:py-20 bg-dune border-t border-sand/70">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <div class="lg:col-span-6 space-y-4">
+        <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block">
+          RELATED CAPABILITIES
+        </span>
+        <div class="flex flex-wrap gap-2.5">
+          {capabilityLinks.map(link => (
+            <a 
+              href={link.href}
+              class="font-sans text-xs sm:text-[13px] font-medium px-3.5 py-2 rounded-lg bg-white border border-sand/80 text-harbour-ink hover:border-tide hover:text-tide-deep transition-colors"
+            >
+              {link.label} &rarr;
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 space-y-4">
+        <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold block">
+          CORE SECTORS
+        </span>
+        <div class="flex flex-wrap gap-2.5">
+          {sectorLinks.map(link => (
+            <a 
+              href={link.href}
+              class="font-sans text-xs sm:text-[13px] font-medium px-3.5 py-2 rounded-lg bg-sand/35 border border-sand/70 text-harbour-ink hover:border-ember hover:text-ember transition-colors"
+            >
+              {link.label} &rarr;
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 space-y-4">
+        <span class="font-mono text-xs uppercase tracking-wider text-slate-light font-semibold block">
+          TEARDOWNS
+        </span>
+        <a 
+          href="/insights/"
+          class="font-mono text-xs uppercase tracking-wider text-ember font-semibold hover:underline inline-flex items-center gap-1"
+        >
+          <span>Read Edge Notes</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,318 +1,63 @@
 ---
-import Container from '../ui/Container.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
+// CaseStudyShowcase.astro - Honest Self-Audits & Illustrative UAE Sector Teardowns (Zero Fabricated Claims)
+import { Image } from 'astro:assets';
+import { resolvePhoto } from '../../lib/media/photography';
+import { caseStudiesData } from '../../lib/cms/mock-data';
 
-const caseStudies = [
-  {
-    id: 'case-01',
-    category: 'ecommerce',
-    categoryLabel: 'RETAIL & E-COMMERCE',
-    client: 'Aura Premium Commerce',
-    title: 'Headless Shopify Plus Engineering & Conversion Velocity',
-    challenge: 'Paid traffic drove top-line clicks but slow mobile checkout and marketplace fees eroded net operating margins by 32%.',
-    solution: 'Re-architected from monolithic storefront to sub-second headless Shopify Plus with instant one-click bundle checkout and Cloudflare Edge caching.',
-    outcome: '+41% Direct Conversion Velocity &bull; 0.4s Checkout Speed',
-    metrics: [
-      { label: 'CONVERSION GAIN', value: '+41%' },
-      { label: 'PAGE LATENCY', value: '0.4s' },
-      { label: 'ANNUAL GMV', value: '$3.8M+' },
-    ],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
-    link: '/case-studies/aura-genomics/',
-    featured: true,
-  },
-  {
-    id: 'case-02',
-    category: 'logistics',
-    categoryLabel: 'DISTRIBUTION & B2B',
-    client: 'Meridian Logistics Group',
-    title: 'B2B Client Portal Replacing 200 Daily Manual WhatsApp Orders',
-    challenge: 'Manual order entry via phone and WhatsApp caused fulfillment bottlenecks, inventory mismatches, and delayed commercial invoicing.',
-    solution: 'Engineered a custom B2B client portal with role-based pricing tiers, instant ERP inventory reservations, and automated dispatch tracking.',
-    outcome: 'Turnaround decreased from 14 hours to 45 minutes across 85 wholesale accounts.',
-    metrics: [
-      { label: 'DISPATCH SPEED', value: '-92%' },
-      { label: 'WHOLESALE ACCOUNTS', value: '85+' },
-    ],
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
-    link: '/case-studies/meridian-logistics/',
-    featured: false,
-  },
-  {
-    id: 'case-03',
-    category: 'legal',
-    categoryLabel: 'FINANCIAL & ADVISORY',
-    client: 'Vanguard Capital Advisory',
-    title: 'DIFC Flagship Platform & Cross-Border Acquisition Funnel',
-    challenge: 'Word-of-mouth reliance limited inbound partner inquiries and left high-intent GCC search volume uncontested to rival firms.',
-    solution: 'Architected an authoritative editorial digital flagship backed by comprehensive technical SEO and answer engine optimization (AEO).',
-    outcome: '#1 Organic Google Rank for cross-border UAE commercial arbitration terms.',
-    metrics: [
-      { label: 'ORGANIC RANK', value: '#1 GCC' },
-      { label: 'QUALIFIED INBOUND', value: '+215%' },
-    ],
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-    link: '/case-studies/vanguard-asset-management/',
-    featured: false,
-  },
-  {
-    id: 'case-04',
-    category: 'clean-energy',
-    categoryLabel: 'IOT & CLEAN ENERGY',
-    client: 'Solaria Energy Systems',
-    title: 'Real-Time EV Fleet Charging Telemetry & Battery Optimization',
-    challenge: 'Peak tariff spikes and unoptimized charging cycles threatened operating margins for a municipal electric fleet.',
-    solution: 'Designed and deployed an edge-first telemetry dashboard processing live vehicle battery metrics and automated off-peak charging schedules.',
-    outcome: 'Fleet electricity costs reduced by 24% while extending battery cycle longevity by 18 months.',
-    metrics: [
-      { label: 'ENERGY SAVINGS', value: '-24%' },
-      { label: 'BATTERY CYCLE LIFE', value: '+18 Mo' },
-    ],
-    image: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80',
-    link: '/case-studies/solaria-clean-energy/',
-    featured: false,
-  },
-];
+const records = Object.values(caseStudiesData);
 ---
 
-<section class="py-24 lg:py-36 bg-dune border-b border-hairline px-6 lg:px-12 relative" id="work">
-  <Container>
-    <SectionHeading
-      eyebrow="VERIFIED WORK &amp; CASE ARCHIVES"
-      eyebrowColor="ember"
-      title="Engineered Results."
-      subtitle="Structured case studies documenting our holistic methodology: the diagnostic challenge, the strategic edge, the engineered platform, and the verified commercial outcome."
-      align="between"
-    />
-
-    <!-- Interactive Portfolio Filter Bar -->
-    <div class="flex flex-wrap items-center gap-2 mb-12 p-2 bg-dune-warm/80 rounded-2xl border border-hairline w-fit">
-      <button 
-        type="button" 
-        class="work-filter-btn px-4 py-2 rounded-xl text-xs font-display uppercase tracking-wider font-semibold bg-harbour-ink text-white shadow-subtle transition-all cursor-pointer"
-        data-filter="all"
-      >
-        All Case Studies
-      </button>
-      <button 
-        type="button" 
-        class="work-filter-btn px-4 py-2 rounded-xl text-xs font-display uppercase tracking-wider font-semibold text-slate hover:text-harbour-ink transition-all cursor-pointer"
-        data-filter="ecommerce"
-      >
-        E-Commerce
-      </button>
-      <button 
-        type="button" 
-        class="work-filter-btn px-4 py-2 rounded-xl text-xs font-display uppercase tracking-wider font-semibold text-slate hover:text-harbour-ink transition-all cursor-pointer"
-        data-filter="logistics"
-      >
-        Logistics &amp; B2B
-      </button>
-      <button 
-        type="button" 
-        class="work-filter-btn px-4 py-2 rounded-xl text-xs font-display uppercase tracking-wider font-semibold text-slate hover:text-harbour-ink transition-all cursor-pointer"
-        data-filter="legal"
-      >
-        Financial &amp; Legal
-      </button>
-      <button 
-        type="button" 
-        class="work-filter-btn px-4 py-2 rounded-xl text-xs font-display uppercase tracking-wider font-semibold text-slate hover:text-harbour-ink transition-all cursor-pointer"
-        data-filter="clean-energy"
-      >
-        Clean Tech &amp; IoT
-      </button>
-    </div>
-
-    <!-- Featured Master Case Study (Case 01) -->
-    <div class="work-card mb-16 p-8 lg:p-12 rounded-3xl bg-harbour-ink text-dune border border-harbour-ink shadow-floating relative overflow-hidden" data-category="ecommerce">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Left 5 Cols: Strategic Case Context -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-display text-[11px] uppercase tracking-ultra px-3 py-1 rounded-full bg-white/10 text-ember font-medium border border-ember/30">
-              FEATURED &bull; {caseStudies[0].categoryLabel}
-            </span>
-            <span class="text-xs text-white/50">&bull; {caseStudies[0].client}</span>
-          </div>
-
-          <h3 class="font-headline text-2xl sm:text-3xl lg:text-4xl font-semibold text-white leading-tight">
-            {caseStudies[0].title}
-          </h3>
-
-          <div class="space-y-4 text-sm text-dune-warm/85 leading-relaxed border-t border-white/10 pt-4">
-            <div>
-              <span class="text-[10px] font-display uppercase tracking-wider text-tide block font-semibold">The Diagnostic Bottleneck:</span>
-              <p>{caseStudies[0].challenge}</p>
-            </div>
-            <div>
-              <span class="text-[10px] font-display uppercase tracking-wider text-ember block font-semibold">The Engineered Solution:</span>
-              <p>{caseStudies[0].solution}</p>
-            </div>
-          </div>
-
-          <!-- 3 Highlight Metric Pills -->
-          <div class="grid grid-cols-3 gap-3 pt-2">
-            {caseStudies[0].metrics.map(m => (
-              <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-center">
-                <span class="block font-display text-xl font-bold text-white">{m.value}</span>
-                <span class="text-[9px] font-display uppercase tracking-wider text-white/60">{m.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <div class="pt-4 flex items-center justify-between border-t border-white/10">
-            <div>
-              <span class="text-[10px] font-display uppercase tracking-widest text-tide block font-semibold">Verified Impact</span>
-              <span class="font-display text-sm text-white font-medium">{caseStudies[0].outcome}</span>
-            </div>
-            <a 
-              href={caseStudies[0].link} 
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ember text-white font-display text-[11px] uppercase tracking-widest font-semibold hover:bg-ember-dark transition-all duration-300 shadow-subtle shrink-0"
-            >
-              <span>Read Case Study</span>
-              <span>&rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right 7 Cols: Browser Mockup of Live Platform -->
-        <div class="lg:col-span-7">
-          <div class="p-3 sm:p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md shadow-floating">
-            <!-- Browser Chrome -->
-            <div class="flex items-center justify-between px-3 py-2 border-b border-white/10 mb-2">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-              </div>
-              <span class="text-[10px] font-mono text-white/60">auracommerce.com &bull; Shopify Plus Headless</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            </div>
-            
-            <div class="overflow-hidden rounded-xl aspect-[16/10] relative group">
-              <img
-                alt="Aura Commerce Flagship Platform"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                src={caseStudies[0].image}
-                loading="lazy"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
-              
-              <!-- Floating Pill on Image -->
-              <div class="absolute bottom-4 left-4 bg-harbour-ink/90 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/10 text-[10px] font-display uppercase tracking-widest text-white">
-                VERIFIED ARCHITECTURE &bull; CLOUDFLARE EDGE
-              </div>
-            </div>
-          </div>
-        </div>
-
+<section class="py-20 lg:py-28 bg-dune border-b border-sand/60" id="work">
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+    <div class="max-w-[780px] mb-14">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-2 h-2 rounded-full bg-tide"></span>
+        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
+          SELF-AUDIT &amp; ILLUSTRATIVE UAE TEARDOWNS
+        </span>
       </div>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] text-harbour-ink font-normal leading-[1.1] mb-4">
+        Architecture in practice.
+      </h2>
+      <p class="font-sans text-slate text-base sm:text-lg leading-relaxed m-0">
+        We do not invent client quotes or inflated performance claims. Below are our own architectural self-audit and illustrative UAE sector models showing how every engagement is structured.
+      </p>
     </div>
 
-    <!-- Secondary Grid: Case 02, Case 03, Case 04 -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="workGrid">
-      {caseStudies.slice(1).map((cs) => (
-        <div 
-          class="work-card p-6 sm:p-8 rounded-2xl bg-white border border-hairline hover:border-harbour-ink transition-all duration-300 shadow-subtle hover:shadow-floating flex flex-col justify-between group overflow-hidden"
-          data-category={cs.category}
-        >
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+      {records.map((item) => (
+        <article class="group flex flex-col justify-between">
           <div>
-            <!-- Device Mockup Card Top -->
-            <div class="mb-5 overflow-hidden rounded-xl aspect-[16/10] bg-dune-warm border border-hairline relative">
-              <img 
-                src={cs.image} 
-                alt={cs.client} 
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            <a href={`/case-studies/${item.slug}/`} class="block parallax-wrap rounded-2xl overflow-hidden aspect-[16/10] shadow-[0_14px_34px_-10px_rgba(13,43,48,0.12)] bg-sand/30 mb-5 relative">
+              <Image 
+                src={resolvePhoto(item.featuredImage)} 
+                alt={item.client}
+                widths={[500, 900]}
+                sizes="(max-width: 768px) 100vw, 31vw"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 loading="lazy"
               />
-              <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-harbour-ink/85 backdrop-blur-sm text-white text-[9px] font-display uppercase tracking-widest font-semibold">
-                {cs.categoryLabel}
+              <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3">
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-harbour-ink/85 text-white">
+                  {item.timeline}
+                </span>
               </div>
-              <div class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-white text-harbour-ink text-[10px] font-mono font-bold shadow-xs">
-                {cs.metrics[0].value} {cs.metrics[0].label}
-              </div>
-            </div>
-
-            <!-- Client & Title -->
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-display uppercase tracking-wider text-slate-light font-semibold">
-                {cs.client}
-              </span>
-              <span class="text-[10px] font-mono text-ember font-semibold">&bull; Verified</span>
-            </div>
-
-            <h4 class="font-headline text-xl font-semibold text-harbour-ink group-hover:text-ember transition-colors mb-3 leading-snug">
-              <a href={cs.link}>{cs.title}</a>
-            </h4>
-
-            <p class="text-slate text-xs leading-relaxed mb-4">
-              {cs.challenge}
-            </p>
-
-            <div class="p-3 rounded-xl bg-dune/50 border border-hairline/60 mb-6">
-              <span class="text-[9px] font-display uppercase tracking-wider text-tide font-semibold block mb-0.5">Commercial Outcome:</span>
-              <span class="text-xs font-headline font-semibold text-harbour-ink">{cs.outcome}</span>
-            </div>
-          </div>
-
-          <!-- Bottom Action -->
-          <div class="pt-4 border-t border-hairline flex items-center justify-between">
-            <span class="text-[10px] font-display uppercase tracking-widest text-slate-light">
-              Full Case Blueprint
-            </span>
-            <a 
-              href={cs.link}
-              class="w-9 h-9 rounded-full bg-dune group-hover:bg-ember text-harbour-ink group-hover:text-white flex items-center justify-center text-sm font-semibold transition-all duration-300 shadow-xs"
-              aria-label={`View ${cs.client} case study`}
-            >
-              &rarr;
             </a>
+
+            <h3 class="font-serif text-2xl text-harbour-ink font-normal leading-snug mb-2 group-hover:text-ember transition-colors">
+              <a href={`/case-studies/${item.slug}/`}>{item.client}</a>
+            </h3>
+            <p class="font-sans text-sm text-slate leading-relaxed mb-4">
+              {item.heroTitle}
+            </p>
           </div>
-        </div>
+
+          <a href={`/case-studies/${item.slug}/`} class="font-mono text-xs uppercase tracking-wider text-tide-deep font-semibold hover:text-ember">
+            Inspect Architecture &rarr;
+          </a>
+        </article>
       ))}
     </div>
-
-    <!-- Bottom Case Callout -->
-    <div class="mt-14 text-center">
-      <a 
-        href="#contact" 
-        class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-harbour-ink text-dune hover:bg-ember hover:text-white text-xs font-display uppercase tracking-widest font-semibold transition-all duration-300 shadow-subtle"
-      >
-        <span>Request Case Study Portfolio for Your Sector</span>
-        <span>&rarr;</span>
-      </a>
-    </div>
-
-  </Container>
+  </div>
 </section>
-
-<script is:inline>
-  const workFilterBtns = document.querySelectorAll('.work-filter-btn');
-  const workCards = document.querySelectorAll('.work-card');
-
-  workFilterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      workFilterBtns.forEach(b => {
-        b.classList.remove('bg-harbour-ink', 'text-white', 'shadow-subtle');
-        b.classList.add('text-slate');
-      });
-      btn.classList.add('bg-harbour-ink', 'text-white', 'shadow-subtle');
-      btn.classList.remove('text-slate');
-
-      const filter = btn.getAttribute('data-filter');
-
-      workCards.forEach(card => {
-        const cat = card.getAttribute('data-category');
-        if (filter === 'all' || cat === filter) {
-          card.style.display = card.classList.contains('work-card') ? (card.classList.contains('mb-16') ? 'block' : 'flex') : 'block';
-          card.style.opacity = '1';
-        } else {
-          card.style.display = 'none';
-          card.style.opacity = '0';
-        }
-      });
-    });
-  });
-</script>

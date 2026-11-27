@@ -1,11 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
 import Breadcrumbs from '../components/global/Breadcrumbs.astro';
-import Container from '../components/ui/Container.astro';
-import Badge from '../components/ui/Badge.astro';
-import { buildArticleSchema } from '../lib/seo/schema';
+import MobileQuickBar from '../components/global/MobileQuickBar.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { buildArticleSchema, buildBreadcrumbsSchema } from '../lib/seo/schema';
+import { resolvePhoto } from '../lib/media/photography';
 import type { ArticleData } from '../types/content';
 
 interface Props {
@@ -15,67 +17,107 @@ interface Props {
 const { article } = Astro.props;
 
 const breadcrumbs = [
-  { name: 'Perspectives', url: '/perspectives/post-commodity-web/' },
+  { name: 'Edge Notes', url: '/insights/' },
   { name: article.title, url: `/perspectives/${article.slug}/` }
 ];
 
-const articleSchema = buildArticleSchema({
-  title: article.title,
-  excerpt: article.excerpt,
-  author: article.author,
-  publishedAt: article.publishedAt,
-  slug: article.slug,
-});
+const articleSchemas = [
+  buildArticleSchema({
+    title: article.title,
+    excerpt: article.excerpt,
+    author: article.author,
+    publishedAt: article.publishedAt,
+    slug: article.slug,
+  }),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
 ---
 
-<BaseLayout seo={article.seo} customSchema={articleSchema}>
+<BaseLayout seo={article.seo} customSchema={articleSchemas}>
   <Header />
   <Breadcrumbs items={breadcrumbs} />
   
-  <main class="flex-grow py-16 lg:py-24 bg-dune">
-    <Container size="narrow">
-      
-      <div class="space-y-6 pb-12 border-b border-hairline">
-        <div class="flex items-center gap-3">
-          <Badge dotColor="ember">{article.essayNo}</Badge>
-          <span class="text-[11px] font-display uppercase tracking-widest text-slate-light">
-            {article.readingTime}
+  <main class="flex-grow bg-dune">
+    <!-- Monograph Header & Editorial Photography Banner -->
+    <section class="pt-14 pb-16 lg:pt-20 lg:pb-24">
+      <div class="max-w-[960px] mx-auto px-6">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-2 h-2 rounded-full bg-ember"></span>
+          <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
+            {article.essayNo} &bull; {article.category} &bull; {article.readingTime}
           </span>
         </div>
 
-        <h1 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-semibold text-harbour-ink leading-[1.14]">
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-normal text-harbour-ink leading-[1.08] mb-8">
           {article.title}
         </h1>
 
-        <div class="flex items-center justify-between text-[11px] font-display uppercase tracking-widest text-slate-light pt-4 border-t border-hairline/60">
-          <span>By {article.author}</span>
+        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono uppercase tracking-wider text-slate-light pb-10 border-b border-sand/70">
+          <span>By <strong class="text-harbour-ink">{article.author}</strong></span>
           <span>Published {article.publishedAt}</span>
         </div>
-      </div>
 
-      <!-- Article Body -->
-      <article class="prose prose-lg max-w-none pt-12 space-y-6 text-slate text-lg leading-relaxed font-sans">
-        <p class="font-editorial italic text-2xl text-harbour-ink leading-snug border-l-2 border-ember pl-6 py-2">
+        <!-- Editorial Banner Image -->
+        <div class="mt-10 parallax-wrap rounded-2xl overflow-hidden aspect-[16/9] shadow-[0_20px_50px_-15px_rgba(13,43,48,0.16)] bg-sand/30">
+          <Image 
+            src={resolvePhoto(article.featuredImage)}
+            alt={article.title}
+            widths={[800, 1400]}
+            sizes="(max-width: 1024px) 100vw, 80vw"
+            class="w-full h-full object-cover"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Monograph Content -->
+    <section class="pb-24 lg:pb-32">
+      <div class="max-w-[780px] mx-auto px-6">
+        <p class="font-serif italic text-2xl sm:text-3xl text-harbour-ink leading-snug border-l-2 border-ember pl-6 py-1 mb-10">
           {article.excerpt}
         </p>
 
-        <div class="space-y-6 text-slate text-base sm:text-lg leading-relaxed whitespace-pre-line">
+        <div class="space-y-6 text-slate text-base sm:text-lg leading-relaxed font-sans whitespace-pre-line">
           {article.content}
         </div>
-      </article>
 
-      <!-- Back to perspectives -->
-      <div class="pt-16 mt-16 border-t border-hairline flex items-center justify-between">
-        <a href="/perspectives/post-commodity-web/" class="text-[12px] font-display uppercase tracking-widest text-harbour-ink hover:text-ember font-semibold transition-colors">
-          &larr; All Monographs &amp; Research
-        </a>
-        <a href="/contact/" class="text-[12px] font-display uppercase tracking-widest text-ember hover:underline font-semibold">
-          Discuss With Partner &rarr;
-        </a>
+        <!-- Connected Practice Division Callout -->
+        {article.relatedDivisionSlug && (
+          <div class="mt-14 p-8 sm:p-10 rounded-2xl bg-harbour-ink text-dune flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-tide font-semibold block mb-1.5">
+                RELATED PRACTICE DIVISION
+              </span>
+              <h3 class="font-serif text-2xl text-white font-normal m-0">
+                {article.relatedDivisionTitle}
+              </h3>
+            </div>
+            <a 
+              href={`/services/${article.relatedDivisionSlug}/`}
+              class="btn-primary !bg-white !text-harbour-ink hover:!bg-dune shrink-0"
+            >
+              <span>Explore Division</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        )}
+
+        <!-- Footer Navigation Links -->
+        <div class="pt-14 mt-14 border-t border-sand/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <a href="/insights/" class="font-mono text-xs uppercase tracking-wider text-harbour-ink hover:text-ember font-semibold transition-colors">
+            &larr; All Edge Notes &amp; Teardowns
+          </a>
+          <a href="#contact" class="font-mono text-xs uppercase tracking-wider text-tide-deep hover:text-ember font-semibold transition-colors">
+            Start with an Edge Audit &rarr;
+          </a>
+        </div>
       </div>
+    </section>
 
-    </Container>
+    <ContactSection />
   </main>
 
   <Footer />
+  <MobileQuickBar />
 </BaseLayout>

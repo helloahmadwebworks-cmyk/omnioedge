@@ -1,156 +1,114 @@
 ---
-import { serviceDivisionsData } from '../../lib/cms/services-registry';
+import { getFourPillars } from '../../lib/cms/four-pillars';
+import { flagshipProgrammes } from '../../lib/cms/programmes';
 
-const divisions = Object.values(serviceDivisionsData);
+const divisions = getFourPillars();
 ---
 
 <div 
   id="megaMenuOverlay" 
-  class="hidden absolute top-full left-0 w-full bg-dune-light border-b border-hairline shadow-floating z-50 transition-all duration-300"
+  class="hidden absolute top-full left-0 w-full bg-dune border-b border-sand shadow-[0_24px_50px_-12px_rgba(13,43,48,0.22)] z-50 transition-all duration-300 max-h-[82vh] overflow-y-auto"
   role="region"
-  aria-label="Services Navigation"
+  aria-label="Capabilities Directory Navigation"
 >
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-10">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-8">
     
     <!-- Mega Menu Header -->
-    <div class="flex items-center justify-between border-b border-hairline pb-4 mb-8">
+    <div class="flex items-center justify-between border-b border-sand/70 pb-4 mb-6">
       <div>
-        <span class="font-display text-[11px] uppercase tracking-ultra text-ember font-semibold block">
-          PRACTICE ARCHITECTURE &bull; 6 CORE DIVISIONS
+        <span class="font-mono text-[11px] uppercase tracking-wider text-ember font-semibold block">
+          PRACTICE ARCHITECTURE &bull; 4 CORE DIVISIONS
         </span>
-        <h3 class="font-headline text-xl font-semibold text-harbour-ink">
-          Connected Capabilities. One Accountable Partner.
+        <h3 class="font-serif text-2xl font-normal text-harbour-ink m-0">
+          Every commercial capability under one accountable partner.
         </h3>
       </div>
       <div class="flex items-center gap-6">
-        <a href="/services/" class="text-[12px] font-display uppercase tracking-widest text-harbour-ink font-semibold hover:text-ember transition-colors flex items-center gap-1.5">
-          <span>All 24 Services Directory</span>
+        <a href="/services/" class="text-xs font-mono uppercase tracking-wider text-harbour-ink font-semibold hover:text-ember transition-colors flex items-center gap-1.5">
+          <span>Full Service Registry</span>
           <span>&rarr;</span>
         </a>
-        <button id="megaMenuCloseBtn" type="button" class="text-xs font-display uppercase tracking-wider text-slate hover:text-harbour-ink p-1 cursor-pointer" aria-label="Close menu">
+        <button id="megaMenuCloseBtn" type="button" class="text-xs font-mono uppercase tracking-wider text-slate hover:text-harbour-ink p-1 cursor-pointer" aria-label="Close menu">
           [ Close &times; ]
         </button>
       </div>
     </div>
 
-    <!-- 6 Divisions Columns Grid (With 7th Column Featured Project Preview Card) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Strictly 4 Core Divisions + 4 Flagship Programmes -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
-      <!-- Left 9 Cols: 6 Divisions in 3x2 Grid -->
-      <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Left 9 Cols: Strictly 4 Divisions (2x2 clean editorial grid) -->
+      <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-5">
         {divisions.map((div) => (
-          <div class="p-5 rounded-2xl bg-white border border-hairline hover:border-harbour-ink transition-all group shadow-xs hover:shadow-subtle flex flex-col justify-between">
+          <div class="p-5 rounded-2xl bg-white border border-sand/70 hover:border-tide transition-all flex flex-col justify-between">
             <div>
-              <!-- Division Header -->
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-display text-[11px] font-semibold px-2 py-0.5 rounded bg-dune text-harbour-ink">
-                  DIV {div.number}
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-mono text-[10px] font-semibold text-tide">
+                  DIVISION {div.number} &bull; {div.services.length} CAPABILITIES
                 </span>
-                <span class="text-[10px] font-display uppercase tracking-wider text-tide font-semibold">
-                  {div.shortTitle}
-                </span>
+                <a href={div.overviewHref} class="text-[10px] font-mono uppercase tracking-wider text-tide-deep font-semibold hover:text-ember">
+                  Overview &rarr;
+                </a>
               </div>
 
-              <!-- Division Title -->
-              <h4 class="font-headline text-base font-semibold text-harbour-ink group-hover:text-ember transition-colors mb-2">
-                <a href={`/services/${div.slug}/`}>{div.title}</a>
+              <h4 class="font-serif text-xl font-normal text-harbour-ink hover:text-ember transition-colors mb-3">
+                <a href={div.overviewHref}>{div.title}</a>
               </h4>
 
-              <!-- Popular Child Services -->
-              <ul class="space-y-1.5 text-xs text-slate border-t border-hairline/60 pt-2.5">
-                {div.services.slice(0, 3).map((srv) => (
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[11.5px] text-slate border-t border-sand/50 pt-3">
+                {div.services.map((srv) => (
                   <li>
                     <a 
-                      href={`/services/${div.slug}/${srv.slug}/`}
-                      class="hover:text-ember transition-colors flex items-center justify-between py-0.5 group/item"
+                      href={`/services/${srv.divisionSlug}/${srv.slug}/`}
+                      class="hover:text-ember transition-colors flex items-baseline justify-between gap-1.5 py-0.5 group/item"
                     >
-                      <span class="group-hover/item:underline font-medium">{srv.name}</span>
-                      <span class="text-[10px] text-slate-light group-hover/item:text-ember">&rarr;</span>
+                      <span class="group-hover/item:underline font-medium leading-snug">{srv.name}</span>
+                      <span class="text-[10px] text-slate-light group-hover/item:text-ember shrink-0">&rarr;</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
-
-            <!-- Bottom Action -->
-            <div class="pt-3 border-t border-hairline/60 mt-3 flex items-center justify-between text-[11px]">
-              <a 
-                href={`/services/${div.slug}/`}
-                class="text-harbour-ink font-semibold group-hover:text-ember inline-flex items-center gap-1 font-display uppercase tracking-wider text-[10px]"
-              >
-                <span>View Division</span>
-                <span>&rarr;</span>
-              </a>
-            </div>
           </div>
         ))}
       </div>
 
-      <!-- Right 3 Cols: Visual Featured Case Spotlight Card -->
-      <div class="lg:col-span-3 p-6 rounded-2xl bg-harbour-ink text-dune border border-harbour-ink shadow-floating flex flex-col justify-between h-full">
+      <!-- Right 3 Cols: 4 Flagship Cross-Discipline Programmes -->
+      <div class="lg:col-span-3 p-6 rounded-2xl bg-harbour-ink text-dune flex flex-col justify-between h-full">
         <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-display uppercase tracking-widest bg-ember text-white font-semibold">
-              FEATURED BLUEPRINT
-            </span>
-            <span class="text-xs text-emerald-400 font-mono font-semibold">+41% CRO</span>
-          </div>
+          <span class="px-2.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-ember text-white font-semibold inline-block mb-3">
+            4 FLAGSHIP PROGRAMMES
+          </span>
 
-          <h4 class="font-headline text-lg font-semibold text-white mb-2 leading-snug">
-            Headless Shopify Plus &bull; Aura Commerce
+          <h4 class="font-serif text-xl font-normal text-white mb-4 leading-snug">
+            Integrated Growth Stacks
           </h4>
 
-          <p class="text-xs text-dune-warm/80 leading-relaxed mb-4">
-            Sub-second checkout velocity and Cloudflare Edge caching for regional luxury commerce.
-          </p>
-
-          <div class="overflow-hidden rounded-xl aspect-[16/10] bg-white/10 border border-white/10 mb-4 relative">
-            <img 
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" 
-              alt="Aura Commerce Project"
-              class="w-full h-full object-cover"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/80 to-transparent"></div>
-            <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-harbour-ink/90 text-[9px] font-mono text-white">
-              0.4s Edge Latency
-            </div>
-          </div>
+          <ul class="space-y-3 border-t border-sand/15 pt-4 mb-6">
+            {flagshipProgrammes.map((prog) => (
+              <li class="border-b border-sand/10 pb-3 last:border-b-0">
+                <a href={`/programmes/${prog.slug}/`} class="group block">
+                  <span class="font-serif text-base text-white group-hover:text-ember transition-colors block">
+                    {prog.number}. {prog.title}
+                  </span>
+                  <span class="font-mono text-[10px] text-slate-300 leading-tight block pt-0.5">
+                    {prog.tagline}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <a 
-          href="/case-studies/aura-genomics/"
-          class="w-full py-2.5 px-4 rounded-xl bg-ember hover:bg-ember-dark text-white text-center font-display uppercase tracking-widest text-[11px] font-semibold transition-all shadow-subtle flex items-center justify-center gap-2"
+          href="/contact/"
+          class="btn-primary !bg-white !text-harbour-ink hover:!bg-dune w-full !py-2.5 text-xs justify-center"
         >
-          <span>Explore Full Case</span>
+          <span>Start with an Edge Audit</span>
           <span>&rarr;</span>
         </a>
       </div>
 
-    </div>
-
-    <!-- Bottom Conversion Bar inside Mega Menu -->
-    <div class="mt-8 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 bg-dune p-5 rounded-2xl shadow-subtle">
-      <div class="flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-ember animate-pulse flex-shrink-0"></span>
-        <div>
-          <span class="text-[13px] font-headline font-semibold text-harbour-ink block">
-            Looking for a connected multi-division roadmap?
-          </span>
-          <span class="text-xs text-slate">
-            Speak directly with a senior partner. Fixed scope, guaranteed delivery schedule, and mutual NDA.
-          </span>
-        </div>
-      </div>
-      <div class="flex items-center gap-4 flex-shrink-0">
-        <a href="#audit" class="text-[12px] font-display uppercase tracking-widest text-harbour-ink hover:text-ember font-semibold">
-          Free Website Audit &rarr;
-        </a>
-        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ember text-white text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember-dark transition-colors shadow-subtle">
-          <span>Start a Project</span>
-          <span>&rarr;</span>
-        </a>
-      </div>
     </div>
 
   </div>

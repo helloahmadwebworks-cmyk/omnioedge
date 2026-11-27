@@ -233,16 +233,16 @@ export const servicesData: Record<string, ServiceData> = {
 
   'lead-generation': {
     slug: 'lead-generation',
-    title: 'B2B Conversion Systems & Pipeline Architecture',
+    title: 'B2B Lead Generation & LinkedIn Acquisition UAE',
     category: 'Growth',
     eyebrow: '10 / CONVERSION ARCHITECTURE',
-    summary: 'Transforming passive website traffic into qualified enterprise pipeline. We design frictionless intake funnels, instant CRM routing, and multi-touch nurture tracks.',
-    deliverables: ['Conversion Rate Optimization', 'Interactive Inquiry Calculators', 'CRM & HubSpot Webhook Pipeline', 'Automated Lead Scoring'],
+    summary: 'Unlike conventional B2B lead generation companies in Dubai, we connect LinkedIn B2B acquisition in the UAE with high-speed landing funnels, instant CRM routing, and revenue Trace Reports.',
+    deliverables: ['Conversion Rate Optimisation', 'LinkedIn B2B Acquisition UAE', 'CRM & HubSpot Webhook Pipeline', 'Automated Lead Scoring'],
     relatedServices: ['ppc-advertising', 'web-design', 'search-engine-optimization'],
     relatedIndustries: ['finance', 'construction', 'manufacturing'],
     seo: {
-      title: 'B2B Lead Generation & Conversion Architecture | OMNIOEDGE',
-      description: 'Systematic enterprise lead generation, frictionless intake forms, and CRM pipeline automation.'
+      title: 'B2B Lead Generation Companies in Dubai & UAE | OmnioEdge',
+      description: 'Outperforming standard B2B lead generation companies in Dubai with unified LinkedIn B2B acquisition in the UAE, fast landing funnels, and CRM.'
     }
   },
 
@@ -323,11 +323,11 @@ export const servicesData: Record<string, ServiceData> = {
 
   'applied-ai-architecture': {
     slug: 'applied-ai-architecture',
-    title: 'Semantic Vector Ontologies & Agentic Reasoning',
+    title: 'In-House AI Chatbots & Conversational Agents',
     category: 'Intelligence',
     eyebrow: '16 / ARTIFICIAL INTELLIGENCE',
-    summary: 'Translating proprietary corporate knowledge into actionable intelligence through vector databases, retrieval-augmented generation (RAG), and autonomous reasoning agents.',
-    deliverables: ['Semantic Knowledge Graph', 'Vector Database Cluster', 'RAG Query Pipeline', 'Autonomous Agentic Bots'],
+    summary: 'Operating as a direct AI chatbot development company in the UAE, we engineer proprietary RAG conversational intake agents that qualify enquiries in 90 seconds and sync directly to your CRM.',
+    deliverables: ['Semantic Knowledge Graph', 'Vector Database Cluster', 'RAG Query Pipeline', 'In-House Conversational AI Agents'],
     vectors: [
       { vector: 'Vector A', title: 'Zero Hallucination', desc: 'Strict deterministic retrieval from verified corporate documents only.' },
       { vector: 'Vector B', title: 'Data Isolation', desc: 'Ensuring enterprise intellectual property is never exposed to public LLM training sets.' }
@@ -335,8 +335,8 @@ export const servicesData: Record<string, ServiceData> = {
     relatedServices: ['custom-software-development', 'custom-api-integration'],
     relatedIndustries: ['healthcare', 'finance', 'legal'],
     seo: {
-      title: 'Applied AI Architecture & Semantic Intelligence | OMNIOEDGE',
-      description: 'Enterprise AI architecture, semantic knowledge graphs, vector retrieval, and autonomous agents.'
+      title: 'AI Chatbot Development Company UAE & RAG AI | OmnioEdge',
+      description: 'In-house AI chatbot development company in the UAE engineering custom RAG agents and automated WhatsApp intake connected directly to your CRM.'
     }
   }
 };
@@ -843,157 +843,184 @@ export const locationsData: Record<string, LocationData> = {
 };
 
 export const caseStudiesData: Record<string, CaseStudyData> = {
-  'aura-genomics': {
-    slug: 'aura-genomics',
-    client: 'Aura Genomic Intelligence',
-    industry: 'Healthcare & Life Sciences',
-    timeline: '24-Month Engagement',
-    heroTitle: 'Consolidating 16 Regional Repositories into a Sovereign Diagnostic Vault',
-    challenge: 'Aura faced severe scaling limits: petabytes of gene-sequencing datasets were locked in regional silos with incompatible schemas and 48-hour diagnostic turnaround times.',
-    architecture: 'Designed an event-driven edge delivery topology with type-safe analytical surfaces and biometrically encrypted access gates.',
-    businessImpact: 'Diagnostic reporting time dropped from 48 hours to under 90 seconds while scaling to 500,000+ patient records with zero security breaches.',
+  'omnioedge-platform-self-audit': {
+    slug: 'omnioedge-platform-self-audit',
+    client: 'OmnioEdge Platform (Self-Audit)',
+    industry: 'Whole-Business Growth & Digital Architecture',
+    timeline: 'Internal Reference Architecture',
+    heroTitle: 'How We Engineered Our Own Sub-Second Static Platform & Source-to-Enquiry Attribution',
+    challenge: 'Most UAE digital agencies run sluggish template sites burdened with render-blocking plugins while lecturing clients about performance and clarity.',
+    architecture: 'Architected on Astro static edge prerendering, Tailwind CSS v4 tokens, self-hosted image assets, structured Organization/Service/FAQPage schemas, and zero-hijack native scrolling wired to server-side Zod + webhook intake.',
+    businessImpact: 'Delivered 180+ statically compiled pages with clean HTML semantics, full mobile touch ergonomics, and end-to-end UAE PDPL enquiry traceability.',
     metrics: [
-      { label: 'Diagnostic Speed', value: '90 Sec' },
-      { label: 'Silos Consolidated', value: '16 Repos' },
-      { label: 'Uptime Integrity', value: '100%' }
+      { label: 'AUDIT TYPE', value: 'Self-Audit' },
+      { label: 'OUTPUT', value: 'Static Edge' },
+      { label: 'CLIENT LOCK-IN', value: 'Zero' }
     ],
-    servicesUsed: ['custom-software-development', 'web-design', 'applied-ai-architecture'],
-    featuredImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+    servicesUsed: ['custom-website-development', 'technical-seo-audit', 'geo-ai-search-optimization'],
+    featuredImage: 'dubaiSkyline',
     seo: {
-      title: 'Aura Genomics Platform Case Study | OMNIOEDGE',
-      description: 'Case archive: How OMNIOEDGE engineered the sovereign diagnostic data vault for Aura Genomics.'
+      title: 'OmnioEdge Self-Audit: Static Architecture & Attribution | OmnioEdge',
+      description: 'Transparent architectural self-audit detailing how OmnioEdge built its own fast static platform, structured schemas, and Edge Audit intake.'
     }
   },
 
-  'vanguard-asset-management': {
-    slug: 'vanguard-asset-management',
-    client: 'Vanguard Global Asset Management',
-    industry: 'Banking & Wealth',
-    timeline: '18-Month Engagement',
-    heroTitle: 'Executive Wealth Portal Redesign: Transitioning Liquidity into Clarity',
-    challenge: 'Managing $40B+ in cross-border liquidity across three legacy desktop portals caused severe operational latency and executive friction.',
-    architecture: 'Built a unified executive command canvas on Astro and React with websocket-driven portfolio telemetry and multi-jurisdictional compliance logic.',
-    businessImpact: 'Daily portfolio reconciliation time decreased by 73% and client reporting portal engagement surged by 140%.',
+  'uae-retail-ecommerce-teardown': {
+    slug: 'uae-retail-ecommerce-teardown',
+    client: 'UAE Retail & Ecommerce (Illustrative Teardown)',
+    industry: 'Retail & Ecommerce • Illustrative Teardown',
+    timeline: 'Diagnostic Model',
+    heroTitle: 'Tracing Margin Leakage Across Paid Media, Cash-on-Delivery Returns, and Marketplace Commissions',
+    challenge: 'Illustrative diagnostic showing how regional consumer brands scale gross Meta revenue while losing net contribution margin to high COD return logistics and unhedged Noon/Amazon commissions.',
+    architecture: 'Combines storefront checkout engineering (Tabby, Tamara BNPL, and native Apple Pay), WhatsApp prepaid confirmation prompts, and a reconciled Power BI contribution-margin ledger.',
+    businessImpact: 'Provides founders with an inspectable blueprint separating profitable SKU acquisition from margin-diluting volume prior to committing further ad capital.',
     metrics: [
-      { label: 'Assets Monitored', value: '$40B+' },
-      { label: 'Reporting Velocity', value: '+140%' }
+      { label: 'FORMAT', value: 'Illustrative' },
+      { label: 'FOCUS', value: 'Net Margin' },
+      { label: 'PAYMENTS', value: 'Tabby / Apple Pay' }
     ],
-    servicesUsed: ['web-design', 'custom-software-development'],
-    featuredImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+    servicesUsed: ['cro-uae-checkout-engineering', 'shopify-plus-development', 'power-bi-looker-executive-dashboards'],
+    featuredImage: 'retailSpace',
     seo: {
-      title: 'Vanguard Asset Management Case Study | OMNIOEDGE',
-      description: 'Case study: Executive wealth portal engineering and real-time liquidity analytics canvas.'
+      title: 'UAE Retail & Ecommerce Margin Teardown (Illustrative) | OmnioEdge',
+      description: 'Illustrative UAE sector teardown examining ecommerce contribution margin, Tabby/Tamara checkout velocity, and marketplace commissions.'
     }
   },
 
-  'solaria-clean-energy': {
-    slug: 'solaria-clean-energy',
-    client: 'Solaria Planetary Energy',
-    industry: 'Energy & Infrastructure',
-    timeline: '12-Month Engagement',
-    heroTitle: 'Planetary Infrastructure Interface Managing Sub-Second Grid Telemetry',
-    challenge: 'Sub-second sensor data from 120 renewable energy generation sites across 4 continents overwhelmed central dispatch controllers.',
-    architecture: 'Engineered an edge ingestion pipeline with WebGL geospatial vector maps and automated anomaly detection.',
-    businessImpact: 'Unscheduled grid curtailment reduced by 31%, preserving $18M in renewable energy revenue annually.',
+  'uae-distribution-portal-teardown': {
+    slug: 'uae-distribution-portal-teardown',
+    client: 'UAE Distribution & Trading (Illustrative Teardown)',
+    industry: 'Distribution & Trading • Illustrative Teardown',
+    timeline: 'Diagnostic Model',
+    heroTitle: 'Replacing Repetitive WhatsApp Quoting With ERP-Connected B2B Ordering & 90-Second AI Intake',
+    challenge: 'Illustrative operational model demonstrating how mid-market UAE wholesale distributors lose sales team hours re-keying routine reorders from spreadsheets and chat threads.',
+    architecture: 'Pairs an authenticated B2B wholesale portal synced to Odoo/Zoho inventory and account pricing tiers with an in-house WhatsApp AI qualification assistant routing new RFQs directly to CRM.',
+    businessImpact: 'Demonstrates how trading houses shift repeat wholesale reorders to self-service while protecting staff capacity for high-value corporate accounts.',
     metrics: [
-      { label: 'Energy Saved', value: '$18M/yr' },
-      { label: 'Telemetry Latency', value: '<50ms' }
+      { label: 'FORMAT', value: 'Illustrative' },
+      { label: 'ERP SYNC', value: 'Odoo / Zoho' },
+      { label: 'AI INTAKE', value: 'In-House RAG' }
     ],
-    servicesUsed: ['custom-software-development', 'custom-api-integration'],
-    featuredImage: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80',
+    servicesUsed: ['b2b-wholesale-distributor-portals', 'whatsapp-ai-sales-support-agents', 'erp-accounting-marketplace-integrations'],
+    featuredImage: 'logisticsPort',
     seo: {
-      title: 'Solaria Planetary Clean Energy Case Study | OMNIOEDGE',
-      description: 'Case study: Real-time clean energy telemetry interface and predictive grid anomaly detection.'
-    }
-  },
-
-  'meridian-logistics': {
-    slug: 'meridian-logistics',
-    client: 'Meridian Global Freight',
-    industry: 'Logistics & Supply Chain',
-    timeline: '15-Month Engagement',
-    heroTitle: 'Autonomous Freight Tracking & Edge Ingestion Across 60 Ports',
-    challenge: 'Container visibility blind spots across Pacific transit corridors resulted in substantial demurrage penalties and tracking disputes.',
-    architecture: 'Created an offline-first mobile inspection app paired with an edge-cached tracking portal supporting 50,000 daily commercial queries.',
-    businessImpact: 'Customs clearance disputes fell by 82% and demurrage fees dropped by $4.2M in the first fiscal year.',
-    servicesUsed: ['mobile-application-development', 'website-development'],
-    featuredImage: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80',
-    seo: {
-      title: 'Meridian Global Freight Case Study | OMNIOEDGE',
-      description: 'Case study: Global logistics tracking platform and edge data synchronization.'
-    }
-  },
-
-  'helvetica-luxury-horology': {
-    slug: 'helvetica-luxury-horology',
-    client: 'Helvetica Haute Horlogerie',
-    industry: 'Jewellery & Luxury Goods',
-    timeline: '9-Month Engagement',
-    heroTitle: 'Tactile Digital Provenance for Independent Swiss Mechanical Timepieces',
-    challenge: 'An independent Geneva watchmaker required an e-commerce platform matching the artisanal hand-finishing of their mechanical movements.',
-    architecture: 'Developed an editorial Astro storefront with fluid micro-interactions, cryptographic serial verification, and private VIP allocation.',
-    businessImpact: 'Direct atelier allocations sold out in 4 minutes, reducing distributor margins by 28%.',
-    servicesUsed: ['web-design', 'ecommerce-development'],
-    featuredImage: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80',
-    seo: {
-      title: 'Helvetica Haute Horlogerie Case Study | OMNIOEDGE',
-      description: 'Case study: Haute horlogerie digital provenance and luxury craft e-commerce.'
-    }
-  },
-
-  'apex-capital-partners': {
-    slug: 'apex-capital-partners',
-    client: 'Apex Capital Partners',
-    industry: 'Private Equity & Advisory',
-    timeline: '6-Month Engagement',
-    heroTitle: 'Private Equity Deal Sourcing & Sovereign LP Reporting Vault',
-    challenge: 'Manual quarterly reporting cycles delayed capital calls and frustrated institutional limited partners across Europe and Asia.',
-    architecture: 'Built a secure investor reporting vault with multi-factor biometric authentication and automated waterfall calculations.',
-    businessImpact: 'Reporting cycle reduced from 14 days to 4 hours post-quarter end with 100% LP satisfaction.',
-    servicesUsed: ['custom-software-development', 'web-design'],
-    featuredImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
-    seo: {
-      title: 'Apex Capital Private Equity Case Study | OMNIOEDGE',
-      description: 'Case study: Private equity investor portal and automated waterfall distribution engine.'
-    }
-  },
-
-  'kyoto-mobility-systems': {
-    slug: 'kyoto-mobility-systems',
-    client: 'Kyoto EV Fleet Networks',
-    industry: 'Automotive & EV Mobility',
-    timeline: '14-Month Engagement',
-    heroTitle: 'Predictive Charging & Battery Health Ingestion for 10,000 EV Taxis',
-    challenge: 'Battery degradation and peak-tariff charging costs strained the operating margins of a municipal electric taxi fleet.',
-    architecture: 'Implemented a real-time battery analytics pipeline with automated off-peak charging schedules based on hourly wholesale energy tariffs.',
-    businessImpact: 'Fleet electricity costs dropped by 24% while extending average battery cycle longevity by 18 months.',
-    servicesUsed: ['custom-software-development', 'custom-api-integration'],
-    featuredImage: 'https://images.unsplash.com/photo-1558441719-8b489c63f7d1?auto=format&fit=crop&w=1200&q=80',
-    seo: {
-      title: 'Kyoto Mobility EV Fleet Case Study | OMNIOEDGE',
-      description: 'Case study: Electric fleet charging telemetry and predictive battery preservation software.'
-    }
-  },
-
-  'omni-health-diagnostics': {
-    slug: 'omni-health-diagnostics',
-    client: 'Omni Health Systems',
-    industry: 'Healthcare & Life Sciences',
-    timeline: '10-Month Engagement',
-    heroTitle: 'Zero-Latency Diagnostic Cloud Infrastructure Across 40 Clinics',
-    challenge: 'High-resolution MRI and CT scans caused network freezes when transmitted across remote outpatient clinics.',
-    architecture: 'Engineered an edge-compressed DICOM streaming service with web-based radiology canvas.',
-    businessImpact: 'Image load times plunged from 45 seconds to 1.2 seconds, allowing immediate clinical emergency evaluations.',
-    servicesUsed: ['custom-software-development', 'web-design'],
-    featuredImage: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=80',
-    seo: {
-      title: 'Omni Health Diagnostic Cloud Case Study | OMNIOEDGE',
-      description: 'Case study: High-speed medical imaging cloud and edge DICOM streaming platform.'
+      title: 'UAE B2B Distribution Portal Teardown (Illustrative) | OmnioEdge',
+      description: 'Illustrative UAE distribution teardown covering B2B wholesale portals, Odoo/Zoho ERP synchronisation, and WhatsApp AI qualification.'
     }
   }
 };
 
 export const articlesData: Record<string, ArticleData> = {
+  'why-uae-ecommerce-brands-lose-margin-between-ads-and-marketplaces': {
+    slug: 'why-uae-ecommerce-brands-lose-margin-between-ads-and-marketplaces',
+    title: 'Why UAE Ecommerce Brands Lose Margin Between Meta Ads, Returns, and Noon/Amazon Fees',
+    essayNo: 'EDGE NOTE 01',
+    author: 'Seemant • OmnioEdge',
+    publishedAt: '2026-03-01',
+    readingTime: '7 MIN READ',
+    category: 'UAE Retail & Ecommerce',
+    featuredImage: 'retailSpace',
+    relatedDivisionSlug: 'ecommerce-development',
+    relatedDivisionTitle: 'E-Commerce Development & Growth Programme',
+    excerpt: 'Gross revenue figures across UAE retail frequently mask severe net margin erosion caused by disconnected ad spend, marketplace commissions, and cash-on-delivery return rates.',
+    content: `
+      Across Dubai, Abu Dhabi, and Sharjah, many ecommerce founders assume revenue volume translates directly into commercial profit. In practice, top-line growth often conceals steady margin dilution across three uncoordinated leaks.
+
+      First, paid acquisition teams optimise for front-end ROAS on Meta or Google without factoring in actual cash-on-delivery (COD) cancellation rates or courier return logistics. When 20 to 30 percent of regional orders return unpaid, the reported cost per acquisition understates true customer cost dramatically.
+
+      Second, marketplaces such as Amazon.ae and Noon absorb 15 to 25 percent in referral, fulfilment, and sponsored placement fees. Without clear channel-level contribution margin tracking, brands inadvertently subsidise low-margin SKU volume on third-party marketplaces instead of building direct repeat cohorts on their own Shopify Plus or headless storefront.
+
+      Third, sluggish mobile checkout experiences and delayed WhatsApp order confirmations forfeit high-intent shoppers who have already been paid for through ad spend.
+
+      Solving this requires connecting storefront engineering, marketplace unit economics, product content clarity, and a monthly Trace Report that measures profit per order rather than gross sales.
+    `,
+    seo: {
+      title: 'Why UAE Ecommerce Brands Lose Margin Between Ads and Marketplaces | OmnioEdge',
+      description: 'An operator teardown of why UAE ecommerce brands lose profit between Meta ads, cash-on-delivery returns, and Amazon/Noon marketplace commissions.'
+    }
+  },
+
+  'b2b-digital-growth-for-uae-distribution-and-trading-companies': {
+    slug: 'b2b-digital-growth-for-uae-distribution-and-trading-companies',
+    title: 'How UAE Distribution & Trading Companies Build Repeatable Digital Order Channels',
+    essayNo: 'EDGE NOTE 02',
+    author: 'Seemant • OmnioEdge',
+    publishedAt: '2026-03-08',
+    readingTime: '8 MIN READ',
+    category: 'Distribution & Trading',
+    featuredImage: 'logisticsPort',
+    relatedDivisionSlug: 'mobile-apps-software',
+    relatedDivisionTitle: 'Customer Portals & Custom Business Automation',
+    excerpt: 'Wholesale distributors across Jebel Ali, Sharjah, and Riyadh lose hours daily to manual WhatsApp quote chasing instead of structured B2B digital portals.',
+    content: `
+      Many long-established trading houses across the UAE and Saudi Arabia run multi-million dirham supply chains on manual WhatsApp messages, Excel price sheets, and repetitive telephone follow-ups.
+
+      This operational habit creates two commercial bottlenecks. First, sales teams spend high-value hours re-keying routine reorders rather than developing new corporate accounts. Second, procurement managers at hospitality groups, contractors, and retailers increasingly expect immediate stock visibility, account-specific tier pricing, and instant invoice documentation.
+
+      Building a repeatable digital order channel does not mean replacing relationships with impersonal software. It means deploying a clean B2B client portal integrated with ERP inventory, paired with an in-house conversational AI intake agent that qualifies new trade enquiries within 90 seconds—even outside weekday office hours.
+
+      Once repeatable reorders shift online and inbound RFQs route cleanly to your sales desk, working capital turns faster and administrative drag drops sharply.
+    `,
+    seo: {
+      title: 'B2B Digital Growth for UAE Distribution & Trading Companies | OmnioEdge',
+      description: 'How UAE wholesalers and trading houses replace manual WhatsApp quoting with B2B customer portals and automated RFQ intake.'
+    }
+  },
+
+  'the-cost-of-fragmented-marketing-vendors-in-dubai': {
+    slug: 'the-cost-of-fragmented-marketing-vendors-in-dubai',
+    title: 'Growth Bought in Pieces: Why Hiring Separate Web, SEO, and CRM Agencies Fails UAE SMEs',
+    essayNo: 'EDGE NOTE 03',
+    author: 'Seemant • OmnioEdge',
+    publishedAt: '2026-03-14',
+    readingTime: '6 MIN READ',
+    category: 'Commercial Governance',
+    featuredImage: 'architecture',
+    relatedDivisionSlug: 'web-design-development',
+    relatedDivisionTitle: 'Web Design & Corporate Flagship Development',
+    excerpt: 'When separate suppliers build the website, manage Google Ads, and configure the CRM, each claims success on isolated metrics while qualified revenue stalls.',
+    content: `
+      A common pattern among ambitious businesses in Dubai and Abu Dhabi is buying digital capabilities piecemeal: a boutique agency designs the website, a performance shop buys Google Ads, a freelancer writes monthly SEO posts, and an IT contractor sets up a CRM.
+
+      When enquiries stagnate, finger-pointing begins immediately. The paid media buyer blames the landing page conversion rate; the web designer points to slow follow-up by the sales team; the SEO supplier shows rising impressions on non-commercial keywords.
+
+      No single supplier owns the entire journey from initial search query to bank deposit. Furthermore, management teams spend ten hours a week coordinating conflicting retainers instead of running the business.
+
+      OmnioEdge exists to eliminate vendor fragmentation. We diagnose the entire commercial system through an Edge Audit first, fix scope and price in writing, and bring brand, web, search, and in-house automation together under one accountable partner.
+    `,
+    seo: {
+      title: 'Growth Bought in Pieces: The Cost of Fragmented Agencies in Dubai | OmnioEdge',
+      description: 'Why hiring disconnected web, SEO, and CRM vendors fails UAE SMEs and how unified whole-business accountability restores commercial growth.'
+    }
+  },
+
+  'geo-ai-search-optimisation-for-uae-businesses': {
+    slug: 'geo-ai-search-optimisation-for-uae-businesses',
+    title: 'Beyond Google Rankings: How UAE Businesses Get Cited in ChatGPT and AI Overviews',
+    essayNo: 'EDGE NOTE 04',
+    author: 'Seemant • OmnioEdge',
+    publishedAt: '2026-03-21',
+    readingTime: '9 MIN READ',
+    category: 'Search & AI Discovery',
+    featuredImage: 'searchMarketing',
+    relatedDivisionSlug: 'digital-marketing-seo',
+    relatedDivisionTitle: 'Digital Marketing, SEO, GEO & AEO',
+    excerpt: 'B2B procurement heads and founders across the GCC now query ChatGPT, Perplexity, and Google AI Overviews before shortlisting regional suppliers.',
+    content: `
+      Traditional SEO agencies still measure success solely by ten blue links. Yet across the UAE and Saudi Arabia, commercial buyers increasingly bypass search results pages and ask generative AI platforms directly: which software integrator fits our logistics workflow, or which agency builds headless storefronts in Dubai.
+
+      Answer Engines and Generative AI systems do not pick suppliers based on keyword stuffing or purchased backlink schemes. They select entities backed by coherent technical markup, verifiable factual proof, consistent business citations across authoritative portals, and plain-language answers to buyer trade-offs.
+
+      To earn reliable inclusion in ChatGPT Search, Perplexity, and Google AI Overviews, your platform must pair clean static HTML performance and valid JSON-LD Schema graphs with structured, human-written commercial teardowns that demonstrate genuine regional authority.
+
+      Technical architecture fixes and entity hygiene show improvements within weeks; sustained search and AI citation prominence builds steadily over three to six months, tracked transparently in our Trace Report.
+    `,
+    seo: {
+      title: 'GEO & AI Search Optimisation for UAE Businesses | OmnioEdge',
+      description: 'How UAE enterprises structure entity authority, Schema.org data, and commercial content to get cited in ChatGPT, Perplexity, and AI Overviews.'
+    }
+  },
+
   'post-commodity-web': {
     slug: 'post-commodity-web',
     title: 'The Post-Commodity Web: Why Craft Outperforms Standardization',
@@ -1168,7 +1195,7 @@ export const genericPagesData: Record<string, GenericPageData> = {
       eyebrow: '00 / INSTITUTIONAL IDENTITY',
       headline: 'At the Confluence of Tactile Craft and Computing Rigor.',
       supportingText: 'OMNIOEDGE is an integrated creative studio, engineering laboratory, and strategic capital partner. We reject the divide between aesthetic distinction and algorithmic durability.',
-      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+      image: 'luxuryArchitecture'
     },
     sections: [
       {
@@ -1206,7 +1233,7 @@ export const genericPagesData: Record<string, GenericPageData> = {
       eyebrow: 'DIAGNOSTIC INTAKE',
       headline: 'Uncover Hidden Code Debt, Latency Bottlenecks & Search Blindspots.',
       supportingText: 'Request a complimentary forensic audit conducted directly by our senior engineering partners. We evaluate Core Web Vitals, crawl topologies, security headers, and conversion flow under bilateral NDA.',
-      image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
+      image: 'boardroom'
     },
     sections: [
       {
@@ -1242,7 +1269,7 @@ export const genericPagesData: Record<string, GenericPageData> = {
       eyebrow: 'PARTNER INTAKE',
       headline: 'Your Next Chapter Starts With a Better Digital Foundation.',
       supportingText: 'Direct partner advisory for global institutions, fast-scaling ventures, and cultural organizations. We accept a select number of collaborative transformation initiatives per quarter.',
-      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+      image: 'luxuryArchitecture'
     },
     sections: [
       {
@@ -1265,8 +1292,8 @@ export const genericPagesData: Record<string, GenericPageData> = {
     hero: {
       eyebrow: '06 / DIALOGUE',
       headline: 'Global Practice Presence. Direct Partner Access.',
-      supportingText: 'We maintain synchronized studio practices across Zurich, London, New York, and Dubai. All enquiries are reviewed directly by senior partners under mutual non-disclosure.',
-      image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
+      supportingText: 'We maintain synchronized studio practices across Dubai, Abu Dhabi, Riyadh, London, and Zurich. All enquiries are reviewed directly by founder Seemant under mutual non-disclosure.',
+      image: 'boardroom'
     },
     sections: [
       {
@@ -1277,8 +1304,50 @@ export const genericPagesData: Record<string, GenericPageData> = {
       }
     ],
     seo: {
-      title: 'Contact OMNIOEDGE | Global Practice Presence & Inquiries',
-      description: 'Get in touch with OMNIOEDGE across Zurich, London, New York, and Dubai. Direct partner advisory and project scoping.'
+      title: 'Contact OmnioEdge | Dubai, UAE & GCC Advisory',
+      description: 'Get in touch with OmnioEdge in Dubai, Abu Dhabi, and the wider GCC. Direct founder review and fixed-scope Edge Audits.'
+    }
+  },
+
+  'how-we-work': {
+    slug: 'how-we-work',
+    title: 'How We Work | OmnioEdge Operating Method & Comparison',
+    type: 'landing',
+    hero: {
+      eyebrow: '02 / OPERATING METHOD',
+      headline: 'One method. Clear outputs. Plain reporting.',
+      supportingText: 'We do not sell fragmented tasks or open-ended retainers. Every engagement follows a transparent four-stage sequence designed to uncover your single sharpest commercial edge.',
+      image: 'strategyTeam'
+    },
+    sections: [
+      {
+        component: 'EditorialSplit',
+        id: 'method-thesis',
+        eyebrow: 'WHY TRADITIONAL MODELS BREAK',
+        headline: 'Agencies profit from disconnected activity. Whole-business partners profit when unit economics expand.',
+        quote: 'We study the whole business before recommending a move—and advise you openly on what not to buy.',
+        body: 'Across Dubai, Abu Dhabi, and Riyadh, ambitious companies lose capital to fragmented suppliers. Our four-stage method—Edge Audit, Omni Plan, Build, and Trace Report—connects strategy, design, technology, and search under fixed scope in writing.'
+      },
+      {
+        component: 'ComparisonMatrix',
+        id: 'comparison-matrix'
+      },
+      {
+        component: 'FlagshipProgrammesStrip',
+        id: 'flagship-programmes'
+      },
+      {
+        component: 'ProcessTimeline',
+        id: 'delivery-stages'
+      },
+      {
+        component: 'ContactSection',
+        id: 'method-contact'
+      }
+    ],
+    seo: {
+      title: 'How We Work | Agency vs. Whole-Business Partner | OmnioEdge',
+      description: 'See how OmnioEdge works across UAE and GCC: Edge Audit, Omni Plan, Build, and Trace Report—compared against traditional UAE agencies and freelancers.'
     }
   }
 };

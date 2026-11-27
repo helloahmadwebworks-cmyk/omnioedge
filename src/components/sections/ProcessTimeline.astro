@@ -1,7 +1,5 @@
 ---
-import Container from '../ui/Container.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
-
+// ProcessTimeline.astro - Clean, Borderless 6-Stage Delivery Flow
 interface Stage {
   step: string;
   number: string;
@@ -10,113 +8,103 @@ interface Stage {
   deliverable: string;
 }
 
-const stages: Stage[] = [
+interface Props {
+  phases?: Array<{ phase?: string; title: string; desc: string; output?: string }>;
+}
+
+const defaultStages: Stage[] = [
   {
     step: 'STAGE 01',
     number: '01',
     title: 'Discover',
-    desc: 'Deep diagnostic analysis of your business model, customer unit economics, market positioning, competitor blindspots, and current technical debt.',
-    deliverable: 'Diagnostic Findings & Opportunity Map',
+    desc: 'Diagnostic analysis of unit economics, customer friction, positioning, and technical debt before spending capital.',
+    deliverable: 'Edge Map & Priority Audit',
   },
   {
     step: 'STAGE 02',
     number: '02',
     title: 'Define',
-    desc: 'Bespoke strategic roadmap fixing project scope, milestone delivery architecture, technology stack, conversion KPIs, and exact commercial pricing.',
-    deliverable: 'Fixed Scope & Architecture Specification',
+    desc: 'Bespoke roadmap fixing exact scope, milestone timelines, technology stack, and commercial pricing in writing.',
+    deliverable: 'Fixed Scope Specification',
   },
   {
     step: 'STAGE 03',
     number: '03',
     title: 'Design',
-    desc: 'High-fidelity wireframes, comprehensive UI design systems, interactive Figma prototypes, and editorial visual direction tailored to your brand.',
-    deliverable: 'Interactive Prototypes & Design Tokens',
+    desc: 'Editorial interfaces, design tokens, and interactive prototypes crafted for clarity, conversion, and authority.',
+    deliverable: 'Interactive Figma System',
   },
   {
     step: 'STAGE 04',
     number: '04',
     title: 'Develop',
-    desc: 'Clean engineering on modern decoupled frameworks (Astro, Cloudflare, headless APIs). Sub-second response times, modular code, and semantic markup.',
-    deliverable: 'Production Code & Dynamic Headless APIs',
+    desc: 'Clean modular engineering on modern decoupled frameworks for sub-second speed and enterprise security.',
+    deliverable: 'Production Code & APIs',
   },
   {
     step: 'STAGE 05',
     number: '05',
     title: 'Launch',
-    desc: 'Comprehensive cross-device QA, Core Web Vitals audits, technical SEO pre-flight, CDN edge caching, SSL validation, and zero-downtime cutover.',
-    deliverable: 'Hardened Production Go-Live & Verification',
+    desc: 'Rigorous QA, Core Web Vitals optimization, technical SEO/AEO validation, and zero-downtime edge deployment.',
+    deliverable: 'Verified Global Go-Live',
   },
   {
     step: 'STAGE 06',
     number: '06',
     title: 'Optimise',
-    desc: 'Continuous post-launch conversion rate optimization, Google Analytics 4 event tracking, search ranking expansion, and proactive SLA digital care.',
-    deliverable: 'Monthly Plain-Language Growth Report',
+    desc: 'Continuous source-to-revenue Trace Reporting, search expansion, and proactive SLA technical governance.',
+    deliverable: 'Monthly Revenue Trace Report',
   },
 ];
+
+const { phases } = Astro.props;
+
+const displayStages: Stage[] = phases && phases.length > 0
+  ? phases.map((p, i) => ({
+      step: p.phase || `STAGE 0${i + 1}`,
+      number: `0${i + 1}`,
+      title: p.title,
+      desc: p.desc,
+      deliverable: p.output || 'Verified Deliverable',
+    }))
+  : defaultStages;
 ---
 
-<section class="py-24 lg:py-36 bg-dune-warm border-b border-hairline px-6 lg:px-12 relative" id="process">
-  <Container>
-    <SectionHeading
-      eyebrow="OUR CLIENT JOURNEY"
-      eyebrowColor="ember"
-      title="How We Engineer Growth."
-      subtitle="A structured, six-stage methodology designed to eliminate surprises, ensure transparent delivery, and turn digital ambition into measurable commercial returns."
-      align="between"
-    />
+<section class="py-24 lg:py-32 bg-dune border-b border-sand/60" id="process">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="max-w-[780px] mb-16">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-2 h-2 rounded-full bg-tide"></span>
+        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
+          DELIVERY ARCHITECTURE
+        </span>
+      </div>
+      <h2 class="font-serif text-4xl sm:text-5xl text-harbour-ink font-normal leading-[1.1] mb-4">
+        How we engineer predictable outcomes.
+      </h2>
+      <p class="font-sans text-slate text-lg leading-relaxed m-0">
+        A structured methodology designed to eliminate surprises and connect every technical deliverable directly to verified commercial returns.
+      </p>
+    </div>
 
-    <!-- 6-Stage Process Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative">
-      {stages.map((stage) => (
-        <div class="p-8 bg-white rounded-2xl border border-hairline hover:border-harbour-ink transition-all duration-300 shadow-subtle flex flex-col justify-between group">
-          <div>
-            <!-- Header with Stage and Indicator -->
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-display text-[11px] uppercase tracking-ultra font-semibold text-ember">
-                {stage.step}
-              </span>
-              <span class="font-display text-xl font-bold text-harbour-ink/20 group-hover:text-harbour-ink transition-colors">
-                {stage.number}
-              </span>
-            </div>
-
-            <!-- Title -->
-            <h3 class="font-headline text-2xl font-semibold text-harbour-ink mb-3 group-hover:text-tide transition-colors">
-              {stage.title}
-            </h3>
-
-            <!-- Description -->
-            <p class="text-[13px] text-slate leading-relaxed mb-6">
-              {stage.desc}
-            </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-14 border-t border-sand/70 pt-12">
+      {displayStages.map((stage) => (
+        <div class="space-y-4">
+          <div class="flex items-baseline justify-between">
+            <span class="font-serif italic text-3xl text-tide/80 leading-none">{stage.number}</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-light">{stage.step}</span>
           </div>
-          
-          <!-- Deliverable Output -->
-          <div class="border-t border-hairline pt-4 flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-tide flex-shrink-0"></span>
-            <span class="text-[11px] font-display uppercase tracking-wider text-harbour-ink font-semibold">
-              {stage.deliverable}
-            </span>
+          <h3 class="font-serif text-2xl text-harbour-ink font-normal leading-snug m-0">
+            {stage.title}
+          </h3>
+          <p class="font-sans text-slate text-[15px] leading-relaxed m-0">
+            {stage.desc}
+          </p>
+          <div class="pt-3 border-t border-sand/50 font-mono text-[11px] text-tide-deep font-semibold uppercase tracking-wider">
+            Output: {stage.deliverable}
           </div>
         </div>
       ))}
     </div>
-
-    <!-- Assurance Banner -->
-    <div class="mt-14 p-6 sm:p-8 rounded-2xl bg-white border border-hairline flex flex-col sm:flex-row items-center justify-between gap-6 shadow-subtle">
-      <div class="flex items-center gap-4">
-        <div class="w-10 h-10 rounded-full bg-dune flex items-center justify-center font-display font-bold text-harbour-ink">
-          ✓
-        </div>
-        <div>
-          <span class="block text-sm font-headline font-semibold text-harbour-ink">Fixed Scope &amp; Transparent Milestones</span>
-          <span class="text-xs text-slate">No open-ended billing, no hidden retainer traps. You know exactly what will be delivered and when.</span>
-        </div>
-      </div>
-      <a href="#contact" class="px-6 py-2.5 rounded-full bg-ember text-white text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember-dark transition-all">
-        Start Stage 01 Discovery &rarr;
-      </a>
-    </div>
-  </Container>
+  </div>
 </section>

@@ -2,104 +2,326 @@
 
 @theme {
   /* ========================================================================= */
-  /* OMNIOEDGE OFFICIAL APPROVED COLOUR SYSTEM                                 */
+  /* OMNIOEDGE INTERNATIONAL EDITORIAL DESIGN TOKENS                           */
   /* ========================================================================= */
-  --color-harbour-ink: #0D2B30;     /* Primary brand anchor, major headings, dark surfaces */
-  --color-ember: #D4532B;           /* Signal accent, highlights, action buttons */
-  --color-ember-dark: #B23A15;      /* Deep Ember for high-contrast interactive states */
-  --color-dune: #F2EDE3;            /* Primary canvas and warm editorial backgrounds */
-  --color-dune-light: #FAF7F2;      /* Pristine cards and clean panels */
-  --color-dune-warm: #EAE3D5;       /* Warm callouts and secondary surfaces */
-  --color-tide: #2A7F83;            /* Supporting graphics, icons, secondary elements */
-  --color-tide-deep: #1F6366;       /* Links and text-level tide accents */
-  --color-slate: #394B4E;           /* Body text and supporting typography (7.9:1 AAA) */
-  --color-slate-light: #617376;     /* Subtle footnotes and meta markers */
-  
-  --color-hairline: #E2DBD0;        /* Subtle hairline borders */
-  --color-hairline-dark: #D1C9BC;   /* Prominent architectural borders */
+  --color-harbour-ink: #0D2B30;     /* Deep architectural anchor */
+  --color-dune: #FAF8F5;            /* Warm Alabaster / Ivory luxury canvas */
+  --color-alabaster: #FAF8F5;       /* Warm Alabaster */
+  --color-white: #FFFFFF;           /* Luminous surface */
+  --color-apricot: #F6D9C4;         /* Warm callout tone */
+  --color-sand: #EAE3D6;            /* Whisper hairline rules */
+  --color-slate: #2F3E42;           /* Editorial body text */
+  --color-slate-light: #64748B;     /* Subtext & metadata */
+  --color-slate-dark: #CBD5E1;      /* High contrast text on Harbour Ink */
+  --color-tide: #2A7F83;            /* Architectural accents & active signals */
+  --color-tide-deep: #1E666A;       /* Deep teal for links */
+  --color-ember: #D4532B;           /* Signature Ember point */
+  --color-deep-ember: #B23A15;      /* Primary CTA button tone */
 
-  /* Legacy & Semantic Theme Aliases Mapping to Official Approved System */
-  --color-midnight-aubergine: #0D2B30;
-  --color-electric-coral: #D4532B;
-  --color-deep-coral: #B23A15;
-  --color-ivory: #F2EDE3;
-  --color-ivory-base: #F2EDE3;
-  --color-ivory-warm: #EAE3D5;
-  --color-ivory-light: #FAF7F2;
-  --color-ivory-card: #FAF7F2;
-  --color-charcoal: #0D2B30;
-  --color-charcoal-plum: #394B4E;
-  --color-charcoal-muted: #394B4E;
-  --color-soft-lilac: #2A7F83;
-  --color-terracotta: #D4532B;
-  --color-electric: #2A7F83;
+  /* Hairline Border Rules */
+  --color-rule: rgba(42, 127, 131, 0.22);
+  --color-rule-subtle: rgba(13, 43, 48, 0.08);
+  --color-rule-dark: rgba(250, 248, 245, 0.14);
 
-  /* Semantic Aliases */
-  --color-canvas: var(--color-dune);
-  --color-anchor: var(--color-harbour-ink);
-  --color-accent: var(--color-ember);
-  --color-support: var(--color-tide);
-  --color-body: var(--color-slate);
+  /* Typography Hierarchy */
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
 
-  /* Typography: Space Grotesk, Manrope, Instrument Serif, Geist */
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-headline: 'Manrope', sans-serif;
-  --font-editorial: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', monospace;
-
-  /* Letter Spacing */
-  --letter-spacing-tighter: -0.035em;
-  --letter-spacing-tight: -0.015em;
-  --letter-spacing-wide: 0.06em;
-  --letter-spacing-widest: 0.16em;
-  --letter-spacing-ultra: 0.24em;
-
-  /* Shadows */
-  --shadow-subtle: 0 4px 20px -2px rgba(13, 43, 48, 0.05);
-  --shadow-floating: 0 20px 40px -10px rgba(13, 43, 48, 0.09);
-  --shadow-plaque: 0 8px 30px rgba(13, 43, 48, 0.06);
+:root {
+  --ink: #0D2B30;
+  --dune: #FAF8F5;
+  --sand: #EAE3D6;
+  --sl: #2F3E42;
+  --tide: #2A7F83;
+  --td: #1E666A;
+  --em: #D4532B;
+  --de: #B23A15;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 ::selection {
-  background-color: #D4532B;
-  color: #FFFFFF;
+  background-color: #0D2B30;
+  color: #FAF8F5;
+}
+
+/* Hide scrollbars cleanly for horizontal touch rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F2EDE3;
-  color: #394B4E;
-}
-
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-dune);
-  color: var(--color-slate);
-  overflow-x: hidden;
+  scroll-padding-top: 84px;
+  background-color: var(--dune);
+  color: var(--ink);
+  overflow-x: clip;
+  overflow-y: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 7px;
-}
-::-webkit-scrollbar-track {
-  background: #F2EDE3;
-}
-::-webkit-scrollbar-thumb {
-  background: #D1C9BC;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2A7F83;
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--dune);
+  color: var(--sl);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: clip;
 }
 
-/* Background grid pattern */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(210, 201, 188, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(210, 201, 188, 0.45) 1px, transparent 1px);
+/* Headings: Commanding Magazine-Style Grandeur */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0 0 0.5em;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 65ch;
+}
+
+/* Full-bleed Dark Section Styling */
+.bg-harbour-ink {
+  background-color: var(--ink) !important;
+  color: #FAF8F5 !important;
+}
+
+.bg-harbour-ink h1,
+.bg-harbour-ink h2,
+.bg-harbour-ink h3,
+.bg-harbour-ink h4 {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+.bg-harbour-ink p {
+  color: #CBD5E1 !important;
+  opacity: 1 !important;
+}
+
+.bg-harbour-ink .text-slate,
+.bg-harbour-ink .text-slate-light {
+  color: #94A3B8 !important;
+}
+
+/* Subtle Architectural Paper Texture */
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ========================================================================= */
+/* OMNIOEDGE SIGNATURE WORDMARK                                              */
+/* ========================================================================= */
+.wm {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.wm i {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.wm .d {
+  position: relative;
+  display: inline-block;
+}
+
+/* Signature Ember dot on the dotless ı — optically locked across viewports */
+.wm .d b {
+  position: absolute;
+  left: 50%;
+  top: 0.08em;
+  width: 0.17em;
+  height: 0.17em;
+  border-radius: 50%;
+  background: var(--em);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.bg-harbour-ink .wm {
+  color: #FFFFFF;
+}
+
+/* ========================================================================= */
+/* COMMANDING EXECUTIVE BUTTONS (Inside @layer components so utilities win)  */
+/* ========================================================================= */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.94rem;
+    letter-spacing: 0.01em;
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 28px;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: var(--de);
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 16px -2px rgba(178, 58, 21, 0.35);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-primary:hover {
+    background-color: #922C0E;
+    box-shadow: 0 6px 20px -2px rgba(178, 58, 21, 0.45);
+    transform: translateY(-1.5px);
+  }
+
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.985);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.94rem;
+    border: 1px solid var(--sand);
+    border-radius: 999px;
+    padding: 13px 26px;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--ink);
+    transition: all 0.25s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--tide);
+    background-color: rgba(42, 127, 131, 0.06);
+    color: var(--tide-deep);
+  }
+
+  .bg-harbour-ink .btn-primary {
+    background-color: #FFFFFF;
+    color: var(--ink) !important;
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+  }
+
+  .bg-harbour-ink .btn-primary:hover {
+    background-color: var(--dune);
+    box-shadow: 0 6px 24px rgba(255, 255, 255, 0.3);
+  }
+
+  .bg-harbour-ink .btn-secondary {
+    border-color: rgba(250, 248, 245, 0.25);
+    color: #FFFFFF;
+  }
+
+  .bg-harbour-ink .btn-secondary:hover {
+    border-color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--em);
+  outline-offset: 3px;
+}
+
+/* ========================================================================= */
+/* EDITORIAL PHOTOGRAPHY, PARALLAX & CURTAIN REVEALS                         */
+/* ========================================================================= */
+.parallax-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.parallax-img {
+  will-change: transform;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.curtain-reveal {
+  clip-path: inset(0% 0 0 0);
+  will-change: clip-path;
+}
+
+/* ========================================================================= */
+/* SIGNATURE HAND-DRAWN EMBER CIRCLE                                         */
+/* ========================================================================= */
+.hand-circle-wrap {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hand-circle-svg {
+  position: absolute;
+  left: -12%;
+  top: -20%;
+  width: 124%;
+  height: 140%;
+  pointer-events: none;
+}
+
+.hand-circle-path {
+  fill: none;
+  stroke: var(--em);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ========================================================================= */
+/* ACCESSIBILITY & REDUCED MOTION                                            */
+/* ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .curtain-reveal {
+    clip-path: none !important;
+  }
 }

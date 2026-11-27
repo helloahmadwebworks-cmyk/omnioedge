@@ -1,0 +1,97 @@
+---
+// MethodSection.astro - Open, Borderless Horizontal Flow (01 Edge Audit -> 02 Omni Plan -> 03 Build -> 04 Trace Report)
+const steps = [
+  {
+    num: '01',
+    name: 'Edge Audit',
+    stage: 'FORENSIC DIAGNOSIS',
+    outcome: 'We study how your business earns and converts. Deliverable: 1-page Edge Map and 3 ranked commercial moves.',
+  },
+  {
+    num: '02',
+    name: 'Omni Plan',
+    stage: 'FIXED SPECIFICATION',
+    outcome: 'Exact scope, fixed investment, delivery milestones, and named contributors set in writing upfront.',
+  },
+  {
+    num: '03',
+    name: 'Build',
+    stage: 'OPERATOR EXECUTION',
+    outcome: 'Hands-on execution across web, search, in-house AI agents, and custom integrations with senior oversight.',
+  },
+  {
+    num: '04',
+    name: 'Trace Report',
+    stage: 'REVENUE TELEMETRY',
+    outcome: 'Plain-language attribution tying digital activity and spend directly to verified inquiries and revenue.',
+  },
+];
+---
+
+<section class="method-section py-16 sm:py-22 lg:py-32 bg-dune overflow-x-clip" id="method">
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+    
+    <!-- Section Eyebrow & Title -->
+    <div class="max-w-[800px] mb-12 sm:mb-18 lg:mb-24">
+      <div class="flex items-center gap-2.5 mb-4 sm:mb-6">
+        <span class="w-2 h-2 rounded-full bg-tide"></span>
+        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
+          02 / THE METHOD
+        </span>
+      </div>
+      <h2 class="font-serif text-[clamp(2.2rem,6.5vw,3.75rem)] leading-[1.08] font-normal text-harbour-ink mb-4 sm:mb-6">
+        One disciplined method. <br class="hidden sm:inline" />
+        <span class="italic text-tide-deep">Verifiable outcomes at every stage.</span>
+      </h2>
+      <p class="font-sans text-slate text-base sm:text-lg lg:text-[20px] leading-relaxed max-w-[54ch] m-0 font-normal">
+        We do not bill for open-ended discovery or layers of junior management. Every engagement follows a disciplined four-stage sequence tied to fixed deliverables and written milestones.
+      </p>
+    </div>
+
+    <!-- 4 Clean Open Steps -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 pb-12 sm:pb-16">
+      {steps.map((st) => (
+        <div class="step-card flex flex-col justify-between space-y-6 pt-6 border-t border-sand/80">
+          <div>
+            <div class="flex items-baseline justify-between mb-4">
+              <span class="font-serif italic text-4xl lg:text-5xl text-tide/80 block leading-none">
+                {st.num}
+              </span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-light">
+                {st.stage}
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-[26px] text-harbour-ink font-normal leading-snug mb-3">
+              {st.name}
+            </h3>
+
+            <p class="font-sans text-slate text-[15px] leading-relaxed m-0 font-normal">
+              {st.outcome}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Clean Operating Commitments Bar (No Boxes) -->
+    <div class="pt-10 border-t border-sand/70 flex flex-col md:flex-row items-baseline md:items-center justify-between gap-6 text-xs font-mono text-slate">
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
+        <span class="text-harbour-ink font-semibold uppercase tracking-wider">OPERATING RULES:</span>
+        <span>Whole business studied before any proposal</span>
+        <span>&bull;</span>
+        <span>We advise you on what not to buy</span>
+        <span>&bull;</span>
+        <span>Fixed scope &amp; price in writing</span>
+      </div>
+      <a 
+        href="#contact" 
+        class="text-tide-deep font-semibold hover:underline inline-flex items-center gap-1 shrink-0"
+      >
+        <span>Request an Edge Audit</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+
+  </div>
+</section>

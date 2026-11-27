@@ -1,6 +1,5 @@
 ---
-import Container from '../ui/Container.astro';
-
+// EditorialSplit.astro - High-Contrast Full-Bleed Harbour Ink Thesis Band
 interface Props {
   eyebrow?: string;
   subheading?: string;
@@ -10,83 +9,36 @@ interface Props {
 }
 
 const {
-  eyebrow = '01 / THE CORE CHALLENGE',
-  subheading = 'Growth Bought in Pieces',
-  headline = 'Most businesses buy digital growth in pieces: a website from one agency, search ads from another, software from a third. Each sees only its isolated slice, and nobody is responsible for commercial growth.',
+  eyebrow = 'THE COMMERCIAL REALITY',
+  headline = 'Most businesses buy digital growth in pieces: a website from one vendor, search ads from another, software from a third. Nobody owns the commercial outcome.',
   quote = 'The edge is in the connected whole.',
-  bodyText = 'When growth is purchased piecemeal, reports count vanity clicks instead of verified revenue. Agencies celebrate traffic spikes that fail to convert; software vendors implement features that complicate operations. OmnioEdge unites strategy, design, modern technology, and search acquisition into a singular client growth engine.',
+  bodyText = 'When growth is purchased piecemeal, reports count clicks instead of bank receipts. OmnioEdge unites positioning, modern web engineering, search acquisition, and in-house automation under one accountable partner.',
 } = Astro.props;
 ---
 
-<section class="py-24 lg:py-36 bg-dune-warm border-b border-hairline relative" id="thesis">
-  <Container>
+<section class="py-24 lg:py-32 bg-harbour-ink text-dune overflow-hidden">
+  <div class="max-w-[1240px] mx-auto px-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-      
-      <!-- Column 1: Index Marker & Mandate -->
-      <div class="lg:col-span-3">
-        <span class="font-display text-[12px] uppercase tracking-ultra text-ember font-semibold block mb-2">
-          [ {eyebrow} ]
-        </span>
-        <p class="text-[13px] font-display uppercase tracking-widest text-slate font-medium leading-relaxed">
-          {subheading}
-        </p>
-        <div class="mt-8 hidden lg:block border-l-2 border-ember pl-4 py-2">
-          <span class="text-[11px] font-display uppercase tracking-wider text-slate-light block">Our Philosophy</span>
-          <p class="text-[13px] text-harbour-ink font-semibold mt-1">&ldquo;Growth Isn't Accidental. It's Engineered.&rdquo;</p>
+      <div class="lg:col-span-4 space-y-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-tide"></span>
+          <span class="font-mono text-xs uppercase tracking-wider text-tide font-semibold">
+            {eyebrow}
+          </span>
         </div>
+        <p class="font-serif italic text-2xl sm:text-3xl text-white leading-snug border-l-2 border-tide pl-5">
+          &ldquo;{quote}&rdquo;
+        </p>
       </div>
 
-      <!-- Column 2: Problem Analysis & The Three Disconnected Pieces -->
-      <div class="lg:col-span-9 space-y-12">
-        <h2 class="font-headline text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-harbour-ink leading-[1.28]">
+      <div class="lg:col-span-8 space-y-6">
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-white leading-[1.15]">
           {headline}
         </h2>
-
-        <!-- The 3 Disconnected Pieces -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-hairline-dark">
-          <div class="p-6 rounded-2xl bg-white border border-hairline shadow-subtle">
-            <span class="text-[11px] font-display uppercase tracking-wider text-tide font-semibold block mb-2">Piece 01</span>
-            <h4 class="font-headline text-lg font-semibold text-harbour-ink mb-2">A Website From One</h4>
-            <p class="text-[13px] text-slate leading-relaxed">
-              Designed as a visual brochure without alignment to unit margins, customer friction, or mobile checkout velocity.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-white border border-hairline shadow-subtle">
-            <span class="text-[11px] font-display uppercase tracking-wider text-ember font-semibold block mb-2">Piece 02</span>
-            <h4 class="font-headline text-lg font-semibold text-harbour-ink mb-2">Search &amp; Ads From Another</h4>
-            <p class="text-[13px] text-slate leading-relaxed">
-              Optimized for click volumes and vanity impressions that burn marketing budgets without producing qualified sales pipeline.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-white border border-hairline shadow-subtle">
-            <span class="text-[11px] font-display uppercase tracking-wider text-tide font-semibold block mb-2">Piece 03</span>
-            <h4 class="font-headline text-lg font-semibold text-harbour-ink mb-2">Software From a Third</h4>
-            <p class="text-[13px] text-slate leading-relaxed">
-              Configured without modern API integration, leaving high-value customer data trapped in disconnected silos and manual spreadsheets.
-            </p>
-          </div>
-        </div>
-
-        <!-- The Resolution -->
-        <div class="pt-8 border-t border-hairline-dark flex flex-col md:flex-row items-baseline justify-between gap-6">
-          <div class="space-y-4 max-w-xl">
-            <p class="font-editorial italic text-2xl text-harbour-ink leading-snug">
-              &ldquo;{quote}&rdquo;
-            </p>
-            <p class="text-slate text-sm sm:text-base leading-relaxed">
-              {bodyText}
-            </p>
-          </div>
-          <div class="shrink-0 p-5 rounded-2xl bg-harbour-ink text-dune max-w-[260px] shadow-floating">
-            <span class="text-[10px] font-display uppercase tracking-widest text-ember font-semibold block mb-1">Our Mandate</span>
-            <span class="font-display text-[13px] text-white font-semibold">Everything connected. One accountable partner.</span>
-          </div>
-        </div>
-
+        <p class="font-sans text-slate-300 text-lg leading-relaxed max-w-[60ch] m-0">
+          {bodyText}
+        </p>
       </div>
-
     </div>
-  </Container>
+  </div>
 </section>

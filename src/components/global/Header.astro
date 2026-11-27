@@ -1,223 +1,268 @@
 ---
+// Header.astro - Architectural Navigation with Clean Wordmark, 4-Division Desktop MegaMenu & Full-Screen Mobile Drawer
 import MegaMenu from './MegaMenu.astro';
-import { serviceDivisionsData } from '../../lib/cms/services-registry';
+import { getFourPillars } from '../../lib/cms/four-pillars';
+import { flagshipProgrammes } from '../../lib/cms/programmes';
 
-const divisions = Object.values(serviceDivisionsData);
+const divisions = getFourPillars();
 ---
 
-<!-- Top Contact & Global Presence Bar (Like HelloPixels Top Bar) -->
-<div class="border-b border-hairline bg-dune-warm/90 px-6 lg:px-12 py-2 text-[11px] font-display uppercase tracking-wider text-slate">
-  <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-    <!-- Left: Direct Advisory Channels -->
-    <div class="flex items-center gap-4 sm:gap-6">
-      <a href="tel:+97140000000" class="hover:text-harbour-ink transition-colors flex items-center gap-1.5 font-medium">
-        <span class="text-ember font-bold">&bull;</span>
-        <span>+971 4 000 0000 (Direct Partner Desk)</span>
+<header class="sticky top-0 z-40 w-full bg-dune/95 backdrop-blur-md border-b border-sand/60 transition-all duration-300">
+  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10 h-18 lg:h-20 flex items-center justify-between gap-4">
+    
+    <!-- Signature OmnioEdge Wordmark with Optically Aligned Ember Dot -->
+    <a href="/" class="wm text-[1.35rem] lg:text-xl tracking-tight shrink-0" aria-label="OmnioEdge home">
+      Omn<span class="d">ı<b></b></span>o<i>Edge</i>
+    </a>
+
+    <!-- Desktop Navigation Links (1024px+) -->
+    <nav class="hidden lg:flex items-center space-x-8 text-[14px] font-sans font-medium text-slate">
+      <a class="hover:text-harbour-ink transition-colors" href="/#reality">The Reality</a>
+      <a class="hover:text-harbour-ink transition-colors" href="/how-we-work/">How We Work</a>
+      <div class="relative group">
+        <a class="hover:text-harbour-ink transition-colors flex items-center gap-1 cursor-pointer" href="/services/" id="megaMenuTrigger">
+          <span>Capabilities</span>
+          <span class="text-[10px] text-tide transition-transform group-hover:rotate-180">&darr;</span>
+        </a>
+      </div>
+      <a class="hover:text-harbour-ink transition-colors" href="/insights/">Edge Notes</a>
+    </nav>
+
+    <!-- Right Action CTA & Mobile Menu Toggle -->
+    <div class="flex items-center gap-3">
+      <a 
+        href="#contact" 
+        class="hidden lg:inline-flex btn-primary text-[13px] !py-2.5 !px-5 magnetic-btn active:scale-[0.985]"
+      >
+        <span>Start with an Edge Audit</span>
+        <span class="text-xs">&rarr;</span>
       </a>
-      <a href="mailto:partner@omnioedge.com" class="hidden md:flex items-center gap-1.5 hover:text-harbour-ink transition-colors">
-        <span class="text-tide">&bull;</span>
-        <span>partner@omnioedge.com</span>
+
+      <!-- Mobile & Tablet Menu Toggle Button (48px min tap target) -->
+      <button 
+        id="mobileMenuToggle" 
+        type="button" 
+        class="lg:hidden min-h-[48px] px-4 rounded-xl border border-sand bg-white/70 text-harbour-ink hover:bg-sand/30 active:scale-[0.985] transition-all flex items-center gap-2" 
+        aria-label="Open Navigation Menu"
+        aria-expanded="false"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-ember"></span>
+        <span class="font-mono text-xs uppercase tracking-wider font-semibold">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Desktop Mega Menu Dropdown (lg+) -->
+  <MegaMenu />
+</header>
+
+<!-- Architectural Full-Screen Mobile & Tablet Drawer (< 1024px) -->
+<div 
+  id="mobileDrawer" 
+  class="fixed inset-0 z-50 bg-harbour-ink text-dune hidden flex-col justify-between overflow-y-auto"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile Navigation"
+>
+  <!-- Top Drawer Header -->
+  <div class="sticky top-0 z-20 bg-harbour-ink/95 backdrop-blur-md px-5 sm:px-8 h-18 flex items-center justify-between border-b border-sand/15 shrink-0">
+    <a href="/" class="wm text-[1.35rem] tracking-tight !text-white mobile-drawer-link" aria-label="OmnioEdge home">
+      Omn<span class="d">ı<b></b></span>o<i>Edge</i>
+    </a>
+    <button 
+      id="mobileMenuClose" 
+      type="button" 
+      class="min-h-[48px] px-4 rounded-xl border border-sand/25 text-white font-mono text-xs uppercase tracking-wider font-semibold active:scale-[0.985] transition-all"
+      aria-label="Close Navigation Menu"
+    >
+      Close &times;
+    </button>
+  </div>
+
+  <!-- Drawer Navigation Content -->
+  <div class="px-5 sm:px-8 py-6 space-y-8 flex-grow">
+    
+    <!-- Quick Primary Links -->
+    <nav class="divide-y divide-sand/15 border-b border-sand/15">
+      <a href="/#reality" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-serif text-2xl text-white active:scale-[0.985] transition-transform">
+        <span>The Reality</span>
+        <span class="font-mono text-xs text-tide">&rarr;</span>
       </a>
+      <a href="/how-we-work/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-serif text-2xl text-white active:scale-[0.985] transition-transform">
+        <span>How We Work</span>
+        <span class="font-mono text-xs text-tide">&rarr;</span>
+      </a>
+      <a href="/insights/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-serif text-2xl text-white active:scale-[0.985] transition-transform">
+        <span>Edge Notes (Teardowns)</span>
+        <span class="font-mono text-xs text-tide">&rarr;</span>
+      </a>
+      <a href="/services/" class="mobile-drawer-item mobile-drawer-link min-h-[52px] flex items-center justify-between font-serif text-2xl text-white active:scale-[0.985] transition-transform">
+        <span>Full Capability Directory</span>
+        <span class="font-mono text-xs text-tide">&rarr;</span>
+      </a>
+    </nav>
+
+    <!-- 4 Core Divisions Expandable Accordions -->
+    <div class="space-y-3 mobile-drawer-item">
+      <span class="font-mono text-[11px] uppercase tracking-wider text-tide font-semibold block mb-2">
+        4 CORE PRACTICE DIVISIONS
+      </span>
+
+      <div class="divide-y divide-sand/15 border-t border-b border-sand/15">
+        {divisions.map((div) => (
+          <details class="group">
+            <summary class="min-h-[56px] flex items-center justify-between gap-4 cursor-pointer list-none select-none py-3 active:scale-[0.99] transition-transform">
+              <div class="flex items-baseline gap-3">
+                <span class="font-mono text-xs text-tide font-semibold">{div.number}</span>
+                <span class="font-serif text-xl text-white">{div.title}</span>
+              </div>
+              <span class="text-tide text-xl font-light group-open:rotate-45 transition-transform duration-200">+</span>
+            </summary>
+
+            <div class="pb-5 pl-7 space-y-1">
+              <a 
+                href={div.overviewHref} 
+                class="mobile-drawer-link min-h-[44px] flex items-center justify-between font-mono text-xs uppercase tracking-wider text-ember font-semibold border-b border-sand/10 pb-2 mb-2"
+              >
+                <span>{div.title} Overview</span>
+                <span>&rarr;</span>
+              </a>
+              {div.services.map((srv) => (
+                <a 
+                  href={`/services/${srv.divisionSlug}/${srv.slug}/`}
+                  class="mobile-drawer-link min-h-[44px] flex items-center justify-between font-sans text-[14px] text-slate-300 hover:text-white py-1.5"
+                >
+                  <span>{srv.name}</span>
+                  <span class="text-xs text-tide">&rarr;</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
 
-    <!-- Right: Global Presence & Quick Quote -->
-    <div class="flex items-center gap-4 text-[10px] tracking-widest text-slate-light">
-      <span class="hidden lg:inline text-slate font-medium">Dubai &bull; Abu Dhabi &bull; Riyadh &bull; London &bull; New York</span>
-      <span class="hidden sm:inline text-hairline-dark">|</span>
-      <a href="/#audit" class="text-ember font-semibold hover:underline">Free Forensic Audit</a>
+    <!-- 4 Flagship Cross-Discipline Programmes -->
+    <div class="space-y-3 mobile-drawer-item pb-4">
+      <span class="font-mono text-[11px] uppercase tracking-wider text-ember font-semibold block">
+        4 FLAGSHIP PROGRAMMES
+      </span>
+      <div class="grid grid-cols-1 gap-2.5">
+        {flagshipProgrammes.map((prog) => (
+          <a 
+            href={`/programmes/${prog.slug}/`}
+            class="mobile-drawer-link min-h-[48px] px-4 py-3 rounded-xl bg-white/5 border border-sand/15 flex items-center justify-between active:scale-[0.985] transition-all"
+          >
+            <div>
+              <span class="font-serif text-lg text-white block leading-snug">{prog.number}. {prog.title}</span>
+              <span class="font-mono text-[10px] text-slate-300 block">{prog.tagline}</span>
+            </div>
+            <span class="text-tide text-sm shrink-0 ml-3">&rarr;</span>
+          </a>
+        ))}
+      </div>
     </div>
+
+  </div>
+
+  <!-- Persistent Bottom Action Anchors -->
+  <div class="sticky bottom-0 z-20 bg-harbour-ink/95 backdrop-blur-md px-5 sm:px-8 py-4 border-t border-sand/15 grid grid-cols-2 gap-3 shrink-0">
+    <a 
+      href="#contact" 
+      class="mobile-drawer-link min-h-[52px] rounded-xl bg-deep-ember hover:bg-[#922C0E] active:scale-[0.985] text-white font-sans font-semibold text-sm flex items-center justify-center gap-1.5 transition-all text-center px-3"
+    >
+      <span>Edge Audit</span>
+      <span>&rarr;</span>
+    </a>
+    <a 
+      href="https://wa.me/971551556206" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      class="min-h-[52px] rounded-xl bg-white/10 border border-sand/25 active:scale-[0.985] text-white font-sans font-semibold text-sm flex items-center justify-center gap-1.5 transition-all text-center px-3"
+    >
+      <span>WhatsApp Seemant</span>
+    </a>
   </div>
 </div>
 
-<header class="sticky top-0 z-40 w-full bg-dune/92 backdrop-blur-md border-b border-hairline transition-all duration-300">
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
-    
-    <!-- Brand Logotype & Wordmark with Ember Dot -->
-    <a href="/" class="flex items-center gap-3.5 group">
-      <div class="w-8 h-8 rounded-md border border-harbour-ink/20 bg-dune-light flex items-center justify-center group-hover:border-harbour-ink transition-colors shadow-subtle">
-        <span class="w-2.5 h-2.5 rounded-full bg-ember group-hover:scale-125 transition-transform duration-300"></span>
-      </div>
-      <div class="flex flex-col">
-        <span class="font-display font-bold text-[17px] tracking-ultra uppercase text-harbour-ink">
-          OMNIO<span class="font-editorial italic font-normal text-ember">EDGE</span>
-        </span>
-        <span class="text-[9px] font-display uppercase tracking-widest text-slate-light -mt-0.5">Full-Service Digital Agency</span>
-      </div>
-    </a>
-
-    <!-- Desktop Navigation Links with MegaMenu trigger -->
-    <nav class="hidden md:flex items-center space-x-8 text-[13px] font-medium tracking-wide text-slate" aria-label="Main Navigation">
-      <button 
-        id="megaMenuBtn" 
-        type="button" 
-        class="hover:text-harbour-ink transition-colors relative py-1 flex items-center gap-1.5 cursor-pointer font-medium"
-        aria-expanded="false"
-        aria-haspopup="true"
-      >
-        <span>Services</span>
-        <span class="text-[10px] transform transition-transform" id="megaMenuArrow">&darr;</span>
-      </button>
-
-      <a class="hover:text-harbour-ink transition-colors relative py-1" href="/services/">Directory</a>
-      <a class="hover:text-harbour-ink transition-colors relative py-1" href="/#process">Process</a>
-      <a class="hover:text-harbour-ink transition-colors relative py-1" href="/#why-us">Why OmnioEdge</a>
-      <a class="hover:text-harbour-ink transition-colors relative py-1" href="/#industries">Industries</a>
-      <a class="hover:text-harbour-ink transition-colors relative py-1" href="/#work">Work</a>
-      <a class="hover:text-harbour-ink transition-colors relative py-1" href="/about/">About</a>
-    </nav>
-
-    <!-- Right Action CTAs: Start a Project (Ember button) & Audit -->
-    <div class="flex items-center gap-4">
-      <a class="hidden xl:inline-flex text-[12px] font-display uppercase tracking-wider text-harbour-ink hover:text-ember font-semibold transition-colors" href="/#audit">
-        Free Audit
-      </a>
-
-      <a class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ember text-white hover:bg-ember-dark text-[12px] font-display uppercase tracking-widest font-semibold transition-all duration-300 shadow-subtle" href="/#contact">
-        <span>Start a Project</span>
-        <span class="text-[11px]">&nearr;</span>
-      </a>
-      
-      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-hairline text-harbour-ink hover:bg-dune-warm transition-colors" aria-label="Toggle Navigation">
-        <span class="font-display text-xs uppercase tracking-wider font-semibold">Menu</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mega Menu Dropdown -->
-  <MegaMenu />
-
-  <!-- Mobile Drawer with Accordion -->
-  <div id="mobileDrawer" class="hidden md:hidden border-b border-hairline bg-dune-light px-6 py-6 transition-all duration-300 max-h-[85vh] overflow-y-auto">
-    <div class="mb-4 pb-3 border-b border-hairline flex items-center justify-between">
-      <span class="text-[11px] font-display uppercase tracking-wider font-semibold text-harbour-ink">Navigation</span>
-      <a href="/services/" class="text-[11px] font-display uppercase tracking-wider text-ember font-semibold">All Services Directory &rarr;</a>
-    </div>
-
-    <!-- Mobile Accordion for Services -->
-    <div class="space-y-2 mb-6">
-      <div class="text-[10px] font-display uppercase tracking-widest text-slate-light mb-2">Service Divisions</div>
-      {divisions.map((div, idx) => (
-        <div class="border border-hairline rounded-xl bg-white overflow-hidden">
-          <button 
-            type="button" 
-            class="mobile-accordion-header w-full px-4 py-3 text-left flex items-center justify-between text-xs font-headline font-semibold text-harbour-ink hover:bg-dune/40 transition-colors cursor-pointer"
-            data-target={`mobile-div-${idx}`}
-          >
-            <span>{div.number}. {div.title}</span>
-            <span class="text-[10px] font-mono transform transition-transform accordion-chevron">&darr;</span>
-          </button>
-          <div id={`mobile-div-${idx}`} class="hidden px-4 pb-3 pt-1 border-t border-hairline/60 bg-dune/30 space-y-2">
-            <a href={`/services/${div.slug}/`} class="block text-[11px] font-display uppercase tracking-wider text-ember font-semibold py-1">
-              Overview Page &rarr;
-            </a>
-            {div.services.map((srv) => (
-              <a href={`/services/${div.slug}/${srv.slug}/`} class="block text-xs text-slate hover:text-harbour-ink py-1">
-                &bull; {srv.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <!-- General Navigation Links -->
-    <nav class="flex flex-col space-y-3 text-sm font-display uppercase tracking-widest text-harbour-ink border-t border-hairline pt-4">
-      <a class="hover:text-ember transition-colors py-1.5" href="/services/">All Services Directory</a>
-      <a class="hover:text-ember transition-colors py-1.5" href="/#process">02 / The 6-Stage Process</a>
-      <a class="hover:text-ember transition-colors py-1.5" href="/#why-us">03 / Why OmnioEdge</a>
-      <a class="hover:text-ember transition-colors py-1.5" href="/#industries">04 / 18 Industry Solutions</a>
-      <a class="hover:text-ember transition-colors py-1.5" href="/#work">05 / Case Archives</a>
-      <a class="hover:text-ember transition-colors py-1.5" href="/about/">06 / About OmnioEdge</a>
-      <a class="hover:text-ember transition-colors py-1.5" href="/#contact">07 / Start a Project</a>
-    </nav>
-
-    <!-- Mobile CTAs -->
-    <div class="pt-6 flex flex-col gap-3">
-      <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ember text-white font-semibold text-[12px] font-display uppercase tracking-widest hover:bg-ember-dark transition-colors" href="/#contact">
-        <span>Start a Project</span>
-        <span>&nearr;</span>
-      </a>
-      <a class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-harbour-ink text-harbour-ink font-semibold text-[11px] font-display uppercase tracking-widest hover:bg-dune-warm transition-colors" href="/#audit">
-        <span>Request Website Audit</span>
-      </a>
-    </div>
-  </div>
-</header>
-
 <script is:inline>
-  // Mobile Menu Toggle
-  const mobileBtn = document.getElementById('mobileMenuBtn');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  if (mobileBtn && mobileDrawer) {
-    mobileBtn.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('hidden');
-    });
-  }
+  (function () {
+    const toggle = document.getElementById('mobileMenuToggle');
+    const closeBtn = document.getElementById('mobileMenuClose');
+    const drawer = document.getElementById('mobileDrawer');
 
-  // Mobile Accordion Expansion
-  const accordionHeaders = document.querySelectorAll('.mobile-accordion-header');
-  accordionHeaders.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-target');
-      const targetContent = document.getElementById(targetId);
-      const chevron = btn.querySelector('.accordion-chevron');
-      if (targetContent) {
-        const isClosed = targetContent.classList.toggle('hidden');
-        if (chevron) {
-          chevron.style.transform = isClosed ? 'rotate(0deg)' : 'rotate(180deg)';
+    const openDrawer = () => {
+      if (!drawer || !toggle) return;
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+
+      if (window.gsap) {
+        window.gsap.fromTo(
+          drawer.querySelectorAll('.mobile-drawer-item'),
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: 'power3.out', clearProps: 'all' }
+        );
+      }
+    };
+
+    const closeDrawer = () => {
+      if (!drawer || !toggle) return;
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
+    if (toggle && drawer) {
+      toggle.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      drawer.querySelectorAll('.mobile-drawer-link').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+          closeDrawer();
         }
-      }
-    });
-  });
-
-  // Desktop Mega Menu Logic
-  const megaMenuBtn = document.getElementById('megaMenuBtn');
-  const megaMenuOverlay = document.getElementById('megaMenuOverlay');
-  const megaMenuArrow = document.getElementById('megaMenuArrow');
-  const megaMenuCloseBtn = document.getElementById('megaMenuCloseBtn');
-
-  function openMegaMenu() {
-    if (!megaMenuOverlay) return;
-    megaMenuOverlay.classList.remove('hidden');
-    if (megaMenuArrow) megaMenuArrow.style.transform = 'rotate(180deg)';
-    if (megaMenuBtn) megaMenuBtn.setAttribute('aria-expanded', 'true');
-  }
-
-  function closeMegaMenu() {
-    if (!megaMenuOverlay) return;
-    megaMenuOverlay.classList.add('hidden');
-    if (megaMenuArrow) megaMenuArrow.style.transform = 'rotate(0deg)';
-    if (megaMenuBtn) megaMenuBtn.setAttribute('aria-expanded', 'false');
-  }
-
-  if (megaMenuBtn && megaMenuOverlay) {
-    megaMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isHidden = megaMenuOverlay.classList.contains('hidden');
-      if (isHidden) {
-        openMegaMenu();
-      } else {
-        closeMegaMenu();
-      }
-    });
-
-    if (megaMenuCloseBtn) {
-      megaMenuCloseBtn.addEventListener('click', closeMegaMenu);
+      });
     }
 
-    // Close on outside click
-    document.addEventListener('click', (e) => {
-      if (!megaMenuOverlay.contains(e.target) && !megaMenuBtn.contains(e.target)) {
-        closeMegaMenu();
-      }
-    });
+    // Desktop Mega Menu Interactions
+    const megaTrigger = document.getElementById('megaMenuTrigger');
+    const megaOverlay = document.getElementById('megaMenuOverlay');
+    const megaCloseBtn = document.getElementById('megaMenuCloseBtn');
 
-    // Close on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !megaMenuOverlay.classList.contains('hidden')) {
-        closeMegaMenu();
-        if (megaMenuBtn) megaMenuBtn.focus();
+    if (megaTrigger && megaOverlay) {
+      let timeout;
+      const showMenu = () => {
+        clearTimeout(timeout);
+        megaOverlay.classList.remove('hidden');
+      };
+      const hideMenu = () => {
+        timeout = setTimeout(() => {
+          megaOverlay.classList.add('hidden');
+        }, 200);
+      };
+
+      megaTrigger.addEventListener('mouseenter', showMenu);
+      megaTrigger.addEventListener('focus', showMenu);
+      megaOverlay.addEventListener('mouseenter', showMenu);
+
+      megaTrigger.addEventListener('mouseleave', hideMenu);
+      megaOverlay.addEventListener('mouseleave', hideMenu);
+
+      if (megaCloseBtn) {
+        megaCloseBtn.addEventListener('click', () => {
+          megaOverlay.classList.add('hidden');
+        });
       }
-    });
-  }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !megaOverlay.classList.contains('hidden')) {
+          megaOverlay.classList.add('hidden');
+        }
+      });
+    }
+  })();
 </script>

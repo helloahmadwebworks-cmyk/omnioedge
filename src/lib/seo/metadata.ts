@@ -1,16 +1,17 @@
 import type { SEOData } from '../../types/content';
+import { siteConfig } from '../site-config';
 
 export function constructMetadata(customSeo: Partial<SEOData>, defaultPath: string = ''): SEOData {
-  const siteUrl = 'https://omnioedge.com';
+  const siteUrl = siteConfig.siteUrl;
   const cleanPath = defaultPath.replace(/^\/|\/$/g, '');
   const canonicalUrl = customSeo.canonical || (cleanPath ? `${siteUrl}/${cleanPath}/` : `${siteUrl}/`);
 
   return {
-    title: customSeo.title || 'OMNIOEDGE — Creative Engineering & Strategic Capital',
-    description: customSeo.description || 'We bring strategy, technology and digital growth together to help ambitious businesses build what comes next. An integrated practice operating at the confluence of tactile craft and computing rigor.',
+    title: customSeo.title || 'Whole-Business Growth Partner UAE | Strategy, Web, SEO & Data — OmnioEdge',
+    description: customSeo.description || 'Whole-business growth partner in Dubai and the UAE uniting commercial strategy, corporate web, technical SEO, and applied AI. Start with an Edge Audit.',
     canonical: canonicalUrl,
     ogType: customSeo.ogType || 'website',
-    ogImage: customSeo.ogImage || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    ogImage: customSeo.ogImage || `${siteUrl}/images/editorial-fallback.jpg`,
     noindex: customSeo.noindex || false,
   };
 }

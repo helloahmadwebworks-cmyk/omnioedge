@@ -1,75 +1,40 @@
 ---
+// index.astro - OmnioEdge Flagship Visual Advisory Experience (7 Clean Editorial Chapters)
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
-import LogoMarquee from '../components/sections/LogoMarquee.astro';
-import EditorialSplit from '../components/sections/EditorialSplit.astro';
-import ServiceGrid from '../components/sections/ServiceGrid.astro';
-import InteractiveAuditScore from '../components/sections/InteractiveAuditScore.astro';
-import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
-import FeatureShowcase from '../components/sections/FeatureShowcase.astro';
-import IndustryGrid from '../components/sections/IndustryGrid.astro';
-import CaseStudyShowcase from '../components/sections/CaseStudyShowcase.astro';
-import InsightsGrid from '../components/sections/InsightsGrid.astro';
+import ProblemSection from '../components/sections/ProblemSection.astro';
+import MethodSection from '../components/sections/MethodSection.astro';
+import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
+import IndustriesSection from '../components/sections/IndustriesSection.astro';
+import FounderSection from '../components/sections/FounderSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
 
 const seo = constructMetadata({
-  title: 'OMNIOEDGE — Full-Service Digital Agency | Technology & Growth Partner',
-  description: 'Digital Ambition. Engineered Forward. Full-service digital growth and technology partner helping ambitious businesses build connected websites, e-commerce, custom software, and search acquisition.',
+  title: 'Whole-Business Growth Partner UAE | Strategy, Web, SEO & Data — OmnioEdge',
+  description: 'Whole-business growth partner in Dubai and the UAE uniting commercial strategy, corporate web, technical SEO, and applied AI. Start with an Edge Audit.',
 });
 ---
 
 <MarketingLayout seo={seo}>
-  <!-- 01 / Hero: High-Impact Flagship Editorial & Interactive Platform Mockup -->
-  <Hero
-    eyebrow="FULL-SERVICE DIGITAL AGENCY · TECHNOLOGY · GROWTH"
-    headline="Digital Ambition."
-    headlineSecondLine="Engineered Forward."
-    supportingText="From strategy and UI/UX design to modern web engineering and search acquisition, we build connected digital solutions that make businesses dominant."
-    primaryCtaText="Explore Our Services"
-    primaryCtaLink="#services"
-    secondaryCtaText="Start a Project"
-    secondaryCtaLink="#contact"
-    metaTags={['6 CORE PRACTICES', 'BUSINESS-FIRST METHOD', 'SENIOR-PARTNER GOVERNANCE', 'FIXED SCOPE & PRICE']}
-  />
+  <!-- Chapter 02: Editorial Hero: Bold Headline + Warm Dubai Executive Visual + Clear CTA -->
+  <Hero />
 
-  <!-- 02 / Tech Stack & Enterprise Partner Marquee -->
-  <LogoMarquee />
+  <!-- Chapter 03: The Reality ("Growth bought in pieces"): Full-Bleed Dark Harbour Ink Statement Section -->
+  <ProblemSection />
 
-  <!-- 03 / The Core Problem: Growth Bought in Pieces -->
-  <EditorialSplit
-    eyebrow="01 / THE CORE CHALLENGE"
-    subheading="Growth Bought in Pieces"
-    headline="Most businesses buy digital growth in pieces: a website from one agency, search ads from another, software from a third. Each sees only its isolated slice, and nobody is responsible for commercial growth."
-    quote="The edge is in the connected whole."
-    bodyText="When growth is purchased piecemeal, reports count vanity clicks instead of verified revenue. Agencies celebrate traffic spikes that fail to convert; software vendors implement features that complicate operations. OmnioEdge unites strategy, design, modern technology, and search acquisition into a singular client growth engine."
-  />
+  <!-- Chapter 04: The Method (4 Clean Steps): Open, Borderless Horizontal Flow -->
+  <MethodSection />
 
-  <!-- 04 / Six Core Practices: Interactive Visual Cards & Filter System -->
-  <ServiceGrid />
+  <!-- Chapter 05: Capabilities (4 Divisions): Clean Asymmetric Split with Interactive Visual Swap -->
+  <DivisionsLedger />
 
-  <!-- 05 / Interactive Assessment Tool: How Does Your Platform Score? -->
-  <InteractiveAuditScore />
+  <!-- Chapter 06: Sectors & Perspective: 3-Photo Visual Sector Showcase -->
+  <IndustriesSection />
 
-  <!-- 06 / The 6-Stage Client Journey: How We Engineer Growth -->
-  <ProcessTimeline />
+  <!-- Chapter 06 (Cont.): Founder: Seemant's Editorial Portrait & 5 Operating Commitments -->
+  <FounderSection />
 
-  <!-- 07 / Why OmnioEdge: Six Differentiators & Operating Commitments -->
-  <FeatureShowcase />
-
-  <!-- 08 / Industry Blueprints: 18 Specialised Verticals -->
-  <IndustryGrid />
-
-  <!-- 09 / Case Archives: Verified Case Studies & Concrete Outcomes with Real Mockups -->
-  <CaseStudyShowcase />
-
-  <!-- 10 / Published Thinking: Strategic Perspectives & Monographs -->
-  <InsightsGrid />
-
-  <!-- 11 / Conversion Engine: Project Enquiry & Free Forensic Audit -->
-  <ContactSection
-    eyebrow="START A CONVERSATION"
-    headline="Let's Build Something That Moves Your Business Forward."
-    supportingText="Whether you are launching a new digital flagship, re-engineering an e-commerce platform, or seeking an integrated growth partner, we are ready to connect."
-  />
+  <!-- Chapter 07: Executive Invitation: Warm, High-Contrast Closing CTA Banner -->
+  <ContactSection />
 </MarketingLayout>

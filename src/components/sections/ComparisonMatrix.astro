@@ -1,0 +1,102 @@
+---
+// ComparisonMatrix.astro - Calm Editorial Comparison: Traditional UAE Agencies vs Freelancers vs OmnioEdge
+interface Props {
+  eyebrow?: string;
+  title?: string;
+}
+
+const {
+  eyebrow = 'THE GOVERNANCE COMPARISON',
+  title = 'Traditional Agency vs. Freelancer vs. Whole-Business Partner.',
+} = Astro.props;
+
+const criteria = [
+  {
+    criterion: 'Diagnosis before selling',
+    agency: 'Activity pitch and templated proposal based on whichever package has the highest agency margin.',
+    freelancer: 'Unscoped task execution; starts building immediately without studying unit economics or conversion leaks.',
+    omnioedge: 'Whole-business Edge Audit first. One-page Edge Map diagnosing commercial bottlenecks before capital is committed.',
+  },
+  {
+    criterion: 'Senior access',
+    agency: 'Senior directors attend the sales pitch; junior account coordinators handle daily governance after signing.',
+    freelancer: 'Direct access to one technician, but narrow perspective confined to a single tool or channel.',
+    omnioedge: 'Direct access throughout to founder Seemant (16 years UAE commercial operator across retail, distribution & tech).',
+  },
+  {
+    criterion: 'Pricing & Scope',
+    agency: 'Open-ended monthly retainers, billable-hour friction, and vague deliverable milestones.',
+    freelancer: 'Hourly estimates or fragmented fixed quotes that expand as dependencies surface.',
+    omnioedge: 'Fixed scope, fixed price, and explicit milestone acceptance criteria agreed in writing upfront.',
+  },
+  {
+    criterion: 'Delivery Transparency',
+    agency: 'Hidden offshore white-labelling behind polished client decks; unclear ownership of accounts.',
+    freelancer: 'Single-contributor bottleneck; unable to connect brand, web, search, and AI systems cleanly.',
+    omnioedge: 'In-house AI agents & automations; specialist software and engineering delivered openly with named partners (Algoscale, Insighto.ai).',
+  },
+  {
+    criterion: 'Reporting & Proof',
+    agency: 'Vanity dashboards counting impressions, clicks, and social likes detached from bank deposits.',
+    freelancer: 'Task completion checklists without cross-channel commercial attribution.',
+    omnioedge: 'Monthly Trace Report in plain English tracing investment from initial inquiry through to verified revenue.',
+  },
+];
+---
+
+<section class="py-24 lg:py-32 bg-dune border-b border-sand/60" id="comparison">
+  <div class="max-w-[1240px] mx-auto px-6">
+    
+    <div class="max-w-[780px] mb-16">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-2 h-2 rounded-full bg-tide"></span>
+        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
+          {eyebrow}
+        </span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] text-harbour-ink font-normal leading-[1.1] mb-4">
+        {title}
+      </h2>
+      <p class="font-sans text-slate text-lg leading-relaxed m-0">
+        How OmnioEdge compares against conventional UAE digital agencies and independent freelancers on commercial accountability.
+      </p>
+    </div>
+
+    <!-- Clean Editorial Comparison Matrix (Responsive Layout) -->
+    <div class="overflow-x-auto">
+      <div class="min-w-[820px]">
+        <!-- Table Header -->
+        <div class="grid grid-cols-12 gap-6 pb-5 border-b-2 border-harbour-ink items-end font-mono text-xs uppercase tracking-wider">
+          <div class="col-span-3 text-slate-light font-semibold">Criterion</div>
+          <div class="col-span-3 text-slate-light font-semibold">Traditional UAE Agency</div>
+          <div class="col-span-2 text-slate-light font-semibold">Freelancers</div>
+          <div class="col-span-4 text-harbour-ink font-bold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-ember"></span>
+            <span>OmnioEdge (Whole-Business Partner)</span>
+          </div>
+        </div>
+
+        <!-- Criteria Rows -->
+        <div class="divide-y divide-sand/70">
+          {criteria.map((row) => (
+            <div class="grid grid-cols-12 gap-6 py-7 items-start">
+              <div class="col-span-3 font-serif text-xl text-harbour-ink font-normal leading-snug">
+                {row.criterion}
+              </div>
+              <div class="col-span-3 font-sans text-sm text-slate-light leading-relaxed">
+                {row.agency}
+              </div>
+              <div class="col-span-2 font-sans text-sm text-slate-light leading-relaxed">
+                {row.freelancer}
+              </div>
+              <div class="col-span-4 font-sans text-[14.5px] text-harbour-ink font-medium leading-relaxed pl-4 border-l-2 border-tide">
+                {row.omnioedge}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

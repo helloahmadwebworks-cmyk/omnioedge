@@ -123,6 +123,9 @@ export interface ArticleData {
   category: string;
   excerpt: string;
   content: string;
+  featuredImage?: string;
+  relatedDivisionSlug?: string;
+  relatedDivisionTitle?: string;
   seo: SEOData;
 }
 

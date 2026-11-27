@@ -1,7 +1,5 @@
 ---
-import Container from '../ui/Container.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
-
+// FAQ.astro - Spacious Editorial Accordion with Newsreader Typography
 interface FAQItem {
   question: string;
   answer: string;
@@ -15,54 +13,58 @@ interface Props {
 
 const defaultFaqs: FAQItem[] = [
   {
-    question: 'How does OMNIOEDGE differ from a traditional digital agency?',
-    answer: 'Traditional agencies sell isolated services in silos: a website from one team, marketing from another, software from a third. OmnioEdge acts as a single accountable partner combining brand strategy, modern web engineering, custom software, and search acquisition into one unified growth engine.'
+    question: 'How does OmnioEdge differ from a traditional digital agency?',
+    answer: 'Traditional agencies sell isolated deliverables in silos. OmnioEdge acts as a single accountable commercial partner unifying brand positioning, modern web engineering, custom software, AI intake, and search acquisition under fixed scope and clear attribution.'
   },
   {
     question: 'What kind of technologies and frameworks do you use?',
-    answer: 'We build on modern open standards and decoupled architectures — including Astro, Next.js, TypeScript, Tailwind CSS, Shopify Plus, headless CMS platforms (Storyblok, Sanity), and Cloudflare edge hosting. We never lock clients into proprietary legacy systems.'
+    answer: 'We build on modern open standards and decoupled architectures — including Astro, Next.js, TypeScript, Tailwind CSS, Shopify Plus, headless CMS platforms, and Cloudflare edge hosting. All code and accounts are registered strictly in your company name.'
   },
   {
     question: 'How do you handle confidentiality and mutual non-disclosure?',
-    answer: 'All client dialogues, diagnostic audits, proprietary data, and architectural reviews are governed by strict bilateral mutual non-disclosure agreements prior to technical discovery.'
+    answer: 'All commercial dialogues, Edge Audits, proprietary operational data, and architectural reviews are governed by bilateral mutual non-disclosure agreements prior to discovery.'
   },
   {
-    question: 'What is your typical project engagement and delivery model?',
-    answer: 'We work on fixed-scope, guaranteed-timeline engagements with clear milestones and defined deliverables. Typical sprint cycles range from 4 to 12 weeks, with weekly progress demos and direct access to senior partners.'
+    question: 'What is your typical project engagement model?',
+    answer: 'We work on fixed-scope, guaranteed-timeline engagements with written deliverables. Typical implementation sprints range from 4 to 12 weeks with direct founder governance.'
   }
 ];
 
 const {
   eyebrow = 'FREQUENTLY ASKED QUESTIONS',
-  title = 'Direct Answers to Common Questions.',
+  title = 'Direct answers to common questions.',
   faqs = defaultFaqs,
 } = Astro.props;
 ---
 
-<section class="py-24 lg:py-36 bg-dune border-b border-hairline px-6 lg:px-12" id="faq">
-  <Container>
-    <SectionHeading
-      eyebrow={eyebrow}
-      eyebrowColor="ember"
-      title={title}
-    />
-
-    <div class="max-w-4xl divide-y divide-hairline">
-      {
-        faqs.map((faq, index) => (
-          <details class="py-6 group cursor-pointer" open={index === 0}>
-            <summary class="flex items-center justify-between font-headline text-lg sm:text-xl font-semibold text-harbour-ink list-none select-none">
-              <span>{faq.question}</span>
-              <span class="text-slate group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none">
-                +
-              </span>
-            </summary>
-            <div class="pt-4 text-slate text-sm sm:text-base leading-relaxed max-w-3xl">
-              <p>{faq.answer}</p>
-            </div>
-          </details>
-        ))
-      }
+<section class="py-24 lg:py-32 bg-dune" id="faq">
+  <div class="max-w-[960px] mx-auto px-6">
+    <div class="mb-14">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-2 h-2 rounded-full bg-tide"></span>
+        <span class="font-mono text-xs uppercase tracking-wider text-slate font-medium">
+          {eyebrow}
+        </span>
+      </div>
+      <h2 class="font-serif text-4xl sm:text-5xl text-harbour-ink font-normal leading-[1.1]">
+        {title}
+      </h2>
     </div>
-  </Container>
+
+    <div class="border-t border-sand/70 divide-y divide-sand/70">
+      {faqs.map((faq, index) => (
+        <details class="py-7 group cursor-pointer" open={index === 0}>
+          <summary class="flex items-center justify-between gap-6 font-serif text-xl sm:text-2xl text-harbour-ink font-normal list-none select-none">
+            <span>{faq.question}</span>
+            <span class="text-tide group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none shrink-0">
+              +
+            </span>
+          </summary>
+          <div class="pt-4 text-slate text-base leading-relaxed max-w-[65ch] font-sans">
+            <p class="m-0">{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
 </section>

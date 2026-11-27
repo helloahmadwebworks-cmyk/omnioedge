@@ -13,20 +13,14 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
-    "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.6",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "gsap": "^3.12.5",
-    "lucide-react": "^0.468.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "tailwindcss": "^4.3.5",
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
     "typescript": "^5.7.2"
   }
 }

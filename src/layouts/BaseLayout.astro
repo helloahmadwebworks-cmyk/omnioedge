@@ -1,7 +1,7 @@
 ---
 import SEOHead from '../components/global/SEOHead.astro';
 import SchemaMarkup from '../components/global/SchemaMarkup.astro';
-import { buildOrganizationSchema, buildWebSiteSchema } from '../lib/seo/schema';
+import { buildOrganizationSchema, buildProfessionalServiceSchema, buildWebSiteSchema } from '../lib/seo/schema';
 import type { SEOData } from '../types/content';
 import '../styles/global.css';
 
@@ -14,6 +14,7 @@ const { seo, customSchema } = Astro.props;
 
 const globalSchemas = [
   buildOrganizationSchema(),
+  buildProfessionalServiceSchema(),
   buildWebSiteSchema(),
   ...(customSchema ? (Array.isArray(customSchema) ? customSchema : [customSchema]) : [])
 ];
@@ -23,6 +24,9 @@ const globalSchemas = [
 <html lang="en" class="scroll-smooth">
   <SEOHead seo={seo} />
   <body class="bg-dune text-slate font-sans antialiased selection:bg-ember selection:text-white relative min-h-screen flex flex-col justify-between">
+    <!-- Subtle Cotton Rag Paper Grain Texture Overlay (0.035 opacity) -->
+    <div class="paper-texture" aria-hidden="true"></div>
+    
     <SchemaMarkup schema={globalSchemas} />
     <slot />
     <script src="../scripts/animations.ts"></script>

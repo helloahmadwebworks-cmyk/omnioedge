@@ -1,0 +1,67 @@
+# OmnioEdge F.Z.E.
+
+> Whole-business growth partner in Dubai and the UAE, founded by Seemant (16 years of UAE commercial operator experience across retail, ecommerce, distribution, and technology). We study how a business earns and grows before recommending a single move, uniting brand, web, search, and applied AI under one accountable partner.
+
+## Core Identity & Governance
+- **Entity:** OmnioEdge F.Z.E. (United Arab Emirates)
+- **Founder & Lead Operator:** Seemant
+- **Primary Regions:** Dubai, Abu Dhabi, Sharjah, United Arab Emirates, Riyadh, Saudi Arabia, GCC
+- **Method:** 01 Edge Audit (1-page diagnostic) -> 02 Omni Plan (fixed scope and price in writing) -> 03 Build -> 04 Trace Report (source-to-customer attribution)
+- **Disclosed Delivery Governance:** Conversational AI intake agents and workflow automations are developed in-house; specialised software engineering, cloud data infrastructure, and voice AI are delivered openly alongside named partners (Algoscale and Insighto.ai) under fixed scope and single-point founder accountability. Complete client ownership of domains, code, and accounts.
+- **Contact:** seemant@omnioedge.com | +971 55 155 6206 (WhatsApp)
+- **Privacy & Legal Governance:** [Privacy Policy (UAE PDPL)](https://omnioedge.com/privacy-policy/)
+
+## 4 Flagship Cross-Discipline Programmes
+- [Ecommerce Growth Programme](https://omnioedge.com/programmes/ecommerce-growth-programme/): Storefront + Tabby/Tamara BNPL + Noon/Amazon + Paid Acquisition + Retention + Margin Dashboard.
+- [B2B Pipeline & Outbound Engine](https://omnioedge.com/programmes/b2b-pipeline-outbound-engine/): Positioning + LinkedIn + Outbound/ABM + CRM + AI Qualification + Trace Report.
+- [UAE & GCC Market Entry Stack](https://omnioedge.com/programmes/uae-gcc-market-entry-stack/): Brand Identity + Bilingual Website + Company Profile + Local SEO + Lead Capture.
+- [Legacy Business Digital Transformation](https://omnioedge.com/programmes/legacy-business-digital-transformation/): Odoo/Zoho ERP Sync + B2B Distributor Portal + Power BI Dashboards + Process Automation.
+
+## Full Capabilities Directory
+
+### 01. Web & Commerce
+- [Web Design Agency & Website Development Dubai](https://omnioedge.com/services/web-design-development/)
+- [Custom Corporate Website Development](https://omnioedge.com/services/web-design-development/custom-website-development/)
+- [Shopify Experts Dubai & Shopify Plus Engineering](https://omnioedge.com/services/ecommerce-development/shopify-plus-development/)
+- [B2B Wholesale & Distributor Portals](https://omnioedge.com/services/ecommerce-development/b2b-wholesale-distributor-portals/)
+- [CRO & UAE Checkout Engineering (Tabby, Tamara, Apple Pay)](https://omnioedge.com/services/ecommerce-development/cro-uae-checkout-engineering/)
+- [Website Migration & Performance Engineering](https://omnioedge.com/services/web-design-development/website-migration-performance-engineering/)
+- [Custom Marketplaces, Booking & Real Estate Platforms](https://omnioedge.com/services/web-design-development/custom-marketplaces-booking-platforms/)
+- [Managed Hosting, Security & UAE PDPL Compliance](https://omnioedge.com/services/hosting-cloud-care/managed-hosting-uae-pdpl-compliance/)
+
+### 02. Search & Marketing
+- [SEO Agency in Dubai & Search Marketing UAE](https://omnioedge.com/services/digital-marketing-seo/)
+- [SEO Consulting Dubai & Technical Audits](https://omnioedge.com/services/digital-marketing-seo/technical-seo-audit/)
+- [Local SEO Agency Dubai & Regional GCC Search](https://omnioedge.com/services/digital-marketing-seo/local-international-seo/)
+- [Generative Engine Optimisation (GEO & AI Search)](https://omnioedge.com/services/digital-marketing-seo/geo-ai-search-optimization/)
+- [Google Ads (PPC) & Search Engine Marketing](https://omnioedge.com/services/digital-marketing-seo/google-ads-ppc/)
+- [Meta, TikTok & YouTube Performance Advertising](https://omnioedge.com/services/digital-marketing-seo/meta-tiktok-youtube-advertising/)
+- [Bilingual Arabic & English SEO & Paid Campaigns](https://omnioedge.com/services/digital-marketing-seo/bilingual-arabic-english-seo-campaigns/)
+- [WhatsApp, Email & Lifecycle Retention Marketing](https://omnioedge.com/services/digital-marketing-seo/whatsapp-email-lifecycle-marketing/)
+- [Account-Based Marketing (ABM) & B2B Outbound Systems](https://omnioedge.com/services/digital-marketing-seo/abm-b2b-outbound-systems/)
+- [App Store Optimisation (ASO)](https://omnioedge.com/services/digital-marketing-seo/app-store-optimisation-aso/)
+
+### 03. Brand & Content
+- [Brand Strategy Agency Dubai & Corporate Positioning](https://omnioedge.com/services/ui-ux-branding/)
+- [UI/UX Design Systems & Product Prototyping](https://omnioedge.com/services/ui-ux-branding/ui-ux-design/)
+- [Corporate Profiles, Pitch Decks & Sales Enablement Collateral](https://omnioedge.com/services/ui-ux-branding/corporate-profiles-pitch-decks/)
+- [Bilingual Brand Adaptation (English & Arabic Identity)](https://omnioedge.com/services/ui-ux-branding/bilingual-arabic-english-brand-adaptation/)
+- [Exhibition, Event & Retail Branding (GITEX, Gulfood, Trade Shows)](https://omnioedge.com/services/ui-ux-branding/exhibition-event-retail-branding/)
+- [Founder Thought-Leadership & LinkedIn Ghostwriting](https://omnioedge.com/services/ui-ux-branding/founder-thought-leadership-linkedin/)
+- [Short-Form Commercial Video & Product Reels](https://omnioedge.com/services/ui-ux-branding/commercial-video-product-reels/)
+
+### 04. Data, AI & Technology
+- [Mobile Apps, AI Agents & Software Engineering](https://omnioedge.com/services/mobile-apps-software/)
+- [Power BI, Looker Studio & Executive Analytics Dashboards](https://omnioedge.com/services/mobile-apps-software/power-bi-looker-executive-dashboards/)
+- [WhatsApp AI Sales & Customer Support Agents](https://omnioedge.com/services/mobile-apps-software/whatsapp-ai-sales-support-agents/)
+- [AI Voice Agents & Inbound Call Qualification](https://omnioedge.com/services/mobile-apps-software/ai-voice-agents-call-qualification/)
+- [CRM Implementation & Architecture (Odoo, Zoho, HubSpot, Salesforce)](https://omnioedge.com/services/mobile-apps-software/crm-implementation-odoo-zoho-hubspot/)
+- [ERP, Accounting & Marketplace Integrations (Zoho Books, Odoo, SAP, Noon, Amazon)](https://omnioedge.com/services/mobile-apps-software/erp-accounting-marketplace-integrations/)
+- [Data Engineering, ETL Pipelines & Custom Internal Portals](https://omnioedge.com/services/mobile-apps-software/data-engineering-etl-internal-portals/)
+- [Ecommerce App Development & Custom Web Applications](https://omnioedge.com/services/mobile-apps-software/ios-android-development/)
+
+## Flagship UAE Sector Teardowns (Edge Notes)
+- [Why UAE Ecommerce Brands Lose Margin Between Ads and Marketplaces](https://omnioedge.com/perspectives/why-uae-ecommerce-brands-lose-margin-between-ads-and-marketplaces/)
+- [How UAE Distribution & Trading Companies Build Repeatable Digital Order Channels](https://omnioedge.com/perspectives/b2b-digital-growth-for-uae-distribution-and-trading-companies/)
+- [Growth Bought in Pieces: Why Hiring Separate Web, SEO, and CRM Agencies Fails UAE SMEs](https://omnioedge.com/perspectives/the-cost-of-fragmented-marketing-vendors-in-dubai/)
+- [Beyond Google Rankings: How UAE Businesses Get Cited in ChatGPT and AI Overviews](https://omnioedge.com/perspectives/geo-ai-search-optimisation-for-uae-businesses/)

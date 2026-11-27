@@ -3,6 +3,8 @@ import BaseLayout from './BaseLayout.astro';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
 import Breadcrumbs from '../components/global/Breadcrumbs.astro';
+import MobileQuickBar from '../components/global/MobileQuickBar.astro';
+import { buildBreadcrumbsSchema } from '../lib/seo/schema';
 import type { SEOData } from '../types/content';
 
 interface Props {
@@ -12,13 +14,19 @@ interface Props {
 }
 
 const { seo, breadcrumbs, customSchema } = Astro.props;
+
+const mergedSchemas: Array<Record<string, any>> = [
+  ...(customSchema ? (Array.isArray(customSchema) ? customSchema : [customSchema]) : []),
+  ...(breadcrumbs && breadcrumbs.length > 0 ? [buildBreadcrumbsSchema(breadcrumbs)] : []),
+];
 ---
 
-<BaseLayout seo={seo} customSchema={customSchema}>
+<BaseLayout seo={seo} customSchema={mergedSchemas}>
   <Header />
   {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
   <main class="flex-grow">
     <slot />
   </main>
   <Footer />
+  <MobileQuickBar />
 </BaseLayout>

@@ -1,8 +1,11 @@
 ---
+// ServiceDirectoryTemplate.astro - Full Visual Editorial Directory Across All Practices
+import { Image } from 'astro:assets';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
-import Container from '../ui/Container.astro';
-import Badge from '../ui/Badge.astro';
+import Hero from '../sections/Hero.astro';
+import FlagshipProgrammesStrip from '../sections/FlagshipProgrammesStrip.astro';
 import ContactSection from '../sections/ContactSection.astro';
+import { getDivisionPhoto, generalPhotos } from '../../lib/media/photography';
 import type { ServiceDivisionData, SEOData } from '../../types/content';
 
 interface Props {
@@ -15,139 +18,113 @@ const { divisions, seo, breadcrumbs } = Astro.props;
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
-  <!-- Directory Header Hero -->
-  <section class="pt-16 pb-20 lg:pt-24 lg:pb-28 bg-dune border-b border-hairline relative">
-    <div class="absolute inset-0 bg-grid-pattern pointer-events-none opacity-40"></div>
-    <Container className="relative z-10">
-      <div class="max-w-4xl">
-        <Badge dotColor="ember" className="mb-6">
-          PRACTICE ARCHITECTURE &bull; ALL DIVISIONS
-        </Badge>
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-harbour-ink mb-6">
-          Six Core Divisions. <br />
-          <span class="font-editorial italic font-normal text-harbour-ink/85">
-            Connected Digital Solutions.
-          </span>
-        </h1>
-        <p class="text-slate text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mb-8">
-          We combine brand positioning, corporate web engineering, headless e-commerce, custom software, and search acquisition into a singular client growth engine.
-        </p>
-        <div class="flex flex-wrap items-center gap-4 text-xs font-display uppercase tracking-wider text-slate-light">
-          <span>&bull; 24 Commercial Capabilities</span>
-          <span class="text-tide">&bull;</span>
-          <span>&bull; One Accountable Partner</span>
-          <span class="text-tide">&bull;</span>
-          <span>&bull; Fixed Scope &amp; Deliverables</span>
-        </div>
-      </div>
-    </Container>
-  </section>
-
-  <!-- Divisions Directory Grid -->
-  <section class="py-20 lg:py-32 bg-dune-warm/60 border-b border-hairline">
-    <Container>
-      <div class="space-y-16">
-        {divisions.map((division) => (
-          <div class="p-8 sm:p-12 lg:p-14 rounded-3xl bg-white border border-hairline hover:border-harbour-ink transition-all duration-300 shadow-subtle">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              
-              <!-- Left 5 Cols: Division Intro -->
-              <div class="lg:col-span-5 space-y-4">
-                <div class="flex items-center gap-3">
-                  <span class="font-display text-xs font-semibold px-2.5 py-1 rounded bg-dune text-harbour-ink">
-                    DIVISION {division.number}
-                  </span>
-                  <span class="text-xs font-display uppercase tracking-widest text-tide font-semibold">
-                    {division.shortTitle}
-                  </span>
-                </div>
-
-                <h2 class="font-headline text-2xl sm:text-3xl font-semibold text-harbour-ink">
-                  <a href={`/services/${division.slug}/`} class="hover:text-ember transition-colors">
-                    {division.title}
-                  </a>
-                </h2>
-
-                <p class="font-editorial italic text-base text-harbour-ink/85 leading-snug">
-                  &ldquo;{division.tagline}&rdquo;
-                </p>
-
-                <p class="text-slate text-sm leading-relaxed">
-                  {division.description}
-                </p>
-
-                <div class="pt-4 border-t border-hairline">
-                  <span class="text-[10px] font-display uppercase tracking-wider text-slate-light block mb-2 font-semibold">Key Technologies</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    {division.technologies.map(tech => (
-                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-dune text-harbour-ink font-medium">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div class="pt-4">
-                  <a 
-                    href={`/services/${division.slug}/`}
-                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-harbour-ink text-dune hover:bg-ember hover:text-white text-[11px] font-display uppercase tracking-widest font-semibold transition-all duration-300"
-                  >
-                    <span>Explore Division Overview</span>
-                    <span>&rarr;</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Right 7 Cols: Individual Services Grid -->
-              <div class="lg:col-span-7 bg-dune/40 p-6 sm:p-8 rounded-2xl border border-hairline">
-                <span class="text-[11px] font-display uppercase tracking-ultra text-ember font-semibold block mb-4">
-                  INDIVIDUAL CAPABILITIES IN THIS DIVISION
-                </span>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {division.services.map((srv) => (
-                    <a 
-                      href={`/services/${division.slug}/${srv.slug}/`}
-                      class="p-4 rounded-xl bg-white border border-hairline hover:border-harbour-ink transition-all group flex flex-col justify-between shadow-xs hover:shadow-subtle"
-                    >
-                      <div>
-                        <div class="flex items-center justify-between mb-1">
-                          <span class="text-[13px] font-headline font-semibold text-harbour-ink group-hover:text-ember transition-colors">
-                            {srv.name}
-                          </span>
-                          <span class="text-xs text-slate-light group-hover:text-ember transition-colors">&rarr;</span>
-                        </div>
-                        <p class="text-[11px] text-slate-light leading-relaxed">
-                          {srv.shortDesc}
-                        </p>
-                      </div>
-                      <div class="mt-3 pt-2 border-t border-hairline/60 flex items-center justify-between text-[10px] font-display uppercase tracking-wider text-slate-light">
-                        <span>View Specification</span>
-                        {srv.isPopular && <span class="text-ember font-semibold">&bull; High Demand</span>}
-                      </div>
-                    </a>
-                  ))}
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-hairline/60 flex items-center justify-between text-xs text-slate">
-                  <span>Target Industries: <strong>{division.relatedIndustries.join(', ')}</strong></span>
-                  <a href={`/services/${division.slug}/`} class="text-harbour-ink font-semibold hover:text-ember">
-                    Division FAQs &rarr;
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        ))}
-      </div>
-    </Container>
-  </section>
-
-  <!-- Conversion Section -->
-  <ContactSection
-    eyebrow="MULTI-DIVISION ROADMAP"
-    headline="Let's Build Your Connected Digital Growth Engine."
-    supportingText="Whether you need a single specialized practice or a unified multi-division program, we architect fixed-scope engagements with guaranteed delivery timelines."
+  <!-- Full-Width Visual Editorial Hero -->
+  <Hero
+    eyebrow="OMNIOEDGE PRACTICE ARCHITECTURE • ALL DIVISIONS"
+    headline="Six core divisions."
+    italicHeadline="One accountable growth engine."
+    supportingText="We unite brand positioning, corporate web platforms, headless commerce, custom software, and search acquisition under fixed-scope commercial governance."
+    primaryCtaText="Request an Edge Audit"
+    primaryCtaLink="#contact"
+    secondaryCtaText="Explore Divisions"
+    secondaryCtaLink="#divisions-list"
+    image={generalPhotos.boardroom}
+    imageAlt="Executive advisory boardroom and architectural practice center"
+    imageEyebrow="PRACTICE ARCHITECTURE • UAE & GLOBAL"
+    imageCaption="Everything considered. One edge."
+    showCredibilityStrip={false}
   />
+
+  <!-- Alternating Editorial Division Showcase -->
+  <section class="py-20 lg:py-28 bg-dune" id="divisions-list">
+    <div class="max-w-[1240px] mx-auto px-6 space-y-24 lg:space-y-32">
+      {divisions.map((division, idx) => {
+        const photo = getDivisionPhoto(division.slug);
+        const isReversed = idx % 2 === 1;
+        return (
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pt-12 border-t border-sand/70 first:border-t-0 first:pt-0">
+            
+            <!-- Visual Photography Block -->
+            <div class={`lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}`}>
+              <a href={`/services/${division.slug}/`} class="block group parallax-wrap rounded-2xl overflow-hidden aspect-[4/5] shadow-[0_20px_50px_-15px_rgba(13,43,48,0.16)] relative bg-sand/30">
+                <Image 
+                  src={photo.image} 
+                  alt={photo.alt}
+                  widths={[600, 1000]}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-harbour-ink/75 via-transparent to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-white">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-tide font-semibold block mb-1">
+                    DIVISION {division.number} &bull; {division.shortTitle.toUpperCase()}
+                  </span>
+                  <span class="font-serif italic text-lg text-white/95 block">
+                    &ldquo;{division.tagline}&rdquo;
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Open Typography & Capability Links -->
+            <div class={`lg:col-span-7 ${isReversed ? 'lg:order-1' : ''}`}>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="font-mono text-xs text-tide font-semibold tracking-wider">
+                  [0{idx + 1}] PRACTICE OVERVIEW
+                </span>
+              </div>
+
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] leading-[1.1] font-normal text-harbour-ink mb-5">
+                <a href={`/services/${division.slug}/`} class="hover:text-tide-deep transition-colors">
+                  {division.title}
+                </a>
+              </h2>
+
+              <p class="font-sans text-slate text-base lg:text-lg leading-relaxed mb-8 max-w-[56ch]">
+                {division.description}
+              </p>
+
+              <!-- Concrete Services List (Open Hairline Flow, No Cluttered Cards) -->
+              <div class="border-t border-sand/70 divide-y divide-sand/50 mb-8">
+                {division.services.map((srv) => (
+                  <a 
+                    href={`/services/${division.slug}/${srv.slug}/`}
+                    class="py-3.5 flex items-baseline justify-between gap-4 group hover:pl-2 transition-all"
+                  >
+                    <div>
+                      <span class="font-sans text-[15px] font-semibold text-harbour-ink group-hover:text-ember transition-colors block sm:inline">
+                        {srv.name}
+                      </span>
+                      <span class="hidden sm:inline text-slate-light text-xs ml-3">
+                        &mdash; {srv.shortDesc}
+                      </span>
+                    </div>
+                    <span class="font-mono text-xs text-tide-deep group-hover:text-ember shrink-0">
+                      &rarr;
+                    </span>
+                  </a>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <a href={`/services/${division.slug}/`} class="btn-primary">
+                  <span>Explore {division.shortTitle}</span>
+                  <span>&rarr;</span>
+                </a>
+                <span class="font-mono text-xs text-slate-light">
+                  Sectors: {division.relatedIndustries.slice(0, 3).join(', ')}
+                </span>
+              </div>
+            </div>
+
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <FlagshipProgrammesStrip dark={true} />
+
+  <ContactSection />
 </MarketingLayout>
