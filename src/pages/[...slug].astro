@@ -202,7 +202,7 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
                 {data.keyPractices.map((prac: string) => (
                   <li class="py-4 flex items-center justify-between font-sans text-[15px] text-ink">
                     <span>{prac}</span>
-                    <span class="arch-pill-tag !text-[10px] !text-status-green">ACTIVE</span>
+                    <span class="inline-flex items-center gap-1 rounded-full border border-ink/20 bg-lime px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-ink font-medium">ACTIVE</span>
                   </li>
                 ))}
               </ul>

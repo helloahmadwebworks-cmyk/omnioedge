@@ -2,47 +2,50 @@
 
 @theme {
   /* ========================================================================= */
-  /* SWISS-ARCHITECTURAL AGENCY SYSTEM — CLLEANCODE INSPIRED                   */
+  /* SWISS-ARCHITECTURAL AGENCY SYSTEM — #F4F1E8 · #102E32 · #D5F36B           */
   /* ========================================================================= */
-  --color-canvas: #F8F8F7;
+  --color-canvas: #F4F1E8;
   --color-surface: #FFFFFF;
-  --color-ink: #111111;
-  --color-ink-secondary: #525252;
-  --color-ink-muted: #737373;
-  --color-hairline: #E4E4E2;
-  --color-ember-dot: #D94E1F;
-  --color-status-green: #15803D;
+  --color-ink: #102E32;
+  --color-ink-secondary: #314D51;
+  --color-ink-muted: #556E71;
+  --color-hairline: #DDD8CA;
+  --color-lime: #D5F36B;
+  --color-ember-dot: #102E32;
+  --color-status-green: #102E32;
 
   /* Compatibility Aliases mapped cleanly across secondary templates */
-  --color-void-canvas: #F8F8F7;
+  --color-void-canvas: #F4F1E8;
   --color-carbon-plate: #FFFFFF;
-  --color-obsidian: #F8F8F7;
-  --color-iron-edge: #E4E4E2;
-  --color-steel-border: #E4E4E2;
-  --color-pure-white: #111111;
-  --color-fog: #E4E4E2;
-  --color-ash: #525252;
-  --color-graphite: #737373;
-  --color-slate-mute: #525252;
-  --color-cinder: #737373;
-  --color-phosphor-mint: #D94E1F;
-  --color-signal-blue: #111111;
-  --color-ice-blue: #525252;
-  --color-current-blue: #111111;
-  --color-deep-signal: #111111;
-  --color-verdant-edge: #15803D;
-  --color-steel-iris: #737373;
+  --color-obsidian: #F4F1E8;
+  --color-iron-edge: #DDD8CA;
+  --color-steel-border: #DDD8CA;
+  --color-pure-white: #102E32;
+  --color-fog: #DDD8CA;
+  --color-ash: #314D51;
+  --color-graphite: #556E71;
+  --color-slate-mute: #314D51;
+  --color-cinder: #556E71;
+  --color-phosphor-mint: #D5F36B;
+  --color-signal-blue: #102E32;
+  --color-ice-blue: #314D51;
+  --color-current-blue: #102E32;
+  --color-deep-signal: #102E32;
+  --color-verdant-edge: #102E32;
+  --color-steel-iris: #556E71;
 
-  --color-harbour-ink: #111111;
-  --color-dune: #F8F8F7;
+  --color-harbour-ink: #102E32;
+  --color-dune: #F4F1E8;
+  --color-dune-warm: #EAE5D7;
   --color-alabaster: #FFFFFF;
-  --color-sand: #E4E4E2;
-  --color-slate: #525252;
-  --color-slate-light: #737373;
-  --color-tide: #D94E1F;
-  --color-tide-deep: #111111;
-  --color-ember: #D94E1F;
-  --color-deep-ember: #111111;
+  --color-sand: #DDD8CA;
+  --color-slate: #314D51;
+  --color-slate-light: #556E71;
+  --color-tide: #D5F36B;
+  --color-tide-deep: #102E32;
+  --color-ember: #102E32;
+  --color-ember-dark: #0A1E21;
+  --color-deep-ember: #102E32;
 
   /* Typography Families */
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
@@ -52,14 +55,15 @@
 }
 
 :root {
-  --color-canvas: #F8F8F7;
+  --color-canvas: #F4F1E8;
   --color-surface: #FFFFFF;
-  --color-ink: #111111;
-  --color-ink-secondary: #525252;
-  --color-ink-muted: #737373;
-  --color-hairline: #E4E4E2;
-  --color-ember-dot: #D94E1F;
-  --color-status-green: #15803D;
+  --color-ink: #102E32;
+  --color-ink-secondary: #314D51;
+  --color-ink-muted: #556E71;
+  --color-hairline: #DDD8CA;
+  --color-lime: #D5F36B;
+  --color-ember-dot: #102E32;
+  --color-status-green: #102E32;
 
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
@@ -67,8 +71,8 @@
 }
 
 ::selection {
-  background-color: #111111;
-  color: #FFFFFF;
+  background-color: #D5F36B;
+  color: #102E32;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -82,8 +86,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
-  background-color: #F8F8F7;
-  color: #111111;
+  background-color: #F4F1E8;
+  color: #102E32;
   overflow-x: clip;
   overflow-y: auto;
   -webkit-font-smoothing: antialiased;
@@ -94,8 +98,8 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 400;
-  background-color: #F8F8F7;
-  color: #525252;
+  background-color: #F4F1E8;
+  color: #314D51;
   font-size: 16px;
   line-height: 1.58;
   overflow-x: clip;
@@ -109,7 +113,7 @@ h1, h2 {
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.04;
-  color: #111111;
+  color: #102E32;
   margin: 0 0 0.45em;
 }
 
@@ -118,7 +122,7 @@ h3, h4 {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.18;
-  color: #111111;
+  color: #102E32;
   margin: 0 0 0.4em;
 }
 
@@ -128,7 +132,7 @@ h3, h4 {
   font-size: clamp(2.65rem, 6.2vw, 4.75rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
-  color: #111111;
+  color: #102E32;
 }
 
 .arch-heading {
@@ -137,7 +141,7 @@ h3, h4 {
   font-size: clamp(2rem, 4.2vw, 3.25rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
-  color: #111111;
+  color: #102E32;
 }
 
 .arch-eyebrow {
@@ -146,7 +150,7 @@ h3, h4 {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #737373;
+  color: #556E71;
   line-height: 1.25;
 }
 
@@ -156,7 +160,7 @@ p {
 }
 
 /* ========================================================================= */
-/* OMNIOEDGE ARCHITECTURAL WORDMARK (OmnıoEdge. WITH #D94E1F EMBER DOT)       */
+/* OMNIOEDGE ARCHITECTURAL WORDMARK (OmnıoEdge. WITH #D5F36B LIME DOT)       */
 /* ========================================================================= */
 .wm {
   font-family: var(--font-display);
@@ -165,7 +169,7 @@ p {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  color: #111111 !important;
+  color: #102E32;
   letter-spacing: -0.03em;
   display: inline-flex;
   align-items: baseline;
@@ -174,7 +178,7 @@ p {
 .wm i {
   font-style: normal;
   font-weight: 500;
-  color: #525252;
+  opacity: 0.78;
 }
 
 .wm .d {
@@ -185,13 +189,26 @@ p {
 .wm .d b {
   position: absolute;
   left: 50%;
-  top: 0.08em;
-  width: 0.16em;
-  height: 0.16em;
+  top: 0.04em;
+  width: 0.22em;
+  height: 0.22em;
   border-radius: 50%;
-  background: #D94E1F;
+  background: #D5F36B;
+  border: 1.5px solid #102E32;
   transform: translateX(-50%);
   pointer-events: none;
+}
+
+.wm-inverse {
+  color: #F4F1E8 !important;
+}
+
+.wm-inverse i {
+  color: rgba(244, 241, 232, 0.78);
+}
+
+.wm-inverse .d b {
+  border-color: #102E32;
 }
 
 /* ========================================================================= */
@@ -213,27 +230,45 @@ p {
     text-decoration: none;
     cursor: pointer;
     overflow: hidden;
-    transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, transform 0.2s ease;
+    transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease, border-color 0.25s ease, transform 0.2s ease;
   }
 
   .btn-roll-primary {
-    background-color: #111111;
-    color: #FFFFFF !important;
-    border: 1px solid #111111;
+    background-color: #102E32;
+    color: #F4F1E8 !important;
+    border: 1px solid #102E32;
   }
 
-  .btn-roll-primary:hover {
-    background-color: #262626;
+  .btn-roll-primary:hover,
+  .btn-roll-primary:focus-visible {
+    background-color: #D5F36B;
+    color: #102E32 !important;
+    border-color: #102E32;
+  }
+
+  .btn-roll-accent {
+    background-color: #D5F36B;
+    color: #102E32 !important;
+    border: 1px solid #102E32;
+  }
+
+  .btn-roll-accent:hover,
+  .btn-roll-accent:focus-visible {
+    background-color: #E2F88E;
+    color: #102E32 !important;
   }
 
   .btn-roll-secondary {
     background-color: #FFFFFF;
-    color: #111111 !important;
-    border: 1px solid #111111;
+    color: #102E32 !important;
+    border: 1px solid #102E32;
   }
 
-  .btn-roll-secondary:hover {
-    background-color: #F2F2F0;
+  .btn-roll-secondary:hover,
+  .btn-roll-secondary:focus-visible {
+    background-color: #D5F36B;
+    color: #102E32 !important;
+    border-color: #102E32;
   }
 
   .btn-roll:active {
@@ -283,14 +318,15 @@ p {
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    background-color: #111111;
-    color: #FFFFFF !important;
-    border: 1px solid #111111;
-    transition: background-color 0.25s ease, transform 0.2s ease;
+    background-color: #102E32;
+    color: #F4F1E8 !important;
+    border: 1px solid #102E32;
+    transition: background-color 0.25s ease, color 0.2s ease, transform 0.2s ease;
   }
 
   .btn-primary:hover {
-    background-color: #262626;
+    background-color: #D5F36B;
+    color: #102E32 !important;
   }
 
   .btn-secondary {
@@ -307,19 +343,19 @@ p {
     text-decoration: none;
     cursor: pointer;
     background-color: #FFFFFF;
-    color: #111111 !important;
-    border: 1px solid #111111;
+    color: #102E32 !important;
+    border: 1px solid #102E32;
     transition: background-color 0.25s ease, transform 0.2s ease;
   }
 
   .btn-secondary:hover {
-    background-color: #F2F2F0;
+    background-color: #D5F36B;
   }
 
-  /* Architectural Bento Surface Card (#FFFFFF, 20px radius, 1px #E4E4E2 hairline) */
+  /* Architectural Bento Surface Card (#FFFFFF, 20px radius, 1px #DDD8CA hairline) */
   .arch-bento {
     background-color: #FFFFFF;
-    border: 1px solid #E4E4E2;
+    border: 1px solid #DDD8CA;
     border-radius: 20px;
     padding: 28px;
   }
@@ -330,15 +366,15 @@ p {
     align-items: center;
     gap: 6px;
     border-radius: 9999px;
-    border: 1px solid #E4E4E2;
-    background-color: #F8F8F7;
+    border: 1px solid #DDD8CA;
+    background-color: #F4F1E8;
     padding: 4px 12px;
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #525252;
+    color: #102E32;
   }
 
   .arch-link {
@@ -348,14 +384,16 @@ p {
     font-family: var(--font-sans);
     font-size: 14.5px;
     font-weight: 500;
-    color: #111111;
+    color: #102E32;
     text-decoration: none;
     transition: color 0.2s ease;
   }
 
   .arch-link:hover {
-    color: #D94E1F;
+    color: #102E32;
     text-decoration: underline;
+    text-decoration-color: #D5F36B;
+    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
 }
@@ -364,12 +402,12 @@ input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border-color: #111111 !important;
+  border-color: #102E32 !important;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #D94E1F;
+  outline: 2px solid #102E32;
   outline-offset: 2px;
 }
 
@@ -420,7 +458,7 @@ button:focus-visible {
   will-change: opacity;
 }
 
-/* Hand-Drawn Deep Ember Circle on Trace Highlight */
+/* Hand-Drawn Electric Lime Circle on Dark #102E32 Trace Highlight */
 .hand-circle-wrap {
   position: relative;
   display: inline-block;
@@ -438,8 +476,8 @@ button:focus-visible {
 
 .hand-circle-path {
   fill: none;
-  stroke: #D94E1F;
-  stroke-width: 2.2;
+  stroke: #D5F36B;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

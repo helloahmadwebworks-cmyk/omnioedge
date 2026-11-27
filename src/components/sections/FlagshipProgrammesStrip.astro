@@ -15,19 +15,19 @@ const {
 
 <section class="bg-canvas border-t border-hairline overflow-x-clip" id="programmes">
   
-  <!-- Kinetic Marquee Sub-Banner -->
-  <div class="border-b border-hairline bg-surface py-5 overflow-hidden">
+  <!-- Kinetic Marquee Sub-Banner (#102E32 Dark Petrol + #F4F1E8 + #D5F36B Lime) -->
+  <div class="border-b border-ink bg-ink text-canvas py-5 overflow-hidden">
     <div class="marquee-viewport">
       <div class="marquee-track items-center">
         {[1, 2, 3, 4, 5, 6].map(() => (
           <div class="flex items-center gap-8 px-6 shrink-0">
-            <span class="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink whitespace-nowrap">
+            <span class="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-canvas whitespace-nowrap">
               Structured Growth Programmes
             </span>
-            <span class="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted whitespace-nowrap">
+            <span class="font-mono text-xs uppercase tracking-[0.08em] text-lime whitespace-nowrap font-medium">
               Fixed Scope &amp; Price
             </span>
-            <span class="w-1.5 h-1.5 rounded-full bg-ember-dot shrink-0"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-lime shrink-0"></span>
           </div>
         ))}
       </div>
@@ -53,7 +53,7 @@ const {
               <span class="arch-pill-tag">
                 ({prog.number}) &middot; {prog.serviceData.eyebrow?.split('/')[1]?.trim() || 'FLAGSHIP STACK'}
               </span>
-              <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-status-green font-medium">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-lime px-2.5 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink font-medium">
                 Fixed Scope
               </span>
             </div>

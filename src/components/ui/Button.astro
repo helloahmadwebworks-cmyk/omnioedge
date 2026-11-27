@@ -18,11 +18,10 @@ const {
 const baseStyles = 'inline-flex items-center justify-center font-display uppercase tracking-widest transition-all duration-300 rounded-full font-medium';
 
 const variantStyles = {
-  // Ember (#D4532B) signal accent with White text (high contrast)
-  primary: 'bg-ember text-white hover:bg-ember-dark hover:shadow-floating shadow-subtle',
-  secondary: 'bg-dune-warm text-harbour-ink border border-hairline hover:border-harbour-ink hover:bg-white',
-  outline: 'border border-harbour-ink/25 bg-transparent text-harbour-ink hover:bg-harbour-ink hover:text-dune',
-  editorial: 'text-harbour-ink hover:text-ember underline-offset-4 hover:underline p-0 rounded-none tracking-wider',
+  primary: 'bg-ink text-canvas hover:bg-lime hover:text-ink border border-ink',
+  secondary: 'bg-surface text-ink border border-hairline hover:border-ink hover:bg-lime',
+  outline: 'border border-ink/25 bg-transparent text-ink hover:bg-ink hover:text-canvas',
+  editorial: 'text-ink hover:underline decoration-lime decoration-2 underline-offset-4 p-0 rounded-none tracking-wider',
 };
 
 const sizeStyles = {

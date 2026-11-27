@@ -1,5 +1,5 @@
 ---
-// Header.astro - Crisp Swiss-Architectural Navigation Bar (#F8F8F7/90 Backdrop Blur + 1px #E4E4E2 Border + Rolling Pill CTA)
+// Header.astro - Crisp Swiss-Architectural Navigation Bar (#F4F1E8/90 Backdrop Blur + #102E32 Ink + #D5F36B Lime Rolling Pill)
 import MegaMenu from './MegaMenu.astro';
 import { getFourPillars } from '../../lib/cms/four-pillars';
 import { flagshipProgrammes } from '../../lib/cms/programmes';
@@ -8,12 +8,12 @@ import { siteConfig } from '../../lib/site-config';
 const divisions = getFourPillars();
 ---
 
-<header class="sticky top-0 z-40 w-full bg-[#F8F8F7]/90 backdrop-blur-md border-b border-hairline">
+<header class="sticky top-0 z-40 w-full bg-[#F4F1E8]/90 backdrop-blur-md border-b border-hairline">
   <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 lg:h-[70px] flex items-center justify-between gap-6">
     
-    <!-- Architectural Wordmark Left (OmnıoEdge. with #D94E1F Ember dot) -->
+    <!-- Architectural Wordmark Left (OmnıoEdge. with #D5F36B Lime dot) -->
     <a href="/" class="wm shrink-0" aria-label="OmnioEdge home">
-      Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-ember-dot">.</span>
+      Omn<span class="d">ı<b></b></span>o<i>Edge</i><span>.</span>
     </a>
 
     <!-- Whisper-Quiet Centre Nav Links (1024px+) -->
@@ -71,7 +71,7 @@ const divisions = getFourPillars();
 >
   <div class="sticky top-0 z-20 bg-canvas/95 backdrop-blur-md px-5 sm:px-8 h-16 flex items-center justify-between border-b border-hairline shrink-0">
     <a href="/" class="wm mobile-drawer-link" aria-label="OmnioEdge home">
-      Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-ember-dot">.</span>
+      Omn<span class="d">ı<b></b></span>o<i>Edge</i><span>.</span>
     </a>
     <button 
       id="mobileMenuClose" 

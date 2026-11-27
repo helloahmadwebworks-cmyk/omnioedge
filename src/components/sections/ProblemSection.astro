@@ -19,16 +19,16 @@ const totalCapabilities = getFourPillars().reduce((sum, div) => sum + div.servic
     </div>
   </div>
 
-  <!-- 2. Full-Bleed Kinetic Section Marquee Banner -->
-  <div class="border-t border-b border-hairline bg-surface py-5 overflow-hidden">
+  <!-- 2. Full-Bleed Kinetic Section Marquee Banner (#102E32 Dark Petrol + #F4F1E8 Typography + #D5F36B Lime Dots) -->
+  <div class="border-t border-b border-ink bg-ink text-canvas py-5 overflow-hidden">
     <div class="marquee-viewport">
       <div class="marquee-track items-center">
         {[1, 2, 3, 4, 5, 6].map(() => (
           <div class="flex items-center gap-8 px-6 shrink-0">
-            <span class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-ink whitespace-nowrap">
+            <span class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-canvas whitespace-nowrap">
               Why partner with OmnioEdge?
             </span>
-            <span class="w-2 h-2 rounded-full bg-ember-dot shrink-0"></span>
+            <span class="w-2 h-2 rounded-full bg-lime shrink-0"></span>
           </div>
         ))}
       </div>
@@ -65,8 +65,8 @@ const totalCapabilities = getFourPillars().reduce((sum, div) => sum + div.servic
         <div>
           <div class="flex items-center justify-between gap-2 mb-5">
             <span class="font-mono text-[11px] text-ink-muted">(02)</span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-status-green font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-status-green"></span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-lime px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-ink font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
               <span>UPDATE &middot; ON TRACK</span>
             </span>
           </div>
@@ -75,7 +75,7 @@ const totalCapabilities = getFourPillars().reduce((sum, div) => sum + div.servic
             <div class="py-1.5 rounded bg-surface border border-hairline font-medium">Edge Audit</div>
             <div class="py-1.5 rounded bg-surface border border-hairline">Omni Plan</div>
             <div class="py-1.5 rounded bg-surface border border-hairline">Build</div>
-            <div class="py-1.5 rounded bg-ink text-surface">Trace</div>
+            <div class="py-1.5 rounded bg-ink text-lime font-medium">Trace</div>
           </div>
           <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink mb-3">
             Clear Process, Zero Surprises
@@ -93,8 +93,8 @@ const totalCapabilities = getFourPillars().reduce((sum, div) => sum + div.servic
       <article class="bento-card arch-bento flex flex-col justify-between space-y-8">
         <div>
           <span class="font-mono text-[11px] text-ink-muted block mb-5">(03)</span>
-          <div class="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas px-3 py-1.5 font-mono text-[11px] text-ink mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-ember-dot"></span>
+          <div class="inline-flex items-center gap-2 rounded-full border border-ink bg-ink px-3 py-1.5 font-mono text-[11px] text-canvas mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-lime"></span>
             <span>Every Detail Matters &middot; {totalCapabilities} Capabilities</span>
           </div>
           <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink mb-3">

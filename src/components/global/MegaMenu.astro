@@ -74,25 +74,25 @@ const divisions = getFourPillars();
         ))}
       </div>
 
-      <!-- Right 3 Cols: 4 Flagship Programmes Ink Card -->
-      <div class="lg:col-span-3 rounded-[20px] bg-ink text-surface p-6 flex flex-col justify-between h-full">
+      <!-- Right 3 Cols: 4 Flagship Programmes #102E32 Dark Card with #D5F36B Lime -->
+      <div class="lg:col-span-3 rounded-[20px] bg-ink text-canvas p-6 flex flex-col justify-between h-full">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ember-dot block mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-lime block mb-2">
             4 FLAGSHIP PROGRAMMES
           </span>
 
-          <h4 class="font-display text-[22px] font-semibold tracking-[-0.02em] !text-surface mb-4 leading-snug">
+          <h4 class="font-display text-[22px] font-semibold tracking-[-0.02em] !text-canvas mb-4 leading-snug">
             Integrated Growth Stacks
           </h4>
 
-          <ul class="space-y-3 border-t border-white/15 pt-4 mb-6">
+          <ul class="space-y-3 border-t border-[#F4F1E8]/15 pt-4 mb-6">
             {flagshipProgrammes.map((prog) => (
-              <li class="border-b border-white/15 pb-3 last:border-b-0">
+              <li class="border-b border-[#F4F1E8]/15 pb-3 last:border-b-0">
                 <a href={`/programmes/${prog.slug}/`} class="group block">
-                  <span class="font-display text-[15px] font-semibold text-surface block group-hover:underline underline-offset-2">
+                  <span class="font-display text-[15px] font-semibold text-canvas block group-hover:text-lime transition-colors">
                     ({prog.number}) {prog.title}
                   </span>
-                  <span class="font-sans text-[12px] text-white/70 leading-snug block pt-0.5">
+                  <span class="font-sans text-[12px] text-[#F4F1E8]/75 leading-snug block pt-0.5">
                     {prog.tagline}
                   </span>
                 </a>
@@ -103,7 +103,7 @@ const divisions = getFourPillars();
 
         <a 
           href="/contact/"
-          class="btn-roll btn-roll-secondary w-full justify-center !border-white"
+          class="btn-roll btn-roll-accent w-full justify-center"
         >
           <span class="btn-roll-track">
             <span class="btn-roll-label">Start with an Edge Audit</span>
