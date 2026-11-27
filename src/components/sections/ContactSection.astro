@@ -1,209 +1,239 @@
 ---
-// ContactSection.astro - Swiss Architectural Form Card (#FFFFFF + 1px #E4E4E2) + iOS-Safe 16px Inputs + Rolling Pill Submit + /api/contact + WhatsApp Fallback
+// ContactSection.astro - Executive Contact Studio (Seemant Portrait + UAE Governance Credentials + Async /api/contact + WhatsApp Fallback)
+import { Image } from 'astro:assets';
+import { generalPhotos } from '../../lib/media/photography';
 import { siteConfig } from '../../lib/site-config';
+
+interface Props {
+  showPortrait?: boolean;
+}
+
+const { showPortrait = true } = Astro.props;
 ---
 
-<section class="bg-canvas border-t border-hairline py-20 lg:py-28" id="contact">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+<section class="bg-canvas py-24 lg:py-32" id="contact" data-header-section="light">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     
-    <!-- Crisp #FFFFFF Architectural Bento Surface with 1px #E4E4E2 Border -->
-    <div class="arch-bento p-6 sm:p-10 lg:p-14">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        
-        <!-- Left 6 Cols: Editorial Invitation & Direct Channels -->
-        <div class="lg:col-span-6 flex flex-col justify-between h-full">
-          <div>
-            <span class="arch-eyebrow block mb-4">
-              08 / START HERE
-            </span>
-
-            <h2 class="arch-heading mb-5">
-              Everything considered. <br />
-              <span class="text-ink-secondary">One edge.</span>
-            </h2>
-
-            <p class="font-sans text-[16.5px] leading-[1.58] text-ink-secondary mb-8 max-w-[46ch]">
-              Share your website and the one commercial friction you most want to resolve. {siteConfig.founder} replies within one working day with an honest view on whether an Edge Audit fits.
-            </p>
-
-            <div class="space-y-3 pt-6 border-t border-hairline text-[15px] font-sans text-ink-secondary">
-              <p class="m-0 flex items-baseline gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-ember-dot shrink-0"></span>
-                <span>Direct diagnostic review by {siteConfig.founder} (16 years UAE business).</span>
-              </p>
-              <p class="m-0 flex items-baseline gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-ember-dot shrink-0"></span>
-                <span>1-page Edge Map diagnosing positioning, demand, and technical bottlenecks.</span>
-              </p>
-              <p class="m-0 flex items-baseline gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-ember-dot shrink-0"></span>
-                <span>Zero sales pressure &mdash; straight counsel if we are not the right fit.</span>
-              </p>
-            </div>
-          </div>
-
-          <div class="pt-8 mt-8 border-t border-hairline text-[14px] font-sans">
-            <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted block mb-3">Prefer a direct conversation?</span>
-            <div class="flex flex-wrap items-center gap-5">
-              <a 
-                href={siteConfig.whatsappUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="btn-roll btn-roll-secondary !py-2.5 !px-5 !text-[13.5px]"
-              >
-                <span class="btn-roll-track">
-                  <span class="btn-roll-label">Message on WhatsApp &rarr;</span>
-                  <span class="btn-roll-label-dup" aria-hidden="true">Message on WhatsApp &rarr;</span>
-                </span>
-              </a>
-              <a href={`mailto:${siteConfig.email}`} class="arch-link">
-                {siteConfig.email}
-              </a>
-            </div>
-          </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      
+      <!-- Left 6 Cols: Founder Portrait & Executive Studio Credentials -->
+      <div class="lg:col-span-6 space-y-8">
+        <div>
+          <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
+            06 / EXECUTIVE STUDIO &middot; START HERE
+          </span>
+          <h2 class="arch-heading mb-4">
+            Everything considered.<br />
+            <em class="font-serif-editorial italic font-light text-ink-secondary">One edge.</em>
+          </h2>
+          <p class="font-sans text-[16.5px] leading-[1.58] text-ink-secondary max-w-[48ch] m-0">
+            Share your website and the one commercial friction you most want to resolve. {siteConfig.founder} replies personally within one working day with an honest view on whether an Edge Audit fits.
+          </p>
         </div>
 
-        <!-- Right 6 Cols: Async Intake Form (#F8F8F7 Field Surface, 1px #E4E4E2 Hairline, 16px iOS Zoom-Safe Inputs) -->
-        <div class="lg:col-span-6 rounded-[16px] border border-hairline bg-canvas p-5 sm:p-8">
-          <form id="edgeAuditForm" class="space-y-4" novalidate>
-            
-            <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
-
-            <div>
-              <label for="contactName" class="block font-mono text-[11px] uppercase tracking-[0.06em] text-ink font-medium mb-1.5">
-                Your Name <span class="text-ember-dot">*</span>
-              </label>
-              <input 
-                type="text" 
-                id="contactName" 
-                name="name" 
-                required 
-                placeholder="e.g. Tariq Al Mansoori"
-                class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-surface border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
+        {showPortrait && (
+          <div class="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 flex flex-col sm:flex-row gap-6 items-center">
+            <div class="w-full sm:w-44 aspect-[4/4.5] rounded-[18px] overflow-hidden bg-canvas border border-hairline shrink-0">
+              <Image 
+                src={generalPhotos.founderPortrait} 
+                alt={`${siteConfig.founder}, Founder & Lead Commercial Operator at OmnioEdge`} 
+                widths={[500, 900]}
+                sizes="(max-width: 640px) 100vw, 180px"
+                class="w-full h-full object-cover object-top"
+                loading="eager"
               />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="contactEmail" class="block font-mono text-[11px] uppercase tracking-[0.06em] text-ink font-medium mb-1.5">
-                  Work Email <span class="text-ember-dot">*</span>
-                </label>
-                <input 
-                  type="email" 
-                  id="contactEmail" 
-                  name="email" 
-                  required 
-                  placeholder="tariq@company.ae"
-                  class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-surface border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
-                />
+            <div class="space-y-3 flex-grow">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-muted block">Founder &amp; Operator</span>
+                  <span class="font-display text-2xl font-medium tracking-[-0.02em] text-ink block">{siteConfig.founder}</span>
+                </div>
+                <span class="arch-pill-tag !text-[10px]">16 YRS UAE &middot; MBA</span>
               </div>
 
-              <div>
-                <label for="contactCompany" class="block font-mono text-[11px] uppercase tracking-[0.06em] text-ink font-medium mb-1.5">
-                  Company &amp; Website
-                </label>
-                <input 
-                  type="text" 
-                  id="contactCompany" 
-                  name="company" 
-                  placeholder="Company LLC · company.ae"
-                  class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-surface border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="contactChallenge" class="block font-mono text-[11px] uppercase tracking-[0.06em] text-ink font-medium mb-1.5">
-                The one commercial friction you most want to resolve
-              </label>
-              <textarea 
-                id="contactChallenge" 
-                name="message" 
-                rows="3" 
-                placeholder="e.g. Inbound traffic is not converting into enterprise accounts; need a clearer search and CRM architecture..."
-                class="w-full min-h-[104px] px-4 py-3 rounded-[12px] bg-surface border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors resize-none"
-              ></textarea>
-            </div>
-
-            <div>
-              <label for="contactPref" class="block font-mono text-[11px] uppercase tracking-[0.06em] text-ink font-medium mb-1.5">
-                Preferred Contact Method
-              </label>
-              <select 
-                id="contactPref" 
-                name="objective"
-                class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-surface border border-hairline text-ink font-sans text-[16px] focus:border-ink transition-colors"
-              >
-                <option value="Email">Preferred contact: Work Email</option>
-                <option value="WhatsApp">Preferred contact: WhatsApp (UAE &amp; GCC)</option>
-                <option value="Calendar">Preferred contact: Calendar booking link</option>
-              </select>
-            </div>
-
-            <!-- Inline Error State -->
-            <div id="formErrorBox" class="hidden p-3.5 rounded-[12px] bg-ember-dot/10 border border-ember-dot text-ink text-[13.5px] font-sans" role="alert"></div>
-
-            <div class="pt-2">
-              <button 
-                id="edgeAuditSubmitBtn"
-                type="submit" 
-                class="btn-roll btn-roll-primary w-full min-h-[52px] justify-center disabled:opacity-60 disabled:cursor-wait"
-              >
-                <span class="btn-roll-track">
-                  <span id="edgeAuditBtnLabel" class="btn-roll-label">Request an Edge Audit &rarr;</span>
-                  <span class="btn-roll-label-dup" aria-hidden="true">Request an Edge Audit &rarr;</span>
-                </span>
-              </button>
-            </div>
-
-            <p class="text-center font-mono text-[11px] text-ink-muted pt-1 m-0">
-              Reply within 1 working day &middot; Handled under <a href="/privacy-policy/" class="underline hover:text-ink">UAE PDPL</a>
-            </p>
-
-          </form>
-
-          <!-- Confirmation State Panel -->
-          <div id="formSuccessPanel" class="hidden bg-surface border border-hairline rounded-[16px] p-7 space-y-5" aria-live="polite">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-lime px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
-              <span>REQUEST RECEIVED</span>
-            </span>
-
-            <div class="space-y-2">
-              <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink leading-snug m-0">
-                Thank you. Your Edge Audit is queued.
-              </h3>
-              <p id="formSuccessMessage" class="font-sans text-ink-secondary text-[15px] leading-relaxed m-0">
-                Your Edge Audit request has been received. {siteConfig.founder} will review your website and reply within one working day.
+              <p class="font-serif-editorial italic text-[16px] text-ink-secondary leading-snug border-l-2 border-[#D94E1F] pl-3.5 m-0">
+                "We only build what your balance sheet actually needs next &mdash; never templates or junior handoffs."
               </p>
+
+              <div class="pt-2 border-t border-hairline font-mono text-[11px] text-ink-muted space-y-1">
+                <div class="text-ink font-medium">{siteConfig.legalName}</div>
+                <div>{siteConfig.jurisdiction} &middot; {siteConfig.licenceNumber}</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <a 
+            href={siteConfig.whatsappUrl} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            data-magnetic
+            class="btn-roll btn-roll-secondary !py-3 !px-5 !text-[13.5px]"
+          >
+            <span class="btn-roll-track">
+              <span class="btn-roll-label">WhatsApp Direct ({siteConfig.whatsappDisplay}) &rarr;</span>
+              <span class="btn-roll-label-dup" aria-hidden="true">WhatsApp Direct ({siteConfig.whatsappDisplay}) &rarr;</span>
+            </span>
+          </a>
+          <a href={`mailto:${siteConfig.email}`} class="arch-link">
+            {siteConfig.email}
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 6 Cols: Distraction-Free Edge Audit Intake Form -->
+      <div class="lg:col-span-6 rounded-[24px] border border-hairline bg-surface p-6 sm:p-10">
+        <div class="border-b border-hairline pb-4 mb-6 flex items-center justify-between">
+          <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium">
+            EDGE AUDIT INTAKE BRIEF
+          </span>
+          <span class="font-mono text-[11px] text-[#D94E1F]">
+            1-DAY REPLY
+          </span>
+        </div>
+
+        <form id="edgeAuditForm" class="space-y-4" novalidate>
+          
+          <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+          <div>
+            <label for="contactName" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+              Your Name <span class="text-[#D94E1F]">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="contactName" 
+              name="name" 
+              required 
+              placeholder="e.g. Tariq Al Mansoori"
+              class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contactEmail" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+                Work Email <span class="text-[#D94E1F]">*</span>
+              </label>
+              <input 
+                type="email" 
+                id="contactEmail" 
+                name="email" 
+                required 
+                placeholder="tariq@company.ae"
+                class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
+              />
             </div>
 
-            <div class="pt-4 border-t border-hairline space-y-3">
-              <a 
-                id="whatsappContinueBtn"
-                href={siteConfig.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-roll btn-roll-primary w-full min-h-[48px] justify-center"
-              >
-                <span class="btn-roll-track">
-                  <span class="btn-roll-label">Continue on WhatsApp &rarr;</span>
-                  <span class="btn-roll-label-dup" aria-hidden="true">Continue on WhatsApp &rarr;</span>
-                </span>
-              </a>
-              <button 
-                id="resetFormBtn"
-                type="button" 
-                class="w-full min-h-[40px] font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted hover:text-ink transition-colors"
-              >
-                Submit another enquiry
-              </button>
+            <div>
+              <label for="contactCompany" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+                Company &amp; Website
+              </label>
+              <input 
+                type="text" 
+                id="contactCompany" 
+                name="company" 
+                placeholder="Company LLC · company.ae"
+                class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
+              />
             </div>
           </div>
 
+          <div>
+            <label for="contactChallenge" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+              The one commercial friction you most want to resolve
+            </label>
+            <textarea 
+              id="contactChallenge" 
+              name="message" 
+              rows="3" 
+              placeholder="e.g. Inbound traffic is not converting into enterprise accounts; need a clearer search and CRM architecture..."
+              class="w-full min-h-[104px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="contactPref" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+              Preferred Contact Method
+            </label>
+            <select 
+              id="contactPref" 
+              name="objective"
+              class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink font-sans text-[16px] focus:border-ink transition-colors"
+            >
+              <option value="Email">Preferred contact: Work Email</option>
+              <option value="WhatsApp">Preferred contact: WhatsApp (UAE &amp; GCC)</option>
+              <option value="Calendar">Preferred contact: Calendar booking link</option>
+            </select>
+          </div>
+
+          <!-- Inline Error State -->
+          <div id="formErrorBox" class="hidden p-3.5 rounded-[12px] bg-[#D94E1F]/10 border border-[#D94E1F] text-ink text-[13.5px] font-sans" role="alert"></div>
+
+          <div class="pt-2">
+            <button 
+              id="edgeAuditSubmitBtn"
+              type="submit" 
+              data-magnetic
+              class="btn-roll btn-roll-primary w-full min-h-[54px] justify-center disabled:opacity-60 disabled:cursor-wait"
+            >
+              <span class="btn-roll-track">
+                <span id="edgeAuditBtnLabel" class="btn-roll-label">Request an Edge Audit &rarr;</span>
+                <span class="btn-roll-label-dup" aria-hidden="true">Request an Edge Audit &rarr;</span>
+              </span>
+            </button>
+          </div>
+
+          <p class="text-center font-mono text-[11px] text-ink-muted pt-1 m-0">
+            Zero sales pressure &middot; Handled under <a href="/privacy-policy/" class="underline hover:text-ink">UAE PDPL</a>
+          </p>
+
+        </form>
+
+        <!-- Confirmation State Panel -->
+        <div id="formSuccessPanel" class="hidden bg-canvas border border-hairline rounded-[16px] p-7 space-y-5" aria-live="polite">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-status-green font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-status-green"></span>
+            <span>REQUEST RECEIVED</span>
+          </span>
+
+          <div class="space-y-2">
+            <h3 class="font-display text-2xl font-medium tracking-[-0.02em] text-ink leading-snug m-0">
+              Thank you. Your Edge Audit is queued.
+            </h3>
+            <p id="formSuccessMessage" class="font-sans text-ink-secondary text-[15px] leading-relaxed m-0">
+              Your Edge Audit request has been received. {siteConfig.founder} will review your website and reply within one working day.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-hairline space-y-3">
+            <a 
+              id="whatsappContinueBtn"
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-roll btn-roll-primary w-full min-h-[48px] justify-center"
+            >
+              <span class="btn-roll-track">
+                <span class="btn-roll-label">Continue on WhatsApp &rarr;</span>
+                <span class="btn-roll-label-dup" aria-hidden="true">Continue on WhatsApp &rarr;</span>
+              </span>
+            </a>
+            <button 
+              id="resetFormBtn"
+              type="button" 
+              class="w-full min-h-[40px] font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted hover:text-ink transition-colors"
+            >
+              Submit another enquiry
+            </button>
+          </div>
         </div>
 
       </div>
+
     </div>
 
   </div>

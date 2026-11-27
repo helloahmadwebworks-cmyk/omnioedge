@@ -1,175 +1,181 @@
 ---
-// ProblemSection.astro - SplitText Character Scrub Manifesto + Kinetic Marquee Header + 6 Architectural Bento Value Cards
-import { getFourPillars } from '../../lib/cms/four-pillars';
-
-const totalCapabilities = getFourPillars().reduce((sum, div) => sum + div.services.length, 0);
+// ProblemSection.astro - Deep Obsidian (#0B0D0E) Sticky Scroll Diagnostic Experience + Animated SVG Architecture
 ---
 
-<section class="bg-canvas border-t border-hairline overflow-x-clip" id="reality">
-  
-  <!-- 1. Character-by-Character SplitText Scrubbed Manifesto -->
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 lg:py-28">
-    <div class="max-w-[960px]">
-      <span class="arch-eyebrow block mb-5">
+<section class="relative bg-[#0B0D0E] text-[#F6F4EF] py-24 lg:py-32" id="reality" data-header-section="dark">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+
+    <!-- 1. Character-by-Character Scrubbed Manifesto Statement (Clean Spacing, Zero Overlapping Pills) -->
+    <div class="max-w-[980px] pb-16 lg:pb-24 border-b border-white/12">
+      <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#D94E1F] block mb-6">
         01 / THE REALITY
       </span>
-      <h2 class="split-scrub arch-heading !text-[clamp(1.85rem,4vw,3.15rem)] !leading-[1.12] tracking-[-0.03em] text-ink m-0">
-        Growth bought in pieces creates blind spots &mdash; real scale happens when strategy, brand, web, and data move under one accountable roof.
+      <h2 class="split-scrub font-display font-medium text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.03em] !text-[#F6F4EF] m-0">
+        Growth bought in pieces creates <em class="font-serif-editorial italic font-light text-[#F6F4EF]">blind spots</em> &mdash; real scale happens when strategy, brand, web, and data move under one accountable roof.
       </h2>
     </div>
-  </div>
 
-  <!-- 2. Full-Bleed Kinetic Section Marquee Banner (#102E32 Dark Petrol + #F4F1E8 Typography + #D5F36B Lime Dots) -->
-  <div class="border-t border-b border-ink bg-ink text-canvas py-5 overflow-hidden">
-    <div class="marquee-viewport">
-      <div class="marquee-track items-center">
-        {[1, 2, 3, 4, 5, 6].map(() => (
-          <div class="flex items-center gap-8 px-6 shrink-0">
-            <span class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-canvas whitespace-nowrap">
-              Why partner with OmnioEdge?
-            </span>
-            <span class="w-2 h-2 rounded-full bg-lime shrink-0"></span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. 6 Architectural Bento Value Cards (3x2 Grid, 20px Radius, 1px #E4E4E2 Border, #FFFFFF Fill) with Micro-UI Widgets -->
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- 2. Sticky 2-Column Diagnostic Stage -->
+    <div class="pt-16 lg:pt-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
       
-      <!-- Card 01: Your Business, Our Execution -->
-      <article class="bento-card arch-bento flex flex-col justify-between space-y-8">
-        <div>
-          <span class="font-mono text-[11px] text-ink-muted block mb-5">(01)</span>
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-2 rounded-full border border-hairline bg-canvas text-[11px] font-mono text-ink mb-6">
-            <span class="font-medium">Built by OmnioEdge</span>
-            <span class="text-ember-dot">&harr;</span>
-            <span class="text-ink-secondary">Your Brand &amp; Ownership</span>
-          </div>
-          <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink mb-3">
-            Your Business, Our Execution
-          </h3>
-          <p class="font-sans text-[15px] leading-relaxed text-ink-secondary m-0">
-            Senior hands build everything across positioning, web engineering, search, and AI automation while your company keeps full domain, code, and ad account ownership.
-          </p>
-        </div>
-        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pt-4 border-t border-hairline block">
-          Zero white-label lock-in
-        </span>
-      </article>
-
-      <!-- Card 02: Clear Process, Zero Surprises -->
-      <article class="bento-card arch-bento flex flex-col justify-between space-y-8">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-5">
-            <span class="font-mono text-[11px] text-ink-muted">(02)</span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-lime px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-ink font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
-              <span>UPDATE &middot; ON TRACK</span>
+      <!-- Left Column: 3 Scroll-Highlighted & Clickable Reality Chapters -->
+      <div class="lg:col-span-6 space-y-6 lg:space-y-8" data-reality-chapters>
+        
+        <article 
+          class="reality-chapter cursor-pointer rounded-[24px] border border-[#D94E1F]/60 bg-[#15181A] p-7 sm:p-9 transition-all duration-500"
+          data-reality-step="0"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-[12px] uppercase tracking-[0.1em] text-[#D94E1F]">
+              01 &middot; Siloed Decisions
+            </span>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/50">
+              Audit vs Guesswork
             </span>
           </div>
-          <!-- 4-Node Mini Stepper -->
-          <div class="grid grid-cols-4 gap-1.5 p-2.5 rounded-[12px] border border-hairline bg-canvas mb-6 font-mono text-[9.5px] text-center text-ink">
-            <div class="py-1.5 rounded bg-surface border border-hairline font-medium">Edge Audit</div>
-            <div class="py-1.5 rounded bg-surface border border-hairline">Omni Plan</div>
-            <div class="py-1.5 rounded bg-surface border border-hairline">Build</div>
-            <div class="py-1.5 rounded bg-ink text-lime font-medium">Trace</div>
-          </div>
-          <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink mb-3">
-            Clear Process, Zero Surprises
+          <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] !text-[#F6F4EF] mb-3">
+            Separate vendors optimize isolated metrics while revenue leaks between teams.
           </h3>
-          <p class="font-sans text-[15px] leading-relaxed text-ink-secondary m-0">
-            Every engagement runs in four written stages with milestone sign-offs, preventing open-ended agency retainers and vague hourly creep.
+          <p class="font-sans text-[15.5px] leading-relaxed text-[#F6F4EF]/75 m-0">
+            One agency buys ad clicks, another builds templates, and a freelancer handles code &mdash; leaving contribution margin, CRM pipeline, and Arabic/English trust unowned.
           </p>
-        </div>
-        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pt-4 border-t border-hairline block">
-          Milestones fixed upfront
-        </span>
-      </article>
+        </article>
 
-      <!-- Card 03: Scale Without Compromise -->
-      <article class="bento-card arch-bento flex flex-col justify-between space-y-8">
-        <div>
-          <span class="font-mono text-[11px] text-ink-muted block mb-5">(03)</span>
-          <div class="inline-flex items-center gap-2 rounded-full border border-ink bg-ink px-3 py-1.5 font-mono text-[11px] text-canvas mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-lime"></span>
-            <span>Every Detail Matters &middot; {totalCapabilities} Capabilities</span>
+        <article 
+          class="reality-chapter cursor-pointer rounded-[24px] border border-white/12 bg-[#15181A]/60 p-7 sm:p-9 transition-all duration-500"
+          data-reality-step="1"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-[12px] uppercase tracking-[0.1em] text-white/60 chapter-label">
+              02 &middot; Fragmented Accountability
+            </span>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/50">
+              Junior Handoffs
+            </span>
           </div>
-          <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink mb-3">
-            Scale Without Compromise
+          <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] !text-[#F6F4EF] mb-3">
+            Senior pitch decks give way to revolving account coordinators and hidden markups.
           </h3>
-          <p class="font-sans text-[15px] leading-relaxed text-ink-secondary m-0">
-            Four connected divisions cover storefronts, Arabic/English search, ERP sync, and AI agents so growth bottlenecks never stall behind single-skill freelancers.
+          <p class="font-sans text-[15.5px] leading-relaxed text-[#F6F4EF]/75 m-0">
+            Every engagement should run with direct founder accountability from Seemant, named specialists, client ownership of every domain and repo, and fixed written pricing.
           </p>
-        </div>
-        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pt-4 border-t border-hairline block">
-          4 Divisions &middot; 4 Programmes
-        </span>
-      </article>
+        </article>
 
-      <!-- Card 04: Quality in Every Detail -->
-      <article class="bento-card arch-bento flex flex-col justify-between space-y-8">
-        <div>
-          <span class="font-mono text-[11px] text-ink-muted block mb-5">(04)</span>
-          <div class="flex flex-wrap gap-1.5 mb-6">
-            <span class="arch-pill-tag !text-[10px]">HANDOFF</span>
-            <span class="arch-pill-tag !text-[10px]">QA TESTING</span>
-            <span class="arch-pill-tag !text-[10px]">CORE WEB VITALS</span>
+        <article 
+          class="reality-chapter cursor-pointer rounded-[24px] border border-white/12 bg-[#15181A]/60 p-7 sm:p-9 transition-all duration-500"
+          data-reality-step="2"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-[12px] uppercase tracking-[0.1em] text-white/60 chapter-label">
+              03 &middot; Scattered Capital
+            </span>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/50">
+              Fixed System
+            </span>
           </div>
-          <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink mb-3">
-            Quality in Every Detail
+          <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] !text-[#F6F4EF] mb-3">
+            When every division answers to one Edge Map, capital compounds cleanly.
           </h3>
-          <p class="font-sans text-[15px] leading-relaxed text-ink-secondary m-0">
-            Sub-second static builds, 1:1 SEO redirect governance, bilingual Arabic alignment, and schema validation before any platform launches.
+          <p class="font-sans text-[15.5px] leading-relaxed text-[#F6F4EF]/75 m-0">
+            Uniting positioning, high-speed storefronts, search authority, Odoo/Zoho sync, and UAE PDPL-compliant AI turns disconnected spend into one traceable revenue system.
           </p>
-        </div>
-        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pt-4 border-t border-hairline block">
-          Engineered for UAE conversion
-        </span>
-      </article>
+        </article>
 
-      <!-- Card 05: One Contact, Full Accountability -->
-      <article class="bento-card arch-bento flex flex-col justify-between space-y-8">
-        <div>
-          <span class="font-mono text-[11px] text-ink-muted block mb-5">(05)</span>
-          <div class="px-3 py-2 rounded-[12px] border border-hairline bg-canvas font-mono text-[10px] uppercase tracking-[0.05em] text-ink mb-6 flex items-center justify-between gap-2">
-            <span class="text-ink-muted truncate">STRATEGY · WEB · SEARCH · DATA</span>
-            <span class="font-medium shrink-0">&rarr; Seemant</span>
-          </div>
-          <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink mb-3">
-            One Contact, Full Accountability
-          </h3>
-          <p class="font-sans text-[15px] leading-relaxed text-ink-secondary m-0">
-            You deal directly with founder Seemant (16 years UAE commercial operator) instead of relaying requirements through revolving junior coordinators.
-          </p>
-        </div>
-        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pt-4 border-t border-hairline block">
-          Named partners openly disclosed
-        </span>
-      </article>
+      </div>
 
-      <!-- Card 06: Your Data, Your Relationships -->
-      <article class="bento-card arch-bento flex flex-col justify-between space-y-8">
-        <div>
-          <span class="font-mono text-[11px] text-ink-muted block mb-5">(06)</span>
-          <div class="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.05em] text-ink mb-6">
-            <span>UAE PDPL &middot; Fixed Scope &middot; Written Price</span>
+      <!-- Right Column: Sticky Live Animated SVG Diagnostic Stage -->
+      <div class="lg:col-span-6 lg:sticky lg:top-28">
+        <div class="rounded-[24px] border border-white/12 bg-[#15181A] p-6 sm:p-8" data-reality-stage="0">
+          
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-white/65" data-stage-title>
+              STATE 01 &middot; SILOED VENDOR NODES
+            </span>
+            <span class="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#D94E1F]" data-stage-badge>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D94E1F]"></span>
+              <span>UNLINKED</span>
+            </span>
           </div>
-          <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink mb-3">
-            Your Data, Your Relationships
-          </h3>
-          <p class="font-sans text-[15px] leading-relaxed text-ink-secondary m-0">
-            First-party CRM hygiene, plain-English Trace Reporting, and strict adherence to UAE Federal Decree-Law No. 45 of 2021 (PDPL).
-          </p>
+
+          <!-- Interactive Multi-State Architectural SVG Diagram -->
+          <div class="aspect-[4/3.4] w-full rounded-[16px] bg-[#0B0D0E] border border-white/10 p-4 flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 480 380" class="w-full h-full" id="realitySvgDiagram" aria-label="Interactive commercial architecture transformation diagram">
+              <defs>
+                <radialGradient id="emberPulseGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D94E1F" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#D94E1F" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Background Precision Coordinate Grid -->
+              <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                <line x1="60" y1="0" x2="60" y2="380" />
+                <line x1="160" y1="0" x2="160" y2="380" />
+                <line x1="240" y1="0" x2="240" y2="380" />
+                <line x1="320" y1="0" x2="320" y2="380" />
+                <line x1="420" y1="0" x2="420" y2="380" />
+                <line x1="0" y1="90" x2="480" y2="90" />
+                <line x1="0" y1="190" x2="480" y2="190" />
+                <line x1="0" y1="290" x2="480" y2="290" />
+              </g>
+
+              <!-- Unified Concentric Rings & Hub Glow (Revealed on Step 2 / 3) -->
+              <g id="svgUnifiedOrbit" opacity="0.22" class="transition-opacity duration-700">
+                <circle cx="240" cy="190" r="145" fill="url(#emberPulseGrad)" />
+                <circle cx="240" cy="190" r="118" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="4 4" />
+                <circle cx="240" cy="190" r="52" fill="#15181A" stroke="#D94E1F" stroke-width="1.5" />
+                <text x="240" y="186" text-anchor="middle" fill="#F6F4EF" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">EDGE MAP</text>
+                <text x="240" y="201" text-anchor="middle" fill="#D94E1F" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">ONE PARTNER</text>
+              </g>
+
+              <!-- Broken Paths vs Glowing Ember Unified Paths -->
+              <g id="svgVectorPaths">
+                <line id="vecLine1" x1="105" y1="95" x2="240" y2="190" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="5 5" class="transition-all duration-700" />
+                <line id="vecLine2" x1="375" y1="95" x2="240" y2="190" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="5 5" class="transition-all duration-700" />
+                <line id="vecLine3" x1="105" y1="285" x2="240" y2="190" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="5 5" class="transition-all duration-700" />
+                <line id="vecLine4" x1="375" y1="285" x2="240" y2="190" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="5 5" class="transition-all duration-700" />
+              </g>
+
+              <!-- 4 Architectural Division Nodes -->
+              <g id="svgNodeWeb" class="transition-transform duration-700 ease-out" transform="translate(-14, -10)">
+                <rect x="44" y="48" width="122" height="58" rx="14" fill="#15181A" stroke="rgba(255,255,255,0.24)" stroke-width="1" />
+                <circle cx="62" cy="70" r="3.5" fill="#D94E1F" />
+                <text x="74" y="73" fill="#F6F4EF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Web &amp; Commerce</text>
+                <text x="62" y="91" fill="rgba(255,255,255,0.5)" font-family="JetBrains Mono, monospace" font-size="8.5">STOREFRONT &amp; CRO</text>
+              </g>
+
+              <g id="svgNodeSearch" class="transition-transform duration-700 ease-out" transform="translate(14, -12)">
+                <rect x="314" y="48" width="122" height="58" rx="14" fill="#15181A" stroke="rgba(255,255,255,0.24)" stroke-width="1" />
+                <circle cx="332" cy="70" r="3.5" fill="#D94E1F" />
+                <text x="344" y="73" fill="#F6F4EF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Search &amp; GEO</text>
+                <text x="332" y="91" fill="rgba(255,255,255,0.5)" font-family="JetBrains Mono, monospace" font-size="8.5">DEMAND &amp; AI SEARCH</text>
+              </g>
+
+              <g id="svgNodeBrand" class="transition-transform duration-700 ease-out" transform="translate(-10, 12)">
+                <rect x="44" y="274" width="122" height="58" rx="14" fill="#15181A" stroke="rgba(255,255,255,0.24)" stroke-width="1" />
+                <circle cx="62" cy="296" r="3.5" fill="#D94E1F" />
+                <text x="74" y="299" fill="#F6F4EF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Brand &amp; Story</text>
+                <text x="62" y="317" fill="rgba(255,255,255,0.5)" font-family="JetBrains Mono, monospace" font-size="8.5">BILINGUAL AUTHORITY</text>
+              </g>
+
+              <g id="svgNodeData" class="transition-transform duration-700 ease-out" transform="translate(12, 10)">
+                <rect x="314" y="274" width="122" height="58" rx="14" fill="#15181A" stroke="rgba(255,255,255,0.24)" stroke-width="1" />
+                <circle cx="332" cy="296" r="3.5" fill="#D94E1F" />
+                <text x="344" y="299" fill="#F6F4EF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Data &amp; AI Agents</text>
+                <text x="332" y="317" fill="rgba(255,255,255,0.5)" font-family="JetBrains Mono, monospace" font-size="8.5">ODOO &middot; TRACE TELEMETRY</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-white/10 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-white/60">
+            <span data-stage-caption>Disconnected agencies optimize channels in isolation.</span>
+            <span class="text-[#F6F4EF] shrink-0">PDPL Compliant</span>
+          </div>
+
         </div>
-        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted pt-4 border-t border-hairline block">
-          Zero vanity click reporting
-        </span>
-      </article>
+      </div>
 
     </div>
-  </div>
 
+  </div>
 </section>

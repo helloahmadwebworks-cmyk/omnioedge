@@ -2,77 +2,82 @@
 
 @theme {
   /* ========================================================================= */
-  /* SWISS-ARCHITECTURAL AGENCY SYSTEM — #F4F1E8 · #102E32 · #D5F36B           */
+  /* AWWWARDS GALLERY-GRADE EDITORIAL SYSTEM — ALABASTER · OBSIDIAN · EMBER    */
   /* ========================================================================= */
-  --color-canvas: #F4F1E8;
+  --color-canvas: #F6F4EF;
   --color-surface: #FFFFFF;
-  --color-ink: #102E32;
-  --color-ink-secondary: #314D51;
-  --color-ink-muted: #556E71;
-  --color-hairline: #DDD8CA;
-  --color-lime: #D5F36B;
-  --color-ember-dot: #102E32;
-  --color-status-green: #102E32;
+  --color-obsidian: #0B0D0E;
+  --color-obsidian-surface: #15181A;
+  --color-ink: #111214;
+  --color-ink-secondary: #424449;
+  --color-ink-muted: #5C5E63;
+  --color-hairline: rgba(17, 18, 20, 0.1);
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-ember-dot: #D94E1F;
+  --color-ember-ink: #B53B12;
+  --color-status-green: #15803D;
 
-  /* Compatibility Aliases mapped cleanly across secondary templates */
-  --color-void-canvas: #F4F1E8;
-  --color-carbon-plate: #FFFFFF;
-  --color-obsidian: #F4F1E8;
-  --color-iron-edge: #DDD8CA;
-  --color-steel-border: #DDD8CA;
-  --color-pure-white: #102E32;
-  --color-fog: #DDD8CA;
-  --color-ash: #314D51;
-  --color-graphite: #556E71;
-  --color-slate-mute: #314D51;
-  --color-cinder: #556E71;
-  --color-phosphor-mint: #D5F36B;
-  --color-signal-blue: #102E32;
-  --color-ice-blue: #314D51;
-  --color-current-blue: #102E32;
-  --color-deep-signal: #102E32;
-  --color-verdant-edge: #102E32;
-  --color-steel-iris: #556E71;
+  /* Compatibility Aliases across all 181 inner routes & templates */
+  --color-void-canvas: #0B0D0E;
+  --color-carbon-plate: #15181A;
+  --color-iron-edge: rgba(17, 18, 20, 0.1);
+  --color-steel-border: rgba(17, 18, 20, 0.1);
+  --color-pure-white: #111214;
+  --color-fog: #E3E0D8;
+  --color-ash: #424449;
+  --color-graphite: #5C5E63;
+  --color-slate-mute: #5C5E63;
+  --color-cinder: #5C5E63;
+  --color-phosphor-mint: #D94E1F;
+  --color-signal-blue: #111214;
+  --color-ice-blue: #424449;
+  --color-current-blue: #111214;
+  --color-deep-signal: #111214;
+  --color-verdant-edge: #15803D;
+  --color-steel-iris: #5C5E63;
 
-  --color-harbour-ink: #102E32;
-  --color-dune: #F4F1E8;
-  --color-dune-warm: #EAE5D7;
+  --color-harbour-ink: #111214;
+  --color-dune: #F6F4EF;
+  --color-dune-warm: #ECE8DF;
   --color-alabaster: #FFFFFF;
-  --color-sand: #DDD8CA;
-  --color-slate: #314D51;
-  --color-slate-light: #556E71;
-  --color-tide: #D5F36B;
-  --color-tide-deep: #102E32;
-  --color-ember: #102E32;
-  --color-ember-dark: #0A1E21;
-  --color-deep-ember: #102E32;
+  --color-sand: rgba(17, 18, 20, 0.1);
+  --color-slate: #424449;
+  --color-slate-light: #5C5E63;
+  --color-tide: #D94E1F;
+  --color-tide-deep: #111214;
+  --color-ember: #D94E1F;
+  --color-ember-dark: #B53B12;
+  --color-deep-ember: #111214;
 
   /* Typography Families */
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 :root {
-  --color-canvas: #F4F1E8;
+  --color-canvas: #F6F4EF;
   --color-surface: #FFFFFF;
-  --color-ink: #102E32;
-  --color-ink-secondary: #314D51;
-  --color-ink-muted: #556E71;
-  --color-hairline: #DDD8CA;
-  --color-lime: #D5F36B;
-  --color-ember-dot: #102E32;
-  --color-status-green: #102E32;
+  --color-obsidian: #0B0D0E;
+  --color-obsidian-surface: #15181A;
+  --color-ink: #111214;
+  --color-ink-secondary: #424449;
+  --color-ink-muted: #5C5E63;
+  --color-hairline: rgba(17, 18, 20, 0.1);
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-ember-dot: #D94E1F;
+  --color-status-green: #15803D;
 
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 ::selection {
-  background-color: #D5F36B;
-  color: #102E32;
+  background-color: #D94E1F;
+  color: #FFFFFF;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -84,64 +89,72 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  background-color: #F4F1E8;
-  color: #102E32;
+  scroll-padding-top: 88px;
+  background-color: #F6F4EF;
+  color: #111214;
   overflow-x: clip;
   overflow-y: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 400;
-  background-color: #F4F1E8;
-  color: #314D51;
+  background-color: #F6F4EF;
+  color: #424449;
   font-size: 16px;
   line-height: 1.58;
   overflow-x: clip;
 }
 
 /* ========================================================================= */
-/* GEOMETRIC ARCHITECTURAL HEADLINE SYSTEM (-0.03em TRACKING, 1.04 LEADING)  */
+/* EDITORIAL TYPOGRAPHY PAIRINGS (Newsreader + Plus Jakarta Sans + Mono)     */
 /* ========================================================================= */
 h1, h2 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
-  color: #102E32;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: #111214;
   margin: 0 0 0.45em;
 }
 
 h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-  color: #102E32;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #111214;
   margin: 0 0 0.4em;
 }
 
 .arch-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.65rem, 6.2vw, 4.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  color: #102E32;
+  font-weight: 500;
+  font-size: clamp(3rem, 6.8vw, 6.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #111214;
 }
 
 .arch-heading {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  line-height: 1.04;
+  font-weight: 500;
+  font-size: clamp(2.15rem, 4.6vw, 3.85rem);
+  line-height: 1.02;
   letter-spacing: -0.03em;
-  color: #102E32;
+  color: #111214;
 }
 
 .arch-eyebrow {
@@ -149,9 +162,13 @@ h3, h4 {
   font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #556E71;
-  line-height: 1.25;
+  letter-spacing: 0.1em;
+  color: #5C5E63;
+  line-height: 1.3;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
 }
 
 p {
@@ -160,7 +177,7 @@ p {
 }
 
 /* ========================================================================= */
-/* OMNIOEDGE ARCHITECTURAL WORDMARK (OmnıoEdge. WITH #D5F36B LIME DOT)       */
+/* OMNIOEDGE ARCHITECTURAL WORDMARK (OmnıoEdge. WITH #D94E1F EMBER DOT)       */
 /* ========================================================================= */
 .wm {
   font-family: var(--font-display);
@@ -169,16 +186,17 @@ p {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  color: #102E32;
-  letter-spacing: -0.03em;
+  color: #111214;
+  letter-spacing: -0.035em;
   display: inline-flex;
   align-items: baseline;
+  transition: color 0.3s ease;
 }
 
 .wm i {
   font-style: normal;
-  font-weight: 500;
-  opacity: 0.78;
+  font-weight: 400;
+  opacity: 0.72;
 }
 
 .wm .d {
@@ -189,30 +207,64 @@ p {
 .wm .d b {
   position: absolute;
   left: 50%;
-  top: 0.04em;
-  width: 0.22em;
-  height: 0.22em;
+  top: 0.06em;
+  width: 0.17em;
+  height: 0.17em;
   border-radius: 50%;
-  background: #D5F36B;
-  border: 1.5px solid #102E32;
+  background: #D94E1F;
   transform: translateX(-50%);
   pointer-events: none;
 }
 
-.wm-inverse {
-  color: #F4F1E8 !important;
+/* ========================================================================= */
+/* ADAPTIVE FLOATING HEADER STATE (Light Alabaster <-> Deep Obsidian)        */
+/* ========================================================================= */
+#siteHeader {
+  background-color: rgba(246, 244, 239, 0.86);
+  border-color: rgba(17, 18, 20, 0.1);
+  color: #111214;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
-.wm-inverse i {
-  color: rgba(244, 241, 232, 0.78);
+#siteHeader[data-header-theme="dark"] {
+  background-color: rgba(11, 13, 14, 0.88);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #F6F4EF;
 }
 
-.wm-inverse .d b {
-  border-color: #102E32;
+#siteHeader[data-header-theme="dark"] .wm,
+#siteHeader[data-header-theme="dark"] .header-nav-link {
+  color: #F6F4EF !important;
+}
+
+#siteHeader[data-header-theme="dark"] .header-nav-link {
+  color: rgba(246, 244, 239, 0.75) !important;
+}
+
+#siteHeader[data-header-theme="dark"] .header-nav-link:hover {
+  color: #FFFFFF !important;
+}
+
+#siteHeader[data-header-theme="dark"] .header-menu-btn {
+  background-color: #15181A;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #F6F4EF;
+}
+
+#siteHeader[data-header-theme="dark"] .header-cta-pill {
+  background-color: #F6F4EF;
+  color: #0B0D0E !important;
+  border-color: #F6F4EF;
+}
+
+#siteHeader[data-header-theme="dark"] .header-cta-pill:hover {
+  background-color: #D94E1F;
+  color: #FFFFFF !important;
+  border-color: #D94E1F;
 }
 
 /* ========================================================================= */
-/* SIGNATURE ROLLING PILL BUTTONS (.btn-roll) & ARCHITECTURAL BENTO CARDS    */
+/* MAGNETIC ROLLING PILL BUTTONS (.btn-roll) & EDITORIAL CARDS               */
 /* ========================================================================= */
 @layer components {
   .btn-roll {
@@ -222,7 +274,7 @@ p {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 13px 24px;
+    padding: 14px 26px;
     font-family: var(--font-sans);
     font-size: 14.5px;
     font-weight: 500;
@@ -230,49 +282,62 @@ p {
     text-decoration: none;
     cursor: pointer;
     overflow: hidden;
-    transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease, border-color 0.25s ease, transform 0.2s ease;
+    transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .btn-roll-primary {
-    background-color: #102E32;
-    color: #F4F1E8 !important;
-    border: 1px solid #102E32;
+    background-color: #111214;
+    color: #FFFFFF !important;
+    border: 1px solid #111214;
   }
 
   .btn-roll-primary:hover,
   .btn-roll-primary:focus-visible {
-    background-color: #D5F36B;
-    color: #102E32 !important;
-    border-color: #102E32;
+    background-color: #D94E1F;
+    border-color: #D94E1F;
+    color: #FFFFFF !important;
   }
 
-  .btn-roll-accent {
-    background-color: #D5F36B;
-    color: #102E32 !important;
-    border: 1px solid #102E32;
+  .btn-roll-ember {
+    background-color: #D94E1F;
+    color: #FFFFFF !important;
+    border: 1px solid #D94E1F;
   }
 
-  .btn-roll-accent:hover,
-  .btn-roll-accent:focus-visible {
-    background-color: #E2F88E;
-    color: #102E32 !important;
+  .btn-roll-ember:hover,
+  .btn-roll-ember:focus-visible {
+    background-color: #B53B12;
+    border-color: #B53B12;
   }
 
   .btn-roll-secondary {
     background-color: #FFFFFF;
-    color: #102E32 !important;
-    border: 1px solid #102E32;
+    color: #111214 !important;
+    border: 1px solid rgba(17, 18, 20, 0.2);
   }
 
   .btn-roll-secondary:hover,
   .btn-roll-secondary:focus-visible {
-    background-color: #D5F36B;
-    color: #102E32 !important;
-    border-color: #102E32;
+    background-color: #111214;
+    border-color: #111214;
+    color: #FFFFFF !important;
+  }
+
+  .btn-roll-ghost-dark {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #F6F4EF !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-roll-ghost-dark:hover,
+  .btn-roll-ghost-dark:focus-visible {
+    background-color: #D94E1F;
+    border-color: #D94E1F;
+    color: #FFFFFF !important;
   }
 
   .btn-roll:active {
-    transform: scale(0.985);
+    transform: scale(0.98);
   }
 
   .btn-roll-track {
@@ -286,7 +351,7 @@ p {
   .btn-roll-label,
   .btn-roll-label-dup {
     display: block;
-    transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
   }
 
@@ -304,7 +369,7 @@ p {
     transform: translateY(-100%);
   }
 
-  /* Backward-compatible button aliases */
+  /* Backward-compatible button aliases for inner templates */
   .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -318,15 +383,15 @@ p {
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    background-color: #102E32;
-    color: #F4F1E8 !important;
-    border: 1px solid #102E32;
-    transition: background-color 0.25s ease, color 0.2s ease, transform 0.2s ease;
+    background-color: #111214;
+    color: #FFFFFF !important;
+    border: 1px solid #111214;
+    transition: background-color 0.25s ease, transform 0.2s ease;
   }
 
   .btn-primary:hover {
-    background-color: #D5F36B;
-    color: #102E32 !important;
+    background-color: #D94E1F;
+    border-color: #D94E1F;
   }
 
   .btn-secondary {
@@ -343,57 +408,57 @@ p {
     text-decoration: none;
     cursor: pointer;
     background-color: #FFFFFF;
-    color: #102E32 !important;
-    border: 1px solid #102E32;
-    transition: background-color 0.25s ease, transform 0.2s ease;
+    color: #111214 !important;
+    border: 1px solid rgba(17, 18, 20, 0.2);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   }
 
   .btn-secondary:hover {
-    background-color: #D5F36B;
+    background-color: #111214;
+    border-color: #111214;
+    color: #FFFFFF !important;
   }
 
-  /* Architectural Bento Surface Card (#FFFFFF, 20px radius, 1px #DDD8CA hairline) */
+  /* Architectural Gallery Card */
   .arch-bento {
     background-color: #FFFFFF;
-    border: 1px solid #DDD8CA;
-    border-radius: 20px;
+    border: 1px solid rgba(17, 18, 20, 0.1);
+    border-radius: 24px;
     padding: 28px;
   }
 
-  /* Hairline Micro-Badge */
+  /* Technical Index Pill */
   .arch-pill-tag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     border-radius: 9999px;
-    border: 1px solid #DDD8CA;
-    background-color: #F4F1E8;
-    padding: 4px 12px;
+    border: 1px solid rgba(17, 18, 20, 0.12);
+    background-color: #F6F4EF;
+    padding: 5px 13px;
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #102E32;
+    letter-spacing: 0.08em;
+    color: #424449;
   }
 
   .arch-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     font-family: var(--font-sans);
     font-size: 14.5px;
     font-weight: 500;
-    color: #102E32;
+    color: #111214;
     text-decoration: none;
     transition: color 0.2s ease;
   }
 
   .arch-link:hover {
-    color: #102E32;
+    color: #D94E1F;
     text-decoration: underline;
-    text-decoration-color: #D5F36B;
-    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
 }
@@ -402,16 +467,16 @@ input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border-color: #102E32 !important;
+  border-color: #111214 !important;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #102E32;
+  outline: 2px solid #D94E1F;
   outline-offset: 2px;
 }
 
-/* Infinite Seamless Dual-Row & Kinetic Section Marquee */
+/* Infinite Seamless Ticker Strip */
 .marquee-viewport {
   overflow: hidden;
   width: 100%;
@@ -422,29 +487,16 @@ button:focus-visible {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: clleanMarquee 36s linear infinite;
+  animation: clleanMarquee 38s linear infinite;
 }
 
-.marquee-track-reverse {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: clleanMarqueeReverse 42s linear infinite;
-}
-
-.marquee-viewport:hover .marquee-track,
-.marquee-viewport:hover .marquee-track-reverse {
+.marquee-viewport:hover .marquee-track {
   animation-play-state: paused;
 }
 
 @keyframes clleanMarquee {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
-}
-
-@keyframes clleanMarqueeReverse {
-  0% { transform: translate3d(-50%, 0, 0); }
-  100% { transform: translate3d(0, 0, 0); }
 }
 
 /* SplitText Character Scrub Styling */
@@ -458,7 +510,7 @@ button:focus-visible {
   will-change: opacity;
 }
 
-/* Hand-Drawn Electric Lime Circle on Dark #102E32 Trace Highlight */
+/* Hand-Drawn Ember Circle */
 .hand-circle-wrap {
   position: relative;
   display: inline-block;
@@ -476,8 +528,8 @@ button:focus-visible {
 
 .hand-circle-path {
   fill: none;
-  stroke: #D5F36B;
-  stroke-width: 2.5;
+  stroke: #D94E1F;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -494,8 +546,7 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .marquee-track,
-  .marquee-track-reverse {
+  .marquee-track {
     animation: none !important;
   }
 }
