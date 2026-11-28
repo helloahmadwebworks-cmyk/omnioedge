@@ -1,0 +1,193 @@
+---
+// EdgeEstimator.astro — Interactive UAE Margin & Growth Edge Estimator
+// Positioned directly above #contact on warm #FAF8F5 alabaster with #111315 obsidian results card.
+---
+
+<section id="estimator" class="bg-[#FAF8F5] py-20 lg:py-28 border-t border-hairline relative overflow-x-clip">
+  <div class="container-editorial">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+      <!-- Left Controls Column -->
+      <div class="lg:col-span-6 space-y-8" data-reveal>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[#D94E1F]">
+              07 / UAE Edge Estimator
+            </span>
+          </div>
+          <h2 class="font-serif text-[clamp(2.25rem,4.1vw,3.35rem)] leading-[1.08] tracking-[-0.025em] text-[#111315] font-normal">
+            See what fragmented vendors are <span class="italic text-[#D94E1F]">quietly costing</span> your margin.
+          </h2>
+          <p class="font-sans text-[18px] leading-[1.68] text-[#3F434B] max-w-[54ch]">
+            Adjust your monthly revenue, active spend, and operating setup to model the annual margin trapped across checkout friction, wasted ad spend, and disconnected tools.
+          </p>
+        </div>
+
+        <!-- Sliders & Setup Controls -->
+        <div class="space-y-7 pt-2" data-edge-estimator>
+          <!-- Monthly Revenue Slider -->
+          <div class="space-y-3">
+            <div class="flex items-baseline justify-between gap-4">
+              <label for="estRevenueRange" class="font-sans text-[16px] font-semibold text-[#111315]">
+                Current Monthly Revenue (AED)
+              </label>
+              <span data-est-revenue-label class="font-mono text-[16px] font-semibold text-[#D94E1F]">
+                AED 350,000
+              </span>
+            </div>
+            <input
+              id="estRevenueRange"
+              data-est-revenue
+              type="range"
+              min="50000"
+              max="2000000"
+              step="25000"
+              value="350000"
+              class="edge-range"
+            />
+            <div class="flex justify-between font-mono text-[13px] text-[#5B606A]">
+              <span>AED 50k</span>
+              <span>AED 1.0M</span>
+              <span>AED 2.0M+</span>
+            </div>
+          </div>
+
+          <!-- Monthly Spend Slider -->
+          <div class="space-y-3">
+            <div class="flex items-baseline justify-between gap-4">
+              <label for="estSpendRange" class="font-sans text-[16px] font-semibold text-[#111315]">
+                Monthly Marketing &amp; Tech Spend (AED)
+              </label>
+              <span data-est-spend-label class="font-mono text-[16px] font-semibold text-[#D94E1F]">
+                AED 45,000
+              </span>
+            </div>
+            <input
+              id="estSpendRange"
+              data-est-spend
+              type="range"
+              min="5000"
+              max="250000"
+              step="5000"
+              value="45000"
+              class="edge-range"
+            />
+            <div class="flex justify-between font-mono text-[13px] text-[#5B606A]">
+              <span>AED 5k</span>
+              <span>AED 125k</span>
+              <span>AED 250k</span>
+            </div>
+          </div>
+
+          <!-- Current Setup Toggle -->
+          <div class="space-y-3">
+            <p class="font-sans text-[16px] font-semibold text-[#111315] m-0">
+              Current Setup
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" aria-label="Current Marketing and Technology Setup">
+              <button
+                type="button"
+                data-est-setup="multi-agency"
+                aria-pressed="true"
+                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-all cursor-pointer bg-[#111315] text-[#FAF8F5] border-[#111315]"
+              >
+                Multiple Agencies
+              </button>
+              <button
+                type="button"
+                data-est-setup="in-house"
+                aria-pressed="false"
+                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-all cursor-pointer bg-white text-[#111315] border-hairline hover:border-[#D94E1F]"
+              >
+                In-House + Freelancers
+              </button>
+              <button
+                type="button"
+                data-est-setup="starting-fresh"
+                aria-pressed="false"
+                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-all cursor-pointer bg-white text-[#111315] border-hairline hover:border-[#D94E1F]"
+              >
+                Starting Fresh
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Dark Obsidian Results Panel -->
+      <div class="lg:col-span-6" data-reveal>
+        <div
+          class="bg-[#111315] text-[#FAF8F5] rounded-[28px] p-8 md:p-11 border border-[#24282E] shadow-[0_28px_72px_rgba(17,19,21,0.16)] relative overflow-hidden specular-tilt-card"
+          data-tilt-card
+        >
+          <div class="relative z-10 space-y-8">
+            <div class="flex items-center justify-between gap-4 border-b border-[#252930] pb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#D94E1F]"></span>
+                <span class="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[#B8BEC8]">
+                  Commercial Recovery Forecast
+                </span>
+              </div>
+              <span data-est-setup-badge class="font-mono text-[13px] px-3 py-1 rounded-full bg-[#1D2126] text-[#FAF8F5] border border-[#2C313A]">
+                Multiple Agencies
+              </span>
+            </div>
+
+            <!-- Main Metric: Annual Recoverable Margin -->
+            <div class="space-y-2">
+              <p class="font-sans text-[16px] font-medium text-[#B8BEC8] m-0">
+                Estimated Annual Recoverable Margin
+              </p>
+              <p
+                data-est-margin
+                class="font-serif text-[clamp(2.5rem,4.8vw,3.9rem)] leading-[1.04] tracking-[-0.03em] text-[#FAF8F5] font-normal m-0"
+              >
+                AED 714,000
+              </p>
+            </div>
+
+            <!-- Secondary 2 Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+              <div class="p-5 rounded-2xl bg-[#191C21] border border-[#262B33] space-y-1.5">
+                <p class="font-sans text-[14px] font-medium text-[#A3AAB5] m-0">
+                  Typical Ad &amp; Checkout Leakage
+                </p>
+                <p data-est-leakage class="font-serif text-[34px] leading-none text-[#D94E1F] m-0">
+                  24%
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl bg-[#191C21] border border-[#262B33] space-y-1.5">
+                <p class="font-sans text-[14px] font-medium text-[#A3AAB5] m-0">
+                  Target Payback Window
+                </p>
+                <p data-est-payback class="font-serif text-[34px] leading-none text-[#0D6E5B] m-0">
+                  58 Days
+                </p>
+              </div>
+            </div>
+
+            <p class="font-sans text-[14px] leading-relaxed text-[#9DA3AE] m-0">
+              Directional UAE commercial benchmark factoring conversion drop-offs, multi-vendor handoff drag, and wasted acquisition spend. Verified line-by-line during your Edge Audit.
+            </p>
+
+            <!-- CTA Button -->
+            <div class="pt-1">
+              <button
+                type="button"
+                data-est-send
+                data-cursor="Send Estimate"
+                class="btn-roll btn-roll-primary w-full justify-center min-h-[54px] text-[16px]"
+              >
+                <span class="btn-roll-track">
+                  <span class="btn-roll-label">Send These Numbers to Seemant &rarr;</span>
+                  <span class="btn-roll-label-dup" aria-hidden="true">Send These Numbers to Seemant &rarr;</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

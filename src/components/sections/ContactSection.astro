@@ -260,106 +260,116 @@ const { showPortrait = true } = Astro.props;
 
 <script is:inline>
   (function () {
-    const form = document.getElementById('edgeAuditForm');
-    const submitBtn = document.getElementById('edgeAuditSubmitBtn');
-    const btnLabel = document.getElementById('edgeAuditBtnLabel');
-    const errorBox = document.getElementById('formErrorBox');
-    const successPanel = document.getElementById('formSuccessPanel');
-    const successMsgEl = document.getElementById('formSuccessMessage');
-    const whatsappBtn = document.getElementById('whatsappContinueBtn');
-    const resetBtn = document.getElementById('resetFormBtn');
+    function initContactAuditForm() {
+      const form = document.getElementById('edgeAuditForm');
+      const submitBtn = document.getElementById('edgeAuditSubmitBtn');
+      const btnLabel = document.getElementById('edgeAuditBtnLabel');
+      const errorBox = document.getElementById('formErrorBox');
+      const successPanel = document.getElementById('formSuccessPanel');
+      const successMsgEl = document.getElementById('formSuccessMessage');
+      const whatsappBtn = document.getElementById('whatsappContinueBtn');
+      const resetBtn = document.getElementById('resetFormBtn');
 
-    if (!form) return;
+      if (!form || form.dataset.formBound === 'true') return;
+      form.dataset.formBound = 'true';
 
-    const showError = (msg) => {
-      if (!errorBox) return;
-      errorBox.textContent = msg;
-      errorBox.classList.remove('hidden');
-    };
+      const showError = (msg) => {
+        if (!errorBox) return;
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      };
 
-    const clearError = () => {
-      if (!errorBox) return;
-      errorBox.textContent = '';
-      errorBox.classList.add('hidden');
-    };
+      const clearError = () => {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      };
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      clearError();
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearError();
 
-      const formData = new FormData(form);
-      const name = String(formData.get('name') || '').trim();
-      const email = String(formData.get('email') || '').trim();
-      const company = String(formData.get('company') || '').trim();
-      const message = String(formData.get('message') || '').trim();
-      const objective = String(formData.get('objective') || 'Email').trim();
-      const honeypot = String(formData.get('honeypot') || '');
+        const formData = new FormData(form);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const company = String(formData.get('company') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+        const objective = String(formData.get('objective') || 'Email').trim();
+        const honeypot = String(formData.get('honeypot') || '');
 
-      if (!name) {
-        showError('Please enter your name.');
-        return;
-      }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('Please enter a valid business email address.');
-        return;
-      }
-
-      if (submitBtn) submitBtn.disabled = true;
-      if (btnLabel) btnLabel.textContent = 'Sending request...';
-
-      try {
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name,
-            email,
-            company,
-            message,
-            objective,
-            honeypot,
-            formType: 'audit',
-          }),
-        });
-
-        const result = await res.json();
-
-        if (!res.ok) {
-          showError(result.error || 'Please check your submission details and try again.');
-          if (submitBtn) submitBtn.disabled = false;
-          if (btnLabel) btnLabel.textContent = 'Request an Edge Audit \u2192';
+        if (!name) {
+          showError('Please enter your name.');
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('Please enter a valid business email address.');
           return;
         }
 
-        if (successMsgEl && result.message) {
-          successMsgEl.textContent = result.message;
+        if (submitBtn) submitBtn.disabled = true;
+        if (btnLabel) btnLabel.textContent = 'Sending request...';
+
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name,
+              email,
+              company,
+              message,
+              objective,
+              honeypot,
+              formType: 'audit',
+            }),
+          });
+
+          const result = await res.json();
+
+          if (!res.ok) {
+            showError(result.error || 'Please check your submission details and try again.');
+            if (submitBtn) submitBtn.disabled = false;
+            if (btnLabel) btnLabel.textContent = 'Request an Edge Audit \u2192';
+            return;
+          }
+
+          if (successMsgEl && result.message) {
+            successMsgEl.textContent = result.message;
+          }
+
+          if (whatsappBtn) {
+            const waText = company
+              ? `Hi Seemant, I just submitted an Edge Audit request for ${company}.`
+              : `Hi Seemant, I just submitted an Edge Audit request on OmnioEdge.`;
+            whatsappBtn.setAttribute('href', `https://wa.me/971551556206?text=${encodeURIComponent(waText)}`);
+          }
+
+          form.classList.add('hidden');
+          if (successPanel) successPanel.classList.remove('hidden');
+        } catch (err) {
+          showError('Network error sending request. Please message on WhatsApp or email seemant@omnioedge.com directly.');
+          if (submitBtn) submitBtn.disabled = false;
+          if (btnLabel) btnLabel.textContent = 'Request an Edge Audit \u2192';
         }
-
-        if (whatsappBtn) {
-          const waText = company
-            ? `Hi Seemant, I just submitted an Edge Audit request for ${company}.`
-            : `Hi Seemant, I just submitted an Edge Audit request on OmnioEdge.`;
-          whatsappBtn.setAttribute('href', `https://wa.me/971551556206?text=${encodeURIComponent(waText)}`);
-        }
-
-        form.classList.add('hidden');
-        if (successPanel) successPanel.classList.remove('hidden');
-      } catch (err) {
-        showError('Network error sending request. Please message on WhatsApp or email seemant@omnioedge.com directly.');
-        if (submitBtn) submitBtn.disabled = false;
-        if (btnLabel) btnLabel.textContent = 'Request an Edge Audit \u2192';
-      }
-    });
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        form.reset();
-        clearError();
-        if (submitBtn) submitBtn.disabled = false;
-        if (btnLabel) btnLabel.textContent = 'Request an Edge Audit \u2192';
-        if (successPanel) successPanel.classList.add('hidden');
-        form.classList.remove('hidden');
       });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          clearError();
+          if (submitBtn) submitBtn.disabled = false;
+          if (btnLabel) btnLabel.textContent = 'Request an Edge Audit \u2192';
+          if (successPanel) successPanel.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
     }
+
+    if (!window.__omnioContactFormPageBound) {
+      window.__omnioContactFormPageBound = true;
+      document.addEventListener('astro:page-load', initContactAuditForm);
+    }
+
+    initContactAuditForm();
   })();
 </script>

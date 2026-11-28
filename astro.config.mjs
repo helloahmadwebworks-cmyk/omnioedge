@@ -18,5 +18,19 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'three-core',
+                test: /three\.core/,
+              },
+            ],
+          },
+        },
+      },
+    },
   },
 });

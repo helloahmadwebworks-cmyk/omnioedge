@@ -397,6 +397,267 @@ export function initOmnioEdgeMotion() {
     });
   }
 
+  // 7. Interactive UAE Margin & Growth Edge Estimator (#estimator)
+  const estimator = document.querySelector<HTMLElement>('[data-edge-estimator]');
+  if (estimator) {
+    const revInput = estimator.querySelector<HTMLInputElement>('[data-est-revenue]');
+    const spendInput = estimator.querySelector<HTMLInputElement>('[data-est-spend]');
+    const revLabel = estimator.querySelector<HTMLElement>('[data-est-revenue-label]');
+    const spendLabel = estimator.querySelector<HTMLElement>('[data-est-spend-label]');
+    const setupBtns = Array.from(estimator.querySelectorAll<HTMLButtonElement>('[data-est-setup]'));
+
+    const section = estimator.closest('section') || document;
+    const marginEl = section.querySelector<HTMLElement>('[data-est-margin]');
+    const leakageEl = section.querySelector<HTMLElement>('[data-est-leakage]');
+    const paybackEl = section.querySelector<HTMLElement>('[data-est-payback]');
+    const setupBadge = section.querySelector<HTMLElement>('[data-est-setup-badge]');
+    const sendBtn = section.querySelector<HTMLButtonElement>('[data-est-send]');
+
+    type SetupMode = 'multi-agency' | 'in-house' | 'starting-fresh';
+    const setupProfiles: Record<SetupMode, { label: string; leakage: number; revLift: number; spendWaste: number; paybackDays: number }> = {
+      'multi-agency': {
+        label: 'Multiple Agencies',
+        leakage: 24,
+        revLift: 0.145,
+        spendWaste: 0.24,
+        paybackDays: 58,
+      },
+      'in-house': {
+        label: 'In-House + Freelancers',
+        leakage: 18,
+        revLift: 0.11,
+        spendWaste: 0.18,
+        paybackDays: 72,
+      },
+      'starting-fresh': {
+        label: 'Starting Fresh',
+        leakage: 12,
+        revLift: 0.085,
+        spendWaste: 0.12,
+        paybackDays: 45,
+      },
+    };
+
+    let currentSetup: SetupMode = 'multi-agency';
+    const counterState = { margin: 714000, leakage: 24, payback: 58 };
+    let counterTween: gsap.core.Tween | null = null;
+
+    const formatAed = (val: number, plusAtMax = false) => {
+      const formatted = `AED ${Math.round(val).toLocaleString('en-US')}`;
+      return plusAtMax ? `${formatted}+` : formatted;
+    };
+
+    const syncSliderTrack = (input: HTMLInputElement | null) => {
+      if (!input) return;
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 100);
+      const val = Number(input.value || 0);
+      const pct = ((val - min) / Math.max(max - min, 1)) * 100;
+      input.style.setProperty('--range-pct', `${pct.toFixed(1)}%`);
+    };
+
+    const computeTargets = () => {
+      const rev = Number(revInput?.value || 350000);
+      const spend = Number(spendInput?.value || 45000);
+      const profile = setupProfiles[currentSetup];
+      const annualRecoverable = Math.round((rev * profile.revLift + spend * profile.spendWaste) * 12 / 1000) * 1000;
+      const spendRatioBoost = Math.min(8, Math.round((spend / Math.max(rev, 1)) * 28));
+      const leakagePct = Math.min(36, Math.max(9, profile.leakage + (spendRatioBoost - 3)));
+      const paybackDays = Math.max(30, Math.min(95, Math.round(profile.paybackDays - (spend / 250000) * 10)));
+
+      if (revLabel) revLabel.textContent = formatAed(rev, rev >= 2000000);
+      if (spendLabel) spendLabel.textContent = formatAed(spend);
+      if (setupBadge) setupBadge.textContent = profile.label;
+
+      syncSliderTrack(revInput);
+      syncSliderTrack(spendInput);
+
+      return { rev, spend, profile, annualRecoverable, leakagePct, paybackDays };
+    };
+
+    const renderOutputs = () => {
+      if (marginEl) marginEl.textContent = formatAed(counterState.margin);
+      if (leakageEl) leakageEl.textContent = `${Math.round(counterState.leakage)}%`;
+      if (paybackEl) paybackEl.textContent = `${Math.round(counterState.payback)} Days`;
+    };
+
+    const recalculate = (animate = true) => {
+      const { annualRecoverable, leakagePct, paybackDays } = computeTargets();
+      if (!animate || reducedMotion) {
+        counterState.margin = annualRecoverable;
+        counterState.leakage = leakagePct;
+        counterState.payback = paybackDays;
+        renderOutputs();
+        return;
+      }
+      counterTween?.kill();
+      counterTween = gsap.to(counterState, {
+        margin: annualRecoverable,
+        leakage: leakagePct,
+        payback: paybackDays,
+        duration: 0.45,
+        ease: 'power3.out',
+        onUpdate: renderOutputs,
+      });
+    };
+
+    const updateSetupButtons = (activeMode: SetupMode) => {
+      setupBtns.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-est-setup') === activeMode;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.classList.toggle('bg-[#111315]', isSelected);
+        btn.classList.toggle('text-[#FAF8F5]', isSelected);
+        btn.classList.toggle('border-[#111315]', isSelected);
+        btn.classList.toggle('bg-white', !isSelected);
+        btn.classList.toggle('text-[#111315]', !isSelected);
+        btn.classList.toggle('border-hairline', !isSelected);
+      });
+    };
+
+    const onInput = () => recalculate(true);
+    revInput?.addEventListener('input', onInput);
+    spendInput?.addEventListener('input', onInput);
+    cleanups.push(() => {
+      revInput?.removeEventListener('input', onInput);
+      spendInput?.removeEventListener('input', onInput);
+      counterTween?.kill();
+    });
+
+    setupBtns.forEach((btn) => {
+      const onSetupClick = () => {
+        const mode = btn.getAttribute('data-est-setup') as SetupMode | null;
+        if (!mode || !setupProfiles[mode]) return;
+        currentSetup = mode;
+        updateSetupButtons(mode);
+        recalculate(true);
+      };
+      btn.addEventListener('click', onSetupClick);
+      cleanups.push(() => btn.removeEventListener('click', onSetupClick));
+    });
+
+    const onSendClick = () => {
+      const { rev, spend, profile, annualRecoverable, leakagePct, paybackDays } = computeTargets();
+      const formEl = document.getElementById('edgeAuditForm') as HTMLFormElement | null;
+      const successPanel = document.getElementById('formSuccessPanel');
+      const challengeBox = document.getElementById('contactChallenge') as HTMLTextAreaElement | null;
+      const contactSection = document.getElementById('contact');
+
+      if (formEl && formEl.classList.contains('hidden')) {
+        formEl.classList.remove('hidden');
+        successPanel?.classList.add('hidden');
+      }
+
+      if (challengeBox) {
+        challengeBox.value =
+          `UAE Edge Estimator Snapshot:\n` +
+          `• Monthly Revenue: ${formatAed(rev, rev >= 2000000)}\n` +
+          `• Monthly Marketing & Tech Spend: ${formatAed(spend)}\n` +
+          `• Current Setup: ${profile.label}\n` +
+          `• Forecasted Recoverable Margin: ${formatAed(annualRecoverable)}/yr (~${leakagePct}% leakage, ~${paybackDays}-day payback)\n\n` +
+          `Primary priorities / notes: `;
+        challengeBox.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        setTimeout(() => {
+          const nameInput = document.getElementById('contactName') as HTMLInputElement | null;
+          nameInput?.focus({ preventScroll: true });
+        }, 420);
+      }
+    };
+
+    sendBtn?.addEventListener('click', onSendClick);
+    cleanups.push(() => sendBtn?.removeEventListener('click', onSendClick));
+    recalculate(false);
+  }
+
+  // 8. Interactive Buyer-Intent FAQ Accordion (#faq)
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('[data-faq-item]'));
+    items.forEach((item) => {
+      const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+      const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+      const icon = item.querySelector<HTMLElement>('[data-faq-icon]');
+      if (!trigger || !panel) return;
+
+      const setItemState = (open: boolean, animate = true) => {
+        item.setAttribute('data-open', open ? 'true' : 'false');
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        if (!animate || reducedMotion) {
+          gsap.set(panel, {
+            height: open ? 'auto' : 0,
+            opacity: open ? 1 : 0,
+            overflow: 'hidden',
+          });
+          if (icon) gsap.set(icon, { rotation: open ? 45 : 0 });
+          return;
+        }
+
+        gsap.killTweensOf(panel);
+        if (icon) {
+          gsap.to(icon, {
+            rotation: open ? 45 : 0,
+            duration: 0.28,
+            ease: 'power2.out',
+          });
+        }
+
+        if (open) {
+          panel.style.overflow = 'hidden';
+          gsap.fromTo(
+            panel,
+            { height: panel.offsetHeight, opacity: 0.4 },
+            {
+              height: 'auto',
+              opacity: 1,
+              duration: 0.36,
+              ease: 'power3.out',
+              onComplete: () => {
+                panel.style.height = 'auto';
+                ScrollTrigger.refresh();
+              },
+            }
+          );
+        } else {
+          panel.style.overflow = 'hidden';
+          gsap.to(panel, {
+            height: 0,
+            opacity: 0,
+            duration: 0.28,
+            ease: 'power2.inOut',
+            onComplete: () => ScrollTrigger.refresh(),
+          });
+        }
+      };
+
+      const onToggle = () => {
+        const isCurrentlyOpen = item.getAttribute('data-open') === 'true';
+        if (!isCurrentlyOpen) {
+          items.forEach((other) => {
+            if (other !== item && other.getAttribute('data-open') === 'true') {
+              const otherTrigger = other.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+              const otherPanel = other.querySelector<HTMLElement>('[data-faq-panel]');
+              const otherIcon = other.querySelector<HTMLElement>('[data-faq-icon]');
+              other.setAttribute('data-open', 'false');
+              otherTrigger?.setAttribute('aria-expanded', 'false');
+              if (otherIcon) gsap.to(otherIcon, { rotation: 0, duration: 0.24, ease: 'power2.out' });
+              if (otherPanel) {
+                otherPanel.style.overflow = 'hidden';
+                gsap.to(otherPanel, { height: 0, opacity: 0, duration: 0.24, ease: 'power2.inOut' });
+              }
+            }
+          });
+        }
+        setItemState(!isCurrentlyOpen, true);
+      };
+
+      trigger.addEventListener('click', onToggle);
+      cleanups.push(() => trigger.removeEventListener('click', onToggle));
+    });
+  });
+
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   }

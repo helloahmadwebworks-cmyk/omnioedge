@@ -25,9 +25,57 @@ const globalSchemas = [
 <html lang="en">
   <SEOHead seo={seo} />
   <body class="bg-canvas text-ink-secondary font-sans antialiased selection:bg-[#D94E1F] selection:text-white relative min-h-screen flex flex-col justify-between">
+    <div
+      id="routeProgressBar"
+      transition:persist
+      aria-hidden="true"
+      class="fixed top-0 left-0 z-[200] h-[2px] w-0 bg-[#D94E1F] opacity-0 pointer-events-none transition-[width,opacity] duration-300 ease-out"
+    ></div>
     <SchemaMarkup schema={globalSchemas} />
     <EditorialCursor />
     <slot />
+    <script is:inline>
+      (function () {
+        if (window.__omnioRouteProgressBound) return;
+        window.__omnioRouteProgressBound = true;
+        var finishTimer = null;
+
+        document.addEventListener('astro:before-preparation', function () {
+          var bar = document.getElementById('routeProgressBar');
+          if (!bar) return;
+          if (finishTimer) {
+            clearTimeout(finishTimer);
+            finishTimer = null;
+          }
+          bar.style.transition = 'width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease';
+          bar.style.opacity = '1';
+          bar.style.width = '68%';
+        });
+
+        document.addEventListener('astro:after-swap', function () {
+          var bar = document.getElementById('routeProgressBar');
+          if (!bar) return;
+          bar.style.opacity = '1';
+          bar.style.width = '90%';
+        });
+
+        document.addEventListener('astro:page-load', function () {
+          var bar = document.getElementById('routeProgressBar');
+          if (!bar) return;
+          bar.style.width = '100%';
+          if (finishTimer) clearTimeout(finishTimer);
+          finishTimer = setTimeout(function () {
+            bar.style.opacity = '0';
+            setTimeout(function () {
+              if (bar.style.opacity === '0') {
+                bar.style.transition = 'none';
+                bar.style.width = '0%';
+              }
+            }, 220);
+          }, 180);
+        });
+      })();
+    </script>
     <script src="../scripts/animations.ts"></script>
   </body>
 </html>

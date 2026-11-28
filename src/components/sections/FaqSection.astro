@@ -1,0 +1,99 @@
+---
+// FaqSection.astro — Buyer-Intent Executive FAQ Accordion
+// Placed directly above Footer on homepage, smoothly animated via GSAP in animations.ts.
+
+const faqs = [
+  {
+    q: 'How much does a custom website or ecommerce platform cost in Dubai?',
+    a: 'Most custom websites and Shopify Plus or headless ecommerce builds in the UAE range between AED 35,000 and AED 180,000 depending on ERP integrations, custom configurators, Arabic/English localisation, and checkout architecture. Every engagement starts with fixed milestones and zero surprise agency retainers.',
+  },
+  {
+    q: 'How long does it take to see results from SEO, GEO, and paid marketing?',
+    a: 'Paid search and Meta campaigns typically begin generating qualified pipeline within 14 to 21 days once tracking and landing pages are fixed. Technical SEO and Generative Engine Optimisation (GEO) compound over 60 to 120 days as clean site structure, schema depth, and commercial content take hold.',
+  },
+  {
+    q: 'Why do you recommend starting with an Edge Audit before a full build?',
+    a: 'Skipping straight into a redesign or ad retainer often scales an already leaky bucket. A 10-day Edge Audit maps your funnel drop-offs, search visibility, analytics accuracy, and software bottlenecks first—giving you a prioritized commercial roadmap you can execute with us or your existing team.',
+  },
+  {
+    q: 'How do specialist technical partners (Algoscale & Insighto.ai) work with OmnioEdge?',
+    a: 'OmnioEdge F.Z.E. remains your single UAE point of leadership, strategy, and commercial accountability. For deep data engineering, bespoke software builds, or enterprise AI voice agents, we bring in dedicated engineering teams from our vetted technology partners Algoscale and Insighto.ai under one seamless delivery team.',
+  },
+  {
+    q: 'Do we own all our code, ad accounts, and customer data after launch?',
+    a: 'Yes—100% from day one. All source code repositories, Figma files, Google Ads and Meta Business Manager accounts, GA4 properties, CRM pipelines, and cloud infrastructure sit inside your own company accounts with zero proprietary lock-in.',
+  },
+];
+---
+
+<section id="faq" class="bg-[#FAF8F5] py-20 lg:py-28 border-t border-hairline">
+  <div class="container-editorial">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+      <!-- Left Sticky Intro Column -->
+      <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5" data-reveal>
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[#D94E1F]">
+            09 / Executive FAQ
+          </span>
+        </div>
+        <h2 class="font-serif text-[clamp(2.2rem,3.9vw,3.15rem)] leading-[1.09] tracking-[-0.025em] text-[#111315] font-normal">
+          Straight answers on pricing, timelines, and <span class="italic text-[#D94E1F]">ownership.</span>
+        </h2>
+        <p class="font-sans text-[18px] leading-[1.68] text-[#3F434B] max-w-[44ch]">
+          The five practical questions UAE founders and commercial directors ask before kicking off an Edge Audit or build programme.
+        </p>
+        <div class="pt-2">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 font-sans text-[16px] font-semibold text-[#111315] hover:text-[#D94E1F] transition-colors"
+          >
+            Ask a specific question directly &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Accordion Column -->
+      <div class="lg:col-span-7 divide-y divide-hairline border-y border-hairline" data-faq-group>
+        {faqs.map((item, idx) => {
+          const isFirst = idx === 0;
+          return (
+            <div class="py-1" data-faq-item data-open={isFirst ? 'true' : 'false'}>
+              <button
+                type="button"
+                data-faq-trigger
+                aria-expanded={isFirst ? 'true' : 'false'}
+                class="w-full py-6 flex items-start justify-between gap-6 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F]/40 rounded-lg"
+              >
+                <span class="font-sans text-[18px] md:text-[20px] font-semibold leading-[1.4] text-[#111315] group-hover:text-[#D94E1F] transition-colors">
+                  {item.q}
+                </span>
+                <span
+                  data-faq-icon
+                  aria-hidden="true"
+                  class="shrink-0 w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-[#111315] group-hover:border-[#D94E1F] group-hover:text-[#D94E1F] transition-colors mt-0.5"
+                  style={isFirst ? 'transform: rotate(45deg);' : ''}
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M8 3.25v9.5M3.25 8h9.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </button>
+              <div
+                data-faq-panel
+                style={isFirst ? 'height: auto; opacity: 1;' : 'height: 0px; opacity: 0; overflow: hidden;'}
+              >
+                <div class="pb-6 pr-2 md:pr-12">
+                  <p class="font-sans text-[17.5px] leading-[1.72] text-[#3F434B] m-0">
+                    {item.a}
+                  </p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+    </div>
+  </div>
+</section>

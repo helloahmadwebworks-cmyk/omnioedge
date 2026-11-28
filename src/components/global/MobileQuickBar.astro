@@ -34,48 +34,68 @@ import { siteConfig } from '../../lib/site-config';
 
 <script is:inline>
   (function () {
-    const bar = document.getElementById('mobileQuickBar');
-    if (!bar) return;
-
-    let isContactVisible = false;
-    let isHeroPast = false;
-
-    const updateVisibility = () => {
-      if (isHeroPast && !isContactVisible) {
-        bar.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-        bar.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-      } else {
-        bar.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-        bar.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+    function initMobileQuickBar() {
+      if (typeof window.__omnioMobileQuickCleanup === 'function') {
+        window.__omnioMobileQuickCleanup();
+        window.__omnioMobileQuickCleanup = null;
       }
-    };
 
-    const onScroll = () => {
-      const heroEl = document.getElementById('top');
-      const heroHeight = heroEl ? heroEl.offsetHeight : 520;
-      isHeroPast = window.scrollY > Math.max(360, heroHeight * 0.72);
-      updateVisibility();
-    };
+      const bar = document.getElementById('mobileQuickBar');
+      if (!bar) return;
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+      let isContactVisible = false;
+      let isHeroPast = false;
 
-    const targets = [document.getElementById('contact'), document.querySelector('footer')].filter(Boolean);
-    if ('IntersectionObserver' in window && targets.length > 0) {
-      const visibleSet = new Set();
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleSet.add(entry.target);
-          } else {
-            visibleSet.delete(entry.target);
-          }
-        });
-        isContactVisible = visibleSet.size > 0;
+      const updateVisibility = () => {
+        if (isHeroPast && !isContactVisible) {
+          bar.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+          bar.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        } else {
+          bar.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+          bar.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        }
+      };
+
+      const onScroll = () => {
+        const heroEl = document.getElementById('top');
+        const heroHeight = heroEl ? heroEl.offsetHeight : 520;
+        isHeroPast = window.scrollY > Math.max(360, heroHeight * 0.72);
         updateVisibility();
-      }, { threshold: 0.05 });
+      };
 
-      targets.forEach((t) => observer.observe(t));
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      let observer = null;
+      const targets = [document.getElementById('contact'), document.querySelector('footer')].filter(Boolean);
+      if ('IntersectionObserver' in window && targets.length > 0) {
+        const visibleSet = new Set();
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              visibleSet.add(entry.target);
+            } else {
+              visibleSet.delete(entry.target);
+            }
+          });
+          isContactVisible = visibleSet.size > 0;
+          updateVisibility();
+        }, { threshold: 0.05 });
+
+        targets.forEach((t) => observer.observe(t));
+      }
+
+      window.__omnioMobileQuickCleanup = () => {
+        window.removeEventListener('scroll', onScroll);
+        if (observer) observer.disconnect();
+      };
     }
+
+    if (!window.__omnioMobileQuickBound) {
+      window.__omnioMobileQuickBound = true;
+      document.addEventListener('astro:page-load', initMobileQuickBar);
+    }
+
+    initMobileQuickBar();
   })();
 </script>

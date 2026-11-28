@@ -8,7 +8,9 @@ import MethodSection from '../components/sections/MethodSection.astro';
 import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
 import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
+import EdgeEstimator from '../components/sections/EdgeEstimator.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
 
 const seo = constructMetadata({
@@ -39,6 +41,12 @@ const seo = constructMetadata({
   <!-- 7. 3 Priority UAE Sectors -->
   <IndustriesSection />
 
-  <!-- 8. Executive Contact Studio & Edge Audit Intake -->
+  <!-- 8. Interactive UAE Margin & Growth Edge Estimator -->
+  <EdgeEstimator />
+
+  <!-- 9. Executive Contact Studio & Edge Audit Intake -->
   <ContactSection showPortrait={true} />
+
+  <!-- 10. Buyer-Intent Executive FAQ -->
+  <FaqSection />
 </MarketingLayout>
