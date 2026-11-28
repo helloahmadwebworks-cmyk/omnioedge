@@ -6,13 +6,15 @@ import ProcessTimeline from '../components/sections/ProcessTimeline.astro';
 import FeatureShowcase from '../components/sections/FeatureShowcase.astro';
 import ComparisonMatrix from '../components/sections/ComparisonMatrix.astro';
 import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
+import QuickAnswerBox from '../components/sections/QuickAnswerBox.astro';
+import FAQ from '../components/sections/FAQ.astro';
 import RelatedCapabilitiesSectors from '../components/sections/RelatedCapabilitiesSectors.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import ServiceDirectoryTemplate from '../components/services/ServiceDirectoryTemplate.astro';
 import ServiceDivisionTemplate from '../components/services/ServiceDivisionTemplate.astro';
 import ServiceDetailTemplate from '../components/services/ServiceDetailTemplate.astro';
 import { cmsClient } from '../lib/cms/client';
-import { buildServiceSchema } from '../lib/seo/schema';
+import { buildServiceSchema, buildFAQSchema } from '../lib/seo/schema';
 import { constructMetadata } from '../lib/seo/metadata';
 import { getIndustryPhoto, generalPhotos } from '../lib/media/photography';
 
@@ -40,11 +42,55 @@ const breadcrumbs = pathParts.map((part: string, idx: number) => {
   return { name, url };
 });
 
+const industryFaqs = type === 'industry'
+  ? [
+      {
+        question: `How does OmnioEdge approach digital growth for UAE ${data.name} companies?`,
+        answer: `We start with a 14-day Edge Audit of your ${data.name.toLowerCase()} margins, conversion path, and search visibility across the UAE, then build an integrated web, search, CRM, and AI workflow under fixed written scope.`,
+      },
+      {
+        question: 'How long before measurable pipeline or margin gains appear?',
+        answer: 'Paid acquisition, CRM automation, and checkout improvements deploy within 2 to 4 weeks, while organic search and AI search (GEO) authority typically compound across 60 to 120 days.',
+      },
+      {
+        question: 'Do we keep full ownership of all technology, ad accounts, and customer data?',
+        answer: 'Yes. All code repositories, websites, ad accounts, and CRM records sit strictly inside your company accounts with zero vendor lock-in.',
+      },
+    ]
+  : [];
+
+const locationFaqs = type === 'location'
+  ? [
+      {
+        question: `Does OmnioEdge work directly with businesses operating in ${data.city}, ${data.country}?`,
+        answer: `Yes. Headquartered in the UAE under OmnioEdge F.Z.E. with direct founder involvement from Seemant, we serve growth-focused companies across ${data.city} and the wider GCC.`,
+      },
+      {
+        question: `How are ${data.city} engagements scoped and priced?`,
+        answer: 'Every engagement opens with a 14-day Edge Audit and transitions into a fixed-scope, fixed-price Omni Plan agreed in writing upfront—no open-ended agency retainers.',
+      },
+      {
+        question: 'Who executes specialist technical infrastructure or AI workflows?',
+        answer: 'Conversational AI and operational automations are built in-house; deeper data and enterprise engineering are delivered openly alongside named partners Algoscale and Insighto.ai.',
+      },
+    ]
+  : [];
+
 const customSchema = (type === 'service' || type === 'programme')
   ? buildServiceSchema({
       ...data,
       url: type === 'programme' ? `https://omnioedge.com/programmes/${data.slug}/` : undefined
     })
+  : type === 'industry'
+  ? [
+      buildServiceSchema({ title: `${data.name} Growth Practice`, summary: data.summary, slug: `industries/${data.slug}`, url: `https://omnioedge.com/industries/${data.slug}/` }),
+      buildFAQSchema(industryFaqs),
+    ]
+  : type === 'location'
+  ? [
+      buildServiceSchema({ title: `UAE & GCC Growth Partner — ${data.city}`, summary: data.summary, slug: `locations/${data.slug}`, url: `https://omnioedge.com/locations/${data.slug}/` }),
+      buildFAQSchema(locationFaqs),
+    ]
   : undefined;
 const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { image: generalPhotos.dubaiSkyline, alt: 'Global Advisory Practice' };
 ---
@@ -82,7 +128,7 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
 
 {
   type === 'industry' && (
-    <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
+    <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={customSchema}>
       <Hero
         eyebrow={`INDUSTRY SPECIALISATION • ${data.name.toUpperCase()}`}
         headline={data.name}
@@ -99,8 +145,15 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
         showCredibilityStrip={false}
       />
 
+      <QuickAnswerBox
+        eyebrow={`${data.name.toUpperCase()} · UAE QUICK ANSWER`}
+        answer={`OmnioEdge helps UAE ${data.name.toLowerCase()} leaders replace fragmented agencies with a single commercial system spanning web, search/GEO, brand, and AI automation. Starting with a 14-day Edge Audit, we ship priority fixes in 4–10 weeks under fixed written scope and full client ownership.`}
+        timeline="14-Day Edge Audit · 4–10w Build"
+        pricing="Fixed Scope & Price in Writing"
+      />
+
       <!-- Sector Dynamics -->
-      <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-hidden">
+      <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
         <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div class="max-w-[820px] mb-12 pb-10 border-b border-hairline">
             <span class="arch-eyebrow block mb-4">
@@ -157,7 +210,9 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
         </section>
       )}
 
-      <RelatedCapabilitiesSectors />
+      <FAQ eyebrow={`UAE ${data.name.toUpperCase()} FAQ`} title="Direct answers for sector leaders." faqs={industryFaqs} />
+
+      <RelatedCapabilitiesSectors currentSlug={data.slug} />
 
       <ContactSection />
     </MarketingLayout>
@@ -166,7 +221,7 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
 
 {
   type === 'location' && (
-    <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
+    <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={customSchema}>
       <Hero
         eyebrow={`REGIONAL PRACTICE • ${data.region.toUpperCase()}`}
         headline={`${data.city}, ${data.country}`}
@@ -183,7 +238,14 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
         showCredibilityStrip={false}
       />
 
-      <section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
+      <QuickAnswerBox
+        eyebrow={`${data.city.toUpperCase()} PRACTICE · QUICK ANSWER`}
+        answer={`OmnioEdge partners with ambitious businesses in ${data.city}, ${data.country} to design, engineer, and scale whole-business growth across web, ecommerce, technical SEO/GEO, brand, and applied AI. Every engagement starts with a 14-day Edge Audit and runs on fixed written milestones with full IP ownership.`}
+        timeline="14-Day Edge Audit · 4–10w Rollout"
+        pricing="Fixed Written Scope in AED"
+      />
+
+      <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
         <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div class="arch-bento p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div class="lg:col-span-6 space-y-4">
@@ -200,9 +262,9 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
               </span>
               <ul class="border-t border-hairline divide-y divide-hairline">
                 {data.keyPractices.map((prac: string) => (
-                  <li class="py-4 flex items-center justify-between font-sans text-[15px] text-ink">
+                  <li class="py-4 flex items-center justify-between gap-3 font-sans text-[15px] text-ink">
                     <span>{prac}</span>
-                    <span class="arch-pill-tag !text-[10px] !text-status-green">ACTIVE</span>
+                    <span class="arch-pill-tag !text-[13px] !text-status-green shrink-0">ACTIVE</span>
                   </li>
                 ))}
               </ul>
@@ -210,6 +272,10 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
           </div>
         </div>
       </section>
+
+      <FAQ eyebrow={`${data.city.toUpperCase()} ENGAGEMENT FAQ`} title={`Working with OmnioEdge in ${data.city}.`} faqs={locationFaqs} />
+
+      <RelatedCapabilitiesSectors currentSlug={data.slug} />
 
       <ContactSection />
     </MarketingLayout>
@@ -251,16 +317,16 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
       )}
 
       <!-- Challenge, Architecture & Impact -->
-      <section class="py-20 lg:py-24 bg-canvas" id="case-details">
+      <section class="py-20 lg:py-24 bg-canvas overflow-x-clip" id="case-details">
         <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-hairline">
             <div class="lg:col-span-6 arch-bento space-y-4">
               <span class="arch-eyebrow block">
                 01 / THE CHALLENGE
               </span>
-              <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink m-0">
+              <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink m-0">
                 Initial bottlenecks &amp; commercial friction
-              </h3>
+              </h2>
               <p class="font-sans text-ink-secondary text-[15.5px] leading-relaxed m-0">
                 {data.challenge}
               </p>
@@ -269,9 +335,9 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
               <span class="arch-eyebrow block">
                 02 / ENGINEERED ARCHITECTURE
               </span>
-              <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink m-0">
+              <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink m-0">
                 Targeted intervention &amp; systems delivery
-              </h3>
+              </h2>
               <p class="font-sans text-ink-secondary text-[15.5px] leading-relaxed m-0">
                 {data.architecture}
               </p>
@@ -288,6 +354,8 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
           </div>
         </div>
       </section>
+
+      <RelatedCapabilitiesSectors currentSlug={data.slug} />
 
       <ContactSection />
     </MarketingLayout>

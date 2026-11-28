@@ -64,8 +64,12 @@ export function mountHero3DSculpture(
     };
     const onHudEnter = () => updateDomSelection(idx);
     hud.addEventListener('click', onHudClick);
-    hud.addEventListener('pointerenter', onHudEnter);
+    hud.addEventListener('pointerenter', onHudEnter, { passive: true });
   });
+
+  const isConstrainedDevice = () =>
+    window.innerWidth < 768 ||
+    (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
 
   const initThreeScene = async () => {
     const THREE = await import('./three-lite');
@@ -77,14 +81,14 @@ export function mountHero3DSculpture(
       renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
-        antialias: true,
+        antialias: !isConstrainedDevice(),
         powerPreference: 'high-performance',
       });
     } catch {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
 
@@ -276,15 +280,18 @@ export function mountHero3DSculpture(
       } catch {}
     };
 
-    canvas.addEventListener('pointerdown', onPointerDown);
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerup', onPointerUp);
-    canvas.addEventListener('pointercancel', onPointerUp);
+    canvas.addEventListener('pointerdown', onPointerDown, { passive: true });
+    canvas.addEventListener('pointermove', onPointerMove, { passive: true });
+    canvas.addEventListener('pointerup', onPointerUp, { passive: true });
+    canvas.addEventListener('pointercancel', onPointerUp, { passive: true });
 
+    let stageWidth = Math.max(1, canvas.clientWidth);
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const width = Math.max(1, Math.floor(rect.width));
       const height = Math.max(1, Math.floor(rect.height));
+      stageWidth = width;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5));
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
@@ -303,6 +310,7 @@ export function mountHero3DSculpture(
 
     const tmpVec = new THREE.Vector3();
     let lastTime = performance.now();
+    let lastDraw = 0;
     let rafId = 0;
 
     const projectHudPositions = () => {
@@ -311,8 +319,11 @@ export function mountHero3DSculpture(
         if (!hud) return;
         r.node.getWorldPosition(tmpVec);
         tmpVec.project(camera);
-        const px = Math.max(15, Math.min(85, (tmpVec.x * 0.5 + 0.5) * 100));
-        const py = Math.max(12, Math.min(82, (-tmpVec.y * 0.5 + 0.5) * 100));
+        const halfWidthPct = stageWidth > 0 ? ((hud.offsetWidth * 0.5) / stageWidth) * 100 : 14;
+        const minX = Math.max(8, Math.min(40, halfWidthPct + 3));
+        const maxX = Math.min(92, Math.max(60, 100 - halfWidthPct - 3));
+        const px = Math.max(minX, Math.min(maxX, (tmpVec.x * 0.5 + 0.5) * 100));
+        const py = Math.max(14, Math.min(84, (-tmpVec.y * 0.5 + 0.5) * 100));
         hud.style.left = `${px.toFixed(2)}%`;
         hud.style.top = `${py.toFixed(2)}%`;
       });
@@ -320,10 +331,13 @@ export function mountHero3DSculpture(
 
     const renderFrame = (now: number) => {
       if (destroyed) return;
-      const dt = Math.min(0.05, (now - lastTime) * 0.001);
-      lastTime = now;
+      const constrained = isConstrainedDevice();
+      const shouldDraw = !constrained || isDragging || now - lastDraw >= 33.3 || lastDraw === 0;
+      if (isVisible && shouldDraw) {
+        const dt = Math.min(0.05, (now - lastTime) * 0.001);
+        lastTime = now;
+        lastDraw = now;
 
-      if (isVisible) {
         if (!reducedMotion) {
           coreMesh.rotation.y += dt * 0.35;
           coreMesh.rotation.x += dt * 0.18;

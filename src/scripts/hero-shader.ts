@@ -24,6 +24,7 @@ uniform float u_time;
 uniform vec2 u_mouse;
 uniform float u_velocity;
 uniform float u_scroll;
+uniform int u_octaves;
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -45,6 +46,7 @@ float fbm(vec2 p) {
   float amp = 0.5;
   mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
   for (int i = 0; i < 5; i++) {
+    if (i >= u_octaves) break;
     value += amp * noise(p);
     p = rot * p * 2.02;
     amp *= 0.5;
@@ -213,10 +215,15 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
   const uMouse = gl.getUniformLocation(program, 'u_mouse');
   const uVelocity = gl.getUniformLocation(program, 'u_velocity');
   const uScroll = gl.getUniformLocation(program, 'u_scroll');
+  const uOctaves = gl.getUniformLocation(program, 'u_octaves');
+
+  const isConstrainedDevice = () =>
+    window.innerWidth < 768 ||
+    (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
 
   const resize = () => {
     if (destroyed) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5);
     const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
     const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
     if (canvas.width !== width || canvas.height !== height) {
@@ -229,9 +236,13 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
   window.addEventListener('resize', resize, { passive: true });
 
   const start = performance.now();
+  let lastDraw = 0;
   const render = (now: number) => {
     if (destroyed) return;
-    if (isVisible) {
+    const constrained = isConstrainedDevice();
+    const minFrameMs = constrained ? 33.3 : 0;
+    if (isVisible && (!constrained || now - lastDraw >= minFrameMs || lastDraw === 0)) {
+      lastDraw = now;
       mouse.x += (mouse.tx - mouse.x) * 0.08;
       mouse.y += (mouse.ty - mouse.y) * 0.08;
       mouse.vel *= 0.92;
@@ -242,6 +253,7 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.uniform1f(uVelocity, mouse.vel);
       gl.uniform1f(uScroll, scrollVal);
+      if (uOctaves) gl.uniform1i(uOctaves, constrained ? 3 : 5);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     if (!reducedMotion) {

@@ -52,6 +52,7 @@ export function initOmnioEdgeMotion() {
     const applySplit = (pct: number) => {
       split = Math.max(8, Math.min(92, pct));
       curtain.style.setProperty('--split', `${split.toFixed(2)}%`);
+      curtain.setAttribute('aria-valuenow', String(Math.round(split)));
     };
     applySplit(split);
 
@@ -77,17 +78,34 @@ export function initOmnioEdgeMotion() {
         curtain.releasePointerCapture(e.pointerId);
       }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        applySplit(split - 5);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        applySplit(split + 5);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        applySplit(8);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        applySplit(92);
+      }
+    };
 
-    curtain.addEventListener('pointerdown', onPointerDown);
-    curtain.addEventListener('pointermove', onPointerMove);
-    curtain.addEventListener('pointerup', onPointerUp);
-    curtain.addEventListener('pointercancel', onPointerUp);
+    curtain.addEventListener('pointerdown', onPointerDown, { passive: true });
+    curtain.addEventListener('pointermove', onPointerMove, { passive: true });
+    curtain.addEventListener('pointerup', onPointerUp, { passive: true });
+    curtain.addEventListener('pointercancel', onPointerUp, { passive: true });
+    curtain.addEventListener('keydown', onKeyDown);
 
     cleanups.push(() => {
       curtain.removeEventListener('pointerdown', onPointerDown);
       curtain.removeEventListener('pointermove', onPointerMove);
       curtain.removeEventListener('pointerup', onPointerUp);
       curtain.removeEventListener('pointercancel', onPointerUp);
+      curtain.removeEventListener('keydown', onKeyDown);
     });
 
     if (!reducedMotion) {
@@ -281,8 +299,10 @@ export function initOmnioEdgeMotion() {
       });
     }
 
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+
     // C. Apple VisionOS Capabilities Studio 3D Gyro-Tilt (±9deg / ±11deg) & Specular Sheen
-    if (studioStage && !reducedMotion) {
+    if (studioStage && !reducedMotion && supportsHover) {
       const tiltX = gsap.quickTo(studioStage, 'rotateX', { duration: 0.45, ease: 'power3.out' });
       const tiltY = gsap.quickTo(studioStage, 'rotateY', { duration: 0.45, ease: 'power3.out' });
 
@@ -300,13 +320,13 @@ export function initOmnioEdgeMotion() {
         tiltY(0);
       };
 
-      studioStage.addEventListener('pointermove', onStageMove);
-      studioStage.addEventListener('pointerleave', onStageLeave);
+      studioStage.addEventListener('pointermove', onStageMove, { passive: true });
+      studioStage.addEventListener('pointerleave', onStageLeave, { passive: true });
     }
 
     // D. 3D Specular Glass Tilt Cards across Flagship Programmes (±6deg)
     document.querySelectorAll<HTMLElement>('[data-tilt-card]').forEach((card) => {
-      if (reducedMotion) return;
+      if (reducedMotion || !supportsHover) return;
       const rx = gsap.quickTo(card, 'rotateX', { duration: 0.4, ease: 'power3.out' });
       const ry = gsap.quickTo(card, 'rotateY', { duration: 0.4, ease: 'power3.out' });
 
@@ -318,17 +338,17 @@ export function initOmnioEdgeMotion() {
         rx(-(py - 0.5) * 12); // ±6deg
         card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
         card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-      });
+      }, { passive: true });
 
       card.addEventListener('pointerleave', () => {
         rx(0);
         ry(0);
-      });
+      }, { passive: true });
     });
 
     // E. Magnetic Elastic Pill Buttons (±14px pull)
     document.querySelectorAll<HTMLElement>('.btn-roll').forEach((btn) => {
-      if (reducedMotion) return;
+      if (reducedMotion || !supportsHover) return;
       const pullX = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
       const pullY = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
 
@@ -338,11 +358,11 @@ export function initOmnioEdgeMotion() {
         const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 22;
         pullX(gsap.utils.clamp(-14, 14, dx));
         pullY(gsap.utils.clamp(-14, 14, dy));
-      });
+      }, { passive: true });
       btn.addEventListener('pointerleave', () => {
         pullX(0);
         pullY(0);
-      });
+      }, { passive: true });
     });
 
     // F. Contextual Magnetic Editorial Cursor Pill

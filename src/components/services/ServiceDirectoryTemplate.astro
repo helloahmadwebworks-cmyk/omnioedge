@@ -3,7 +3,10 @@
 import { Image } from 'astro:assets';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Hero from '../sections/Hero.astro';
+import QuickAnswerBox from '../sections/QuickAnswerBox.astro';
+import ComparisonMatrix from '../sections/ComparisonMatrix.astro';
 import FlagshipProgrammesStrip from '../sections/FlagshipProgrammesStrip.astro';
+import RelatedCapabilitiesSectors from '../sections/RelatedCapabilitiesSectors.astro';
 import ContactSection from '../sections/ContactSection.astro';
 import { getDivisionPhoto, generalPhotos } from '../../lib/media/photography';
 import type { ServiceDivisionData, SEOData } from '../../types/content';
@@ -35,8 +38,15 @@ const { divisions, seo, breadcrumbs } = Astro.props;
     showCredibilityStrip={false}
   />
 
+  <QuickAnswerBox
+    eyebrow="OMNIOEDGE SERVICES · UAE QUICK ANSWER"
+    answer="OmnioEdge delivers 48+ specialised digital services across four connected divisions: Web & Commerce, Search & Marketing, Brand & Content, and Data, Software & AI. Instead of fragmented vendor retainers, UAE businesses start with a 14-day Edge Audit and move into fixed-scope, fixed-price delivery under full client ownership."
+    timeline="14-Day Edge Audit · 4–12w Execution"
+    pricing="AED 35k–180k Web · Fixed Written Scope"
+  />
+
   <!-- Swiss Architectural Division Deck -->
-  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline" id="divisions-list">
+  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip" id="divisions-list">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-10">
       {divisions.map((division, idx) => {
         const photo = getDivisionPhoto(division.slug);
@@ -51,13 +61,15 @@ const { divisions, seo, breadcrumbs } = Astro.props;
                   src={photo.image} 
                   alt={photo.alt}
                   widths={[600, 1000]}
+                  formats={['avif', 'webp']}
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent"></div>
                 <div class="absolute bottom-6 left-6 right-6 text-surface">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-surface/80 block mb-1">
+                  <span class="font-mono text-[13px] uppercase tracking-[0.06em] text-surface/85 block mb-1">
                     DIVISION ({division.number}) &bull; {division.shortTitle.toUpperCase()}
                   </span>
                   <span class="font-display text-lg text-surface font-medium block">
@@ -90,10 +102,10 @@ const { divisions, seo, breadcrumbs } = Astro.props;
                 {division.services.map((srv) => (
                   <a 
                     href={`/services/${division.slug}/${srv.slug}/`}
-                    class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3.5 py-2 text-[13px] font-sans font-medium text-ink hover:border-ink hover:bg-ink hover:text-surface transition-all"
+                    class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-canvas px-4 py-2 text-[14px] font-sans font-medium text-ink hover:border-ink hover:bg-ink hover:text-surface transition-all"
                   >
                     <span>{srv.name}</span>
-                    <span class="font-mono text-[10px]">&rarr;</span>
+                    <span class="font-mono text-[13px]">&rarr;</span>
                   </a>
                 ))}
               </div>
@@ -105,7 +117,7 @@ const { divisions, seo, breadcrumbs } = Astro.props;
                     <span class="btn-roll-label-dup" aria-hidden="true">Explore {division.shortTitle} &rarr;</span>
                   </span>
                 </a>
-                <span class="font-mono text-[11px] text-ink-muted">
+                <span class="font-mono text-[13px] text-ink-muted">
                   Sectors: {division.relatedIndustries.slice(0, 3).join(', ')}
                 </span>
               </div>
@@ -117,7 +129,11 @@ const { divisions, seo, breadcrumbs } = Astro.props;
     </div>
   </section>
 
+  <ComparisonMatrix />
+
   <FlagshipProgrammesStrip />
+
+  <RelatedCapabilitiesSectors />
 
   <ContactSection />
 </MarketingLayout>

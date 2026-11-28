@@ -6,8 +6,8 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumbs" class="py-3 border-b border-hairline bg-canvas">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 flex items-center space-x-2 text-[11px] font-mono uppercase tracking-[0.06em] text-ink-muted overflow-x-auto whitespace-nowrap">
+<nav aria-label="Breadcrumbs" class="py-3 border-b border-hairline bg-canvas overflow-x-clip">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 flex items-center space-x-2 text-[13px] font-mono uppercase tracking-[0.06em] text-ink-muted overflow-x-auto whitespace-nowrap">
     <a href="/" class="hover:text-ink transition-colors">Home</a>
     {
       items.map((item, index) => (

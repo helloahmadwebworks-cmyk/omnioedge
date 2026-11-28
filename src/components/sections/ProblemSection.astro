@@ -25,28 +25,27 @@ const issues = [
 ];
 ---
 
-<section class="bg-canvas py-12 lg:py-16 px-4 sm:px-6 lg:px-8" id="reality">
-  <div class="max-w-[1320px] mx-auto rounded-[32px] bg-[#111315] text-[#FAF8F5] px-6 py-16 sm:px-10 sm:py-20 lg:px-14 lg:py-20 overflow-hidden">
+<section class="bg-canvas py-12 lg:py-16 px-4 sm:px-6 lg:px-8 overflow-x-clip" id="reality">
+  <div class="max-w-[1320px] mx-auto rounded-[28px] sm:rounded-[32px] bg-[#111315] text-[#FAF8F5] px-5 py-12 sm:px-10 sm:py-20 lg:px-14 lg:py-20 overflow-hidden">
     
     <!-- Header -->
-    <div class="max-w-[860px] mb-12 lg:mb-14">
+    <div class="max-w-[860px] mb-10 sm:mb-12 lg:mb-14">
       <span class="font-sans text-[14px] font-semibold uppercase tracking-wide text-[#D94E1F] block mb-4">
         01 / WHY TRADITIONAL AGENCIES FALL SHORT
       </span>
-      <h2 class="arch-heading !text-[clamp(2.25rem,4.4vw,4rem)] !text-[#FAF8F5] mb-5">
+      <h2 class="arch-heading !text-[clamp(1.85rem,4.4vw,3.75rem)] !text-[#FAF8F5] mb-5">
         Why hiring separate agencies slows{' '}
         <em class="font-serif-editorial italic font-normal text-[#FAF8F5]">UAE businesses down.</em>
       </h2>
-      <p class="font-sans text-[18px] leading-[1.65] text-[#FAF8F5]/80 max-w-[58ch] m-0">
+      <p class="font-sans text-[17.5px] sm:text-[18px] leading-[1.65] text-[#FAF8F5]/80 max-w-[58ch] m-0">
         Growth stalls in the gaps between disconnected contractors. Scroll through the 3 core bottlenecks we replace with one accountable partner.
       </p>
     </div>
 
-    <!-- True Z-Axis 3D Perspective Stacking Stage on Desktop / Clean Stack on Mobile -->
+    <!-- True Z-Axis 3D Perspective Stacking Stage on Desktop / Clean Stack on Mobile & Tablet -->
     <div id="reality-stack" class="lg:min-h-[82vh] lg:flex lg:flex-col lg:justify-center">
       <div 
-        style="perspective: 1400px; transform-style: preserve-3d;"
-        class="relative space-y-6 lg:space-y-0 lg:h-[460px] w-full"
+        class="lg:[perspective:1400px] lg:[transform-style:preserve-3d] relative space-y-6 lg:space-y-0 lg:h-[460px] w-full"
       >
         {issues.map((issue, idx) => (
           <article 

@@ -24,7 +24,7 @@ const mergedSchemas: Array<Record<string, any>> = [
 <BaseLayout seo={seo} customSchema={mergedSchemas}>
   <Header />
   {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-  <main class="flex-grow">
+  <main id="main-content" class="flex-grow">
     <slot />
   </main>
   <Footer />

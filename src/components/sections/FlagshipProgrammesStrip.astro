@@ -15,7 +15,7 @@ const {
 const romanNumerals = ['I', 'II', 'III', 'IV'];
 ---
 
-<section class="bg-canvas py-20 lg:py-28 border-b border-hairline" id="programmes">
+<section class="bg-canvas py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="programmes">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
@@ -32,13 +32,12 @@ const romanNumerals = ['I', 'II', 'III', 'IV'];
       </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" style="perspective: 1100px;">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 lg:[perspective:1100px]">
       {flagshipProgrammes.map((prog, idx) => (
         <article 
           data-reveal 
           data-tilt-card
-          style="transform-style: preserve-3d;"
-          class="specular-tilt-card relative overflow-hidden group rounded-[28px] border border-hairline bg-white text-[#111214] p-8 sm:p-10 flex flex-col justify-between space-y-8 transition-colors duration-300 hover:border-[#D94E1F]/60 shadow-[0_14px_40px_rgba(17,18,20,0.05)] hover:shadow-[0_26px_65px_rgba(17,18,20,0.1)]"
+          class="specular-tilt-card lg:[transform-style:preserve-3d] relative overflow-hidden group rounded-[28px] border border-hairline bg-white text-[#111214] p-7 sm:p-10 flex flex-col justify-between space-y-8 transition-colors duration-300 hover:border-[#D94E1F]/60 shadow-[0_14px_40px_rgba(17,18,20,0.05)] hover:shadow-[0_26px_65px_rgba(17,18,20,0.1)]"
         >
           <div>
             <div class="flex items-start justify-between gap-4 mb-6">

@@ -5,6 +5,8 @@ import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
 import Breadcrumbs from '../components/global/Breadcrumbs.astro';
 import MobileQuickBar from '../components/global/MobileQuickBar.astro';
+import StickyJumpNav from '../components/sections/StickyJumpNav.astro';
+import RelatedCapabilitiesSectors from '../components/sections/RelatedCapabilitiesSectors.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import { buildArticleSchema, buildBreadcrumbsSchema } from '../lib/seo/schema';
 import { resolvePhoto } from '../lib/media/photography';
@@ -19,6 +21,13 @@ const { article } = Astro.props;
 const breadcrumbs = [
   { name: 'Edge Notes', url: '/insights/' },
   { name: article.title, url: `/perspectives/${article.slug}/` }
+];
+
+const jumpItems = [
+  { label: 'Executive Abstract', href: '#abstract' },
+  { label: 'Commercial Essay', href: '#essay-body' },
+  ...(article.relatedDivisionSlug ? [{ label: 'Related Practice', href: '#related-practice' }] : []),
+  { label: 'Request Edge Audit', href: '#contact' },
 ];
 
 const articleSchemas = [
@@ -37,9 +46,9 @@ const articleSchemas = [
   <Header />
   <Breadcrumbs items={breadcrumbs} />
   
-  <main class="flex-grow bg-canvas">
+  <main id="main-content" class="flex-grow bg-canvas">
     <!-- Monograph Header & Architectural Media Sheet -->
-    <section class="pt-14 pb-16 lg:pt-20 lg:pb-20">
+    <section class="pt-14 pb-16 lg:pt-20 lg:pb-20 overflow-x-clip">
       <div class="max-w-[960px] mx-auto px-5 sm:px-8">
         <div class="mb-6">
           <span class="arch-pill-tag">
@@ -48,11 +57,11 @@ const articleSchemas = [
           </span>
         </div>
 
-        <h1 class="arch-heading !text-[clamp(2.2rem,5vw,3.75rem)] mb-8">
+        <h1 class="arch-heading !text-[clamp(2rem,5vw,3.75rem)] mb-8">
           {article.title}
         </h1>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 text-xs font-mono uppercase tracking-[0.06em] text-ink-muted pb-8 border-b border-hairline">
+        <div class="flex flex-wrap items-center justify-between gap-4 text-[13px] font-mono uppercase tracking-[0.06em] text-ink-muted pb-8 border-b border-hairline">
           <span>By <strong class="text-ink font-semibold">{article.author}</strong></span>
           <span>Published {article.publishedAt}</span>
         </div>
@@ -63,36 +72,42 @@ const articleSchemas = [
               src={resolvePhoto(article.featuredImage)}
               alt={article.title}
               widths={[800, 1400]}
+              formats={['avif', 'webp']}
               sizes="(max-width: 1024px) 100vw, 80vw"
               class="w-full h-full object-cover"
               loading="eager"
+              fetchpriority="high"
+              decoding="async"
             />
           </div>
         </div>
       </div>
     </section>
 
+    <StickyJumpNav items={jumpItems} title="Edge Note Sections" />
+
     <!-- Monograph Content -->
-    <section class="pb-20 lg:pb-28">
+    <section class="py-16 lg:py-24 overflow-x-clip">
       <div class="max-w-[780px] mx-auto px-5 sm:px-8">
+        <h2 id="abstract" class="arch-eyebrow mb-4 text-[#D94E1F]">Executive Abstract</h2>
         <p class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink leading-snug border-l-2 border-ember-dot pl-6 py-1 mb-10">
           {article.excerpt}
         </p>
 
-        <div class="space-y-6 text-ink-secondary text-[16px] leading-relaxed font-sans whitespace-pre-line">
+        <div id="essay-body" class="space-y-6 text-ink-secondary text-[17px] sm:text-[18px] leading-[1.7] font-sans whitespace-pre-line">
           {article.content}
         </div>
 
         <!-- Connected Practice Division Callout -->
         {article.relatedDivisionSlug && (
-          <div class="mt-14 arch-bento flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div id="related-practice" class="mt-14 arch-bento flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <span class="arch-eyebrow block mb-1.5">
                 RELATED PRACTICE DIVISION
               </span>
-              <h3 class="font-display text-2xl text-ink font-semibold tracking-[-0.02em] m-0">
+              <h2 class="font-display text-2xl text-ink font-semibold tracking-[-0.02em] m-0">
                 {article.relatedDivisionTitle}
-              </h3>
+              </h2>
             </div>
             <a 
               href={`/services/${article.relatedDivisionSlug}/`}
@@ -108,15 +123,17 @@ const articleSchemas = [
 
         <!-- Footer Navigation Links -->
         <div class="pt-12 mt-12 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <a href="/insights/" class="arch-link">
+          <a href="/insights/" class="arch-link min-h-[44px]">
             &larr; All Edge Notes &amp; Teardowns
           </a>
-          <a href="#contact" class="arch-link">
+          <a href="#contact" class="arch-link min-h-[44px]">
             Start with an Edge Audit &rarr;
           </a>
         </div>
       </div>
     </section>
+
+    <RelatedCapabilitiesSectors currentDivisionSlug={article.relatedDivisionSlug} />
 
     <ContactSection />
   </main>

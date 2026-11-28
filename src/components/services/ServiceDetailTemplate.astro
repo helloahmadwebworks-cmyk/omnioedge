@@ -6,6 +6,8 @@ import Hero from '../sections/Hero.astro';
 import ProcessTimeline from '../sections/ProcessTimeline.astro';
 import ComparisonMatrix from '../sections/ComparisonMatrix.astro';
 import RelatedCapabilitiesSectors from '../sections/RelatedCapabilitiesSectors.astro';
+import QuickAnswerBox from '../sections/QuickAnswerBox.astro';
+import StickyJumpNav from '../sections/StickyJumpNav.astro';
 import FAQ from '../sections/FAQ.astro';
 import ContactSection from '../sections/ContactSection.astro';
 import { getDivisionPhoto, generalPhotos } from '../../lib/media/photography';
@@ -74,6 +76,20 @@ const combinedSchemas = [
   ...(customSchema ? [customSchema] : []),
   buildFAQSchema(mergedFaqs),
 ];
+
+const quickAnswerText = isWebOrCommerceService
+  ? `OmnioEdge delivers ${service.title.toLowerCase()} for UAE and GCC businesses as a complete commercial system—integrating UI/UX, conversion checkout (Tabby, Tamara, Apple Pay), technical SEO, and CRM tracking under a single accountable partner. Projects launch in 4–10 weeks under fixed written AED pricing with 100% client ownership.`
+  : isSearchService
+  ? `OmnioEdge's ${service.title.toLowerCase()} connects technical crawl engineering, Generative Engine Optimisation (GEO), bilingual Arabic/English intent, and revenue tracking for UAE companies. Paid acquisition pipelines activate within 14–21 days while organic search and AI citation authority compound over 3–6 months under fixed-scope governance.`
+  : `OmnioEdge delivers ${service.title.toLowerCase()} across Dubai, Abu Dhabi, Sharjah, and Riyadh following an initial 14-day Edge Audit. Every engagement operates under a fixed written scope and AED price with direct founder accountability, clean source-to-revenue reporting, and full client ownership of all code, accounts, and intellectual property.`;
+
+const jumpItems = [
+  { label: 'Quick Answer', href: '#quick-answer' },
+  { label: 'Commercial Scope', href: '#vendor-trap' },
+  { label: 'Deliverables', href: '#deliverables-scope' },
+  { label: 'Governance Comparison', href: '#comparison' },
+  { label: 'Process & FAQ', href: '#faq' },
+];
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={combinedSchemas}>
@@ -93,8 +109,19 @@ const combinedSchemas = [
     showCredibilityStrip={false}
   />
 
+  <div id="quick-answer">
+    <QuickAnswerBox
+      eyebrow={`${service.title.toUpperCase()} · UAE QUICK ANSWER`}
+      answer={quickAnswerText}
+      timeline={isSearchService ? '14–21d Paid · 3–6m Search/GEO' : '14-Day Edge Audit · 4–10w Build'}
+      pricing={isWebOrCommerceService ? 'AED 35k–180k Fixed Scope' : 'Fixed Written Scope & AED Price'}
+    />
+  </div>
+
+  <StickyJumpNav items={jumpItems} title="Capability Guide" />
+
   <!-- 1. Commercial Problem vs. Fragmented Vendor Trap -->
-  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-hidden">
+  <section id="vendor-trap" class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pb-12 border-b border-hairline">
@@ -147,7 +174,7 @@ const combinedSchemas = [
   </section>
 
   <!-- 2. Transparent Scope, Timeline & Deliverables Split -->
-  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
+  <section id="deliverables-scope" class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
@@ -181,39 +208,41 @@ const combinedSchemas = [
                 src={generalPhotos.strategyTeam}
                 alt="Senior partner technical scoping and UAE architecture review"
                 widths={[600, 1000]}
+                formats={['avif', 'webp']}
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 class="w-full h-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
 
           <div class="arch-bento space-y-2">
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink font-medium block">
+            <span class="font-mono text-[13px] uppercase tracking-[0.06em] text-ink font-medium block">
               UAE &amp; GCC COMMERCIAL CONTEXT
             </span>
-            <p class="font-sans text-[14.5px] text-ink-secondary leading-relaxed m-0">
+            <p class="font-sans text-[15px] text-ink-secondary leading-relaxed m-0">
               Tailored for operating realities in Dubai, Abu Dhabi, Sharjah, and Riyadh &mdash; spanning bilingual buyer journeys, regional payment &amp; ERP requirements, and enterprise procurement clarity.
             </p>
           </div>
 
           <div class="arch-bento !bg-ink !text-surface space-y-2">
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ember-dot block">
+            <span class="font-mono text-[13px] uppercase tracking-[0.06em] text-ember-dot block">
               DISCLOSED DELIVERY GOVERNANCE
             </span>
-            <p class="font-sans text-[13.5px] text-white/80 leading-relaxed m-0">
+            <p class="font-sans text-[14.5px] text-white/80 leading-relaxed m-0">
               In-house conversational AI and workflow automation paired openly with named specialist engineering and data infrastructure partners (such as <strong class="text-surface">Algoscale</strong> and <strong class="text-surface">Insighto.ai</strong>) under fixed scope and single-point accountability.
             </p>
           </div>
 
           {service.technologies && service.technologies.length > 0 && (
             <div class="arch-bento">
-              <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted block mb-3">
+              <span class="font-mono text-[13px] uppercase tracking-[0.06em] text-ink-muted block mb-3">
                 PRODUCTION TECHNOLOGIES
               </span>
               <div class="flex flex-wrap gap-2">
                 {service.technologies.map(tech => (
-                  <span class="arch-pill-tag !text-[11px]">
+                  <span class="arch-pill-tag">
                     {tech}
                   </span>
                 ))}
@@ -234,7 +263,7 @@ const combinedSchemas = [
   <!-- 4. Buyer-Intent FAQ with FAQPage JSON-LD -->
   <FAQ eyebrow="BUYER-INTENT QUESTIONS &bull; UAE & GCC" title="Direct answers before you commit." faqs={mergedFaqs} />
 
-  <RelatedCapabilitiesSectors />
+  <RelatedCapabilitiesSectors currentDivisionSlug={service.parentCategory || ''} currentSlug={service.slug} />
 
   <ContactSection />
 </MarketingLayout>

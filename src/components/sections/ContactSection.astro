@@ -11,7 +11,7 @@ interface Props {
 const { showPortrait = true } = Astro.props;
 ---
 
-<section class="bg-canvas py-20 lg:py-28" id="contact">
+<section class="bg-canvas py-20 lg:py-28 overflow-x-clip" id="contact">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -33,14 +33,16 @@ const { showPortrait = true } = Astro.props;
 
         {showPortrait && (
           <div class="rounded-[28px] border border-hairline bg-surface p-6 sm:p-7 flex flex-col sm:flex-row gap-6 items-center">
-            <div class="w-full sm:w-44 aspect-[4/4.5] rounded-[20px] overflow-hidden bg-canvas border border-hairline shrink-0">
+            <div class="w-full max-w-[260px] sm:w-44 aspect-[4/4.5] rounded-[20px] overflow-hidden bg-canvas border border-hairline shrink-0">
               <Image 
                 src={generalPhotos.founderPortrait} 
                 alt={`${siteConfig.founder}, Founder & Lead Commercial Operator at OmnioEdge`} 
                 widths={[500, 900]}
-                sizes="(max-width: 640px) 100vw, 180px"
+                formats={['avif', 'webp']}
+                sizes="(max-width: 640px) 260px, 180px"
                 class="w-full h-full object-cover object-top"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -66,7 +68,7 @@ const { showPortrait = true } = Astro.props;
         )}
 
         <div class="rounded-[24px] bg-[#111315] text-[#FAF8F5] border border-white/12 p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-6 overflow-hidden">
-          <div class="relative w-44 h-44 shrink-0" data-cursor="DRAG GLOBE">
+          <div class="relative w-full max-w-[380px] sm:w-44 lg:w-44 aspect-square mx-auto sm:mx-0 shrink-0" data-cursor="DRAG GLOBE">
             <canvas data-gcc-globe class="w-full h-full block" aria-label="Interactive 3D globe centered on Dubai, UAE and GCC markets"></canvas>
           </div>
           <div class="space-y-2.5 flex-grow">

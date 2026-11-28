@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Metric-Matched Fallback Fonts to Eliminate FOUT/FOIT Layout Shifts (CLS = 0) */
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 102%;
+}
+
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 104%;
+}
+
 @theme {
   /* ========================================================================= */
   /* WARM CREATIVE STUDIO DESIGN SYSTEM — #FAF8F5 · #111315 · #D94E1F          */
@@ -51,9 +70,9 @@
   --color-deep-ember: #111214;
 
   /* Typography Families */
-  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
@@ -70,9 +89,9 @@
   --color-ember-dot: #D94E1F;
   --color-status-green: #15803D;
 
-  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
@@ -102,6 +121,7 @@ html {
   scroll-padding-top: 90px;
   background-color: #FAF8F5;
   color: #111214;
+  max-width: 100%;
   overflow-x: clip;
   overflow-y: auto;
   -webkit-font-smoothing: antialiased;
@@ -125,6 +145,7 @@ body {
   color: #1E2024;
   font-size: clamp(1.03125rem, 0.4vw + 0.94rem, 1.125rem);
   line-height: 1.65;
+  max-width: 100%;
   overflow-x: clip;
 }
 
@@ -138,6 +159,7 @@ h1 {
   line-height: 1.04;
   color: #111214;
   margin: 0 0 0.45em;
+  overflow-wrap: break-word;
 }
 
 h2 {
@@ -147,6 +169,7 @@ h2 {
   line-height: 1.1;
   color: #111214;
   margin: 0 0 0.45em;
+  overflow-wrap: break-word;
 }
 
 h3, h4 {
@@ -157,24 +180,27 @@ h3, h4 {
   line-height: 1.25;
   color: #111214;
   margin: 0 0 0.4em;
+  overflow-wrap: break-word;
 }
 
 .arch-display {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(3rem, 6.2vw, 5.75rem);
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
   color: #111214;
+  overflow-wrap: break-word;
 }
 
 .arch-heading {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  font-size: clamp(1.85rem, 4.4vw, 3.75rem);
   line-height: 1.1;
   letter-spacing: -0.025em;
   color: #111214;
+  overflow-wrap: break-word;
 }
 
 .arch-eyebrow {
@@ -650,6 +676,39 @@ button:focus-visible {
   box-shadow: 0 4px 14px rgba(217, 78, 31, 0.38);
   cursor: grab;
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease;
+}
+
+@media (max-width: 1023px) {
+  #reality-stack [data-stack-card] {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  [data-method-track] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (hover: none), (max-width: 1023px) {
+  [data-studio-stage],
+  [data-studio-stage] *,
+  [data-tilt-card] {
+    transform-style: flat !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .btn-roll {
+    padding: 15px 22px;
+    min-height: 48px;
+    font-size: 15.5px;
+  }
+  .arch-bento {
+    padding: 22px;
+    border-radius: 22px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

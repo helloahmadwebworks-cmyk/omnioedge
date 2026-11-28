@@ -1,0 +1,91 @@
+import type { APIRoute } from 'astro';
+import { getFourPillars } from '../lib/cms/four-pillars';
+import { flagshipProgrammes } from '../lib/cms/programmes';
+import { serviceDivisionsData } from '../lib/cms/services-registry';
+import { industriesData, locationsData, articlesData } from '../lib/cms/mock-data';
+import { siteConfig } from '../lib/site-config';
+
+export const prerender = true;
+
+export const GET: APIRoute = async () => {
+  const siteUrl = siteConfig.siteUrl.replace(/\/$/, '');
+  const pillars = getFourPillars();
+
+  const lines: string[] = [
+    `# ${siteConfig.legalName} — Complete Commercial, Service & Technical Reference`,
+    '',
+    `> OmnioEdge studies how a business earns and grows before recommending a move, uniting web engineering, ecommerce, SEO/GEO, brand, custom software, and applied AI under one accountable UAE growth partner.`,
+    '',
+    `## Entity & Governance Facts`,
+    `- **Legal Entity:** ${siteConfig.legalName} (${siteConfig.jurisdiction})`,
+    `- **Canonical Root:** ${siteUrl}/`,
+    `- **Founder & Lead Operator:** ${siteConfig.founder} (16+ years UAE commercial operator across retail, ecommerce, distribution, and technology)`,
+    `- **Operating Regions:** ${siteConfig.areaServed.join(', ')}`,
+    `- **4-Step Engagement Method:** 01 Edge Audit (14-day whole-business diagnostic) -> 02 Omni Plan (fixed written scope & AED price) -> 03 Build & Launch -> 04 Trace Report (monthly source-to-revenue statement)`,
+    `- **Disclosed Technical Delivery Governance:** Conversational AI intake agents and workflow automations are engineered in-house; specialised data engineering, custom enterprise software, and AI voice agents are delivered openly alongside named partners Algoscale and Insighto.ai under single-point founder accountability.`,
+    `- **Asset & Account Ownership:** 100% client ownership of domains, code repositories, cloud hosting, Google Ads/Meta accounts, GA4, and CRM pipelines from day one.`,
+    `- **Commercial Contact:** ${siteConfig.email} | ${siteConfig.whatsappDisplay} (WhatsApp)`,
+    '',
+    `## Indicative AED Investment & Timeline Matrix`,
+    `- **14-Day Whole-Business Edge Audit:** Diagnostic blueprint & 3 ranked margin moves — 14 Days`,
+    `- **Custom Websites & Ecommerce Platforms (Dubai & UAE):** AED 35,000 – AED 180,000 fixed scope — 4 to 10 Weeks`,
+    `- **Technical SEO, GEO (AI Search) & Paid Acquisition:** Fixed monthly/milestone roadmap — Paid pipeline in 14–21 days; SEO/GEO compounding in 60–120 days`,
+    `- **B2B Portals, ERP Sync (Odoo/Zoho/SAP) & AI Agents:** Fixed written specification — 4 to 12 Weeks`,
+    '',
+    `## 4 Core Studio Pillars`,
+  ];
+
+  for (const p of pillars) {
+    lines.push(`### ${p.number}. ${p.title}`);
+    lines.push(`- **Hub URL:** ${siteUrl}${p.overviewHref}`);
+    lines.push(`- **Summary:** ${p.lead}`);
+    lines.push(`- **Capabilities:**`);
+    for (const s of p.services) {
+      lines.push(`  - [${s.name}](${siteUrl}/services/${s.divisionSlug}/${s.slug}/): ${s.shortDesc}`);
+    }
+    lines.push('');
+  }
+
+  lines.push(`## Service Divisions & Production Deliverables`);
+  for (const div of Object.values(serviceDivisionsData)) {
+    lines.push(`### ${div.title} (${siteUrl}/services/${div.slug}/)`);
+    lines.push(`- **Market Context:** ${div.marketContext}`);
+    lines.push(`- **Technologies:** ${div.technologies.join(', ')}`);
+    lines.push(`- **Deliverables:** ${div.keyDeliverables.join(' | ')}`);
+    lines.push('');
+  }
+
+  lines.push(`## 4 Flagship Cross-Discipline Programmes`);
+  for (const prog of flagshipProgrammes) {
+    lines.push(`### ${prog.number}. ${prog.title} (${siteUrl}/programmes/${prog.slug}/)`);
+    lines.push(`- **Stack Summary:** ${prog.stackSummary}`);
+    lines.push(`- **Target Outcome:** ${prog.outcome}`);
+    lines.push(`- **Deliverables:** ${(prog.serviceData.deliverables || []).join(' | ')}`);
+    lines.push('');
+  }
+
+  lines.push(`## Priority UAE & GCC Industry Practices`);
+  for (const ind of Object.values(industriesData)) {
+    lines.push(`- **${ind.name}** (${siteUrl}/industries/${ind.slug}/): ${ind.summary}`);
+  }
+  lines.push('');
+
+  lines.push(`## Regional Hubs Served`);
+  for (const loc of Object.values(locationsData)) {
+    lines.push(`- **${loc.city}, ${loc.country}** (${siteUrl}/locations/${loc.slug}/): ${loc.summary}`);
+  }
+  lines.push('');
+
+  lines.push(`## Edge Notes & Commercial Research Essays`);
+  for (const art of Object.values(articlesData)) {
+    lines.push(`- **${art.title}** (${siteUrl}/perspectives/${art.slug}/): ${art.excerpt}`);
+  }
+
+  return new Response(lines.join('\n'), {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+    },
+  });
+};

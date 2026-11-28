@@ -26,20 +26,24 @@ export function mountGCCGlobe(canvas: HTMLCanvasElement): GCCGlobeHandle {
       );
     };
 
+    const isConstrainedDevice = () =>
+      window.innerWidth < 768 ||
+      (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer: InstanceType<typeof THREE.WebGLRenderer>;
     try {
       renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
-        antialias: true,
+        antialias: !isConstrainedDevice(),
         powerPreference: 'high-performance',
       });
     } catch {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
     camera.position.set(0, 0, 5.2);
@@ -141,19 +145,20 @@ export function mountGCCGlobe(canvas: HTMLCanvasElement): GCCGlobeHandle {
       canvas.style.cursor = 'grab';
       try {
         if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
-      } catch {}
+      } catch { }
     };
 
     canvas.style.cursor = 'grab';
-    canvas.addEventListener('pointerdown', onDown);
-    canvas.addEventListener('pointermove', onMove);
-    canvas.addEventListener('pointerup', onUp);
-    canvas.addEventListener('pointercancel', onUp);
+    canvas.addEventListener('pointerdown', onDown, { passive: true });
+    canvas.addEventListener('pointermove', onMove, { passive: true });
+    canvas.addEventListener('pointerup', onUp, { passive: true });
+    canvas.addEventListener('pointercancel', onUp, { passive: true });
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(1, Math.floor(rect.width));
       const h = Math.max(1, Math.floor(rect.height));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -172,14 +177,19 @@ export function mountGCCGlobe(canvas: HTMLCanvasElement): GCCGlobeHandle {
 
     let rafId = 0;
     let lastTime = performance.now();
+    let lastDraw = 0;
     let pulseTime = 0;
 
     const render = (now: number) => {
       if (destroyed) return;
-      const dt = Math.min(0.05, (now - lastTime) * 0.001);
-      lastTime = now;
+      const constrained = isConstrainedDevice();
+      const shouldDraw = !constrained || isDragging || now - lastDraw >= 33.3 || lastDraw === 0;
 
-      if (isVisible) {
+      if (isVisible && shouldDraw) {
+        const dt = Math.min(0.05, (now - lastTime) * 0.001);
+        lastTime = now;
+        lastDraw = now;
+
         if (!reducedMotion && !isDragging) {
           globeGroup.rotation.y += dt * (0.14 + scrollBoost);
           orbitRing.rotation.z += dt * 0.2;

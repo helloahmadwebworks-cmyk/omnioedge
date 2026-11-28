@@ -6,6 +6,7 @@ import vercel from '@astrojs/vercel';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://omnioedge.com',
+  trailingSlash: 'always',
   output: 'static',
   adapter: vercel(),
   integrations: [

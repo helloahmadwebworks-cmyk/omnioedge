@@ -51,7 +51,7 @@ const hudLabels = [
   <section
     id="top"
     data-hero-shell
-    class="relative min-h-[100svh] overflow-hidden bg-[#FAF8F5] text-[#111315] flex items-center pt-14 pb-16 lg:py-20"
+    class="relative min-h-[100svh] overflow-x-clip bg-[#FAF8F5] text-[#111315] flex items-center pt-10 pb-14 sm:pt-14 sm:pb-16 lg:py-20"
   >
     <canvas
       data-hero-shader
@@ -59,15 +59,15 @@ const hudLabels = [
       class="pointer-events-none absolute inset-0 h-full w-full"
     ></canvas>
 
-    <div class="relative z-10 mx-auto grid w-full max-w-[1340px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+    <div class="relative z-10 mx-auto grid w-full max-w-[1340px] grid-cols-1 items-center gap-10 lg:gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
       <!-- Left Column: Immediate 2-Second Clarity -->
-      <div class="lg:col-span-7">
-        <span class="inline-flex items-center gap-2.5 rounded-full border border-[#111315]/15 bg-white/85 px-4 py-2 text-[14px] font-medium tracking-wide text-[#111315] backdrop-blur-md">
-          <span class="h-2 w-2 rounded-full bg-[#D94E1F]"></span>
-          UAE'S WHOLE-BUSINESS DIGITAL &amp; GROWTH PARTNER
+      <div class="lg:col-span-7 min-w-0">
+        <span class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[#111315]/15 bg-white/85 px-4 py-2 text-[13px] sm:text-[14px] font-medium tracking-wide text-[#111315] backdrop-blur-md">
+          <span class="h-2 w-2 rounded-full bg-[#D94E1F] shrink-0"></span>
+          <span class="leading-snug">UAE'S WHOLE-BUSINESS DIGITAL &amp; GROWTH PARTNER</span>
         </span>
 
-        <h1 class="mt-6 font-sans font-semibold tracking-[-0.03em] text-[#111315]" style="font-size: clamp(3rem, 6.2vw, 5.75rem); line-height: 1.04;">
+        <h1 class="mt-6 font-sans font-semibold tracking-[-0.03em] text-[#111315] break-words" style="font-size: clamp(2.25rem, 6vw, 5.5rem); line-height: 1.04;">
           Websites, Marketing, Brand &amp; AI — Built Under One Roof for
           <span class="font-serif font-normal italic text-[#D94E1F]"> UAE Growth.</span>
         </h1>
@@ -76,34 +76,40 @@ const hudLabels = [
           Stop managing four disconnected agencies. OmnioEdge designs, builds, and scales your entire digital engine—from high-converting ecommerce and SEO to custom software and AI automation—with fixed scope and direct founder accountability.
         </p>
 
-        <div class="mt-9 flex flex-wrap items-center gap-4">
+        <div class="mt-8 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4">
           <a
             href="#contact"
             data-cursor="AUDIT ↗"
-            class="btn-roll inline-flex items-center justify-center rounded-full bg-[#111315] px-8 py-[18px] text-[16px] font-medium text-[#FAF8F5] hover:bg-[#D94E1F] transition-colors"
+            class="btn-roll btn-roll-primary w-full sm:w-auto justify-center"
           >
-            <span>Start with an Edge Audit &rarr;</span>
+            <span class="btn-roll-track">
+              <span class="btn-roll-label">Start with an Edge Audit &rarr;</span>
+              <span class="btn-roll-label-dup" aria-hidden="true">Start with an Edge Audit &rarr;</span>
+            </span>
           </a>
           <a
             href="#capabilities"
             data-cursor="EXPLORE"
-            class="btn-roll inline-flex items-center justify-center rounded-full border border-[#111315]/25 bg-white/85 px-8 py-[18px] text-[16px] font-medium text-[#111315] backdrop-blur-md hover:border-[#111315] transition-colors"
+            class="btn-roll btn-roll-secondary w-full sm:w-auto justify-center"
           >
-            <span>Explore Our Services</span>
+            <span class="btn-roll-track">
+              <span class="btn-roll-label">Explore Our Services</span>
+              <span class="btn-roll-label-dup" aria-hidden="true">Explore Our Services</span>
+            </span>
           </a>
         </div>
       </div>
 
       <!-- Right Column: Real-Time Three.js WebGL 3D Architectural Sculpture + Projected HUDs -->
-      <div class="lg:col-span-5" data-hero-3d-stage>
-        <div class="relative rounded-[32px] border border-[#111315]/14 bg-white/65 backdrop-blur-xl shadow-2xl overflow-hidden p-4 sm:p-5 space-y-4">
+      <div class="lg:col-span-5 w-full max-w-[420px] sm:max-w-[520px] lg:max-w-none mx-auto" data-hero-3d-stage>
+        <div class="relative rounded-[28px] sm:rounded-[32px] border border-[#111315]/14 bg-white/65 backdrop-blur-xl shadow-2xl overflow-hidden p-3.5 sm:p-5 space-y-4">
           
           <!-- 3D Viewport & Projected Orbiting HUD Labels -->
-          <div class="relative aspect-[4/3.6] sm:aspect-square w-full rounded-[24px] bg-gradient-to-br from-[#FAF8F5]/90 via-[#EFECE4]/70 to-[#E5DFD2]/60 border border-[#111315]/10 overflow-hidden" data-cursor="360° DRAG">
+          <div class="relative aspect-square w-full rounded-[22px] sm:rounded-[24px] bg-gradient-to-br from-[#FAF8F5]/90 via-[#EFECE4]/70 to-[#E5DFD2]/60 border border-[#111315]/10 overflow-hidden" data-cursor="360° DRAG">
             
-            <div class="absolute top-3.5 left-4 z-10 pointer-events-none flex items-center gap-2">
+            <div class="absolute top-3 left-3.5 sm:top-3.5 sm:left-4 z-10 pointer-events-none flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#0D6E5B]"></span>
-              <span class="text-[13.5px] font-semibold text-[#111315]">Unified Core &middot; Drag 360&deg;</span>
+              <span class="text-[13px] sm:text-[13.5px] font-semibold text-[#111315]">Unified Core &middot; Drag 360&deg;</span>
             </div>
 
             <canvas 
@@ -117,8 +123,8 @@ const hudLabels = [
               <button
                 type="button"
                 data-hero-hud={idx}
-                class={`hero-3d-hud ${idx === 0 ? 'is-active' : ''} absolute -translate-x-1/2 -translate-y-1/2 z-20 whitespace-nowrap rounded-full border px-3 py-1.5 text-[13px] font-semibold shadow-md backdrop-blur-md transition-colors cursor-pointer`}
-                style={`left: ${idx % 2 === 0 ? '26%' : '74%'}; top: ${idx < 2 ? '26%' : '72%'};`}
+                class={`hero-3d-hud ${idx === 0 ? 'is-active' : ''} absolute -translate-x-1/2 -translate-y-1/2 z-20 whitespace-nowrap rounded-full border px-2.5 sm:px-3 py-1.5 text-[12px] sm:text-[13px] font-semibold shadow-md backdrop-blur-md transition-colors cursor-pointer`}
+                style={`left: ${idx % 2 === 0 ? '28%' : '72%'}; top: ${idx < 2 ? '26%' : '72%'};`}
               >
                 {lbl}
               </button>
@@ -209,9 +215,12 @@ const hudLabels = [
                 src={resolvedImage} 
                 alt={imageAlt}
                 widths={[600, 1200]}
+                formats={['avif', 'webp']}
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 class="w-full h-full object-cover object-center"
                 loading="eager"
+                fetchpriority="high"
+                decoding="async"
               />
             </div>
             <div class="pt-4 px-2 flex items-baseline justify-between gap-4">

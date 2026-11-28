@@ -1,0 +1,55 @@
+---
+// StickyJumpNav.astro — SXO On-Page Jump Navigation (Desktop sticky pill bar + mobile collapsible jump pills)
+interface JumpItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  items: JumpItem[];
+  title?: string;
+}
+
+const { items, title = 'On This Page' } = Astro.props;
+---
+
+{items && items.length > 0 && (
+  <nav aria-label="On this page" class="bg-canvas/95 backdrop-blur-md border-b border-hairline lg:sticky lg:top-[72px] z-20 overflow-x-clip">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-3">
+      <!-- Desktop Horizontal Bar -->
+      <div class="hidden lg:flex items-center justify-between gap-6">
+        <span class="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#4E525A] shrink-0">
+          {title}
+        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          {items.map((item) => (
+            <a
+              href={item.href}
+              class="inline-flex min-h-[38px] items-center rounded-full border border-hairline bg-white px-4 py-1.5 text-[14px] font-medium text-[#111214] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Mobile & Tablet Collapsible Jump Pills -->
+      <details class="lg:hidden group">
+        <summary class="flex min-h-[44px] items-center justify-between cursor-pointer list-none font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111214]">
+          <span>{title} &middot; Quick Jump</span>
+          <span class="text-[#D94E1F] font-sans text-[14px] font-semibold group-open:rotate-180 transition-transform">&#9662;</span>
+        </summary>
+        <div class="pt-3 pb-1 flex flex-wrap gap-2">
+          {items.map((item) => (
+            <a
+              href={item.href}
+              class="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-white px-4 py-2 text-[14px] font-medium text-[#111214] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </details>
+    </div>
+  </nav>
+)}

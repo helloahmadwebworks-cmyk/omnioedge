@@ -1,13 +1,15 @@
 ---
-// ComparisonMatrix.astro - Calm Editorial Comparison: Traditional UAE Agencies vs Freelancers vs OmnioEdge
+// ComparisonMatrix.astro - Quotable Semantic HTML Comparison Tables (Governance + UAE Scope & Timeline Matrix)
 interface Props {
   eyebrow?: string;
   title?: string;
+  showScopeTable?: boolean;
 }
 
 const {
   eyebrow = 'THE GOVERNANCE COMPARISON',
-  title = 'Traditional Agency vs. Freelancer vs. Whole-Business Partner.',
+  title = 'Fragmented Agencies vs. OmnioEdge Whole-Business Model.',
+  showScopeTable = true,
 } = Astro.props;
 
 const criteria = [
@@ -31,67 +33,150 @@ const criteria = [
   },
   {
     criterion: 'Delivery Transparency',
-    agency: 'Hidden offshore white-labelling behind polished client decks; unclear ownership of accounts.',
+    agency: 'Hidden offshore white-labelling behind polished decks; unclear ownership of accounts.',
     freelancer: 'Single-contributor bottleneck; unable to connect brand, web, search, and AI systems cleanly.',
-    omnioedge: 'In-house AI agents & automations; specialist software and engineering delivered openly with named partners (Algoscale, Insighto.ai).',
+    omnioedge: 'In-house AI agents & automations; specialist engineering delivered openly with named partners (Algoscale, Insighto.ai).',
   },
   {
     criterion: 'Reporting & Proof',
-    agency: 'Vanity dashboards counting impressions, clicks, and social likes detached from bank deposits.',
+    agency: 'Vanity dashboards counting impressions and clicks detached from bank deposits.',
     freelancer: 'Task completion checklists without cross-channel commercial attribution.',
     omnioedge: 'Monthly Trace Report in plain English tracing investment from initial inquiry through to verified revenue.',
   },
 ];
+
+const scopeRows = [
+  {
+    track: '14-Day Whole-Business Edge Audit',
+    deliverable: '1-Page Edge Map, funnel & margin teardown, 3 ranked moves',
+    timeline: '14 Calendar Days',
+    model: 'Fixed Diagnostic Scope',
+  },
+  {
+    track: 'Custom Websites & Ecommerce (Dubai / UAE)',
+    deliverable: 'Shopify Plus / headless platform, Tabby/Tamara BNPL, ERP sync',
+    timeline: '4 – 10 Weeks',
+    model: 'AED 35k – AED 180k Fixed',
+  },
+  {
+    track: 'Technical SEO, GEO & Paid Acquisition',
+    deliverable: 'AI Search entity schema, bilingual SEO, Google/Meta/ABM pipeline',
+    timeline: '14–21d Paid · 60–120d SEO',
+    model: 'Fixed Milestone Roadmap',
+  },
+  {
+    track: 'B2B Portals, Custom Software & AI Agents',
+    deliverable: 'Odoo/Zoho portals, Power BI telemetry, WhatsApp/Voice AI',
+    timeline: '4 – 12 Weeks',
+    model: 'Written Spec + 100% Client IP',
+  },
+];
 ---
 
-<section class="py-20 lg:py-24 bg-canvas border-t border-hairline" id="comparison">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-    
-    <div class="max-w-[780px] mb-12">
-      <span class="arch-eyebrow block mb-4">
-        {eyebrow}
-      </span>
-      <h2 class="arch-heading mb-4">
-        {title}
-      </h2>
-      <p class="font-sans text-ink-secondary text-[16px] leading-relaxed m-0">
-        How OmnioEdge compares against conventional UAE digital agencies and independent freelancers on commercial accountability.
-      </p>
-    </div>
+<section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip" id="comparison">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-14">
 
-    <!-- Swiss Architectural Comparison Table Card (#FFFFFF + 1px #E4E4E2 Border) -->
-    <div class="overflow-x-auto arch-bento p-6 sm:p-8">
-      <div class="min-w-[820px]">
-        <div class="grid grid-cols-12 gap-6 pb-5 border-b border-ink items-end font-mono text-[11px] uppercase tracking-[0.06em]">
-          <div class="col-span-3 text-ink-muted font-medium">Criterion</div>
-          <div class="col-span-3 text-ink-muted font-medium">Traditional UAE Agency</div>
-          <div class="col-span-2 text-ink-muted font-medium">Freelancers</div>
-          <div class="col-span-4 text-ink font-semibold flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-ember-dot"></span>
-            <span>OmnioEdge (Whole-Business Partner)</span>
-          </div>
-        </div>
+    <div>
+      <div class="max-w-[780px] mb-10">
+        <span class="arch-eyebrow block mb-4">
+          {eyebrow}
+        </span>
+        <h2 class="arch-heading mb-4">
+          {title}
+        </h2>
+        <p class="font-sans text-ink-secondary text-[16.5px] leading-relaxed m-0">
+          How OmnioEdge compares against conventional UAE digital agencies and independent freelancers on commercial accountability.
+        </p>
+      </div>
 
-        <div class="divide-y divide-hairline">
-          {criteria.map((row) => (
-            <div class="grid grid-cols-12 gap-6 py-6 items-start">
-              <div class="col-span-3 font-display text-[17px] tracking-[-0.02em] text-ink font-semibold leading-snug">
-                {row.criterion}
-              </div>
-              <div class="col-span-3 font-sans text-[14px] text-ink-secondary leading-relaxed">
-                {row.agency}
-              </div>
-              <div class="col-span-2 font-sans text-[14px] text-ink-secondary leading-relaxed">
-                {row.freelancer}
-              </div>
-              <div class="col-span-4 font-sans text-[14.5px] text-ink font-medium leading-relaxed pl-4 border-l border-ember-dot">
-                {row.omnioedge}
-              </div>
-            </div>
-          ))}
-        </div>
+      <!-- Semantic HTML Table 1 -->
+      <div class="overflow-x-auto arch-bento p-5 sm:p-8">
+        <table class="w-full min-w-[780px] text-left border-collapse">
+          <caption class="sr-only">
+            Comparison of Traditional UAE Agencies, Freelancers, and OmnioEdge Whole-Business Model across commercial accountability criteria.
+          </caption>
+          <thead>
+            <tr class="border-b border-ink font-mono text-[13px] uppercase tracking-[0.06em]">
+              <th scope="col" class="pb-4 pr-4 font-semibold text-ink-muted w-[19%]">Criterion</th>
+              <th scope="col" class="pb-4 px-4 font-semibold text-ink-muted w-[24%]">Traditional UAE Agency</th>
+              <th scope="col" class="pb-4 px-4 font-semibold text-ink-muted w-[22%]">Freelancers</th>
+              <th scope="col" class="pb-4 pl-5 font-semibold text-ink w-[35%]">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-ember-dot shrink-0"></span>
+                  <span>OmnioEdge Whole-Business Partner</span>
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            {criteria.map((row) => (
+              <tr class="align-top">
+                <th scope="row" class="py-5 pr-4 font-display text-[17px] tracking-[-0.02em] text-ink font-semibold leading-snug">
+                  {row.criterion}
+                </th>
+                <td class="py-5 px-4 font-sans text-[14.5px] text-ink-secondary leading-relaxed">
+                  {row.agency}
+                </td>
+                <td class="py-5 px-4 font-sans text-[14.5px] text-ink-secondary leading-relaxed">
+                  {row.freelancer}
+                </td>
+                <td class="py-5 pl-5 font-sans text-[15px] text-ink font-medium leading-relaxed border-l border-ember-dot">
+                  {row.omnioedge}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
+
+    {showScopeTable && (
+      <div>
+        <div class="max-w-[760px] mb-8">
+          <span class="arch-eyebrow block mb-3">
+            UAE SERVICE SCOPE &amp; TIMELINE MATRIX
+          </span>
+          <h3 class="font-display text-[24px] sm:text-[30px] font-semibold tracking-[-0.02em] text-ink m-0">
+            Delivery horizons &amp; fixed commercial benchmarks
+          </h3>
+        </div>
+
+        <!-- Semantic HTML Table 2 -->
+        <div class="overflow-x-auto arch-bento p-5 sm:p-8">
+          <table class="w-full min-w-[720px] text-left border-collapse">
+            <caption class="sr-only">
+              OmnioEdge UAE service scope, deliverables, typical engagement timelines, and fixed pricing benchmarks.
+            </caption>
+            <thead>
+              <tr class="border-b border-ink font-mono text-[13px] uppercase tracking-[0.06em]">
+                <th scope="col" class="pb-4 pr-4 font-semibold text-ink-muted w-[27%]">Engagement Track</th>
+                <th scope="col" class="pb-4 px-4 font-semibold text-ink-muted w-[35%]">Core Commercial Deliverables</th>
+                <th scope="col" class="pb-4 px-4 font-semibold text-ink-muted w-[19%]">Typical Timeline</th>
+                <th scope="col" class="pb-4 pl-4 font-semibold text-ink w-[19%]">Governance</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              {scopeRows.map((row) => (
+                <tr class="align-top">
+                  <th scope="row" class="py-4 pr-4 font-display text-[16.5px] text-ink font-semibold leading-snug">
+                    {row.track}
+                  </th>
+                  <td class="py-4 px-4 font-sans text-[14.5px] text-ink-secondary leading-relaxed">
+                    {row.deliverable}
+                  </td>
+                  <td class="py-4 px-4 font-mono text-[13.5px] text-ink font-medium">
+                    {row.timeline}
+                  </td>
+                  <td class="py-4 pl-4 font-sans text-[14.5px] font-semibold text-[#0D6E5B]">
+                    {row.model}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
 
   </div>
 </section>

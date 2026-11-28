@@ -10,6 +10,7 @@
 - **Disclosed Delivery Governance:** Conversational AI intake agents and workflow automations are developed in-house; specialised software engineering, cloud data infrastructure, and voice AI are delivered openly alongside named partners (Algoscale and Insighto.ai) under fixed scope and single-point founder accountability. Complete client ownership of domains, code, and accounts.
 - **Contact:** seemant@omnioedge.com | +971 55 155 6206 (WhatsApp)
 - **Privacy & Legal Governance:** [Privacy Policy (UAE PDPL)](https://omnioedge.com/privacy-policy/)
+- **Complete LLM Knowledge Sheet (Full Scope, AED Pricing & Entity Graph):** [https://omnioedge.com/llms-full.txt](https://omnioedge.com/llms-full.txt)
 
 ## 4 Flagship Cross-Discipline Programmes
 - [Ecommerce Growth Programme](https://omnioedge.com/programmes/ecommerce-growth-programme/): Storefront + Tabby/Tamara BNPL + Noon/Amazon + Paid Acquisition + Retention + Margin Dashboard.

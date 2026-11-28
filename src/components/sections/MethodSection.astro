@@ -28,7 +28,7 @@ const steps = [
 ];
 ---
 
-<section class="bg-canvas py-20 lg:py-28 border-b border-hairline" id="method">
+<section class="bg-canvas py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="method">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
@@ -45,7 +45,7 @@ const steps = [
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div data-method-track class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {steps.map((step) => (
         <article data-reveal class="rounded-[28px] border border-hairline bg-white p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:border-[#111214]/40 transition-colors">
           <div>
