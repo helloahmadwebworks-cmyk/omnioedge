@@ -1,488 +1,464 @@
-import { gsap } from 'gsap';
+import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
 import Lenis from 'lenis';
+import { mountHeroShader, type HeroShaderHandle } from './hero-shader';
 
-// Silky Creative Studio Motion Engine (Instrument / Clay / Pentagram Inspired)
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger, Flip);
-  (window as any).gsap = gsap;
+gsap.registerPlugin(ScrollTrigger, Flip);
 
-  const boot = () => {
-    initStudioMotion();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        ScrollTrigger.refresh();
+let activeCleanup: (() => void) | null = null;
+
+export function initOmnioEdgeMotion() {
+  if (activeCleanup) {
+    activeCleanup();
+    activeCleanup = null;
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cleanups: Array<() => void> = [];
+
+  // 1. Mount WebGL2 Hero Light-Ribbon Shader
+  const shaderCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-shader]');
+  let shaderHandle: HeroShaderHandle | null = null;
+  if (shaderCanvas) {
+    shaderHandle = mountHeroShader(shaderCanvas);
+    cleanups.push(() => shaderHandle?.destroy());
+  }
+
+  // 2. Interactive Draggable "Laser X-Ray" Split Curtain (Works on Desktop + Mobile Touch)
+  document.querySelectorAll<HTMLElement>('[data-split-curtain]').forEach((curtain) => {
+    const handle = curtain.querySelector<HTMLElement>('[data-split-handle]');
+    let split = 52;
+    let dragging = false;
+
+    const applySplit = (pct: number) => {
+      split = Math.max(8, Math.min(92, pct));
+      curtain.style.setProperty('--split', `${split.toFixed(2)}%`);
+    };
+    applySplit(split);
+
+    const updateFromClientX = (clientX: number) => {
+      const rect = curtain.getBoundingClientRect();
+      if (!rect.width) return;
+      applySplit(((clientX - rect.left) / rect.width) * 100);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      dragging = true;
+      curtain.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      updateFromClientX(e.clientX);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (curtain.hasPointerCapture(e.pointerId)) {
+        curtain.releasePointerCapture(e.pointerId);
+      }
+    };
+
+    curtain.addEventListener('pointerdown', onPointerDown);
+    curtain.addEventListener('pointermove', onPointerMove);
+    curtain.addEventListener('pointerup', onPointerUp);
+    curtain.addEventListener('pointercancel', onPointerUp);
+
+    cleanups.push(() => {
+      curtain.removeEventListener('pointerdown', onPointerDown);
+      curtain.removeEventListener('pointermove', onPointerMove);
+      curtain.removeEventListener('pointerup', onPointerUp);
+      curtain.removeEventListener('pointercancel', onPointerUp);
+    });
+
+    // Introductory sweep so visitors immediately see it is interactive
+    if (!reducedMotion) {
+      const proxy = { val: 52 };
+      const introTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: curtain,
+          start: 'top 78%',
+          once: true,
+        },
+      });
+      introTl
+        .to(proxy, {
+          val: 36,
+          duration: 0.65,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            if (!dragging) applySplit(proxy.val);
+          },
+        })
+        .to(proxy, {
+          val: 64,
+          duration: 0.75,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            if (!dragging) applySplit(proxy.val);
+          },
+        })
+        .to(proxy, {
+          val: 50,
+          duration: 0.55,
+          ease: 'power3.out',
+          onUpdate: () => {
+            if (!dragging) applySplit(proxy.val);
+          },
+        });
+      cleanups.push(() => introTl.kill());
+    }
+
+    if (handle) {
+      handle.setAttribute('aria-valuenow', '52');
+    }
+  });
+
+  // 3. Capabilities Studio: GSAP Flip Shared-Element Morphing + 3D Gyro Tilt
+  const divisionTabs = Array.from(document.querySelectorAll<HTMLElement>('[data-division-tab]'));
+  const divisionPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-division-panel]'));
+  const flipFrame = document.querySelector<HTMLElement>('[data-flip-id="active-division-frame"]');
+  const studioStage = document.querySelector<HTMLElement>('[data-studio-stage]');
+
+  const activateDivision = (index: number) => {
+    const targetTab = divisionTabs[index];
+    if (!targetTab) return;
+
+    const flipState = flipFrame ? Flip.getState(flipFrame) : null;
+
+    divisionTabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.classList.toggle('is-active', active);
+      const slot = tab.querySelector<HTMLElement>('[data-flip-slot]');
+      if (active && flipFrame && slot) {
+        slot.appendChild(flipFrame);
+      }
+    });
+
+    if (flipState && flipFrame && !reducedMotion) {
+      Flip.from(flipState, {
+        duration: 0.6,
+        ease: 'expo.inOut',
+        absolute: true,
       });
     }
-  };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-
-  document.addEventListener('astro:page-load', () => {
-    initStudioMotion();
-    ScrollTrigger.refresh();
-  });
-}
-
-let mm: gsap.MatchMedia | null = null;
-let lenisInstance: Lenis | null = null;
-let lenisTickerFn: ((time: number) => void) | null = null;
-let cursorCleanup: (() => void) | null = null;
-let heroCleanup: (() => void) | null = null;
-let capTiltCleanup: (() => void) | null = null;
-
-const pillarDescriptions = [
-  '01 Web & Commerce: Sub-second storefronts integrated cleanly with Tabby, Tamara & Odoo.',
-  '02 Search & Marketing: Rank #1 across Google UAE and AI answers like ChatGPT & Perplexity.',
-  '03 Brand & Content: Authoritative bilingual design systems that elevate trust and pricing power.',
-  '04 Data, Software & AI: Automated WhatsApp qualification, ERP sync, and live Power BI revenue tracking.',
-];
-
-function initHeroStudioComposition(reducedMotion: boolean): () => void {
-  const studio = document.querySelector<HTMLElement>('[data-hero-studio]');
-  const stage = document.querySelector<HTMLElement>('[data-studio-stage]');
-  const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-pillar-node]'));
-  const beams = Array.from(document.querySelectorAll<SVGLineElement>('[data-beam]'));
-  const impactEl = document.querySelector<HTMLElement>('[data-composition-impact]');
-  if (!studio || nodes.length === 0) return () => {};
-
-  const selectNode = (idx: number) => {
-    nodes.forEach((node, i) => {
-      if (i === idx) {
-        node.style.borderColor = '#D94E1F';
-        node.style.transform = 'translateY(-3px)';
-      } else {
-        node.style.borderColor = '';
-        node.style.transform = '';
-      }
-    });
-
-    beams.forEach((beam, i) => {
-      if (i === idx) {
-        beam.setAttribute('stroke', '#D94E1F');
-        beam.setAttribute('stroke-width', '2.5');
-        beam.setAttribute('stroke-opacity', '0.95');
-        beam.removeAttribute('stroke-dasharray');
-      } else {
-        beam.setAttribute('stroke', 'rgba(17,18,20,0.18)');
-        beam.setAttribute('stroke-width', '1.6');
-        beam.setAttribute('stroke-opacity', '0.75');
-        beam.setAttribute('stroke-dasharray', '5 5');
-      }
-    });
-
-    if (impactEl && pillarDescriptions[idx]) {
-      impactEl.textContent = pillarDescriptions[idx];
-    }
-  };
-
-  nodes.forEach((node, i) => {
-    node.addEventListener('click', () => selectNode(i));
-    node.addEventListener('pointerenter', () => selectNode(i));
-  });
-
-  if (reducedMotion || !stage || !window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
-    return () => {};
-  }
-
-  // Gentle ambient floating sine motion (+/- 8px)
-  const floatTweens = nodes.map((node, i) =>
-    gsap.to(node, {
-      y: i % 2 === 0 ? -7 : 7,
-      duration: 2.6 + i * 0.35,
-      ease: 'sine.inOut',
-      repeat: -1,
-      yoyo: true,
-    })
-  );
-
-  // Smooth GSAP spring 3D tilt following cursor inside studio stage
-  const rotXTo = gsap.quickTo(stage, 'rotateX', { duration: 0.45, ease: 'power3.out' });
-  const rotYTo = gsap.quickTo(stage, 'rotateY', { duration: 0.45, ease: 'power3.out' });
-
-  const onMove = (e: PointerEvent) => {
-    const rect = studio.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    rotYTo(nx * 10);
-    rotXTo(ny * -8);
-  };
-
-  const onLeave = () => {
-    rotXTo(0);
-    rotYTo(0);
-  };
-
-  studio.addEventListener('pointermove', onMove, { passive: true });
-  studio.addEventListener('pointerleave', onLeave);
-
-  return () => {
-    floatTweens.forEach((tw) => tw.kill());
-    studio.removeEventListener('pointermove', onMove);
-    studio.removeEventListener('pointerleave', onLeave);
-  };
-}
-
-function initCapabilitiesStudio(reducedMotion: boolean): () => void {
-  const tabs = Array.from(document.querySelectorAll<HTMLElement>('[data-cap-tab]'));
-  const arts = Array.from(document.querySelectorAll<HTMLElement>('[data-cap-art]'));
-  const studioCanvas = document.querySelector<HTMLElement>('[data-cap-studio]');
-  if (tabs.length === 0 || arts.length === 0) return () => {};
-
-  let activeIdx = 0;
-
-  const activateTab = (targetIdx: number) => {
-    if (targetIdx === activeIdx) return;
-    activeIdx = targetIdx;
-
-    const state = reducedMotion ? null : Flip.getState(tabs);
-
-    tabs.forEach((tab, i) => {
-      const body = tab.querySelector<HTMLElement>('.cap-tab-body');
-      const btn = tab.querySelector<HTMLButtonElement>('button');
-      const numEl = btn?.querySelector('span');
-      if (i === targetIdx) {
-        tab.classList.add('bg-white', 'border-[#D94E1F]', 'shadow-[0_18px_45px_rgba(17,18,20,0.06)]');
-        tab.classList.remove('bg-white/60', 'border-hairline');
-        body?.classList.remove('hidden');
-        btn?.setAttribute('aria-expanded', 'true');
-        numEl?.classList.add('text-[#D94E1F]');
-        numEl?.classList.remove('text-[#4E525A]');
-      } else {
-        tab.classList.remove('bg-white', 'border-[#D94E1F]', 'shadow-[0_18px_45px_rgba(17,18,20,0.06)]');
-        tab.classList.add('bg-white/60', 'border-hairline');
-        body?.classList.add('hidden');
-        btn?.setAttribute('aria-expanded', 'false');
-        numEl?.classList.remove('text-[#D94E1F]');
-        numEl?.classList.add('text-[#4E525A]');
-      }
-    });
-
-    arts.forEach((art, i) => {
-      if (i === targetIdx) {
-        art.classList.remove('pointer-events-none');
-        if (reducedMotion) {
-          art.style.opacity = '1';
-        } else {
+    divisionPanels.forEach((panel, i) => {
+      const active = i === index;
+      if (active) {
+        panel.removeAttribute('hidden');
+        if (!reducedMotion) {
           gsap.fromTo(
-            art,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', overwrite: true }
+            panel,
+            { opacity: 0, scale: 0.96, y: 12 },
+            { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform' }
           );
         }
       } else {
-        art.classList.add('pointer-events-none');
-        if (reducedMotion) {
-          art.style.opacity = '0';
-        } else {
-          gsap.to(art, { opacity: 0, y: -10, duration: 0.25, ease: 'power2.in', overwrite: true });
-        }
+        panel.setAttribute('hidden', '');
       }
     });
-
-    if (state) {
-      Flip.from(state, {
-        duration: 0.45,
-        ease: 'power3.inOut',
-        nested: true,
-        onComplete: () => ScrollTrigger.refresh(),
-      });
-    }
   };
 
-  tabs.forEach((tab, i) => {
-    if (tab.dataset.tabBound === 'true') return;
-    tab.dataset.tabBound = 'true';
-    tab.addEventListener('click', (e) => {
+  divisionTabs.forEach((tab, idx) => {
+    const handler = (e: Event) => {
       if ((e.target as HTMLElement | null)?.closest('a')) return;
-      activateTab(i);
-    });
+      activateDivision(idx);
+    };
+    tab.addEventListener('click', handler);
+    cleanups.push(() => tab.removeEventListener('click', handler));
   });
 
-  if (reducedMotion || !studioCanvas || !window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
-    return () => {};
-  }
+  // 4. GSAP MatchMedia: Desktop Spatial Choreography vs. Mobile Touch Stability
+  const mm = gsap.matchMedia();
 
-  const rotXTo = gsap.quickTo(studioCanvas, 'rotateX', { duration: 0.45, ease: 'power3.out' });
-  const rotYTo = gsap.quickTo(studioCanvas, 'rotateY', { duration: 0.45, ease: 'power3.out' });
-
-  const onMove = (e: PointerEvent) => {
-    const rect = studioCanvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    rotYTo(nx * 12);
-    rotXTo(ny * -10);
-  };
-
-  const onLeave = () => {
-    rotXTo(0);
-    rotYTo(0);
-  };
-
-  studioCanvas.addEventListener('pointermove', onMove, { passive: true });
-  studioCanvas.addEventListener('pointerleave', onLeave);
-
-  return () => {
-    studioCanvas.removeEventListener('pointermove', onMove);
-    studioCanvas.removeEventListener('pointerleave', onLeave);
-  };
-}
-
-function initSplitCurtainSlider(reducedMotion: boolean) {
-  document.querySelectorAll<HTMLElement>('[data-split-curtain]').forEach((stage) => {
-    if (stage.dataset.splitBound === 'true') return;
-    stage.dataset.splitBound = 'true';
-
-    const state = { pct: 52 };
-    const sync = () => stage.style.setProperty('--split', `${state.pct.toFixed(2)}%`);
-    const pctTo = gsap.quickTo(state, 'pct', { duration: 0.14, ease: 'power2.out', onUpdate: sync });
-
-    let isDragging = false;
-    let demoTl: gsap.core.Timeline | null = null;
-
-    const updateFromX = (clientX: number) => {
-      const rect = stage.getBoundingClientRect();
-      if (!rect.width) return;
-      const pct = Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
-      if (demoTl) demoTl.kill();
-      pctTo(pct);
-    };
-
-    stage.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      stage.setPointerCapture(e.pointerId);
-      updateFromX(e.clientX);
-    });
-
-    stage.addEventListener('pointermove', (e) => {
-      if (isDragging || e.pointerType === 'mouse') {
-        updateFromX(e.clientX);
-      }
-    });
-
-    stage.addEventListener('pointerup', (e) => {
-      isDragging = false;
-      try { stage.releasePointerCapture(e.pointerId); } catch {}
-    });
+  mm.add('(min-width: 1024px)', () => {
+    let lenis: Lenis | null = null;
+    let tickerFn: ((time: number) => void) | null = null;
 
     if (!reducedMotion) {
-      ScrollTrigger.create({
-        trigger: stage,
-        start: 'top 84%',
-        once: true,
-        onEnter: () => {
-          demoTl = gsap.timeline();
-          demoTl
-            .to(state, { pct: 60, duration: 0.65, ease: 'power2.inOut', onUpdate: sync })
-            .to(state, { pct: 42, duration: 0.75, ease: 'power2.inOut', onUpdate: sync })
-            .to(state, { pct: 52, duration: 0.6, ease: 'power2.out', onUpdate: sync });
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      lenis.on('scroll', (e: { velocity: number }) => {
+        ScrollTrigger.update();
+
+        // Scroll-velocity skewX on horizontal cinema slides
+        const clampedSkew = gsap.utils.clamp(-4, 4, e.velocity * 0.14);
+        gsap.to('[data-velocity-track]', {
+          skewX: clampedSkew,
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      });
+
+      tickerFn = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(tickerFn);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // A. Hero Scroll-Depth Recession (Apple/Stripe Spatial Frame)
+    const heroShell = document.querySelector<HTMLElement>('[data-hero-shell]');
+    if (heroShell && !reducedMotion) {
+      gsap.to(heroShell, {
+        scale: 0.94,
+        borderRadius: '32px',
+        filter: 'brightness(0.92)',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroShell,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+          onUpdate: (self) => shaderHandle?.setScroll(self.progress),
         },
       });
     }
-  });
-}
 
-function initEditorialCursor(): () => void {
-  const cursor = document.getElementById('editorialCursor');
-  const labelEl = document.getElementById('editorialCursorLabel');
-  if (!cursor || !labelEl) return () => {};
-  if (!window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) return () => {};
+    // B. Hero 3D Sculpture Pointer Tilt + Orbit Node Interaction
+    const sculpture = document.querySelector<HTMLElement>('[data-hero-sculpture]');
+    if (sculpture && !reducedMotion) {
+      const rotX = gsap.quickTo(sculpture, 'rotateX', { duration: 0.5, ease: 'power3.out' });
+      const rotY = gsap.quickTo(sculpture, 'rotateY', { duration: 0.5, ease: 'power3.out' });
 
-  gsap.set(cursor, { xPercent: -50, yPercent: -50 });
-  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.25, ease: 'power3.out' });
-  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.25, ease: 'power3.out' });
+      const onMove = (e: PointerEvent) => {
+        const rect = sculpture.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        rotY(nx * 14);
+        rotX(-ny * 10);
+      };
+      const onLeave = () => {
+        rotX(0);
+        rotY(0);
+      };
 
-  const onMove = (e: PointerEvent) => {
-    xTo(e.clientX);
-    yTo(e.clientY);
-  };
+      sculpture.addEventListener('pointermove', onMove);
+      sculpture.addEventListener('pointerleave', onLeave);
 
-  const onOver = (e: MouseEvent) => {
-    const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cursor]');
-    if (!target) {
-      cursor.classList.remove('is-active');
-      labelEl.textContent = '';
-      return;
+      // Gentle ambient float on the 4 orbiting division cards
+      gsap.to('[data-orbit-node]', {
+        y: (i) => (i % 2 === 0 ? -9 : 9),
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        stagger: 0.35,
+      });
     }
-    const label = target.dataset.cursor || '';
-    if (label) {
-      labelEl.textContent = label;
-      cursor.classList.add('is-active');
-    } else {
-      cursor.classList.remove('is-active');
+
+    // C. 3D Perspective Pinned Stacking Monolith Cards (#reality-stack)
+    const stackStage = document.querySelector<HTMLElement>('#reality-stack');
+    const stackCards = gsap.utils.toArray<HTMLElement>('[data-stack-card]');
+    if (stackStage && stackCards.length > 1 && !reducedMotion) {
+      gsap.set(stackCards.slice(1), { yPercent: 108 });
+
+      const stackTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stackStage,
+          start: 'top top',
+          end: `+=${stackCards.length * 105}%`,
+          pin: true,
+          scrub: 0.65,
+          anticipatePin: 1,
+        },
+      });
+
+      stackCards.forEach((card, i) => {
+        if (i === 0) return;
+        const prev = stackCards[i - 1];
+        stackTl
+          .to(
+            prev,
+            {
+              scale: 0.89,
+              y: -32,
+              rotateX: -5,
+              filter: 'brightness(0.45)',
+              duration: 1,
+              ease: 'power2.inOut',
+            },
+            i - 1
+          )
+          .to(
+            card,
+            {
+              yPercent: 0,
+              duration: 1,
+              ease: 'power2.inOut',
+            },
+            i - 1
+          );
+      });
     }
-  };
 
-  const onLeave = () => { cursor.style.opacity = '0'; };
-  const onEnter = () => { cursor.style.opacity = '1'; };
+    // D. Pinned 400vw Horizontal Method Cinema Track (#method)
+    const methodSection = document.querySelector<HTMLElement>('#method');
+    const methodTrack = document.querySelector<HTMLElement>('[data-method-track]');
+    const methodCounter = document.querySelector<HTMLElement>('[data-method-counter]');
+    const methodBar = document.querySelector<HTMLElement>('[data-method-progress]');
 
-  window.addEventListener('pointermove', onMove, { passive: true });
-  document.addEventListener('mouseover', onOver, { passive: true });
-  document.addEventListener('mouseleave', onLeave);
-  document.addEventListener('mouseenter', onEnter);
+    if (methodSection && methodTrack && !reducedMotion) {
+      const slides = gsap.utils.toArray<HTMLElement>('[data-method-slide]');
+      const totalSlides = Math.max(slides.length, 1);
 
-  return () => {
-    window.removeEventListener('pointermove', onMove);
-    document.removeEventListener('mouseover', onOver);
-    document.removeEventListener('mouseleave', onLeave);
-    document.removeEventListener('mouseenter', onEnter);
-  };
-}
-
-function initMagneticControls() {
-  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-    if (el.dataset.magBound === 'true') return;
-    el.dataset.magBound = 'true';
-
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
-
-    el.addEventListener('pointermove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const relX = gsap.utils.clamp(-10, 10, ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 20);
-      const relY = gsap.utils.clamp(-10, 10, ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 20);
-      xTo(relX);
-      yTo(relY);
-    });
-
-    el.addEventListener('pointerleave', () => {
-      xTo(0);
-      yTo(0);
-    });
-  });
-}
-
-function teardownLenis() {
-  if (lenisTickerFn) {
-    gsap.ticker.remove(lenisTickerFn);
-    lenisTickerFn = null;
-  }
-  if (lenisInstance) {
-    lenisInstance.destroy();
-    lenisInstance = null;
-  }
-}
-
-export function initStudioMotion() {
-  if (typeof window === 'undefined') return;
-
-  if (heroCleanup) heroCleanup();
-  if (capTiltCleanup) capTiltCleanup();
-  if (cursorCleanup) cursorCleanup();
-  teardownLenis();
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  heroCleanup = initHeroStudioComposition(prefersReducedMotion);
-  capTiltCleanup = initCapabilitiesStudio(prefersReducedMotion);
-  initSplitCurtainSlider(prefersReducedMotion);
-
-  if (prefersReducedMotion) {
-    gsap.set('.hero-reveal, .studio-reveal', {
-      opacity: 1,
-      y: 0,
-      clearProps: 'all',
-    });
-    return;
-  }
-
-  cursorCleanup = initEditorialCursor();
-
-  if (mm) mm.revert();
-  ScrollTrigger.getAll().forEach((t) => t.kill());
-
-  mm = gsap.matchMedia();
-
-  // Desktop (1024px+): Silky Lenis Smooth Scroll + Magnetic CTAs
-  mm.add('(min-width: 1024px)', () => {
-    lenisInstance = new Lenis({
-      duration: 1.0,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    lenisInstance.on('scroll', ScrollTrigger.update);
-    lenisTickerFn = (time: number) => {
-      lenisInstance?.raf(time * 1000);
-    };
-    gsap.ticker.add(lenisTickerFn);
-    gsap.ticker.lagSmoothing(0);
-
-    initMagneticControls();
-    setupSilkyReveals({ yShift: 36, duration: 0.72 });
-
-    return () => {
-      teardownLenis();
-    };
-  });
-
-  // Tablet & Mobile (< 1024px): Native 60fps Touch Scroll + Subtle Entrance
-  mm.add('(max-width: 1023px)', () => {
-    setupSilkyReveals({ yShift: 22, duration: 0.55 });
-  });
-}
-
-function setupSilkyReveals(opts: { yShift: number; duration: number }) {
-  // 1. Hero Smooth Masked Reveals
-  const heroEls = document.querySelectorAll('.hero-reveal');
-  if (heroEls.length > 0) {
-    gsap.fromTo(
-      heroEls,
-      { y: opts.yShift, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: opts.duration,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      }
-    );
-  }
-
-  // 2. Method Scroll-Linked Progress Indicator
-  const methodSection = document.getElementById('method');
-  const methodBar = document.querySelector<HTMLElement>('[data-method-scroll-bar]');
-  if (methodSection && methodBar) {
-    gsap.fromTo(
-      methodBar,
-      { width: '25%' },
-      {
-        width: '100%',
+      gsap.to(methodTrack, {
+        xPercent: -((totalSlides - 1) / totalSlides) * 100,
         ease: 'none',
         scrollTrigger: {
           trigger: methodSection,
-          start: 'top 72%',
-          end: 'bottom 78%',
-          scrub: 0.4,
+          start: 'top top',
+          end: `+=${totalSlides * 95}%`,
+          pin: true,
+          scrub: 0.8,
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            const step = Math.min(totalSlides, Math.floor(self.progress * totalSlides) + 1);
+            if (methodCounter) {
+              methodCounter.textContent = `STEP 0${step} / 0${totalSlides}`;
+            }
+            if (methodBar) {
+              methodBar.style.transform = `scaleX(${Math.max(0.06, self.progress)})`;
+            }
+          },
         },
-      }
-    );
+      });
+
+      // Inner subtle parallax on each slide card
+      slides.forEach((slide) => {
+        const inner = slide.querySelector<HTMLElement>('[data-method-parallax]');
+        if (inner) {
+          gsap.fromTo(
+            inner,
+            { x: 36 },
+            {
+              x: -36,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: methodSection,
+                start: 'top top',
+                end: `+=${totalSlides * 95}%`,
+                scrub: 0.8,
+              },
+            }
+          );
+        }
+      });
+    }
+
+    // E. Capabilities Studio 3D Gyro-Tilt & Specular Sheen
+    if (studioStage && !reducedMotion) {
+      const tiltX = gsap.quickTo(studioStage, 'rotateX', { duration: 0.45, ease: 'power3.out' });
+      const tiltY = gsap.quickTo(studioStage, 'rotateY', { duration: 0.45, ease: 'power3.out' });
+
+      const onStageMove = (e: PointerEvent) => {
+        const rect = studioStage.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        tiltY((px - 0.5) * 18); // ±9deg
+        tiltX(-(py - 0.5) * 14); // ±7deg
+        studioStage.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
+        studioStage.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
+      };
+      const onStageLeave = () => {
+        tiltX(0);
+        tiltY(0);
+      };
+
+      studioStage.addEventListener('pointermove', onStageMove);
+      studioStage.addEventListener('pointerleave', onStageLeave);
+    }
+
+    // F. Magnetic Elastic Pill Buttons (±14px pull)
+    document.querySelectorAll<HTMLElement>('.btn-roll').forEach((btn) => {
+      if (reducedMotion) return;
+      const pullX = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
+      const pullY = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+
+      btn.addEventListener('pointermove', (e: PointerEvent) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 28;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 22;
+        pullX(gsap.utils.clamp(-14, 14, dx));
+        pullY(gsap.utils.clamp(-14, 14, dy));
+      });
+      btn.addEventListener('pointerleave', () => {
+        pullX(0);
+        pullY(0);
+      });
+    });
+
+    // G. Contextual Magnetic Editorial Cursor Pill
+    const cursor = document.querySelector<HTMLElement>('#editorialCursor');
+    const cursorLabel = cursor?.querySelector<HTMLElement>('[data-cursor-label]');
+    if (cursor && window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
+      const cx = gsap.quickTo(cursor, 'x', { duration: 0.26, ease: 'power3.out' });
+      const cy = gsap.quickTo(cursor, 'y', { duration: 0.26, ease: 'power3.out' });
+
+      const onPointer = (e: PointerEvent) => {
+        cx(e.clientX);
+        cy(e.clientY);
+        const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cursor]');
+        const label = target?.getAttribute('data-cursor') || '';
+        if (label) {
+          cursor.classList.add('is-expanded');
+          if (cursorLabel) cursorLabel.textContent = label;
+        } else {
+          cursor.classList.remove('is-expanded');
+          if (cursorLabel) cursorLabel.textContent = '';
+        }
+      };
+
+      window.addEventListener('pointermove', onPointer, { passive: true });
+    }
+
+    return () => {
+      if (tickerFn) gsap.ticker.remove(tickerFn);
+      lenis?.destroy();
+    };
+  });
+
+  // 5. Safe Scroll Reveals Across All Viewports
+  if (!reducedMotion) {
+    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+      gsap.fromTo(
+        el,
+        { y: 26, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 86%',
+            once: true,
+          },
+        }
+      );
+    });
   }
 
-  // 3. Smooth Studio Card Reveals (once: true, start at top 92%)
-  document.querySelectorAll<HTMLElement>('.studio-reveal').forEach((card) => {
-    gsap.fromTo(
-      card,
-      { y: opts.yShift, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: opts.duration,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 92%',
-          once: true,
-        },
-      }
-    );
-  });
+  // Refresh ScrollTrigger once custom fonts (Newsreader / Plus Jakarta Sans) finish loading
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+
+  activeCleanup = () => {
+    mm.revert();
+    cleanups.forEach((fn) => fn());
+    ScrollTrigger.getAll().forEach((st) => st.kill());
+  };
 }
+
+document.addEventListener('DOMContentLoaded', initOmnioEdgeMotion);
+document.addEventListener('astro:page-load', initOmnioEdgeMotion);

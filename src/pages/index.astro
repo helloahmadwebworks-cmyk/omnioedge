@@ -1,10 +1,11 @@
 ---
-// index.astro - Instant-Clarity Creative Studio Homepage (Preserving 100% of OmnioEdge SEO, Routes, Divisions & Schemas)
+// index.astro - Clear Creative Studio Homepage (Preserving 100% of OmnioEdge SEO, Routes, Divisions & Schemas)
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import ProblemSection from '../components/sections/ProblemSection.astro';
 import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
 import MethodSection from '../components/sections/MethodSection.astro';
+import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
 import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
@@ -17,24 +18,27 @@ const seo = constructMetadata({
 ---
 
 <MarketingLayout seo={seo}>
-  <!-- 1. Instant-Clarity Hero + 3D Interactive Growth Composition Artwork -->
+  <!-- 1. Instant-Clarity Hero + WebGL2 Ribbon Shader + 3D Growth Sculpture -->
   <Hero collage={true} />
 
-  <!-- 2. Why Hiring Separate Agencies Slows UAE Businesses Down (Visual Comparison Stage) -->
+  <!-- 2. Why Hiring Separate Agencies Slows UAE Businesses Down -->
   <ProblemSection />
 
-  <!-- 3. Interactive Capabilities Studio (4 Core Divisions + Bespoke Illustrated Visuals) -->
+  <!-- 3. Interactive Capabilities Studio (GSAP Flip + 3D Gyro Artwork) -->
   <DivisionsLedger />
 
-  <!-- 4. Intuitive 4-Step Method Timeline + Interactive Before/After Trace Report Slider + Edge Notes -->
+  <!-- 4. Intuitive 4-Step Method Timeline -->
   <MethodSection />
 
-  <!-- 5. 4 Flagship Growth Programmes -->
+  <!-- 5. Stage 04 Verified Commercial Proof: Draggable Laser X-Ray Split Curtain + Edge Notes -->
+  <DeliverablesPreview />
+
+  <!-- 6. 4 Flagship Growth Programmes -->
   <FlagshipProgrammesStrip />
 
-  <!-- 6. 3 Priority UAE Sectors (Photography Showcase) -->
+  <!-- 7. 3 Priority UAE Sectors -->
   <IndustriesSection />
 
-  <!-- 7. Executive Contact Studio & Edge Audit Intake -->
+  <!-- 8. Executive Contact Studio & Edge Audit Intake -->
   <ContactSection showPortrait={true} />
 </MarketingLayout>

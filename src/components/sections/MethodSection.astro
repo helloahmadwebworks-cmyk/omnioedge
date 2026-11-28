@@ -1,7 +1,5 @@
 ---
-// MethodSection.astro - Intuitive 4-Step Visual Timeline (72px Numerals, 26px Titles, 18px Copy) + Trace Report Before/After Slider + UAE Edge Notes
-import { caseStudiesData } from '../../lib/cms/mock-data';
-
+// MethodSection.astro - Clean 4-Step Visual Timeline (Preserving Partner Disclosure: Algoscale & Insighto.ai)
 const steps = [
   {
     num: '01',
@@ -28,26 +26,11 @@ const steps = [
     detail: 'Clear monthly reporting tracing every dirham from first Google click or AI inquiry through your CRM stages directly to closed company revenue.',
   },
 ];
-
-const baseRows = [
-  { channel: 'Organic Search & AI Discovery', note: 'Google UAE & ChatGPT citations', revenue: 'AED 184,000' },
-  { channel: 'Inbound Concierge & Booking', note: 'Calendar & WhatsApp qualified enquiries', revenue: 'AED 142,000' },
-  { channel: 'Direct Executive Pipeline', note: 'Fixed-scope UAE & GCC agreements', revenue: 'AED 154,000' },
-];
-
-const xrayRows = [
-  { channel: 'SEO & AI Search Attribution', note: '42 verified SQLs · 66.7% ICP fit', revenue: 'AED 184,000', tag: '+22.4% Share' },
-  { channel: 'WhatsApp AI Qualifier (4s SLA)', note: 'Automated handoff straight into Zoho CRM', revenue: 'AED 142,000', tag: '82.1% Conversion' },
-  { channel: 'Wasted Ad Spend Recovered', note: 'Eliminated non-ICP broad search leakage', revenue: '+AED 112,000', tag: '-34% Waste' },
-];
-
-const teardowns = Object.values(caseStudiesData);
 ---
 
 <section class="bg-canvas py-20 lg:py-28 border-b border-hairline" id="method">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
-    <!-- Section Header -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
       <div class="max-w-[820px]">
         <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
@@ -62,157 +45,24 @@ const teardowns = Object.values(caseStudiesData);
       </p>
     </div>
 
-    <!-- Clean Intuitive 4-Step Visual Progression with Scroll-Linked Progress Line -->
-    <div class="relative mb-20">
-      <div class="hidden lg:block h-[3px] w-full bg-ink/10 rounded-full mb-8 overflow-hidden">
-        <div data-method-scroll-bar class="h-full w-1/4 bg-[#D94E1F] rounded-full"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {steps.map((step) => (
-          <article class="studio-reveal rounded-[28px] border border-hairline bg-white p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:border-[#111214]/40 transition-colors">
-            <div>
-              <span class="font-serif-editorial italic font-normal text-[72px] leading-[0.88] text-[#D94E1F] block mb-5">
-                {step.num}
-              </span>
-              <h3 class="font-display text-[26px] font-semibold tracking-[-0.02em] text-[#111214] mb-3">
-                {step.name}
-              </h3>
-              <p class="font-sans text-[18px] leading-[1.6] text-[#1E2024] m-0">
-                {step.detail}
-              </p>
-            </div>
-            <div class="pt-4 border-t border-hairline text-[14px] font-semibold text-[#111214]">
-              {step.deliverable}
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-
-    <!-- Interactive Before / After Trace Report Slider (Visible Directly Below) -->
-    <div id="deliverables" class="space-y-6 mb-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="arch-eyebrow block mb-2 text-[#D94E1F]">
-            Interactive Trace Report Preview
-          </span>
-          <h3 class="font-display text-[28px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[#111214] m-0">
-            AED 480,000 Recovered Margin &middot; 21-Day Payback Model
-          </h3>
-        </div>
-        <span class="arch-pill-tag bg-white">Drag divider to compare reports</span>
-      </div>
-
-      <div 
-        class="split-curtain-stage rounded-[28px] border border-hairline bg-white overflow-hidden shadow-[0_22px_65px_rgba(17,18,20,0.08)] select-none"
-        data-split-curtain
-        data-cursor="Drag Slider"
-        role="region"
-        aria-label="Interactive Before and After Trace Report Comparison"
-      >
-        <!-- Base Paper Executive Summary (#FFFFFF) -->
-        <div class="p-6 sm:p-10 lg:p-12 bg-white text-[#111214] min-h-[420px] flex flex-col justify-between">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-5">
-            <div>
-              <span class="text-[14px] font-semibold text-[#4E525A] block">Board Executive Summary</span>
-              <div class="font-display text-[24px] sm:text-[28px] font-semibold text-[#111214] mt-1">
-                Headline Commercial Revenue Statement
-              </div>
-            </div>
-            <span class="arch-pill-tag">Monthly Report</span>
-          </div>
-
-          <div class="divide-y divide-hairline my-6">
-            {baseRows.map((row) => (
-              <div class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <div>
-                  <span class="text-[18px] font-semibold text-[#111214] block">{row.channel}</span>
-                  <span class="text-[15px] text-[#4E525A] block">{row.note}</span>
-                </div>
-                <span class="font-display text-[20px] font-bold text-[#111214] shrink-0">{row.revenue}</span>
-              </div>
-            ))}
-          </div>
-
-          <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4 text-[14px] font-semibold">
-            <span class="text-[#4E525A]">100% Client-Owned Data</span>
-            <span class="text-[#15803D]">Payback Modelled: 21 Working Days</span>
-          </div>
-        </div>
-
-        <!-- Overlay Dark Diagnostic Telemetry (#111315) -->
-        <div 
-          class="split-curtain-overlay absolute inset-0 z-10 bg-[#111315] text-[#FAF8F5] p-6 sm:p-10 lg:p-12 flex flex-col justify-between pointer-events-none"
-          data-split-overlay
-        >
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/14 pb-5">
-            <div>
-              <span class="text-[14px] font-semibold text-[#D94E1F] block">Forensic Attribution View</span>
-              <div class="font-display text-[24px] sm:text-[28px] font-semibold text-[#FAF8F5] mt-1">
-                Channel Attribution &amp; Ad-Waste Recovery
-              </div>
-            </div>
-            <span class="rounded-full border border-[#D94E1F] bg-[#D94E1F]/20 px-4 py-1.5 text-[13.5px] font-semibold text-[#FAF8F5]">
-              21-Day Payback Verified
-            </span>
-          </div>
-
-          <div class="divide-y divide-white/12 my-6">
-            {xrayRows.map((row) => (
-              <div class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <div>
-                  <div class="flex flex-wrap items-center gap-3">
-                    <span class="text-[18px] font-semibold text-[#FAF8F5]">{row.channel}</span>
-                    <span class="rounded-full bg-[#D94E1F]/20 border border-[#D94E1F]/50 px-3 py-0.5 text-[13px] font-semibold text-[#FAF8F5]">{row.tag}</span>
-                  </div>
-                  <span class="text-[15px] text-white/75 block mt-0.5">{row.note}</span>
-                </div>
-                <span class="font-display text-[20px] font-bold text-[#D94E1F] shrink-0">{row.revenue}</span>
-              </div>
-            ))}
-          </div>
-
-          <div class="pt-4 border-t border-white/14 flex flex-wrap items-center justify-between gap-4 text-[14px] font-semibold">
-            <span class="text-white/75">Built with In-House AI + Algoscale &amp; Insighto.ai</span>
-            <span class="text-[#34D399]">-34% Non-ICP Spend Eliminated</span>
-          </div>
-        </div>
-
-        <!-- Tactile Drag Handle -->
-        <div 
-          class="split-curtain-handle absolute top-0 bottom-0 z-20 w-[3px] bg-[#D94E1F] shadow-[0_0_20px_rgba(217,78,31,0.5)] pointer-events-none flex items-center justify-center"
-          data-split-handle
-        >
-          <div class="pointer-events-auto cursor-ew-resize rounded-full bg-[#111315] border-2 border-[#D94E1F] px-4 py-2 text-[#FAF8F5] font-sans text-[13.5px] font-semibold whitespace-nowrap shadow-xl">
-            &rlarr; Drag Slider
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Open UAE Edge Notes Teardowns -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {teardowns.map((item) => (
-        <a 
-          href={`/case-studies/${item.slug}/`}
-          class="rounded-[24px] border border-hairline bg-white p-7 flex flex-col justify-between group hover:border-[#111214] transition-colors"
-        >
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {steps.map((step) => (
+        <article data-reveal class="rounded-[28px] border border-hairline bg-white p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:border-[#111214]/40 transition-colors">
           <div>
-            <span class="text-[14px] font-semibold text-[#D94E1F] block mb-2">
-              {item.timeline} &middot; {item.industry}
+            <span class="font-serif-editorial italic font-normal text-[72px] leading-[0.88] text-[#D94E1F] block mb-5">
+              {step.num}
             </span>
-            <h4 class="font-display text-[22px] font-semibold text-[#111214] leading-snug mb-2 group-hover:text-[#D94E1F] transition-colors">
-              {item.client}
-            </h4>
-            <p class="font-sans text-[16.5px] text-[#1E2024] leading-relaxed m-0 mb-5">
-              {item.heroTitle}
+            <h3 class="font-display text-[26px] font-semibold tracking-[-0.02em] text-[#111214] mb-3">
+              {step.name}
+            </h3>
+            <p class="font-sans text-[18px] leading-[1.6] text-[#1E2024] m-0">
+              {step.detail}
             </p>
           </div>
-          <span class="arch-link">
-            <span>Read Edge Note &rarr;</span>
-          </span>
-        </a>
+          <div class="pt-4 border-t border-hairline text-[14px] font-semibold text-[#111214]">
+            {step.deliverable}
+          </div>
+        </article>
       ))}
     </div>
 
