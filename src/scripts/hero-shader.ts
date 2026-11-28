@@ -233,7 +233,8 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
   const resize = () => {
     if (destroyed) return;
     canvasRect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5);
+    // Cap soft silk shader at 0.85x-1.0x CSS pixel resolution to slash desktop & mobile GPU fragment load with identical visual smoothness
+    const dpr = isConstrainedDevice() ? 0.85 : Math.min(window.devicePixelRatio || 1, 1.0);
     const width = Math.max(1, Math.floor(canvasRect.width * dpr));
     const height = Math.max(1, Math.floor(canvasRect.height * dpr));
     if (canvas.width !== width || canvas.height !== height) {
@@ -241,7 +242,7 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
       canvas.height = height;
       gl.viewport(0, 0, width, height);
     }
-    activeUntil = performance.now() + 1200;
+    activeUntil = performance.now() + 1000;
   };
   resize();
   window.addEventListener('resize', resize, { passive: true });

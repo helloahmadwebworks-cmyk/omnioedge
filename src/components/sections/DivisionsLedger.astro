@@ -110,18 +110,15 @@ const divisions = getFourPillars();
           <!-- Layer 1 (Z = 0px): Shared Architectural Coordinate Grid SVG -->
           <svg 
             viewBox="0 0 400 460" 
-            style="transform: translateZ(0px);"
-            class="absolute inset-0 w-full h-full pointer-events-none opacity-35 rounded-[28px]"
+            class="lg:[transform:translateZ(0px)] absolute inset-0 w-full h-full pointer-events-none opacity-35 rounded-[28px]"
             aria-hidden="true"
           >
-            <g stroke="rgba(250,248,245,0.12)" stroke-width="1">
-              <line x1="80" y1="0" x2="80" y2="460" />
-              <line x1="200" y1="0" x2="200" y2="460" />
-              <line x1="320" y1="0" x2="320" y2="460" />
-              <line x1="0" y1="115" x2="400" y2="115" />
-              <line x1="0" y1="230" x2="400" y2="230" />
-              <line x1="0" y1="345" x2="400" y2="345" />
-            </g>
+            <path
+              d="M80 0 V460 M200 0 V460 M320 0 V460 M0 115 H400 M0 230 H400 M0 345 H400"
+              stroke="rgba(250,248,245,0.12)"
+              stroke-width="1"
+              fill="none"
+            />
             <circle cx="200" cy="230" r="140" fill="none" stroke="rgba(217,78,31,0.28)" stroke-dasharray="6 6" stroke-width="1.2" />
           </svg>
 
