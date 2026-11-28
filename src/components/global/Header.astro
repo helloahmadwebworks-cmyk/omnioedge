@@ -1,5 +1,5 @@
 ---
-// Header.astro - Minimalist Adaptive Floating Header + Unified Full-Screen 4-Division Architectural Drawer
+// Header.astro - Warm Spacious Navigation Header + Accessible 14px+ 4-Division Architectural Drawer
 import { getFourPillars } from '../../lib/cms/four-pillars';
 import { flagshipProgrammes } from '../../lib/cms/programmes';
 import { siteConfig } from '../../lib/site-config';
@@ -7,126 +7,125 @@ import { siteConfig } from '../../lib/site-config';
 const divisions = getFourPillars();
 ---
 
-<header id="siteHeader" data-header-theme="light" class="sticky top-0 z-40 w-full backdrop-blur-md border-b">
-  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-16 lg:h-[74px] flex items-center justify-between gap-6">
+<header id="siteHeader" class="sticky top-0 z-40 w-full backdrop-blur-md border-b border-hairline">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-18 lg:h-20 flex items-center justify-between gap-6">
     
-    <!-- Left: OmnıoEdge. Wordmark with #D94E1F Ember Dot -->
+    <!-- Left: OmnıoEdge. Wordmark -->
     <a href="/" class="wm shrink-0" aria-label="OmnioEdge home">
       Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
     </a>
 
-    <!-- Centre: 4 Whisper-Quiet Editorial Links (Desktop) -->
-    <nav class="hidden lg:flex items-center gap-8 text-[14px] font-sans font-medium" aria-label="Primary Navigation">
-      <a class="header-nav-link py-1 text-ink-secondary hover:text-ink transition-colors" href="/#reality">The Reality</a>
-      <button type="button" id="capabilitiesMenuBtn" class="header-nav-link py-1 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14px] font-medium">
-        <span>Capabilities</span>
-        <span class="font-mono text-[10px] opacity-70">48</span>
+    <!-- Centre: Generous 15.5px Links -->
+    <nav class="hidden lg:flex items-center gap-8 text-[15.5px] font-sans font-medium" aria-label="Primary Navigation">
+      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/#reality">Why OmnioEdge</a>
+      <button type="button" id="capabilitiesMenuBtn" class="py-1 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[15.5px] font-medium">
+        <span>Services</span>
+        <span class="inline-flex items-center justify-center rounded-full bg-[#FAF8F5] border border-hairline px-2.5 py-0.5 text-[13px] font-semibold text-ink">48</span>
       </button>
-      <a class="header-nav-link py-1 text-ink-secondary hover:text-ink transition-colors" href="/#programmes">Programmes</a>
-      <a class="header-nav-link py-1 text-ink-secondary hover:text-ink transition-colors" href="/insights/">Insights</a>
+      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/#programmes">Programmes</a>
+      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/insights/">Insights</a>
     </nav>
 
-    <!-- Right: Magnetic Rolling Pill CTA + Full-Screen Directory Drawer Trigger -->
-    <div class="flex items-center gap-2.5 sm:gap-3">
+    <!-- Right: Prominent CTA + Menu Trigger (14px+ minimum) -->
+    <div class="flex items-center gap-3">
       <a 
         href="/#contact" 
         data-magnetic
-        data-cursor="AUDIT ↗"
-        class="hidden md:inline-flex header-cta-pill btn-roll btn-roll-primary !py-2.5 !px-5 !text-[13.5px]"
+        data-cursor="Start Audit →"
+        class="hidden md:inline-flex btn-roll btn-roll-primary !py-3.5 !px-6 !text-[15px]"
       >
         <span class="btn-roll-track">
-          <span class="btn-roll-label">Start an Edge Audit</span>
-          <span class="btn-roll-label-dup" aria-hidden="true">Start an Edge Audit</span>
+          <span class="btn-roll-label">Start with an Edge Audit</span>
+          <span class="btn-roll-label-dup" aria-hidden="true">Start with an Edge Audit</span>
         </span>
       </a>
 
       <button 
         id="archMenuToggle" 
         type="button" 
-        class="header-menu-btn min-h-[42px] px-4 rounded-full border border-hairline bg-surface text-ink hover:border-ink transition-all inline-flex items-center gap-2 cursor-pointer" 
-        aria-label="Open 4-Division Capabilities Directory"
+        class="min-h-[46px] px-5 rounded-full border border-hairline bg-surface text-ink hover:border-ink transition-all inline-flex items-center gap-2.5 cursor-pointer" 
+        aria-label="Open Services Directory"
         aria-expanded="false"
       >
-        <span class="w-1.5 h-1.5 rounded-full bg-[#D94E1F]"></span>
-        <span class="font-mono text-[11px] uppercase tracking-[0.08em] font-medium">Menu</span>
+        <span class="w-2 h-2 rounded-full bg-[#D94E1F]"></span>
+        <span class="font-sans text-[14px] font-semibold">Menu</span>
       </button>
     </div>
 
   </div>
 </header>
 
-<!-- Unified Full-Screen 4-Division Architectural Overlay Drawer (All 48+ Capabilities & 4 Programmes) -->
+<!-- Full-Screen Architectural Directory Drawer (14px+ Generous Typography) -->
 <div 
   id="archMenuDrawer" 
-  class="fixed inset-0 z-50 bg-[#0B0D0E] text-[#F6F4EF] hidden overflow-y-auto"
+  class="fixed inset-0 z-50 bg-[#111315] text-[#FAF8F5] hidden overflow-y-auto"
   role="dialog"
   aria-modal="true"
-  aria-label="OmnioEdge Full-Screen Architectural Directory"
+  aria-label="OmnioEdge Complete Services Directory"
   hidden
 >
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 min-h-screen flex flex-col justify-between py-6 lg:py-10">
     
-    <!-- Drawer Top Header -->
+    <!-- Drawer Header -->
     <div class="flex items-center justify-between border-b border-white/15 pb-5 mb-8">
       <div class="flex items-center gap-6">
-        <a href="/" class="wm !text-[#F6F4EF] drawer-close-link" aria-label="OmnioEdge home">
+        <a href="/" class="wm !text-[#FAF8F5] drawer-close-link" aria-label="OmnioEdge home">
           Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
         </a>
-        <span class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-[0.1em] text-white/50">
-          Architectural Directory &middot; 4 Divisions &middot; 48 Capabilities
+        <span class="hidden sm:inline-block font-sans text-[14px] font-medium text-white/70">
+          4 Divisions &middot; 48 Capabilities
         </span>
       </div>
 
       <button 
         id="archMenuClose" 
         type="button" 
-        class="min-h-[42px] px-5 rounded-full border border-white/20 bg-[#15181A] text-[#F6F4EF] hover:border-[#D94E1F] font-mono text-[11px] uppercase tracking-[0.08em] cursor-pointer transition-colors"
+        class="min-h-[46px] px-6 rounded-full border border-white/25 bg-[#1A1D21] text-[#FAF8F5] hover:border-[#D94E1F] font-sans text-[14px] font-semibold cursor-pointer transition-colors"
         aria-label="Close Directory"
       >
         Close &times;
       </button>
     </div>
 
-    <!-- Primary Editorial Navigation + 4 Core Divisions Matrix -->
+    <!-- Navigation + 4 Core Divisions -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 flex-grow items-start">
       
-      <!-- Left 4 Cols: Editorial Pages & 4 Flagship Programmes -->
       <div class="lg:col-span-4 space-y-8">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#D94E1F] block mb-4">
+          <span class="font-sans text-[14px] font-semibold uppercase tracking-wide text-[#D94E1F] block mb-4">
             Navigation
           </span>
-          <nav class="divide-y divide-white/10 border-t border-b border-white/10">
-            <a href="/#reality" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-lg font-medium text-[#F6F4EF] hover:text-[#D94E1F] transition-colors">
-              <span>The Reality</span><span class="font-mono text-xs">&rarr;</span>
+          <nav class="divide-y divide-white/12 border-t border-b border-white/12">
+            <a href="/#reality" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+              <span>Why OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/how-we-work/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-lg font-medium text-[#F6F4EF] hover:text-[#D94E1F] transition-colors">
-              <span>4-Step Method</span><span class="font-mono text-xs">&rarr;</span>
+            <a href="/how-we-work/" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+              <span>4-Step Method</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/services/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-lg font-medium text-[#F6F4EF] hover:text-[#D94E1F] transition-colors">
-              <span>Full Capabilities Hub</span><span class="font-mono text-xs">&rarr;</span>
+            <a href="/services/" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+              <span>All 48+ Services</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/insights/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-lg font-medium text-[#F6F4EF] hover:text-[#D94E1F] transition-colors">
-              <span>UAE Edge Notes &amp; Insights</span><span class="font-mono text-xs">&rarr;</span>
+            <a href="/insights/" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+              <span>UAE Edge Notes &amp; Insights</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/about/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-lg font-medium text-[#F6F4EF] hover:text-[#D94E1F] transition-colors">
-              <span>About OmnioEdge</span><span class="font-mono text-xs">&rarr;</span>
+            <a href="/about/" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+              <span>About OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
           </nav>
         </div>
 
-        <div class="rounded-[20px] border border-white/15 bg-[#15181A] p-6 space-y-4">
-          <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#D94E1F] block">
+        <div class="rounded-[24px] border border-white/15 bg-[#1A1D21] p-6 space-y-4">
+          <span class="font-sans text-[14px] font-semibold uppercase tracking-wide text-[#D94E1F] block">
             4 Flagship Programmes
           </span>
-          <ul class="space-y-3 divide-y divide-white/10">
+          <ul class="space-y-4 divide-y divide-white/12">
             {flagshipProgrammes.map((prog) => (
-              <li class="pt-3 first:pt-0">
+              <li class="pt-4 first:pt-0">
                 <a href={`/programmes/${prog.slug}/`} class="drawer-close-link group block">
-                  <span class="font-display text-[15px] font-medium text-[#F6F4EF] group-hover:text-[#D94E1F] transition-colors block">
-                    ({prog.number}) {prog.title}
+                  <span class="font-display text-[17px] font-semibold text-[#FAF8F5] group-hover:text-[#D94E1F] transition-colors block">
+                    {prog.number}. {prog.title}
                   </span>
-                  <span class="font-sans text-[12.5px] text-white/60 block mt-0.5">{prog.tagline}</span>
+                  <span class="font-sans text-[14px] text-white/75 block mt-1">{prog.tagline}</span>
                 </a>
               </li>
             ))}
@@ -134,36 +133,35 @@ const divisions = getFourPillars();
         </div>
       </div>
 
-      <!-- Right 8 Cols: Complete 4 Divisions & All 48 Capabilities -->
       <div class="lg:col-span-8">
-        <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-white/50 block mb-4">
-          4 Core Divisions &middot; Complete Capability Index
+        <span class="font-sans text-[14px] font-semibold uppercase tracking-wide text-white/65 block mb-4">
+          Complete Capabilities Directory
         </span>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {divisions.map((div) => (
-            <div class="rounded-[20px] border border-white/12 bg-[#15181A] p-6 space-y-4">
+            <div class="rounded-[24px] border border-white/14 bg-[#1A1D21] p-6 space-y-4">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#D94E1F]">
-                  ({div.number}) &middot; {div.services.length} Capabilities
+                <span class="font-sans text-[14px] font-semibold text-[#D94E1F]">
+                  {div.number} &middot; {div.services.length} Services
                 </span>
-                <a href={div.overviewHref} class="drawer-close-link font-mono text-[11px] uppercase tracking-[0.06em] text-white/75 hover:text-white">
-                  Overview &rarr;
+                <a href={div.overviewHref} class="drawer-close-link font-sans text-[14px] font-medium text-white/80 hover:text-white">
+                  View Division &rarr;
                 </a>
               </div>
 
-              <h3 class="font-display text-xl font-medium !text-[#F6F4EF] m-0">
+              <h3 class="font-display text-[22px] font-semibold !text-[#FAF8F5] m-0">
                 <a href={div.overviewHref} class="drawer-close-link hover:text-[#D94E1F] transition-colors">{div.title}</a>
               </h3>
 
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 border-t border-white/10 pt-3">
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-white/12 pt-4">
                 {div.services.map((srv) => (
                   <li>
                     <a 
                       href={`/services/${srv.divisionSlug}/${srv.slug}/`}
-                      class="drawer-close-link text-[13px] text-white/75 hover:text-white hover:underline underline-offset-2 flex items-baseline justify-between gap-1.5 py-0.5"
+                      class="drawer-close-link text-[14.5px] text-white/80 hover:text-white hover:underline underline-offset-2 flex items-baseline justify-between gap-1.5 py-1"
                     >
                       <span>{srv.name}</span>
-                      <span class="text-[10px] text-[#D94E1F] shrink-0">&rarr;</span>
+                      <span class="text-[13px] text-[#D94E1F] shrink-0">&rarr;</span>
                     </a>
                   </li>
                 ))}
@@ -177,17 +175,17 @@ const divisions = getFourPillars();
 
     <!-- Drawer Bottom Strip -->
     <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-white/55">
+      <div class="font-sans text-[14px] text-white/70">
         {siteConfig.legalName} &middot; {siteConfig.jurisdiction}
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a href="/#contact" class="drawer-close-link btn-roll btn-roll-ember !py-2.5 !px-5 !text-[13px]">
+        <a href="/#contact" class="drawer-close-link btn-roll btn-roll-ember !py-3 !px-6 !text-[15px]">
           <span class="btn-roll-track">
             <span class="btn-roll-label">Request Edge Audit &rarr;</span>
             <span class="btn-roll-label-dup" aria-hidden="true">Request Edge Audit &rarr;</span>
           </span>
         </a>
-        <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-roll btn-roll-ghost-dark !py-2.5 !px-5 !text-[13px]">
+        <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-roll btn-roll-ghost-dark !py-3 !px-6 !text-[15px]">
           <span class="btn-roll-track">
             <span class="btn-roll-label">WhatsApp Direct</span>
             <span class="btn-roll-label-dup" aria-hidden="true">WhatsApp Direct</span>
@@ -213,11 +211,7 @@ const divisions = getFourPillars();
       if (toggle) toggle.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       if (window.gsap) {
-        window.gsap.fromTo(
-          drawer,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.28, ease: 'power2.out' }
-        );
+        window.gsap.fromTo(drawer, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' });
       }
     };
 

@@ -1,44 +1,40 @@
 ---
-// index.astro - Flagship Creative Exhibition Homepage (Preserving 100% of OmnioEdge SEO, Copy, Divisions & Schemas)
+// index.astro - Instant-Clarity Creative Studio Homepage (Preserving 100% of OmnioEdge SEO, Routes, Divisions & Schemas)
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import ProblemSection from '../components/sections/ProblemSection.astro';
-import MethodSection from '../components/sections/MethodSection.astro';
 import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
-import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
+import MethodSection from '../components/sections/MethodSection.astro';
 import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
 
 const seo = constructMetadata({
-  title: 'Whole-Business Growth Partner UAE | Strategy, Web, SEO & Data — OmnioEdge',
-  description: 'Whole-business growth partner in Dubai and the UAE uniting commercial strategy, corporate web, technical SEO, and applied AI. Start with an Edge Audit.',
+  title: 'Websites, Marketing, Brand & AI for UAE Growth | OmnioEdge',
+  description: 'OmnioEdge designs, builds, and scales your entire digital engine—websites, ecommerce, SEO, brand, custom software, and AI automation—under one UAE partner.',
 });
 ---
 
 <MarketingLayout seo={seo}>
-  <!-- 1. Full-Bleed WebGL2 Topography Stage + Scroll-Splitting Headline -->
+  <!-- 1. Instant-Clarity Hero + 3D Interactive Growth Composition Artwork -->
   <Hero collage={true} />
 
-  <!-- 2. Deep Obsidian (#0B0D0E) 3D Perspective Pinned Stacking Monolith Cards -->
+  <!-- 2. Why Hiring Separate Agencies Slows UAE Businesses Down (Visual Comparison Stage) -->
   <ProblemSection />
 
-  <!-- 3. Pinned 400vw Horizontal Cinema Method Track + HUD & Velocity Skew -->
-  <MethodSection />
-
-  <!-- 4. Giant Interactive Capabilities Rows + 3D Gyro-Tilted Dark Glass Floating Portal -->
+  <!-- 3. Interactive Capabilities Studio (4 Core Divisions + Bespoke Illustrated Visuals) -->
   <DivisionsLedger />
 
-  <!-- 5. Direct Draggable Laser X-Ray Split Curtain (AED 480,000 Trace Report) + UAE Edge Notes -->
-  <DeliverablesPreview />
+  <!-- 4. Intuitive 4-Step Method Timeline + Interactive Before/After Trace Report Slider + Edge Notes -->
+  <MethodSection />
 
-  <!-- 6. 4 Flagship Programmes (Roman I-IV Dark-Inversion Editorial Cards) -->
+  <!-- 5. 4 Flagship Growth Programmes -->
   <FlagshipProgrammesStrip />
 
-  <!-- 7. 3 Priority UAE Sectors: Expanding Cinema Photo Accordion Panels -->
+  <!-- 6. 3 Priority UAE Sectors (Photography Showcase) -->
   <IndustriesSection />
 
-  <!-- 8. Executive Contact Studio: Seemant Portrait + Async Edge Audit Intake + WhatsApp -->
+  <!-- 7. Executive Contact Studio & Edge Audit Intake -->
   <ContactSection showPortrait={true} />
 </MarketingLayout>

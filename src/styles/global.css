@@ -2,47 +2,48 @@
 
 @theme {
   /* ========================================================================= */
-  /* AWWWARDS GALLERY-GRADE EDITORIAL SYSTEM — ALABASTER · OBSIDIAN · EMBER    */
+  /* WARM CREATIVE STUDIO DESIGN SYSTEM — #FAF8F5 · #111315 · #D94E1F          */
   /* ========================================================================= */
-  --color-canvas: #F6F4EF;
+  --color-canvas: #FAF8F5;
   --color-surface: #FFFFFF;
-  --color-obsidian: #0B0D0E;
-  --color-obsidian-surface: #15181A;
+  --color-obsidian: #111315;
+  --color-obsidian-surface: #1A1D21;
   --color-ink: #111214;
-  --color-ink-secondary: #424449;
-  --color-ink-muted: #5C5E63;
-  --color-hairline: rgba(17, 18, 20, 0.1);
-  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-ink-secondary: #1E2024;
+  --color-ink-muted: #4E525A;
+  --color-hairline: rgba(17, 18, 20, 0.12);
+  --color-hairline-dark: rgba(255, 255, 255, 0.14);
   --color-ember-dot: #D94E1F;
   --color-ember-ink: #B53B12;
+  --color-emerald-studio: #0F766E;
   --color-status-green: #15803D;
 
-  /* Compatibility Aliases across all 181 inner routes & templates */
-  --color-void-canvas: #0B0D0E;
-  --color-carbon-plate: #15181A;
-  --color-iron-edge: rgba(17, 18, 20, 0.1);
-  --color-steel-border: rgba(17, 18, 20, 0.1);
+  /* Compatibility Aliases across all 183 inner routes & templates */
+  --color-void-canvas: #111315;
+  --color-carbon-plate: #1A1D21;
+  --color-iron-edge: rgba(17, 18, 20, 0.12);
+  --color-steel-border: rgba(17, 18, 20, 0.12);
   --color-pure-white: #111214;
-  --color-fog: #E3E0D8;
-  --color-ash: #424449;
-  --color-graphite: #5C5E63;
-  --color-slate-mute: #5C5E63;
-  --color-cinder: #5C5E63;
+  --color-fog: #E7E3DC;
+  --color-ash: #1E2024;
+  --color-graphite: #4E525A;
+  --color-slate-mute: #4E525A;
+  --color-cinder: #4E525A;
   --color-phosphor-mint: #D94E1F;
   --color-signal-blue: #111214;
-  --color-ice-blue: #424449;
+  --color-ice-blue: #1E2024;
   --color-current-blue: #111214;
   --color-deep-signal: #111214;
   --color-verdant-edge: #15803D;
-  --color-steel-iris: #5C5E63;
+  --color-steel-iris: #4E525A;
 
   --color-harbour-ink: #111214;
-  --color-dune: #F6F4EF;
-  --color-dune-warm: #ECE8DF;
+  --color-dune: #FAF8F5;
+  --color-dune-warm: #F0ECE3;
   --color-alabaster: #FFFFFF;
-  --color-sand: rgba(17, 18, 20, 0.1);
-  --color-slate: #424449;
-  --color-slate-light: #5C5E63;
+  --color-sand: rgba(17, 18, 20, 0.12);
+  --color-slate: #1E2024;
+  --color-slate-light: #4E525A;
   --color-tide: #D94E1F;
   --color-tide-deep: #111214;
   --color-ember: #D94E1F;
@@ -57,15 +58,15 @@
 }
 
 :root {
-  --color-canvas: #F6F4EF;
+  --color-canvas: #FAF8F5;
   --color-surface: #FFFFFF;
-  --color-obsidian: #0B0D0E;
-  --color-obsidian-surface: #15181A;
+  --color-obsidian: #111315;
+  --color-obsidian-surface: #1A1D21;
   --color-ink: #111214;
-  --color-ink-secondary: #424449;
-  --color-ink-muted: #5C5E63;
-  --color-hairline: rgba(17, 18, 20, 0.1);
-  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-ink-secondary: #1E2024;
+  --color-ink-muted: #4E525A;
+  --color-hairline: rgba(17, 18, 20, 0.12);
+  --color-hairline-dark: rgba(255, 255, 255, 0.14);
   --color-ember-dot: #D94E1F;
   --color-status-green: #15803D;
 
@@ -73,6 +74,14 @@
   --font-serif: 'Newsreader', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Enforce readable 14px minimum floor on legacy text-xs metadata */
+@layer utilities {
+  .text-xs {
+    font-size: 0.875rem !important;
+    line-height: 1.5 !important;
+  }
 }
 
 ::selection {
@@ -89,8 +98,9 @@
 }
 
 html {
-  scroll-padding-top: 88px;
-  background-color: #F6F4EF;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  background-color: #FAF8F5;
   color: #111214;
   overflow-x: clip;
   overflow-y: auto;
@@ -111,60 +121,70 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 400;
-  background-color: #F6F4EF;
-  color: #424449;
-  font-size: 16px;
-  line-height: 1.58;
+  background-color: #FAF8F5;
+  color: #1E2024;
+  font-size: clamp(1.03125rem, 0.4vw + 0.94rem, 1.125rem);
+  line-height: 1.65;
   overflow-x: clip;
 }
 
 /* ========================================================================= */
-/* EDITORIAL TYPOGRAPHY PAIRINGS (Newsreader + Plus Jakarta Sans + Mono)     */
+/* GENEROUS STUDIO TYPOGRAPHY SCALE (Min 13px-14px Labels, 18px Body)        */
 /* ========================================================================= */
-h1, h2 {
+h1 {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: #111214;
+  margin: 0 0 0.45em;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   color: #111214;
   margin: 0 0 0.45em;
 }
 
 h3, h4 {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: #111214;
   margin: 0 0 0.4em;
 }
 
 .arch-display {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(3.25rem, 8.8vw, 8.5rem);
-  line-height: 0.94;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  font-size: clamp(3rem, 6.2vw, 5.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   color: #111214;
 }
 
 .arch-heading {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.15rem, 4.6vw, 3.85rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   color: #111214;
 }
 
 .arch-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #5C5E63;
-  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: #4E525A;
+  line-height: 1.4;
 }
 
 .font-serif-editorial {
@@ -177,12 +197,12 @@ p {
 }
 
 /* ========================================================================= */
-/* OMNIOEDGE ARCHITECTURAL WORDMARK (OmnıoEdge. WITH #D94E1F EMBER DOT)       */
+/* OMNIOEDGE WORDMARK (OmnıoEdge. WITH #D94E1F EMBER DOT)                    */
 /* ========================================================================= */
 .wm {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.32rem;
+  font-weight: 700;
+  font-size: 1.48rem;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -195,8 +215,8 @@ p {
 
 .wm i {
   font-style: normal;
-  font-weight: 400;
-  opacity: 0.72;
+  font-weight: 500;
+  opacity: 0.78;
 }
 
 .wm .d {
@@ -217,54 +237,17 @@ p {
 }
 
 /* ========================================================================= */
-/* ADAPTIVE FLOATING HEADER STATE (Light Alabaster <-> Deep Obsidian)        */
+/* CLEAN FLOATING HEADER                                                     */
 /* ========================================================================= */
 #siteHeader {
-  background-color: rgba(246, 244, 239, 0.86);
+  background-color: rgba(250, 248, 245, 0.9);
   border-color: rgba(17, 18, 20, 0.1);
   color: #111214;
-  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
-}
-
-#siteHeader[data-header-theme="dark"] {
-  background-color: rgba(11, 13, 14, 0.88);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #F6F4EF;
-}
-
-#siteHeader[data-header-theme="dark"] .wm,
-#siteHeader[data-header-theme="dark"] .header-nav-link {
-  color: #F6F4EF !important;
-}
-
-#siteHeader[data-header-theme="dark"] .header-nav-link {
-  color: rgba(246, 244, 239, 0.75) !important;
-}
-
-#siteHeader[data-header-theme="dark"] .header-nav-link:hover {
-  color: #FFFFFF !important;
-}
-
-#siteHeader[data-header-theme="dark"] .header-menu-btn {
-  background-color: #15181A;
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #F6F4EF;
-}
-
-#siteHeader[data-header-theme="dark"] .header-cta-pill {
-  background-color: #F6F4EF;
-  color: #0B0D0E !important;
-  border-color: #F6F4EF;
-}
-
-#siteHeader[data-header-theme="dark"] .header-cta-pill:hover {
-  background-color: #D94E1F;
-  color: #FFFFFF !important;
-  border-color: #D94E1F;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 /* ========================================================================= */
-/* MAGNETIC ROLLING PILL BUTTONS (.btn-roll) & EDITORIAL CARDS               */
+/* PROMINENT ROLLING PILL BUTTONS (.btn-roll) & STUDIO CARDS                 */
 /* ========================================================================= */
 @layer components {
   .btn-roll {
@@ -272,17 +255,17 @@ p {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     border-radius: 9999px;
-    padding: 14px 26px;
+    padding: 18px 34px;
     font-family: var(--font-sans);
-    font-size: 14.5px;
-    font-weight: 500;
-    line-height: 1;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.1;
     text-decoration: none;
     cursor: pointer;
     overflow: hidden;
-    transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .btn-roll-primary {
@@ -313,7 +296,7 @@ p {
   .btn-roll-secondary {
     background-color: #FFFFFF;
     color: #111214 !important;
-    border: 1px solid rgba(17, 18, 20, 0.2);
+    border: 1px solid rgba(17, 18, 20, 0.24);
   }
 
   .btn-roll-secondary:hover,
@@ -324,9 +307,9 @@ p {
   }
 
   .btn-roll-ghost-dark {
-    background-color: rgba(255, 255, 255, 0.06);
-    color: #F6F4EF !important;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FAF8F5 !important;
+    border: 1px solid rgba(255, 255, 255, 0.24);
   }
 
   .btn-roll-ghost-dark:hover,
@@ -337,21 +320,21 @@ p {
   }
 
   .btn-roll:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 
   .btn-roll-track {
     position: relative;
     display: inline-block;
     overflow: hidden;
-    height: 1.15em;
-    line-height: 1.15em;
+    height: 1.2em;
+    line-height: 1.2em;
   }
 
   .btn-roll-label,
   .btn-roll-label-dup {
     display: block;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
   }
 
@@ -369,18 +352,18 @@ p {
     transform: translateY(-100%);
   }
 
-  /* Backward-compatible button aliases for inner templates */
+  /* Backward-compatible button aliases */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 13px 24px;
+    padding: 16px 30px;
     font-family: var(--font-sans);
-    font-size: 14.5px;
-    font-weight: 500;
-    line-height: 1;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.1;
     text-decoration: none;
     cursor: pointer;
     background-color: #111214;
@@ -400,16 +383,16 @@ p {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 13px 24px;
+    padding: 16px 30px;
     font-family: var(--font-sans);
-    font-size: 14.5px;
-    font-weight: 500;
-    line-height: 1;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.1;
     text-decoration: none;
     cursor: pointer;
     background-color: #FFFFFF;
     color: #111214 !important;
-    border: 1px solid rgba(17, 18, 20, 0.2);
+    border: 1px solid rgba(17, 18, 20, 0.24);
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   }
 
@@ -419,38 +402,37 @@ p {
     color: #FFFFFF !important;
   }
 
-  /* Architectural Gallery Card */
+  /* Warm Studio Card */
   .arch-bento {
     background-color: #FFFFFF;
-    border: 1px solid rgba(17, 18, 20, 0.1);
-    border-radius: 24px;
-    padding: 28px;
+    border: 1px solid rgba(17, 18, 20, 0.12);
+    border-radius: 28px;
+    padding: 32px;
   }
 
-  /* Technical Index Pill */
+  /* Generous Readable Pill Tag (13px-14px Medium) */
   .arch-pill-tag {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     border-radius: 9999px;
-    border: 1px solid rgba(17, 18, 20, 0.12);
-    background-color: #F6F4EF;
-    padding: 5px 13px;
-    font-family: var(--font-mono);
-    font-size: 11px;
+    border: 1px solid rgba(17, 18, 20, 0.14);
+    background-color: #FAF8F5;
+    padding: 7px 15px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #424449;
+    color: #1E2024;
+    line-height: 1.3;
   }
 
   .arch-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
     font-family: var(--font-sans);
-    font-size: 14.5px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 600;
     color: #111214;
     text-decoration: none;
     transition: color 0.2s ease;
@@ -499,113 +481,7 @@ button:focus-visible {
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-/* SplitText Character Scrub Styling */
-.split-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.split-char {
-  display: inline-block;
-  will-change: opacity;
-}
-
-/* Hand-Drawn Ember Circle */
-.hand-circle-wrap {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.hand-circle-svg {
-  position: absolute;
-  left: -12%;
-  top: -22%;
-  width: 124%;
-  height: 144%;
-  pointer-events: none;
-}
-
-.hand-circle-path {
-  fill: none;
-  stroke: #D94E1F;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.parallax-wrap {
-  overflow: hidden;
-  position: relative;
-}
-
-/* ========================================================================= */
-/* CONTEXTUAL MAGNETIC EDITORIAL CURSOR & OPTICAL X-RAY LOUPE               */
-/* ========================================================================= */
-@media (pointer: fine) and (min-width: 1024px) {
-  .editorial-cursor {
-    display: flex;
-    width: 8px;
-    height: 8px;
-    padding: 0;
-    transition:
-      width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      padding 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 0.22s ease,
-      border-color 0.22s ease,
-      opacity 0.2s ease;
-    will-change: transform;
-  }
-
-  .editorial-cursor.is-active {
-    width: auto;
-    height: 30px;
-    padding: 0 13px;
-    background-color: #0B0D0E;
-    border: 1px solid #D94E1F;
-    box-shadow: 0 8px 24px rgba(11, 13, 14, 0.28);
-  }
-
-  .editorial-cursor.is-active #editorialCursorLabel {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.xray-trace-stage {
-  position: relative;
-  --loupe-x: 50%;
-  --loupe-y: 50%;
-  --loupe-r: 0px;
-}
-
-.xray-overlay {
-  clip-path: circle(var(--loupe-r) at var(--loupe-x) var(--loupe-y));
-  will-change: clip-path;
-}
-
-.xray-trace-stage[data-xray-locked="true"] .xray-overlay {
-  clip-path: circle(150% at 50% 50%);
-  transition: clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.xray-lens-ring {
-  left: var(--loupe-x);
-  top: var(--loupe-y);
-  width: 180px;
-  height: 180px;
-  transform: translate(-50%, -50%) scale(0);
-  opacity: 0;
-  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.xray-trace-stage.is-hovering .xray-lens-ring {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-/* Draggable Laser X-Ray Split Curtain */
+/* Split Curtain Styling for Trace Report */
 .split-curtain-stage {
   position: relative;
   --split: 52%;
@@ -621,6 +497,43 @@ button:focus-visible {
   left: var(--split, 52%);
   transform: translateX(-50%);
   will-change: left;
+}
+
+/* Contextual Editorial Cursor Pill */
+@media (pointer: fine) and (min-width: 1024px) {
+  .editorial-cursor {
+    display: flex;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    transition:
+      width 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+      padding 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      opacity 0.2s ease;
+    will-change: transform;
+  }
+
+  .editorial-cursor.is-active {
+    width: auto;
+    height: 34px;
+    padding: 0 14px;
+    background-color: #111315;
+    border: 1px solid #D94E1F;
+    box-shadow: 0 10px 28px rgba(17, 19, 21, 0.26);
+  }
+
+  .editorial-cursor.is-active #editorialCursorLabel {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.parallax-wrap {
+  overflow: hidden;
+  position: relative;
 }
 
 @media (prefers-reduced-motion: reduce) {

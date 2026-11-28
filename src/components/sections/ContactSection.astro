@@ -1,5 +1,5 @@
 ---
-// ContactSection.astro - Executive Contact Studio (Seemant Portrait + UAE Governance Credentials + Async /api/contact + WhatsApp Fallback)
+// ContactSection.astro - Generous High-Readability Executive Contact Studio (14px+ Labels, 16.5px+ Inputs, /api/contact + WhatsApp Fallback)
 import { Image } from 'astro:assets';
 import { generalPhotos } from '../../lib/media/photography';
 import { siteConfig } from '../../lib/site-config';
@@ -11,7 +11,7 @@ interface Props {
 const { showPortrait = true } = Astro.props;
 ---
 
-<section class="bg-canvas py-24 lg:py-32" id="contact" data-header-section="light">
+<section class="bg-canvas py-20 lg:py-28" id="contact">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -20,20 +20,20 @@ const { showPortrait = true } = Astro.props;
       <div class="lg:col-span-6 space-y-8">
         <div>
           <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
-            06 / EXECUTIVE STUDIO &middot; START HERE
+            06 / START WITH AN EDGE AUDIT
           </span>
-          <h2 class="arch-heading mb-4" data-velocity-skew>
+          <h2 class="arch-heading mb-4">
             Everything considered.<br />
-            <em class="font-serif-editorial italic font-light text-ink-secondary">One edge.</em>
+            <em class="font-serif-editorial italic font-normal text-[#1E2024]">One edge.</em>
           </h2>
-          <p class="font-sans text-[16.5px] leading-[1.58] text-ink-secondary max-w-[48ch] m-0">
-            Share your website and the one commercial friction you most want to resolve. {siteConfig.founder} replies personally within one working day with an honest view on whether an Edge Audit fits.
+          <p class="font-sans text-[18px] leading-[1.65] text-[#1E2024] max-w-[48ch] m-0">
+            Share your website and the one growth challenge you want to solve first. {siteConfig.founder} replies personally within one working day.
           </p>
         </div>
 
         {showPortrait && (
-          <div class="rounded-[24px] border border-hairline bg-surface p-5 sm:p-6 flex flex-col sm:flex-row gap-6 items-center">
-            <div class="w-full sm:w-44 aspect-[4/4.5] rounded-[18px] overflow-hidden bg-canvas border border-hairline shrink-0">
+          <div class="rounded-[28px] border border-hairline bg-surface p-6 sm:p-7 flex flex-col sm:flex-row gap-6 items-center">
+            <div class="w-full sm:w-44 aspect-[4/4.5] rounded-[20px] overflow-hidden bg-canvas border border-hairline shrink-0">
               <Image 
                 src={generalPhotos.founderPortrait} 
                 alt={`${siteConfig.founder}, Founder & Lead Commercial Operator at OmnioEdge`} 
@@ -47,19 +47,19 @@ const { showPortrait = true } = Astro.props;
             <div class="space-y-3 flex-grow">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-muted block">Founder &amp; Operator</span>
-                  <span class="font-display text-2xl font-medium tracking-[-0.02em] text-ink block">{siteConfig.founder}</span>
+                  <span class="text-[13.5px] font-semibold text-[#4E525A] block">Founder &amp; Operator</span>
+                  <span class="font-display text-[24px] font-semibold text-[#111214] block">{siteConfig.founder}</span>
                 </div>
-                <span class="arch-pill-tag !text-[10px]">16 YRS UAE &middot; MBA</span>
+                <span class="arch-pill-tag">16 Years UAE &middot; MBA</span>
               </div>
 
-              <p class="font-serif-editorial italic text-[16px] text-ink-secondary leading-snug border-l-2 border-[#D94E1F] pl-3.5 m-0">
+              <p class="font-serif-editorial italic text-[18px] text-[#1E2024] leading-snug border-l-2 border-[#D94E1F] pl-4 m-0">
                 "We only build what your balance sheet actually needs next &mdash; never templates or junior handoffs."
               </p>
 
-              <div class="pt-2 border-t border-hairline font-mono text-[11px] text-ink-muted space-y-1">
-                <div class="text-ink font-medium">{siteConfig.legalName}</div>
-                <div>{siteConfig.jurisdiction} &middot; {siteConfig.licenceNumber}</div>
+              <div class="pt-2 border-t border-hairline text-[14px] text-[#4E525A] space-y-1">
+                <div class="text-[#111214] font-semibold">{siteConfig.legalName}</div>
+                <div>{siteConfig.jurisdiction} &middot; Licence {siteConfig.licenceNumber}</div>
               </div>
             </div>
           </div>
@@ -71,7 +71,7 @@ const { showPortrait = true } = Astro.props;
             target="_blank" 
             rel="noopener noreferrer"
             data-magnetic
-            class="btn-roll btn-roll-secondary !py-3 !px-5 !text-[13.5px]"
+            class="btn-roll btn-roll-secondary !py-3.5 !px-6 !text-[15.5px]"
           >
             <span class="btn-roll-track">
               <span class="btn-roll-label">WhatsApp Direct ({siteConfig.whatsappDisplay}) &rarr;</span>
@@ -84,23 +84,23 @@ const { showPortrait = true } = Astro.props;
         </div>
       </div>
 
-      <!-- Right 6 Cols: Distraction-Free Edge Audit Intake Form -->
-      <div class="lg:col-span-6 rounded-[24px] border border-hairline bg-surface p-6 sm:p-10">
+      <!-- Right 6 Cols: Generous Edge Audit Intake Form -->
+      <div class="lg:col-span-6 rounded-[28px] border border-hairline bg-surface p-7 sm:p-10 shadow-[0_18px_50px_rgba(17,18,20,0.05)]">
         <div class="border-b border-hairline pb-4 mb-6 flex items-center justify-between">
-          <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium">
-            EDGE AUDIT INTAKE BRIEF
+          <span class="font-sans text-[14px] font-semibold uppercase tracking-wide text-[#111214]">
+            Request Your Edge Audit
           </span>
-          <span class="font-mono text-[11px] text-[#D94E1F]">
-            1-DAY REPLY
+          <span class="text-[14px] font-semibold text-[#D94E1F]">
+            1 Working Day Reply
           </span>
         </div>
 
-        <form id="edgeAuditForm" class="space-y-4" novalidate>
+        <form id="edgeAuditForm" class="space-y-5" novalidate>
           
           <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
           <div>
-            <label for="contactName" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+            <label for="contactName" class="block font-sans text-[14px] font-semibold text-[#111214] mb-2">
               Your Name <span class="text-[#D94E1F]">*</span>
             </label>
             <input 
@@ -109,13 +109,13 @@ const { showPortrait = true } = Astro.props;
               name="name" 
               required 
               placeholder="e.g. Tariq Al Mansoori"
-              class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
+              class="w-full min-h-[52px] px-4 py-3 rounded-[14px] bg-[#FAF8F5] border border-hairline text-[#111214] placeholder-[#4E525A] font-sans text-[16.5px] focus:border-[#111214] transition-colors"
             />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="contactEmail" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+              <label for="contactEmail" class="block font-sans text-[14px] font-semibold text-[#111214] mb-2">
                 Work Email <span class="text-[#D94E1F]">*</span>
               </label>
               <input 
@@ -124,12 +124,12 @@ const { showPortrait = true } = Astro.props;
                 name="email" 
                 required 
                 placeholder="tariq@company.ae"
-                class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
+                class="w-full min-h-[52px] px-4 py-3 rounded-[14px] bg-[#FAF8F5] border border-hairline text-[#111214] placeholder-[#4E525A] font-sans text-[16.5px] focus:border-[#111214] transition-colors"
               />
             </div>
 
             <div>
-              <label for="contactCompany" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+              <label for="contactCompany" class="block font-sans text-[14px] font-semibold text-[#111214] mb-2">
                 Company &amp; Website
               </label>
               <input 
@@ -137,32 +137,32 @@ const { showPortrait = true } = Astro.props;
                 id="contactCompany" 
                 name="company" 
                 placeholder="Company LLC · company.ae"
-                class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors"
+                class="w-full min-h-[52px] px-4 py-3 rounded-[14px] bg-[#FAF8F5] border border-hairline text-[#111214] placeholder-[#4E525A] font-sans text-[16.5px] focus:border-[#111214] transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label for="contactChallenge" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
-              The one commercial friction you most want to resolve
+            <label for="contactChallenge" class="block font-sans text-[14px] font-semibold text-[#111214] mb-2">
+              What do you want to improve first?
             </label>
             <textarea 
               id="contactChallenge" 
               name="message" 
               rows="3" 
-              placeholder="e.g. Inbound traffic is not converting into enterprise accounts; need a clearer search and CRM architecture..."
-              class="w-full min-h-[104px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink placeholder-ink-muted font-sans text-[16px] focus:border-ink transition-colors resize-none"
+              placeholder="e.g. Need a faster ecommerce site, stronger UAE search visibility, and automated CRM lead follow-up..."
+              class="w-full min-h-[112px] px-4 py-3 rounded-[14px] bg-[#FAF8F5] border border-hairline text-[#111214] placeholder-[#4E525A] font-sans text-[16.5px] focus:border-[#111214] transition-colors resize-none"
             ></textarea>
           </div>
 
           <div>
-            <label for="contactPref" class="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-1.5">
+            <label for="contactPref" class="block font-sans text-[14px] font-semibold text-[#111214] mb-2">
               Preferred Contact Method
             </label>
             <select 
               id="contactPref" 
               name="objective"
-              class="w-full min-h-[50px] px-4 py-3 rounded-[12px] bg-canvas border border-hairline text-ink font-sans text-[16px] focus:border-ink transition-colors"
+              class="w-full min-h-[52px] px-4 py-3 rounded-[14px] bg-[#FAF8F5] border border-hairline text-[#111214] font-sans text-[16.5px] focus:border-[#111214] transition-colors"
             >
               <option value="Email">Preferred contact: Work Email</option>
               <option value="WhatsApp">Preferred contact: WhatsApp (UAE &amp; GCC)</option>
@@ -171,15 +171,15 @@ const { showPortrait = true } = Astro.props;
           </div>
 
           <!-- Inline Error State -->
-          <div id="formErrorBox" class="hidden p-3.5 rounded-[12px] bg-[#D94E1F]/10 border border-[#D94E1F] text-ink text-[13.5px] font-sans" role="alert"></div>
+          <div id="formErrorBox" class="hidden p-4 rounded-[14px] bg-[#D94E1F]/10 border border-[#D94E1F] text-[#111214] text-[15px] font-sans" role="alert"></div>
 
           <div class="pt-2">
             <button 
               id="edgeAuditSubmitBtn"
               type="submit" 
               data-magnetic
-              data-cursor="AUDIT ↗"
-              class="btn-roll btn-roll-primary w-full min-h-[54px] justify-center disabled:opacity-60 disabled:cursor-wait"
+              data-cursor="Start Audit →"
+              class="btn-roll btn-roll-ember w-full justify-center disabled:opacity-60 disabled:cursor-wait"
             >
               <span class="btn-roll-track">
                 <span id="edgeAuditBtnLabel" class="btn-roll-label">Request an Edge Audit &rarr;</span>
@@ -188,24 +188,24 @@ const { showPortrait = true } = Astro.props;
             </button>
           </div>
 
-          <p class="text-center font-mono text-[11px] text-ink-muted pt-1 m-0">
-            Zero sales pressure &middot; Handled under <a href="/privacy-policy/" class="underline hover:text-ink">UAE PDPL</a>
+          <p class="text-center font-sans text-[14px] text-[#4E525A] pt-1 m-0">
+            Zero sales pressure &middot; Handled under <a href="/privacy-policy/" class="underline hover:text-[#111214]">UAE PDPL</a>
           </p>
 
         </form>
 
         <!-- Confirmation State Panel -->
-        <div id="formSuccessPanel" class="hidden bg-canvas border border-hairline rounded-[16px] p-7 space-y-5" aria-live="polite">
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-status-green font-medium">
-            <span class="w-1.5 h-1.5 rounded-full bg-status-green"></span>
-            <span>REQUEST RECEIVED</span>
+        <div id="formSuccessPanel" class="hidden bg-[#FAF8F5] border border-hairline rounded-[20px] p-7 space-y-5" aria-live="polite">
+          <span class="arch-pill-tag bg-white text-[#15803D]">
+            <span class="w-2 h-2 rounded-full bg-[#15803D]"></span>
+            <span>Request Received</span>
           </span>
 
           <div class="space-y-2">
-            <h3 class="font-display text-2xl font-medium tracking-[-0.02em] text-ink leading-snug m-0">
+            <h3 class="font-display text-[26px] font-semibold text-[#111214] leading-snug m-0">
               Thank you. Your Edge Audit is queued.
             </h3>
-            <p id="formSuccessMessage" class="font-sans text-ink-secondary text-[15px] leading-relaxed m-0">
+            <p id="formSuccessMessage" class="font-sans text-[#1E2024] text-[17px] leading-relaxed m-0">
               Your Edge Audit request has been received. {siteConfig.founder} will review your website and reply within one working day.
             </p>
           </div>
@@ -216,7 +216,7 @@ const { showPortrait = true } = Astro.props;
               href={siteConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-roll btn-roll-primary w-full min-h-[48px] justify-center"
+              class="btn-roll btn-roll-primary w-full justify-center"
             >
               <span class="btn-roll-track">
                 <span class="btn-roll-label">Continue on WhatsApp &rarr;</span>
@@ -226,7 +226,7 @@ const { showPortrait = true } = Astro.props;
             <button 
               id="resetFormBtn"
               type="button" 
-              class="w-full min-h-[40px] font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted hover:text-ink transition-colors"
+              class="w-full min-h-[44px] font-sans text-[14px] font-semibold text-[#4E525A] hover:text-[#111214] transition-colors cursor-pointer"
             >
               Submit another enquiry
             </button>
