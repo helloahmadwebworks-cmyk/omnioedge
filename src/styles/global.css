@@ -13,10 +13,10 @@
 @font-face {
   font-family: "Newsreader Fallback";
   src: local("Georgia"), local("Times New Roman");
-  ascent-override: 94%;
-  descent-override: 24%;
+  ascent-override: 92%;
+  descent-override: 22%;
   line-gap-override: 0%;
-  size-adjust: 104%;
+  size-adjust: 97%;
 }
 
 @theme {

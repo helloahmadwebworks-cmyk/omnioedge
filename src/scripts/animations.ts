@@ -423,15 +423,24 @@ export function initOmnioEdgeMotion() {
     window.removeEventListener('scroll', onUserWake);
     window.removeEventListener('touchstart', onUserWake);
 
+    const yieldSlice = () => new Promise<void>((r) => setTimeout(r, 16));
+
     const shaderCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-shader]');
     let shaderHandle: { setScroll: (p: number) => void; destroy: () => void } | null = null;
     if (shaderCanvas) {
       const { mountHeroShader } = await import('./hero-shader');
       if (!cancelled) {
-        shaderHandle = mountHeroShader(shaderCanvas);
+        await yieldSlice();
+        if (!cancelled) shaderHandle = mountHeroShader(shaderCanvas);
       }
     }
 
+    if (cancelled) {
+      shaderHandle?.destroy();
+      return;
+    }
+
+    await yieldSlice();
     if (cancelled) {
       shaderHandle?.destroy();
       return;
@@ -637,18 +646,18 @@ export function initOmnioEdgeMotion() {
     if ('requestIdleCallback' in window) {
       (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
         () => void hydrateHeavyMotion(),
-        { timeout: 1400 }
+        { timeout: 3200 }
       );
     } else {
-      idleTimer = setTimeout(() => void hydrateHeavyMotion(), 900);
+      idleTimer = setTimeout(() => void hydrateHeavyMotion(), 2600);
     }
   };
 
   if (document.readyState === 'complete') {
-    idleTimer = setTimeout(scheduleHeavyIdle, 250);
+    idleTimer = setTimeout(scheduleHeavyIdle, 2200);
   } else {
     window.addEventListener('load', () => {
-      idleTimer = setTimeout(scheduleHeavyIdle, 250);
+      idleTimer = setTimeout(scheduleHeavyIdle, 2200);
     }, { once: true });
   }
 

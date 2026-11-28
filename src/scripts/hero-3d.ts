@@ -76,7 +76,10 @@ export function mountHero3DSculpture(
     (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
 
   const initThreeScene = async () => {
+    const nextFrameYield = () => new Promise<void>((r) => setTimeout(r, 16));
     const THREE = await import('./three-lite');
+    if (destroyed) return;
+    await nextFrameYield();
     if (destroyed) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -100,32 +103,32 @@ export function mountHero3DSculpture(
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
     camera.position.set(0, 0.15, 6.4);
 
-    scene.add(new THREE.AmbientLight(0xfaf8f5, 1.25));
+    scene.add(new THREE.AmbientLight(0xfaf8f5, 1.3));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
     keyLight.position.set(4, 5, 6);
     scene.add(keyLight);
 
-    const emberLight = new THREE.PointLight(0xd94e1f, 5.5, 14);
+    const emberLight = new THREE.PointLight(0xd94e1f, 4.8, 14);
     emberLight.position.set(-2.5, 1.8, 3.2);
     scene.add(emberLight);
 
-    const emeraldRim = new THREE.PointLight(0x0d6e5b, 4.2, 14);
+    const emeraldRim = new THREE.PointLight(0x0d6e5b, 3.8, 14);
     emeraldRim.position.set(3.2, -2.4, -2.5);
     scene.add(emeraldRim);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
+    // Lightweight MeshPhongMaterial avoids 500ms+ PBR clearcoat shader compilation in CPU WebGL renderers
     const coreGeo = new THREE.IcosahedronGeometry(0.88, 0);
-    const coreMat = new THREE.MeshPhysicalMaterial({
+    const coreMat = new THREE.MeshPhongMaterial({
       color: 0x111315,
-      metalness: 0.35,
-      roughness: 0.18,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.12,
+      specular: 0xff7a4d,
+      shininess: 85,
       emissive: 0x451607,
-      emissiveIntensity: 0.55,
+      emissiveIntensity: 0.5,
+      flatShading: true,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     rootGroup.add(coreMesh);
@@ -135,7 +138,7 @@ export function mountHero3DSculpture(
       color: 0xd94e1f,
       wireframe: true,
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.34,
     });
     const cageMesh = new THREE.Mesh(cageGeo, cageMat);
     rootGroup.add(cageMesh);
@@ -150,9 +153,9 @@ export function mountHero3DSculpture(
     const rings: Array<{
       pivot: InstanceType<typeof THREE.Group>;
       torus: InstanceType<typeof THREE.Mesh>;
-      torusMat: InstanceType<typeof THREE.MeshStandardMaterial>;
+      torusMat: InstanceType<typeof THREE.MeshPhongMaterial>;
       node: InstanceType<typeof THREE.Mesh>;
-      nodeMat: InstanceType<typeof THREE.MeshPhysicalMaterial>;
+      nodeMat: InstanceType<typeof THREE.MeshPhongMaterial>;
       radius: number;
       speed: number;
       angle: number;
@@ -164,24 +167,24 @@ export function mountHero3DSculpture(
       pivot.rotation.copy(cfg.tilt);
       rootGroup.add(pivot);
 
-      const torusGeo = new THREE.TorusGeometry(cfg.radius, 0.015, 16, 96);
-      const torusMat = new THREE.MeshStandardMaterial({
+      const torusGeo = new THREE.TorusGeometry(cfg.radius, 0.015, 12, 72);
+      const torusMat = new THREE.MeshPhongMaterial({
         color: idx % 2 === 0 ? 0x3b4046 : 0x0d6e5b,
-        metalness: 0.75,
-        roughness: 0.28,
+        specular: 0xffffff,
+        shininess: 60,
         emissive: 0x000000,
         emissiveIntensity: 0,
       });
       const torus = new THREE.Mesh(torusGeo, torusMat);
       pivot.add(torus);
 
-      const nodeMat = new THREE.MeshPhysicalMaterial({
+      const nodeMat = new THREE.MeshPhongMaterial({
         color: idx === 0 ? 0xd94e1f : 0x1a1d21,
-        metalness: 0.45,
-        roughness: 0.2,
-        clearcoat: 1.0,
+        specular: 0xfaf8f5,
+        shininess: 95,
         emissive: idx === 0 ? 0xd94e1f : 0x0d6e5b,
         emissiveIntensity: idx === 0 ? 0.65 : 0.22,
+        flatShading: true,
       });
       const node = new THREE.Mesh(cfg.geo, nodeMat);
       node.userData = { index: idx };
@@ -464,24 +467,24 @@ export function mountHero3DSculpture(
   stageEl.addEventListener('pointerenter', onEarlyInteract, { passive: true, once: true });
   window.addEventListener('scroll', onEarlyInteract, { passive: true, once: true });
 
-  // Defer WebGL Three.js hydration past critical LCP window so initial FCP/LCP has zero contention
+  // Hydrate immediately on user interaction, or safely post-LCP/TTI window via 3200ms fallback
   const scheduleIdleMount = () => {
     if (destroyed || started) return;
     if ('requestIdleCallback' in window) {
       (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
         () => void startScene(),
-        { timeout: 1800 }
+        { timeout: 3200 }
       );
     } else {
-      idleTimer = setTimeout(() => void startScene(), 1400);
+      idleTimer = setTimeout(() => void startScene(), 2800);
     }
   };
 
   if (document.readyState === 'complete') {
-    idleTimer = setTimeout(scheduleIdleMount, 350);
+    idleTimer = setTimeout(scheduleIdleMount, 2400);
   } else {
     window.addEventListener('load', () => {
-      idleTimer = setTimeout(scheduleIdleMount, 350);
+      idleTimer = setTimeout(scheduleIdleMount, 2400);
     }, { once: true });
   }
 

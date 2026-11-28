@@ -53,6 +53,20 @@ const hudLabels = [
     data-hero-shell
     class="relative min-h-[100svh] overflow-x-clip bg-[#FAF8F5] text-[#111315] flex items-center pt-10 pb-14 sm:pt-14 sm:pb-16 lg:py-20"
   >
+    <!-- Instant 0ms SVG Topographic Contour Backdrop before WebGL2 silk shader wakes -->
+    <svg
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+    >
+      <g fill="none" stroke="rgba(217,78,31,0.18)" stroke-width="1.2">
+        <path d="M-40 640 Q 340 420, 740 520 T 1500 320" />
+        <path d="M-40 700 Q 360 470, 760 570 T 1500 380" />
+        <path d="M-40 760 Q 380 520, 780 620 T 1500 440" stroke="rgba(13,110,91,0.16)" />
+        <path d="M520 -40 Q 820 260, 1060 220 T 1520 580" />
+      </g>
+    </svg>
     <canvas
       data-hero-shader
       aria-hidden="true"
