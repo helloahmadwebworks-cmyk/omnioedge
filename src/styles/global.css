@@ -308,15 +308,15 @@ p {
   }
 
   .btn-roll-ember {
-    background-color: #D94E1F;
+    background-color: #B53B12;
     color: #FFFFFF !important;
-    border: 1px solid #D94E1F;
+    border: 1px solid #B53B12;
   }
 
   .btn-roll-ember:hover,
   .btn-roll-ember:focus-visible {
-    background-color: #B53B12;
-    border-color: #B53B12;
+    background-color: #942D0B;
+    border-color: #942D0B;
   }
 
   .btn-roll-secondary {

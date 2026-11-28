@@ -31,11 +31,11 @@ export function mountHero3DSculpture(
   stageEl: HTMLElement
 ): Hero3DHandle {
   let destroyed = false;
+  let started = false;
   let innerCleanup: (() => void) | null = null;
   let scrollProgress = 0;
   let onScrollUpdate: ((p: number) => void) | null = null;
 
-  // Instantaneous HUD interaction even before lazy Three chunk arrives
   const hudEls = Array.from(stageEl.querySelectorAll<HTMLElement>('[data-hero-hud]'));
   const impactTitleEl = stageEl.querySelector<HTMLElement>('[data-hero-impact-title]');
   const impactDescEl = stageEl.querySelector<HTMLElement>('[data-hero-impact-desc]');
@@ -61,8 +61,12 @@ export function mountHero3DSculpture(
       e.preventDefault();
       e.stopPropagation();
       updateDomSelection(idx);
+      void startScene();
     };
-    const onHudEnter = () => updateDomSelection(idx);
+    const onHudEnter = () => {
+      updateDomSelection(idx);
+      void startScene();
+    };
     hud.addEventListener('click', onHudClick);
     hud.addEventListener('pointerenter', onHudEnter, { passive: true });
   });
@@ -222,6 +226,41 @@ export function mountHero3DSculpture(
     let dragDistance = 0;
     let lastPointerX = 0;
     let lastPointerY = 0;
+    let activeUntil = performance.now() + 4000;
+    let rafId = 0;
+    let lastTime = performance.now();
+    let lastDraw = 0;
+
+    // Cache layout metrics cleanly outside RAF to prevent forced reflows & CLS
+    let canvasLeft = 0;
+    let canvasTop = 0;
+    let stageWidth = 360;
+    let stageHeight = 360;
+    let hudHalfWidths = hudEls.map(() => 64);
+    let hudBasePctX = hudEls.map((h) => Number(h.dataset.baseX || 50));
+    let hudBasePctY = hudEls.map((h) => Number(h.dataset.baseY || 50));
+
+    const measureGeometry = () => {
+      const rect = canvas.getBoundingClientRect();
+      canvasLeft = rect.left;
+      canvasTop = rect.top;
+      stageWidth = Math.max(1, Math.floor(rect.width));
+      stageHeight = Math.max(1, Math.floor(rect.height));
+      hudHalfWidths = hudEls.map((h) => Math.max(40, h.offsetWidth * 0.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5));
+      renderer.setSize(stageWidth, stageHeight, false);
+      camera.aspect = stageWidth / stageHeight;
+      camera.updateProjectionMatrix();
+    };
+    measureGeometry();
+
+    const wakeLoop = (ms = 3500) => {
+      activeUntil = Math.max(activeUntil, performance.now() + ms);
+      if (!rafId && !reducedMotion && !destroyed) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
 
     const onPointerDown = (e: PointerEvent) => {
       if ((e.target as HTMLElement | null)?.closest('[data-hero-hud], a')) return;
@@ -229,15 +268,16 @@ export function mountHero3DSculpture(
       dragDistance = 0;
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch {}
+      wakeLoop(4500);
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.x = ((e.clientX - canvasLeft) / stageWidth) * 2 - 1;
+      pointer.y = -((e.clientY - canvasTop) / stageHeight) * 2 + 1;
+      wakeLoop(3000);
 
       if (isDragging) {
         const dx = e.clientX - lastPointerX;
@@ -260,7 +300,7 @@ export function mountHero3DSculpture(
           }
           canvas.style.cursor = 'pointer';
         } else {
-          canvas.style.cursor = isDragging ? 'grabbing' : 'grab';
+          canvas.style.cursor = 'grab';
         }
       }
     };
@@ -285,52 +325,50 @@ export function mountHero3DSculpture(
     canvas.addEventListener('pointerup', onPointerUp, { passive: true });
     canvas.addEventListener('pointercancel', onPointerUp, { passive: true });
 
-    let stageWidth = Math.max(1, canvas.clientWidth);
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const width = Math.max(1, Math.floor(rect.width));
-      const height = Math.max(1, Math.floor(rect.height));
-      stageWidth = width;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5));
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
+    const onResize = () => {
+      measureGeometry();
+      wakeLoop(1000);
     };
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
 
     let isVisible = true;
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) wakeLoop(2500);
       },
       { threshold: 0.02 }
     );
     observer.observe(canvas);
 
     const tmpVec = new THREE.Vector3();
-    let lastTime = performance.now();
-    let lastDraw = 0;
-    let rafId = 0;
 
+    // Pure transform3d GPU HUD projection relative to SSR base coordinates (0 CLS, 0 reflow)
     const projectHudPositions = () => {
       rings.forEach((r, idx) => {
         const hud = hudEls[idx];
         if (!hud) return;
         r.node.getWorldPosition(tmpVec);
         tmpVec.project(camera);
-        const halfWidthPct = stageWidth > 0 ? ((hud.offsetWidth * 0.5) / stageWidth) * 100 : 14;
-        const minX = Math.max(8, Math.min(40, halfWidthPct + 3));
-        const maxX = Math.min(92, Math.max(60, 100 - halfWidthPct - 3));
-        const px = Math.max(minX, Math.min(maxX, (tmpVec.x * 0.5 + 0.5) * 100));
-        const py = Math.max(14, Math.min(84, (-tmpVec.y * 0.5 + 0.5) * 100));
-        hud.style.left = `${px.toFixed(2)}%`;
-        hud.style.top = `${py.toFixed(2)}%`;
+
+        const halfPctX = (hudHalfWidths[idx] / stageWidth) * 100;
+        const minX = Math.max(8, Math.min(40, halfPctX + 3));
+        const maxX = Math.min(92, Math.max(60, 100 - halfPctX - 3));
+        const targetPctX = Math.max(minX, Math.min(maxX, (tmpVec.x * 0.5 + 0.5) * 100));
+        const targetPctY = Math.max(14, Math.min(84, (-tmpVec.y * 0.5 + 0.5) * 100));
+
+        const dxPx = ((targetPctX - hudBasePctX[idx]) / 100) * stageWidth;
+        const dyPx = ((targetPctY - hudBasePctY[idx]) / 100) * stageHeight;
+        hud.style.transform = `translate3d(${dxPx.toFixed(1)}px, ${dyPx.toFixed(1)}px, 0)`;
       });
     };
 
     const renderFrame = (now: number) => {
-      if (destroyed) return;
+      if (destroyed) {
+        rafId = 0;
+        return;
+      }
+
       const constrained = isConstrainedDevice();
       const shouldDraw = !constrained || isDragging || now - lastDraw >= 33.3 || lastDraw === 0;
       if (isVisible && shouldDraw) {
@@ -367,12 +405,15 @@ export function mountHero3DSculpture(
         projectHudPositions();
       }
 
-      if (!reducedMotion) {
+      if (!reducedMotion && (isDragging || now < activeUntil)) {
         rafId = requestAnimationFrame(renderFrame);
+      } else {
+        rafId = 0;
       }
     };
 
     onScrollUpdate = () => {
+      wakeLoop(1800);
       if (reducedMotion) renderFrame(performance.now());
     };
 
@@ -380,8 +421,9 @@ export function mountHero3DSculpture(
 
     innerCleanup = () => {
       cancelAnimationFrame(rafId);
+      rafId = 0;
       observer.disconnect();
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
@@ -400,14 +442,47 @@ export function mountHero3DSculpture(
     };
   };
 
-  // Non-blocking first-paint scheduling via requestIdleCallback + 120ms fallback
-  if ('requestIdleCallback' in window) {
-    (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
-      () => void initThreeScene(),
-      { timeout: 120 }
-    );
+  let idleTimer: ReturnType<typeof setTimeout> | null = null;
+  const startScene = async () => {
+    if (started || destroyed) return;
+    started = true;
+    if (idleTimer) {
+      clearTimeout(idleTimer);
+      idleTimer = null;
+    }
+    stageEl.removeEventListener('pointerdown', onEarlyInteract);
+    stageEl.removeEventListener('pointerenter', onEarlyInteract);
+    window.removeEventListener('scroll', onEarlyInteract);
+    await initThreeScene();
+  };
+
+  const onEarlyInteract = () => {
+    void startScene();
+  };
+
+  stageEl.addEventListener('pointerdown', onEarlyInteract, { passive: true, once: true });
+  stageEl.addEventListener('pointerenter', onEarlyInteract, { passive: true, once: true });
+  window.addEventListener('scroll', onEarlyInteract, { passive: true, once: true });
+
+  // Defer WebGL Three.js hydration past critical LCP window so initial FCP/LCP has zero contention
+  const scheduleIdleMount = () => {
+    if (destroyed || started) return;
+    if ('requestIdleCallback' in window) {
+      (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
+        () => void startScene(),
+        { timeout: 1800 }
+      );
+    } else {
+      idleTimer = setTimeout(() => void startScene(), 1400);
+    }
+  };
+
+  if (document.readyState === 'complete') {
+    idleTimer = setTimeout(scheduleIdleMount, 350);
   } else {
-    setTimeout(() => void initThreeScene(), 120);
+    window.addEventListener('load', () => {
+      idleTimer = setTimeout(scheduleIdleMount, 350);
+    }, { once: true });
   }
 
   return {
@@ -417,6 +492,10 @@ export function mountHero3DSculpture(
     },
     destroy: () => {
       destroyed = true;
+      if (idleTimer) clearTimeout(idleTimer);
+      stageEl.removeEventListener('pointerdown', onEarlyInteract);
+      stageEl.removeEventListener('pointerenter', onEarlyInteract);
+      window.removeEventListener('scroll', onEarlyInteract);
       innerCleanup?.();
     },
   };

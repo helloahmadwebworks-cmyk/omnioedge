@@ -11,7 +11,7 @@ const divisions = getFourPillars();
     <!-- Header -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
       <div class="max-w-[820px]">
-        <span class="arch-eyebrow block mb-4 text-[#D94E1F]">
+        <span class="arch-eyebrow block mb-4 !text-[#B53B12]">
           02 / CAPABILITIES STUDIO &middot; 4 CORE DIVISIONS
         </span>
         <h2 class="arch-heading m-0">
@@ -31,7 +31,7 @@ const divisions = getFourPillars();
     <!-- Interactive 2-Column Studio Showcase -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       
-      <!-- Left 6 Cols: Large Bold Clickable Division Tabs + GSAP Flip Indicator -->
+      <!-- Left 6 Cols: Accessible Division Accordion Tabs + GSAP Flip Indicator -->
       <div class="lg:col-span-6 space-y-4">
         {divisions.map((div, idx) => {
           const isActive = idx === 0;
@@ -39,7 +39,6 @@ const divisions = getFourPillars();
             <div 
               class={`cap-tab relative rounded-[24px] border p-5 sm:p-7 cursor-pointer transition-colors duration-300 ${isActive ? 'is-active bg-white border-hairline shadow-[0_18px_45px_rgba(17,18,20,0.06)]' : 'bg-white/60 border-hairline hover:bg-white'}`}
               data-division-tab
-              aria-selected={isActive ? 'true' : 'false'}
               data-cursor="EXPLORE"
             >
               <!-- GSAP Flip Shared Layout Indicator Frame -->
@@ -53,19 +52,24 @@ const divisions = getFourPillars();
                 )}
               </div>
 
-              <div class="relative z-10 flex items-baseline justify-between gap-4">
-                <div class="flex items-baseline gap-3">
-                  <span class="font-sans text-[15px] font-bold text-[#D94E1F]">
+              <button
+                type="button"
+                data-division-trigger
+                aria-expanded={isActive ? 'true' : 'false'}
+                class="relative z-10 w-full flex items-baseline justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
+              >
+                <span class="flex items-baseline gap-3">
+                  <span class="font-sans text-[15px] font-bold text-[#B53B12]">
                     {div.number}
                   </span>
                   <h3 class="font-display text-[24px] sm:text-[32px] font-semibold tracking-[-0.025em] text-[#111214] m-0">
                     {div.title}
                   </h3>
-                </div>
+                </span>
                 <span class="text-[13.5px] sm:text-[14px] font-semibold text-[#4E525A] shrink-0">
                   {div.services.length} Services
                 </span>
-              </div>
+              </button>
 
               <div class="cap-tab-body relative z-10 pt-4 space-y-5">
                 <p class="font-sans text-[17.5px] sm:text-[18px] leading-[1.6] text-[#1E2024] m-0">
@@ -125,7 +129,7 @@ const divisions = getFourPillars();
           <div data-division-panel class="lg:[transform-style:preserve-3d] absolute inset-0 p-5 sm:p-8 flex flex-col justify-between">
             <!-- Layer 3 (Z = 72px): Floating Header Metrics -->
             <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[13px] sm:text-[14px] font-semibold text-[#D94E1F]">01 &middot; Web &amp; Commerce Studio</span>
+              <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">01 &middot; Web &amp; Commerce Studio</span>
               <span class="rounded-full bg-[#0D6E5B]/30 border border-[#34D399]/35 text-[#34D399] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-lg backdrop-blur-md">0.6s Load Speed</span>
             </div>
 
@@ -133,10 +137,10 @@ const divisions = getFourPillars();
             <div class="lg:[transform:translateZ(38px)] lg:[transform-style:preserve-3d] my-auto rounded-[20px] sm:rounded-[24px] bg-[#1A1D21] border border-white/14 p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-2xl">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 sm:pb-4">
                 <div>
-                  <span class="text-[12.5px] sm:text-[13.5px] text-white/65 block">Luxury Flagship Checkout &middot; Dubai</span>
+                  <span class="text-[12.5px] sm:text-[13.5px] text-white/70 block">Luxury Flagship Checkout &middot; Dubai</span>
                   <span class="font-display text-[18px] sm:text-[22px] font-semibold text-[#FAF8F5]">Shopify Plus + Odoo Sync</span>
                 </div>
-                <span class="lg:[transform:translateZ(34px)] rounded-full bg-[#D94E1F] text-white px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-xl">+38% Conversion</span>
+                <span class="lg:[transform:translateZ(34px)] rounded-full bg-[#B53B12] text-white px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-xl">+38% Conversion</span>
               </div>
 
               <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
@@ -169,7 +173,7 @@ const divisions = getFourPillars();
           <!-- Division 02 Visual Artwork -->
           <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-5 sm:p-8 flex flex-col justify-between">
             <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[13px] sm:text-[14px] font-semibold text-[#D94E1F]">02 &middot; Search &amp; Marketing Studio</span>
+              <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">02 &middot; Search &amp; Marketing Studio</span>
               <span class="rounded-full bg-[#D94E1F]/25 border border-[#D94E1F]/40 text-[#FAF8F5] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-lg">SEO + AI Search (GEO)</span>
             </div>
 
@@ -182,11 +186,11 @@ const divisions = getFourPillars();
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div class="rounded-2xl bg-[#111315] border border-white/10 p-3.5 sm:p-4">
-                  <span class="text-[12.5px] sm:text-[13.5px] text-white/65 block">Bilingual Search</span>
+                  <span class="text-[12.5px] sm:text-[13.5px] text-white/75 block">Bilingual Search</span>
                   <span class="text-[15.5px] sm:text-[18px] font-bold text-[#FAF8F5]">Arabic &amp; English</span>
                 </div>
-                <div class="rounded-2xl bg-[#111315] border border-[#D94E1F]/50 p-3.5 sm:p-4">
-                  <span class="text-[12.5px] sm:text-[13.5px] text-[#D94E1F] block">Qualified Leads</span>
+                <div class="rounded-2xl bg-[#111315] border border-[#FF7A4D]/50 p-3.5 sm:p-4">
+                  <span class="text-[12.5px] sm:text-[13.5px] text-[#FF7A4D] block">Qualified Leads</span>
                   <span class="text-[15.5px] sm:text-[18px] font-bold text-[#FAF8F5]">Zero Ad Waste</span>
                 </div>
               </div>
@@ -201,7 +205,7 @@ const divisions = getFourPillars();
           <!-- Division 03 Visual Artwork -->
           <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-5 sm:p-8 flex flex-col justify-between">
             <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[13px] sm:text-[14px] font-semibold text-[#D94E1F]">03 &middot; Brand &amp; Content Studio</span>
+              <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">03 &middot; Brand &amp; Content Studio</span>
               <span class="rounded-full bg-white/15 border border-white/20 text-[#FAF8F5] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-lg">Arabic &amp; English Design</span>
             </div>
 
@@ -230,7 +234,7 @@ const divisions = getFourPillars();
           <!-- Division 04 Visual Artwork -->
           <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-5 sm:p-8 flex flex-col justify-between">
             <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[13px] sm:text-[14px] font-semibold text-[#D94E1F]">04 &middot; Data, Software &amp; AI</span>
+              <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">04 &middot; Data, Software &amp; AI</span>
               <span class="rounded-full bg-[#0D6E5B]/30 border border-[#34D399]/35 text-[#34D399] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-lg">Algoscale + Insighto.ai</span>
             </div>
 
@@ -240,7 +244,7 @@ const divisions = getFourPillars();
                   <span class="text-[13px] text-[#34D399] font-semibold block">WhatsApp AI Concierge</span>
                   <span class="text-[14.5px] sm:text-[16px] text-[#FAF8F5]">Qualifies buyer &amp; books calendar in 4s</span>
                 </div>
-                <span class="lg:[transform:translateZ(34px)] text-[#D94E1F] font-bold text-[15px] shrink-0">24/7</span>
+                <span class="lg:[transform:translateZ(34px)] text-[#FF7A4D] font-bold text-[15px] shrink-0">24/7</span>
               </div>
               <div class="rounded-2xl bg-[#111315] border border-white/10 p-3.5 sm:p-4 flex items-center justify-between gap-3">
                 <div>

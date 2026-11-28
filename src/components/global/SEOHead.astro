@@ -21,7 +21,7 @@ const canonicalUrl = rawCanonical === baseSite || rawCanonical === `${baseSite}/
 const ogImageUrl = seo.ogImage && !seo.ogImage.includes('localhost')
   ? seo.ogImage
   : `${baseSite}/images/editorial-fallback.jpg`;
-const googleFontsHref = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+const googleFontsHref = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
 ---
 
 <head>
@@ -56,7 +56,16 @@ const googleFontsHref = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono
   <!-- Non-Blocking Gallery-Grade Editorial Typography with Metric-Matched Fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href={googleFontsHref} media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href={googleFontsHref} media="print" data-async-fonts />
+  <script is:inline>
+    (function () {
+      var l = document.querySelector('link[data-async-fonts]');
+      if (l) {
+        if (l.sheet) { l.media = 'all'; }
+        else { l.addEventListener('load', function () { l.media = 'all'; }); }
+      }
+    })();
+  </script>
   <noscript>
     <link href={googleFontsHref} rel="stylesheet" />
   </noscript>

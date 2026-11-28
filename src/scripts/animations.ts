@@ -146,7 +146,7 @@ export function initOmnioEdgeMotion() {
     }
 
     if (handle) {
-      handle.setAttribute('aria-valuenow', '52');
+      handle.removeAttribute('aria-valuenow');
     }
   });
 
@@ -164,7 +164,8 @@ export function initOmnioEdgeMotion() {
 
     divisionTabs.forEach((tab, i) => {
       const active = i === index;
-      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      const triggerBtn = tab.querySelector<HTMLElement>('[data-division-trigger]');
+      if (triggerBtn) triggerBtn.setAttribute('aria-expanded', active ? 'true' : 'false');
       tab.classList.toggle('is-active', active);
       const slot = tab.querySelector<HTMLElement>('[data-flip-slot]');
       if (active && flipFrame && slot) {
@@ -689,5 +690,9 @@ export function initOmnioEdgeMotion() {
   };
 }
 
-document.addEventListener('DOMContentLoaded', initOmnioEdgeMotion);
-document.addEventListener('astro:page-load', initOmnioEdgeMotion);
+const scheduleMotionInit = () => {
+  requestAnimationFrame(() => initOmnioEdgeMotion());
+};
+
+document.addEventListener('DOMContentLoaded', scheduleMotionInit);
+document.addEventListener('astro:page-load', scheduleMotionInit);

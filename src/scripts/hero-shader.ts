@@ -120,17 +120,22 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
   let destroyed = false;
 
   const mouse = { x: 0.72, y: 0.52, tx: 0.72, ty: 0.52, vel: 0 };
+  let activeUntil = performance.now() + 2600;
+  let canvasRect = canvas.getBoundingClientRect();
 
   const onPointerMove = (e: PointerEvent) => {
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = (e.clientX - rect.left) / rect.width;
-    const ny = 1 - (e.clientY - rect.top) / rect.height;
+    if (!canvasRect.width || !canvasRect.height) return;
+    const nx = (e.clientX - canvasRect.left) / canvasRect.width;
+    const ny = 1 - (e.clientY - canvasRect.top) / canvasRect.height;
     const dx = nx - mouse.tx;
     const dy = ny - mouse.ty;
     mouse.vel = Math.min(1.5, mouse.vel + Math.hypot(dx, dy) * 6);
     mouse.tx = nx;
     mouse.ty = ny;
+    activeUntil = performance.now() + 2400;
+    if (!rafId && !reducedMotion && !destroyed) {
+      rafId = requestAnimationFrame(render);
+    }
   };
 
   window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -138,6 +143,10 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
   const observer = new IntersectionObserver(
     (entries) => {
       isVisible = entries[0]?.isIntersecting ?? true;
+      if (isVisible && !rafId && !reducedMotion && !destroyed) {
+        activeUntil = performance.now() + 1800;
+        rafId = requestAnimationFrame(render);
+      }
     },
     { threshold: 0.02 }
   );
@@ -223,22 +232,27 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
 
   const resize = () => {
     if (destroyed) return;
+    canvasRect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, isConstrainedDevice() ? 1.25 : 1.5);
-    const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-    const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    const width = Math.max(1, Math.floor(canvasRect.width * dpr));
+    const height = Math.max(1, Math.floor(canvasRect.height * dpr));
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
       gl.viewport(0, 0, width, height);
     }
+    activeUntil = performance.now() + 1200;
   };
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
   const start = performance.now();
   let lastDraw = 0;
-  const render = (now: number) => {
-    if (destroyed) return;
+  function render(now: number) {
+    if (destroyed) {
+      rafId = 0;
+      return;
+    }
     const constrained = isConstrainedDevice();
     const minFrameMs = constrained ? 33.3 : 0;
     if (isVisible && (!constrained || now - lastDraw >= minFrameMs || lastDraw === 0)) {
@@ -256,17 +270,21 @@ export function mountHeroShader(canvas: HTMLCanvasElement): HeroShaderHandle {
       if (uOctaves) gl.uniform1i(uOctaves, constrained ? 3 : 5);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
-    if (!reducedMotion) {
+    if (!reducedMotion && (now < activeUntil || mouse.vel > 0.02)) {
       rafId = requestAnimationFrame(render);
+    } else {
+      rafId = 0;
     }
-  };
+  }
 
+  // Paint first frame after initial layout settles to keep main thread crisp during FCP/LCP
   rafId = requestAnimationFrame(render);
 
   return {
     setScroll: (p: number) => {
       scrollVal = p;
-      if (reducedMotion) render(performance.now());
+      activeUntil = performance.now() + 1500;
+      if (reducedMotion || !rafId) render(performance.now());
     },
     destroy: () => {
       destroyed = true;

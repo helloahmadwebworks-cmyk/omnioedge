@@ -107,6 +107,24 @@ const hudLabels = [
           <!-- 3D Viewport & Projected Orbiting HUD Labels -->
           <div class="relative aspect-square w-full rounded-[22px] sm:rounded-[24px] bg-gradient-to-br from-[#FAF8F5]/90 via-[#EFECE4]/70 to-[#E5DFD2]/60 border border-[#111315]/10 overflow-hidden" data-cursor="360° DRAG">
             
+            <!-- Instant 0ms Vector Orbital Blueprint (Fades behind canvas as Three.js hydrates) -->
+            <svg viewBox="0 0 360 360" class="pointer-events-none absolute inset-0 h-full w-full opacity-75" aria-hidden="true">
+              <defs>
+                <radialGradient id="heroCoreGrad" cx="45%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#2B3038" />
+                  <stop offset="65%" stop-color="#111315" />
+                  <stop offset="100%" stop-color="#451607" />
+                </radialGradient>
+              </defs>
+              <g fill="none" stroke="rgba(17,19,21,0.14)" stroke-width="1.2">
+                <ellipse cx="180" cy="180" rx="142" ry="62" transform="rotate(-18 180 180)" />
+                <ellipse cx="180" cy="180" rx="126" ry="54" transform="rotate(28 180 180)" stroke="rgba(13,110,91,0.38)" />
+                <ellipse cx="180" cy="180" rx="110" ry="46" transform="rotate(-52 180 180)" stroke="rgba(217,78,31,0.38)" />
+              </g>
+              <circle cx="180" cy="180" r="46" fill="url(#heroCoreGrad)" />
+              <circle cx="180" cy="180" r="56" fill="none" stroke="rgba(217,78,31,0.35)" stroke-dasharray="4 4" />
+            </svg>
+
             <div class="absolute top-3 left-3.5 sm:top-3.5 sm:left-4 z-10 pointer-events-none flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#0D6E5B]"></span>
               <span class="text-[13px] sm:text-[13.5px] font-semibold text-[#111315]">Unified Core &middot; Drag 360&deg;</span>
@@ -114,7 +132,7 @@ const hudLabels = [
 
             <canvas 
               data-hero-3d
-              class="w-full h-full block touch-pan-y"
+              class="relative z-[2] w-full h-full block touch-pan-y"
               aria-label="Interactive 3D sculpture representing OmnioEdge's 4 connected divisions"
             ></canvas>
 
@@ -123,6 +141,8 @@ const hudLabels = [
               <button
                 type="button"
                 data-hero-hud={idx}
+                data-base-x={idx % 2 === 0 ? '28' : '72'}
+                data-base-y={idx < 2 ? '26' : '72'}
                 class={`hero-3d-hud ${idx === 0 ? 'is-active' : ''} absolute -translate-x-1/2 -translate-y-1/2 z-20 whitespace-nowrap rounded-full border px-2.5 sm:px-3 py-1.5 text-[12px] sm:text-[13px] font-semibold shadow-md backdrop-blur-md transition-colors cursor-pointer`}
                 style={`left: ${idx % 2 === 0 ? '28%' : '72%'}; top: ${idx < 2 ? '26%' : '72%'};`}
               >
@@ -137,18 +157,18 @@ const hudLabels = [
             class="rounded-[20px] bg-[#111315] text-[#FAF8F5] p-5 space-y-2.5 border border-white/10"
           >
             <div class="flex items-center justify-between gap-3">
-              <span data-hero-impact-title class="font-sans text-[15px] font-semibold text-[#D94E1F]">
+              <span data-hero-impact-title class="font-sans text-[15px] font-semibold text-[#FF7A4D]">
                 01 &middot; Web &amp; Commerce
               </span>
               <a 
                 data-hero-impact-link 
                 href="/services/web-design-development/"
-                class="text-[14px] font-semibold text-[#FAF8F5] hover:text-[#D94E1F] transition-colors shrink-0"
+                class="text-[14px] font-semibold text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors shrink-0"
               >
                 Explore Division &rarr;
               </a>
             </div>
-            <p data-hero-impact-desc class="text-[15px] leading-relaxed text-white/80 m-0">
+            <p data-hero-impact-desc class="text-[15px] leading-relaxed text-white/85 m-0">
               Sub-second Shopify Plus storefronts, corporate platforms, Odoo/Zoho sync &amp; Tabby/Tamara checkouts.
             </p>
           </div>

@@ -120,16 +120,15 @@ export function mountGCCGlobe(canvas: HTMLCanvasElement): GCCGlobeHandle {
     let lastX = 0;
     let lastY = 0;
 
-    onScrollVel = (vel: number) => {
-      scrollBoost = Math.max(-1.8, Math.min(1.8, vel * 0.04));
-    };
-
     const onDown = (e: PointerEvent) => {
       isDragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch {}
       canvas.style.cursor = 'grabbing';
+      if (typeof wakeGlobe === 'function') wakeGlobe(3500);
     };
     const onMove = (e: PointerEvent) => {
       if (!isDragging) return;
@@ -167,21 +166,34 @@ export function mountGCCGlobe(canvas: HTMLCanvasElement): GCCGlobeHandle {
     window.addEventListener('resize', resize, { passive: true });
 
     let isVisible = true;
+    let rafId = 0;
+    let lastTime = performance.now();
+    let lastDraw = 0;
+    let pulseTime = 0;
+    let activeUntil = performance.now() + 3000;
+
+    const wakeGlobe = (ms = 2500) => {
+      activeUntil = Math.max(activeUntil, performance.now() + ms);
+      if (!rafId && !reducedMotion && !destroyed) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
     const visObserver = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) wakeGlobe(2500);
       },
       { threshold: 0.02 }
     );
     visObserver.observe(canvas);
 
-    let rafId = 0;
-    let lastTime = performance.now();
-    let lastDraw = 0;
-    let pulseTime = 0;
-
     const render = (now: number) => {
-      if (destroyed) return;
+      if (destroyed) {
+        rafId = 0;
+        return;
+      }
       const constrained = isConstrainedDevice();
       const shouldDraw = !constrained || isDragging || now - lastDraw >= 33.3 || lastDraw === 0;
 
@@ -206,9 +218,16 @@ export function mountGCCGlobe(canvas: HTMLCanvasElement): GCCGlobeHandle {
         renderer.render(scene, camera);
       }
 
-      if (!reducedMotion) {
+      if (!reducedMotion && (isDragging || now < activeUntil)) {
         rafId = requestAnimationFrame(render);
+      } else {
+        rafId = 0;
       }
+    };
+
+    onScrollVel = (vel: number) => {
+      scrollBoost = Math.max(-1.8, Math.min(1.8, vel * 0.04));
+      wakeGlobe(2000);
     };
 
     rafId = requestAnimationFrame(render);
