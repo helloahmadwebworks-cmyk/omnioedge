@@ -1,5 +1,5 @@
 ---
-// DivisionsLedger.astro - Capabilities Studio Wired to GSAP Flip ([data-division-tab], [data-flip-id], [data-studio-stage], [data-division-panel])
+// DivisionsLedger.astro - Apple VisionOS Multi-Layer 3D Z-Depth Capabilities Studio (0px Grid -> 38px Core Card -> 72px Floating Metrics)
 import { getFourPillars } from '../../lib/cms/four-pillars';
 
 const divisions = getFourPillars();
@@ -93,28 +93,48 @@ const divisions = getFourPillars();
         })}
       </div>
 
-      <!-- Right 6 Cols: Sticky 4:5 Bespoke Studio Visual Showcase with 3D Gyro-Tilt & Sheen -->
+      <!-- Right 6 Cols: Sticky 4:5 VisionOS 3-Layer Z-Depth Studio Canvas -->
       <div class="lg:col-span-6 lg:sticky lg:top-28" style="perspective: 1100px;">
         <div 
           data-studio-stage
           data-cursor="INTERACT"
           style="transform-style: preserve-3d;"
-          class="relative rounded-[28px] bg-[#111315] text-[#FAF8F5] border border-white/15 aspect-[4/4.6] overflow-hidden shadow-[0_28px_75px_rgba(17,18,20,0.16)]"
+          class="relative rounded-[28px] bg-[#111315] text-[#FAF8F5] border border-white/15 aspect-[4/4.6] shadow-[0_28px_75px_rgba(17,18,20,0.18)]"
         >
+          <!-- Layer 1 (Z = 0px): Shared Architectural Coordinate Grid SVG -->
+          <svg 
+            viewBox="0 0 400 460" 
+            style="transform: translateZ(0px);"
+            class="absolute inset-0 w-full h-full pointer-events-none opacity-35 rounded-[28px]"
+            aria-hidden="true"
+          >
+            <g stroke="rgba(250,248,245,0.12)" stroke-width="1">
+              <line x1="80" y1="0" x2="80" y2="460" />
+              <line x1="200" y1="0" x2="200" y2="460" />
+              <line x1="320" y1="0" x2="320" y2="460" />
+              <line x1="0" y1="115" x2="400" y2="115" />
+              <line x1="0" y1="230" x2="400" y2="230" />
+              <line x1="0" y1="345" x2="400" y2="345" />
+            </g>
+            <circle cx="200" cy="230" r="140" fill="none" stroke="rgba(217,78,31,0.28)" stroke-dasharray="6 6" stroke-width="1.2" />
+          </svg>
+
           <!-- Division 01 Visual Artwork -->
-          <div data-division-panel class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
+          <div data-division-panel style="transform-style: preserve-3d;" class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
+            <!-- Layer 3 (Z = 72px): Floating Header Metrics -->
+            <div style="transform: translateZ(72px);" class="flex items-center justify-between">
               <span class="text-[14px] font-semibold text-[#D94E1F]">01 &middot; Web &amp; Commerce Studio</span>
-              <span class="rounded-full bg-[#0F766E]/25 text-[#34D399] px-3.5 py-1 text-[13.5px] font-semibold">0.6s Load Speed</span>
+              <span class="rounded-full bg-[#0D6E5B]/30 border border-[#34D399]/35 text-[#34D399] px-3.5 py-1 text-[13.5px] font-semibold shadow-lg backdrop-blur-md">0.6s Load Speed</span>
             </div>
 
-            <div class="my-auto rounded-[24px] bg-[#1A1D21] border border-white/12 p-6 space-y-5 shadow-2xl">
+            <!-- Layer 2 (Z = 38px): Main Storefront Card + Layer 3 (Z = 72px) Badge -->
+            <div style="transform: translateZ(38px); transform-style: preserve-3d;" class="my-auto rounded-[24px] bg-[#1A1D21] border border-white/14 p-6 space-y-5 shadow-2xl">
               <div class="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
-                  <span class="text-[13.5px] text-white/65 block">Luxury Flagship Checkout · Dubai</span>
+                  <span class="text-[13.5px] text-white/65 block">Luxury Flagship Checkout &middot; Dubai</span>
                   <span class="font-display text-[22px] font-semibold text-[#FAF8F5]">Shopify Plus + Odoo Sync</span>
                 </div>
-                <span class="rounded-full bg-[#D94E1F] text-white px-3.5 py-1 text-[13.5px] font-semibold">+38% Conversion</span>
+                <span style="transform: translateZ(34px);" class="rounded-full bg-[#D94E1F] text-white px-3.5 py-1 text-[13.5px] font-semibold shadow-xl">+38% Conversion</span>
               </div>
 
               <div class="grid grid-cols-3 gap-3 text-center">
@@ -122,7 +142,7 @@ const divisions = getFourPillars();
                   <span class="text-[13px] text-white/60 block mb-1">Checkout</span>
                   <span class="text-[15px] font-semibold text-[#FAF8F5]">Apple Pay</span>
                 </div>
-                <div class="rounded-2xl bg-[#111315] border border-[#0F766E]/60 p-4">
+                <div class="rounded-2xl bg-[#111315] border border-[#0D6E5B]/60 p-4">
                   <span class="text-[13px] text-[#34D399] block mb-1">UAE BNPL</span>
                   <span class="text-[15px] font-semibold text-[#FAF8F5]">Tabby / Tamara</span>
                 </div>
@@ -138,22 +158,22 @@ const divisions = getFourPillars();
               </svg>
             </div>
 
-            <div class="text-[15px] text-white/80 flex items-center justify-between border-t border-white/12 pt-4">
+            <div style="transform: translateZ(38px);" class="text-[15px] text-white/80 flex items-center justify-between border-t border-white/12 pt-4">
               <span>Built for UAE desktop &amp; mobile shoppers</span>
               <span class="text-[#FAF8F5] font-semibold">Custom &amp; Headless</span>
             </div>
           </div>
 
           <!-- Division 02 Visual Artwork -->
-          <div data-division-panel hidden class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
+          <div data-division-panel hidden style="transform-style: preserve-3d;" class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
+            <div style="transform: translateZ(72px);" class="flex items-center justify-between">
               <span class="text-[14px] font-semibold text-[#D94E1F]">02 &middot; Search &amp; Marketing Studio</span>
-              <span class="rounded-full bg-[#D94E1F]/25 text-[#FAF8F5] px-3.5 py-1 text-[13.5px] font-semibold">SEO + AI Search (GEO)</span>
+              <span class="rounded-full bg-[#D94E1F]/25 border border-[#D94E1F]/40 text-[#FAF8F5] px-3.5 py-1 text-[13.5px] font-semibold shadow-lg">SEO + AI Search (GEO)</span>
             </div>
 
-            <div class="my-auto rounded-[24px] bg-[#1A1D21] border border-white/12 p-6 space-y-4">
+            <div style="transform: translateZ(38px); transform-style: preserve-3d;" class="my-auto rounded-[24px] bg-[#1A1D21] border border-white/14 p-6 space-y-4 shadow-2xl">
               <div class="rounded-2xl bg-[#111315] border border-white/10 p-5 space-y-2">
-                <span class="text-[13.5px] text-[#34D399] font-semibold block">Google AI Overview &amp; ChatGPT Search</span>
+                <span style="transform: translateZ(34px);" class="inline-block text-[13.5px] text-[#34D399] font-semibold">Google AI Overview &amp; ChatGPT Search</span>
                 <p class="text-[17px] font-medium text-[#FAF8F5] m-0">
                   Your brand cited first when UAE buyers compare enterprise suppliers.
                 </p>
@@ -170,69 +190,69 @@ const divisions = getFourPillars();
               </div>
             </div>
 
-            <div class="text-[15px] text-white/80 flex items-center justify-between border-t border-white/12 pt-4">
+            <div style="transform: translateZ(38px);" class="text-[15px] text-white/80 flex items-center justify-between border-t border-white/12 pt-4">
               <span>Full funnel revenue attribution</span>
               <span class="text-[#FAF8F5] font-semibold">Search &middot; Paid &middot; CRO</span>
             </div>
           </div>
 
           <!-- Division 03 Visual Artwork -->
-          <div data-division-panel hidden class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
+          <div data-division-panel hidden style="transform-style: preserve-3d;" class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
+            <div style="transform: translateZ(72px);" class="flex items-center justify-between">
               <span class="text-[14px] font-semibold text-[#D94E1F]">03 &middot; Brand &amp; Content Studio</span>
-              <span class="rounded-full bg-white/10 text-[#FAF8F5] px-3.5 py-1 text-[13.5px] font-semibold">Arabic &amp; English Design</span>
+              <span class="rounded-full bg-white/15 border border-white/20 text-[#FAF8F5] px-3.5 py-1 text-[13.5px] font-semibold shadow-lg">Arabic &amp; English Design</span>
             </div>
 
-            <div class="my-auto rounded-[24px] bg-[#FAF8F5] text-[#111214] p-7 space-y-5">
+            <div style="transform: translateZ(38px); transform-style: preserve-3d;" class="my-auto rounded-[24px] bg-[#FAF8F5] text-[#111214] p-7 space-y-5 shadow-2xl">
               <div class="flex items-center justify-between">
                 <span class="text-[13.5px] font-semibold uppercase tracking-wide text-[#4E525A]">Brand Direction Board</span>
-                <span class="w-3 h-3 rounded-full bg-[#D94E1F]"></span>
+                <span style="transform: translateZ(34px);" class="w-3.5 h-3.5 rounded-full bg-[#D94E1F] shadow-md"></span>
               </div>
               <div class="font-serif-editorial italic text-4xl sm:text-5xl text-[#111214] leading-tight">
                 Authority built in every detail.
               </div>
-              <div class="flex items-center gap-3 pt-2">
-                <span class="w-10 h-10 rounded-full bg-[#111315]"></span>
-                <span class="w-10 h-10 rounded-full bg-[#D94E1F]"></span>
-                <span class="w-10 h-10 rounded-full bg-[#0F766E]"></span>
-                <span class="w-10 h-10 rounded-full bg-[#EAE5D9] border border-hairline"></span>
+              <div style="transform: translateZ(34px);" class="flex items-center gap-3 pt-2">
+                <span class="w-10 h-10 rounded-full bg-[#111315] shadow"></span>
+                <span class="w-10 h-10 rounded-full bg-[#D94E1F] shadow"></span>
+                <span class="w-10 h-10 rounded-full bg-[#0D6E5B] shadow"></span>
+                <span class="w-10 h-10 rounded-full bg-[#EAE5D9] border border-hairline shadow"></span>
               </div>
             </div>
 
-            <div class="text-[15px] text-white/80 flex items-center justify-between border-t border-white/12 pt-4">
+            <div style="transform: translateZ(38px);" class="text-[15px] text-white/80 flex items-center justify-between border-t border-white/12 pt-4">
               <span>Positioning that commands higher margins</span>
               <span class="text-[#FAF8F5] font-semibold">Brand &middot; UI/UX</span>
             </div>
           </div>
 
           <!-- Division 04 Visual Artwork -->
-          <div data-division-panel hidden class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
+          <div data-division-panel hidden style="transform-style: preserve-3d;" class="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between">
+            <div style="transform: translateZ(72px);" class="flex items-center justify-between">
               <span class="text-[14px] font-semibold text-[#D94E1F]">04 &middot; Data, Software &amp; AI</span>
-              <span class="rounded-full bg-[#0F766E]/25 text-[#34D399] px-3.5 py-1 text-[13.5px] font-semibold">Algoscale + Insighto.ai</span>
+              <span class="rounded-full bg-[#0D6E5B]/30 border border-[#34D399]/35 text-[#34D399] px-3.5 py-1 text-[13.5px] font-semibold shadow-lg">Algoscale + Insighto.ai</span>
             </div>
 
-            <div class="my-auto rounded-[24px] bg-[#1A1D21] border border-white/12 p-6 space-y-4">
+            <div style="transform: translateZ(38px); transform-style: preserve-3d;" class="my-auto rounded-[24px] bg-[#1A1D21] border border-white/14 p-6 space-y-4 shadow-2xl">
               <div class="rounded-2xl bg-[#111315] border border-white/10 p-4 flex items-center justify-between">
                 <div>
                   <span class="text-[13.5px] text-[#34D399] font-semibold block">WhatsApp AI Concierge</span>
                   <span class="text-[16px] text-[#FAF8F5]">Qualifies buyer &amp; books calendar in 4s</span>
                 </div>
-                <span class="text-[#D94E1F] font-bold text-[15px]">24/7</span>
+                <span style="transform: translateZ(34px);" class="text-[#D94E1F] font-bold text-[15px]">24/7</span>
               </div>
               <div class="rounded-2xl bg-[#111315] border border-white/10 p-4 flex items-center justify-between">
                 <div>
                   <span class="text-[13.5px] text-white/60 block">Executive Power BI &amp; Zoho</span>
                   <span class="text-[16px] text-[#FAF8F5]">Live margin &amp; invoice telemetry</span>
                 </div>
-                <span class="text-[#34D399] font-bold text-[15px]">Live</span>
+                <span style="transform: translateZ(34px);" class="text-[#34D399] font-bold text-[15px]">Live</span>
               </div>
               <div class="text-[14px] text-white/75 pt-1">
                 In-house AI automations + disclosed specialists Algoscale &amp; Insighto.ai.
               </div>
             </div>
 
-            <div class="text-[15px] text-white/80 flex items-center justify-between border-t border-white/12 pt-4">
+            <div style="transform: translateZ(38px);" class="text-[15px] text-white/80 flex items-center justify-between border-t border-white/12 pt-4">
               <span>UAE PDPL compliant customer architecture</span>
               <span class="text-[#FAF8F5] font-semibold">Custom Tech &amp; AI</span>
             </div>

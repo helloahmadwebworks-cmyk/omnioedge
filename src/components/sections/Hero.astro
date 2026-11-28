@@ -1,5 +1,5 @@
 ---
-// Hero.astro - WebGL2 Silk Light-Ribbon Shader Hero + 3D Growth Sculpture & Clean Subpage Header
+// Hero.astro - Three.js Real-Time 3D Architectural Sculpture + WebGL2 Silk Shader + 2-Second Clarity Copy
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { generalPhotos, resolvePhoto } from '../../lib/media/photography';
@@ -38,13 +38,20 @@ const {
 } = Astro.props;
 
 const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(image) : image;
+
+const hudLabels = [
+  '01 · Web & Commerce',
+  '02 · Search & Marketing',
+  '03 · Brand & Content',
+  '04 · Data & AI',
+];
 ---
 
 {collage ? (
   <section
     id="top"
     data-hero-shell
-    class="relative min-h-[100svh] overflow-hidden bg-[#FAF8F5] text-[#111315] flex items-center pt-16 pb-20 lg:py-24"
+    class="relative min-h-[100svh] overflow-hidden bg-[#FAF8F5] text-[#111315] flex items-center pt-14 pb-16 lg:py-20"
   >
     <canvas
       data-hero-shader
@@ -52,8 +59,8 @@ const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(im
       class="pointer-events-none absolute inset-0 h-full w-full"
     ></canvas>
 
-    <div class="relative z-10 mx-auto grid w-full max-w-[1340px] grid-cols-1 items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-      <!-- Left Column: 2-Second Clarity + Magnetic Rolling Pills -->
+    <div class="relative z-10 mx-auto grid w-full max-w-[1340px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <!-- Left Column: Immediate 2-Second Clarity -->
       <div class="lg:col-span-7">
         <span class="inline-flex items-center gap-2.5 rounded-full border border-[#111315]/15 bg-white/85 px-4 py-2 text-[14px] font-medium tracking-wide text-[#111315] backdrop-blur-md">
           <span class="h-2 w-2 rounded-full bg-[#D94E1F]"></span>
@@ -80,64 +87,66 @@ const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(im
           <a
             href="#capabilities"
             data-cursor="EXPLORE"
-            class="btn-roll inline-flex items-center justify-center rounded-full border border-[#111315]/25 bg-white/80 px-8 py-[18px] text-[16px] font-medium text-[#111315] backdrop-blur-md hover:border-[#111315] transition-colors"
+            class="btn-roll inline-flex items-center justify-center rounded-full border border-[#111315]/25 bg-white/85 px-8 py-[18px] text-[16px] font-medium text-[#111315] backdrop-blur-md hover:border-[#111315] transition-colors"
           >
             <span>Explore Our Services</span>
           </a>
         </div>
       </div>
 
-      <!-- Right Column: 3D-Layered Interactive Growth Sculpture -->
-      <div class="lg:col-span-5" style="perspective: 1100px;">
-        <div
-          data-hero-sculpture
-          data-cursor="INTERACT"
-          class="relative mx-auto aspect-square w-full max-w-[490px] rounded-[32px] border border-[#111315]/12 bg-white/65 p-6 shadow-2xl backdrop-blur-xl"
-          style="transform-style: preserve-3d;"
-        >
-          <!-- Central OE. Core -->
-          <div
-            class="hidden sm:flex absolute left-1/2 top-1/2 z-20 h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-[#111315] text-[#FAF8F5] shadow-xl pointer-events-none"
-            style="transform: translateZ(36px);"
+      <!-- Right Column: Real-Time Three.js WebGL 3D Architectural Sculpture + Projected HUDs -->
+      <div class="lg:col-span-5" data-hero-3d-stage>
+        <div class="relative rounded-[32px] border border-[#111315]/14 bg-white/65 backdrop-blur-xl shadow-2xl overflow-hidden p-4 sm:p-5 space-y-4">
+          
+          <!-- 3D Viewport & Projected Orbiting HUD Labels -->
+          <div class="relative aspect-[4/3.6] sm:aspect-square w-full rounded-[24px] bg-gradient-to-br from-[#FAF8F5]/90 via-[#EFECE4]/70 to-[#E5DFD2]/60 border border-[#111315]/10 overflow-hidden" data-cursor="360° DRAG">
+            
+            <div class="absolute top-3.5 left-4 z-10 pointer-events-none flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#0D6E5B]"></span>
+              <span class="text-[13.5px] font-semibold text-[#111315]">Unified Core &middot; Drag 360&deg;</span>
+            </div>
+
+            <canvas 
+              data-hero-3d
+              class="w-full h-full block touch-pan-y"
+              aria-label="Interactive 3D sculpture representing OmnioEdge's 4 connected divisions"
+            ></canvas>
+
+            <!-- 4 Crisp Projected HTML Floating HUD Pills -->
+            {hudLabels.map((lbl, idx) => (
+              <button
+                type="button"
+                data-hero-hud={idx}
+                class={`hero-3d-hud ${idx === 0 ? 'is-active' : ''} absolute -translate-x-1/2 -translate-y-1/2 z-20 whitespace-nowrap rounded-full border px-3 py-1.5 text-[13px] font-semibold shadow-md backdrop-blur-md transition-colors cursor-pointer`}
+                style={`left: ${idx % 2 === 0 ? '26%' : '74%'}; top: ${idx < 2 ? '26%' : '72%'};`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+
+          <!-- Sleek Glassmorphic Impact Card Synchronized with 3D Raycasting -->
+          <div 
+            data-hero-impact-card
+            class="rounded-[20px] bg-[#111315] text-[#FAF8F5] p-5 space-y-2.5 border border-white/10"
           >
-            <span class="font-serif text-2xl italic tracking-tight">OE<span class="text-[#D94E1F]">.</span></span>
-            <span class="text-[13px] font-medium text-white/75">Unified</span>
+            <div class="flex items-center justify-between gap-3">
+              <span data-hero-impact-title class="font-sans text-[15px] font-semibold text-[#D94E1F]">
+                01 &middot; Web &amp; Commerce
+              </span>
+              <a 
+                data-hero-impact-link 
+                href="/services/web-design-development/"
+                class="text-[14px] font-semibold text-[#FAF8F5] hover:text-[#D94E1F] transition-colors shrink-0"
+              >
+                Explore Division &rarr;
+              </a>
+            </div>
+            <p data-hero-impact-desc class="text-[15px] leading-relaxed text-white/80 m-0">
+              Sub-second Shopify Plus storefronts, corporate platforms, Odoo/Zoho sync &amp; Tabby/Tamara checkouts.
+            </p>
           </div>
 
-          <!-- 4 Orbiting Division Cards -->
-          <div class="grid h-full grid-cols-1 sm:grid-cols-2 gap-4" style="transform: translateZ(20px);">
-            <a href="#capabilities" data-orbit-node class="flex flex-col justify-between rounded-2xl border border-[#111315]/10 bg-white/90 p-5 shadow-sm transition hover:border-[#D94E1F]">
-              <span class="font-mono text-[14px] font-medium text-[#D94E1F]">01</span>
-              <div>
-                <p class="text-[18px] font-semibold text-[#111315] m-0">Web &amp; Commerce</p>
-                <p class="mt-1 text-[14px] text-[#5C5E63] m-0">Shopify, Custom Web &amp; CRO</p>
-              </div>
-            </a>
-
-            <a href="#capabilities" data-orbit-node class="flex flex-col justify-between rounded-2xl border border-[#111315]/10 bg-white/90 p-5 shadow-sm transition hover:border-[#D94E1F]">
-              <span class="font-mono text-[14px] font-medium text-[#0D6E5B]">02</span>
-              <div>
-                <p class="text-[18px] font-semibold text-[#111315] m-0">Search &amp; Marketing</p>
-                <p class="mt-1 text-[14px] text-[#5C5E63] m-0">SEO, GEO, Paid Ads &amp; Leads</p>
-              </div>
-            </a>
-
-            <a href="#capabilities" data-orbit-node class="flex flex-col justify-between rounded-2xl border border-[#111315]/10 bg-white/90 p-5 shadow-sm transition hover:border-[#D94E1F]">
-              <span class="font-mono text-[14px] font-medium text-[#D94E1F]">03</span>
-              <div>
-                <p class="text-[18px] font-semibold text-[#111315] m-0">Brand &amp; Content</p>
-                <p class="mt-1 text-[14px] text-[#5C5E63] m-0">Identity, Photo, Video &amp; OOH</p>
-              </div>
-            </a>
-
-            <a href="#capabilities" data-orbit-node class="flex flex-col justify-between rounded-2xl border border-[#111315]/10 bg-[#111315] p-5 text-[#FAF8F5] shadow-md transition hover:border-[#D94E1F]">
-              <span class="font-mono text-[14px] font-medium text-[#D94E1F]">04</span>
-              <div>
-                <p class="text-[18px] font-semibold text-[#FAF8F5] m-0">Data, Software &amp; AI</p>
-                <p class="mt-1 text-[14px] text-white/75 m-0">ERP, Power BI &amp; AI Agents</p>
-              </div>
-            </a>
-          </div>
         </div>
       </div>
     </div>

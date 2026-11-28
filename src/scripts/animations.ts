@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
 import Lenis from 'lenis';
 import { mountHeroShader, type HeroShaderHandle } from './hero-shader';
+import { mountHero3DSculpture, type Hero3DHandle } from './hero-3d';
+import { mountGCCGlobe, type GCCGlobeHandle } from './gcc-globe';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 
@@ -17,7 +19,7 @@ export function initOmnioEdgeMotion() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cleanups: Array<() => void> = [];
 
-  // 1. Mount WebGL2 Hero Light-Ribbon Shader
+  // 1. Mount WebGL2 Hero Light-Ribbon Shader + Three.js 3D Growth Sculpture
   const shaderCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-shader]');
   let shaderHandle: HeroShaderHandle | null = null;
   if (shaderCanvas) {
@@ -25,7 +27,23 @@ export function initOmnioEdgeMotion() {
     cleanups.push(() => shaderHandle?.destroy());
   }
 
-  // 2. Interactive Draggable "Laser X-Ray" Split Curtain (Works on Desktop + Mobile Touch)
+  const hero3dStage = document.querySelector<HTMLElement>('[data-hero-3d-stage]');
+  const hero3dCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-3d]');
+  let hero3dHandle: Hero3DHandle | null = null;
+  if (hero3dCanvas && hero3dStage) {
+    hero3dHandle = mountHero3DSculpture(hero3dCanvas, hero3dStage);
+    cleanups.push(() => hero3dHandle?.destroy());
+  }
+
+  // 2. Mount Interactive 3D UAE & GCC Coordinate Globe
+  const globeCanvas = document.querySelector<HTMLCanvasElement>('[data-gcc-globe]');
+  let globeHandle: GCCGlobeHandle | null = null;
+  if (globeCanvas) {
+    globeHandle = mountGCCGlobe(globeCanvas);
+    cleanups.push(() => globeHandle?.destroy());
+  }
+
+  // 3. Interactive Draggable "Laser X-Ray" Split Curtain
   document.querySelectorAll<HTMLElement>('[data-split-curtain]').forEach((curtain) => {
     const handle = curtain.querySelector<HTMLElement>('[data-split-handle]');
     let split = 52;
@@ -72,7 +90,6 @@ export function initOmnioEdgeMotion() {
       curtain.removeEventListener('pointercancel', onPointerUp);
     });
 
-    // Introductory sweep so visitors immediately see it is interactive
     if (!reducedMotion) {
       const proxy = { val: 52 };
       const introTl = gsap.timeline({
@@ -115,7 +132,7 @@ export function initOmnioEdgeMotion() {
     }
   });
 
-  // 3. Capabilities Studio: GSAP Flip Shared-Element Morphing + 3D Gyro Tilt
+  // 4. Capabilities Studio: GSAP Flip Shared-Element Morphing
   const divisionTabs = Array.from(document.querySelectorAll<HTMLElement>('[data-division-tab]'));
   const divisionPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-division-panel]'));
   const flipFrame = document.querySelector<HTMLElement>('[data-flip-id="active-division-frame"]');
@@ -171,7 +188,7 @@ export function initOmnioEdgeMotion() {
     cleanups.push(() => tab.removeEventListener('click', handler));
   });
 
-  // 4. GSAP MatchMedia: Desktop Spatial Choreography vs. Mobile Touch Stability
+  // 5. GSAP MatchMedia: Desktop 3D Spatial Choreography vs. Mobile Touch Stability
   const mm = gsap.matchMedia();
 
   mm.add('(min-width: 1024px)', () => {
@@ -187,15 +204,7 @@ export function initOmnioEdgeMotion() {
 
       lenis.on('scroll', (e: { velocity: number }) => {
         ScrollTrigger.update();
-
-        // Scroll-velocity skewX on horizontal cinema slides
-        const clampedSkew = gsap.utils.clamp(-4, 4, e.velocity * 0.14);
-        gsap.to('[data-velocity-track]', {
-          skewX: clampedSkew,
-          duration: 0.35,
-          ease: 'power2.out',
-          overwrite: 'auto',
-        });
+        globeHandle?.addScrollVelocity(e.velocity || 0);
       });
 
       tickerFn = (time: number) => {
@@ -205,7 +214,7 @@ export function initOmnioEdgeMotion() {
       gsap.ticker.lagSmoothing(0);
     }
 
-    // A. Hero Scroll-Depth Recession (Apple/Stripe Spatial Frame)
+    // A. Hero Scroll-Depth Recession + 3D Sculpture Zoom Sync
     const heroShell = document.querySelector<HTMLElement>('[data-hero-shell]');
     if (heroShell && !reducedMotion) {
       gsap.to(heroShell, {
@@ -218,54 +227,26 @@ export function initOmnioEdgeMotion() {
           start: 'top top',
           end: 'bottom top',
           scrub: 0.6,
-          onUpdate: (self) => shaderHandle?.setScroll(self.progress),
+          onUpdate: (self) => {
+            shaderHandle?.setScroll(self.progress);
+            hero3dHandle?.setScroll(self.progress);
+          },
         },
       });
     }
 
-    // B. Hero 3D Sculpture Pointer Tilt + Orbit Node Interaction
-    const sculpture = document.querySelector<HTMLElement>('[data-hero-sculpture]');
-    if (sculpture && !reducedMotion) {
-      const rotX = gsap.quickTo(sculpture, 'rotateX', { duration: 0.5, ease: 'power3.out' });
-      const rotY = gsap.quickTo(sculpture, 'rotateY', { duration: 0.5, ease: 'power3.out' });
-
-      const onMove = (e: PointerEvent) => {
-        const rect = sculpture.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        rotY(nx * 14);
-        rotX(-ny * 10);
-      };
-      const onLeave = () => {
-        rotX(0);
-        rotY(0);
-      };
-
-      sculpture.addEventListener('pointermove', onMove);
-      sculpture.addEventListener('pointerleave', onLeave);
-
-      // Gentle ambient float on the 4 orbiting division cards
-      gsap.to('[data-orbit-node]', {
-        y: (i) => (i % 2 === 0 ? -9 : 9),
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        stagger: 0.35,
-      });
-    }
-
-    // C. 3D Perspective Pinned Stacking Monolith Cards (#reality-stack)
+    // B. True Z-Axis 3D Perspective Card Stack (#reality-stack)
     const stackStage = document.querySelector<HTMLElement>('#reality-stack');
     const stackCards = gsap.utils.toArray<HTMLElement>('[data-stack-card]');
     if (stackStage && stackCards.length > 1 && !reducedMotion) {
-      gsap.set(stackCards.slice(1), { yPercent: 108 });
+      gsap.set(stackCards[0], { z: 0, scale: 1, rotateX: 0, yPercent: 0, filter: 'brightness(1)' });
+      gsap.set(stackCards.slice(1), { yPercent: 108, z: 0 });
 
       const stackTl = gsap.timeline({
         scrollTrigger: {
           trigger: stackStage,
-          start: 'top top',
-          end: `+=${stackCards.length * 105}%`,
+          start: 'top 10%',
+          end: `+=${stackCards.length * 100}%`,
           pin: true,
           scrub: 0.65,
           anticipatePin: 1,
@@ -279,9 +260,9 @@ export function initOmnioEdgeMotion() {
           .to(
             prev,
             {
-              scale: 0.89,
-              y: -32,
-              rotateX: -5,
+              z: -130,
+              rotateX: -7,
+              scale: 0.9,
               filter: 'brightness(0.45)',
               duration: 1,
               ease: 'power2.inOut',
@@ -300,61 +281,7 @@ export function initOmnioEdgeMotion() {
       });
     }
 
-    // D. Pinned 400vw Horizontal Method Cinema Track (#method)
-    const methodSection = document.querySelector<HTMLElement>('#method');
-    const methodTrack = document.querySelector<HTMLElement>('[data-method-track]');
-    const methodCounter = document.querySelector<HTMLElement>('[data-method-counter]');
-    const methodBar = document.querySelector<HTMLElement>('[data-method-progress]');
-
-    if (methodSection && methodTrack && !reducedMotion) {
-      const slides = gsap.utils.toArray<HTMLElement>('[data-method-slide]');
-      const totalSlides = Math.max(slides.length, 1);
-
-      gsap.to(methodTrack, {
-        xPercent: -((totalSlides - 1) / totalSlides) * 100,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: methodSection,
-          start: 'top top',
-          end: `+=${totalSlides * 95}%`,
-          pin: true,
-          scrub: 0.8,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            const step = Math.min(totalSlides, Math.floor(self.progress * totalSlides) + 1);
-            if (methodCounter) {
-              methodCounter.textContent = `STEP 0${step} / 0${totalSlides}`;
-            }
-            if (methodBar) {
-              methodBar.style.transform = `scaleX(${Math.max(0.06, self.progress)})`;
-            }
-          },
-        },
-      });
-
-      // Inner subtle parallax on each slide card
-      slides.forEach((slide) => {
-        const inner = slide.querySelector<HTMLElement>('[data-method-parallax]');
-        if (inner) {
-          gsap.fromTo(
-            inner,
-            { x: 36 },
-            {
-              x: -36,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: methodSection,
-                start: 'top top',
-                end: `+=${totalSlides * 95}%`,
-                scrub: 0.8,
-              },
-            }
-          );
-        }
-      });
-    }
-
-    // E. Capabilities Studio 3D Gyro-Tilt & Specular Sheen
+    // C. Apple VisionOS Capabilities Studio 3D Gyro-Tilt (±9deg / ±11deg) & Specular Sheen
     if (studioStage && !reducedMotion) {
       const tiltX = gsap.quickTo(studioStage, 'rotateX', { duration: 0.45, ease: 'power3.out' });
       const tiltY = gsap.quickTo(studioStage, 'rotateY', { duration: 0.45, ease: 'power3.out' });
@@ -363,8 +290,8 @@ export function initOmnioEdgeMotion() {
         const rect = studioStage.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
-        tiltY((px - 0.5) * 18); // ±9deg
-        tiltX(-(py - 0.5) * 14); // ±7deg
+        tiltY((px - 0.5) * 22); // ±11deg
+        tiltX(-(py - 0.5) * 18); // ±9deg
         studioStage.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
         studioStage.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
       };
@@ -377,7 +304,29 @@ export function initOmnioEdgeMotion() {
       studioStage.addEventListener('pointerleave', onStageLeave);
     }
 
-    // F. Magnetic Elastic Pill Buttons (±14px pull)
+    // D. 3D Specular Glass Tilt Cards across Flagship Programmes (±6deg)
+    document.querySelectorAll<HTMLElement>('[data-tilt-card]').forEach((card) => {
+      if (reducedMotion) return;
+      const rx = gsap.quickTo(card, 'rotateX', { duration: 0.4, ease: 'power3.out' });
+      const ry = gsap.quickTo(card, 'rotateY', { duration: 0.4, ease: 'power3.out' });
+
+      card.addEventListener('pointermove', (e: PointerEvent) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / Math.max(rect.width, 1);
+        const py = (e.clientY - rect.top) / Math.max(rect.height, 1);
+        ry((px - 0.5) * 12); // ±6deg
+        rx(-(py - 0.5) * 12); // ±6deg
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      });
+
+      card.addEventListener('pointerleave', () => {
+        rx(0);
+        ry(0);
+      });
+    });
+
+    // E. Magnetic Elastic Pill Buttons (±14px pull)
     document.querySelectorAll<HTMLElement>('.btn-roll').forEach((btn) => {
       if (reducedMotion) return;
       const pullX = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
@@ -396,7 +345,7 @@ export function initOmnioEdgeMotion() {
       });
     });
 
-    // G. Contextual Magnetic Editorial Cursor Pill
+    // F. Contextual Magnetic Editorial Cursor Pill
     const cursor = document.querySelector<HTMLElement>('#editorialCursor');
     const cursorLabel = cursor?.querySelector<HTMLElement>('[data-cursor-label]');
     if (cursor && window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
@@ -426,7 +375,7 @@ export function initOmnioEdgeMotion() {
     };
   });
 
-  // 5. Safe Scroll Reveals Across All Viewports
+  // 6. Safe Scroll Reveals Across All Viewports
   if (!reducedMotion) {
     gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
       gsap.fromTo(
@@ -437,10 +386,10 @@ export function initOmnioEdgeMotion() {
           opacity: 1,
           duration: 0.7,
           ease: 'power3.out',
-          clearProps: 'transform',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 88%',
             once: true,
           },
         }
@@ -448,7 +397,6 @@ export function initOmnioEdgeMotion() {
     });
   }
 
-  // Refresh ScrollTrigger once custom fonts (Newsreader / Plus Jakarta Sans) finish loading
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   }

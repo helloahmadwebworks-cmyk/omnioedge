@@ -539,6 +539,36 @@ button:focus-visible {
     pointer-events: none;
     background: radial-gradient(420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(255, 255, 255, 0.08), transparent 60%);
     z-index: 30;
+    border-radius: inherit;
+  }
+
+  .hero-3d-hud {
+    background-color: rgba(255, 255, 255, 0.88);
+    color: #111315;
+    border-color: rgba(17, 18, 20, 0.16);
+  }
+
+  .hero-3d-hud.is-active {
+    background-color: #111315;
+    color: #FAF8F5;
+    border-color: #D94E1F;
+    box-shadow: 0 10px 25px rgba(217, 78, 31, 0.25);
+  }
+
+  .specular-tilt-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(217, 78, 31, 0.12), transparent 60%);
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .specular-tilt-card:hover::before {
+    opacity: 1;
   }
 }
 
