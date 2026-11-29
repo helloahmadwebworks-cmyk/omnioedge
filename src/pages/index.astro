@@ -10,6 +10,7 @@ import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesSt
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
 import ComparisonMatrix from '../components/sections/ComparisonMatrix.astro';
 import EdgeEstimator from '../components/sections/EdgeEstimator.astro';
+import BookingCalendar from '../components/sections/BookingCalendar.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
@@ -55,9 +56,12 @@ const homeSchemas = [
   <!-- 9. Interactive UAE Margin & Growth Edge Estimator -->
   <EdgeEstimator />
 
-  <!-- 10. Executive Contact Studio & Edge Audit Intake -->
+  <!-- 10. Interactive Seemant Appointment Calendar (Dubai GST) -->
+  <BookingCalendar />
+
+  <!-- 11. Executive Contact Studio & Edge Audit Intake -->
   <ContactSection showPortrait={true} />
 
-  <!-- 11. Buyer-Intent Executive FAQ -->
+  <!-- 12. Buyer-Intent Executive FAQ -->
   <FaqSection />
 </MarketingLayout>

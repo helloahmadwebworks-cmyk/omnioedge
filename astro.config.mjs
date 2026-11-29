@@ -6,7 +6,7 @@ import vercel from '@astrojs/vercel';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://omnioedge.com',
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
   output: 'static',
   adapter: vercel(),
   build: {
@@ -14,7 +14,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/api/'),
+      filter: (page) => !page.includes('/api/') && !page.includes('/team-lead'),
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),

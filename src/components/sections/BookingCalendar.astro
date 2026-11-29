@@ -1,0 +1,594 @@
+---
+// BookingCalendar.astro — Zero-Third-Party Interactive Consultation Scheduler (Dubai Time · GST / UTC+4)
+import { BOOKING_TIME_SLOTS, BOOKING_FORMATS } from '../../lib/validation/forms';
+import { siteConfig } from '../../lib/site-config';
+---
+
+<section id="book" class="bg-[#FAF8F5] py-20 lg:py-28 border-t border-hairline overflow-x-clip">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+      <div class="max-w-[780px] space-y-4">
+        <span class="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[#B53B12] block">
+          08 / DIRECT EXECUTIVE CALENDAR · DUBAI TIME (GST)
+        </span>
+        <h2 class="font-serif text-[clamp(2rem,4.1vw,3.3rem)] leading-[1.08] tracking-[-0.025em] text-[#111315] font-normal m-0">
+          Book a 30-minute consultation with <span class="italic text-[#D94E1F]">{siteConfig.founder}.</span>
+        </h2>
+      </div>
+      <p class="font-sans text-[17.5px] sm:text-[18px] leading-[1.65] text-[#3F434B] max-w-[46ch] m-0">
+        Pick a convenient date and Dubai time slot (`UTC+4`). Instant `.ics` calendar invite and Google Calendar link generated immediately.
+      </p>
+    </div>
+
+    <!-- #111315 Deep Obsidian Scheduler Card (28px Radius) -->
+    <div
+      data-booking-calendar
+      class="rounded-[28px] bg-[#111315] text-[#FAF8F5] border border-[#24282E] p-6 sm:p-9 lg:p-11 shadow-[0_28px_72px_rgba(17,19,21,0.16)]"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Left Column: Date Picker + Time Slots + Format Pills -->
+        <div class="lg:col-span-6 space-y-7">
+
+          <!-- Interactive Month Selector -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-cal-prev
+                aria-label="Previous month"
+                class="min-w-[44px] min-h-[44px] rounded-full border border-white/20 bg-[#1A1D21] text-[#FAF8F5] hover:border-[#FF7A4D] hover:text-[#FF7A4D] inline-flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <span aria-hidden="true">&larr;</span>
+              </button>
+
+              <h3 data-cal-month-label class="font-display text-[20px] sm:text-[22px] font-semibold !text-[#FAF8F5] m-0 text-center">
+                Loading Month...
+              </h3>
+
+              <button
+                type="button"
+                data-cal-next
+                aria-label="Next month"
+                class="min-w-[44px] min-h-[44px] rounded-full border border-white/20 bg-[#1A1D21] text-[#FAF8F5] hover:border-[#FF7A4D] hover:text-[#FF7A4D] inline-flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Weekday Labels -->
+            <div class="grid grid-cols-7 gap-1.5 text-center font-mono text-[12px] sm:text-[13px] text-white/60 uppercase tracking-wider">
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+              <span>Sun</span>
+            </div>
+
+            <!-- Calendar Day Grid -->
+            <div data-cal-grid class="grid grid-cols-7 gap-1.5 sm:gap-2" role="grid" aria-label="Available appointment dates"></div>
+            <p class="font-sans text-[13.5px] text-white/65 m-0">
+              Sundays and past dates are closed. All sessions run in Dubai Time (<strong class="text-[#FAF8F5]">GST / UTC+4</strong>).
+            </p>
+          </div>
+
+          <!-- Selectable Dubai Time Slots -->
+          <div class="space-y-3 pt-2 border-t border-white/12">
+            <p class="font-sans text-[15px] font-semibold text-[#FAF8F5] m-0">
+              Select Time (Dubai · GST / UTC+4)
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="group" aria-label="Time slots in Dubai Time">
+              {BOOKING_TIME_SLOTS.map((slot, idx) => (
+                <button
+                  type="button"
+                  data-cal-slot={slot}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class={`min-h-[46px] px-3 py-2 rounded-xl font-mono text-[13.5px] font-medium border transition-colors cursor-pointer ${
+                    idx === 0
+                      ? 'bg-[#B53B12] text-white border-[#B53B12]'
+                      : 'bg-[#1A1D21] text-[#FAF8F5] border-white/15 hover:border-[#FF7A4D]'
+                  }`}
+                >
+                  {slot}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Selectable Meeting Format Pills -->
+          <div class="space-y-3 pt-2 border-t border-white/12">
+            <p class="font-sans text-[15px] font-semibold text-[#FAF8F5] m-0">
+              Meeting Format
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" aria-label="Meeting format">
+              {BOOKING_FORMATS.map((fmt, idx) => (
+                <button
+                  type="button"
+                  data-cal-format={fmt}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class={`min-h-[46px] px-3 py-2 rounded-xl font-sans text-[14.5px] font-semibold border transition-colors cursor-pointer ${
+                    idx === 0
+                      ? 'bg-[#FAF8F5] text-[#111315] border-[#FAF8F5]'
+                      : 'bg-[#1A1D21] text-[#FAF8F5] border-white/15 hover:border-[#FF7A4D]'
+                  }`}
+                >
+                  {fmt}
+                </button>
+              ))}
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Client Booking Inputs + Confirmation Card -->
+        <div class="lg:col-span-6 rounded-[24px] bg-[#181B20] border border-white/12 p-6 sm:p-8">
+
+          <form data-cal-form class="space-y-5" novalidate>
+            <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+            <!-- Live Selected Slot Summary Banner -->
+            <div class="rounded-2xl bg-[#111315] border border-white/12 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-[12.5px] uppercase tracking-wider text-[#FF7A4D] block">Selected Consultation Slot</span>
+                <span data-cal-summary class="font-sans text-[16px] font-semibold text-[#FAF8F5] block mt-0.5">
+                  Selecting earliest available weekday...
+                </span>
+              </div>
+              <span class="rounded-full bg-[#0D6E5B]/25 border border-[#34D399]/35 px-3 py-1 font-mono text-[12.5px] font-semibold text-[#34D399]">
+                30 Min · Free
+              </span>
+            </div>
+
+            <div>
+              <label for="bookName" class="block font-sans text-[14px] font-semibold text-[#FAF8F5] mb-2">
+                Full Name <span class="text-[#FF7A4D]">*</span>
+              </label>
+              <input
+                id="bookName"
+                name="name"
+                type="text"
+                required
+                placeholder="e.g. Tariq Al Mansoori"
+                class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#111315] border border-white/15 text-[#FAF8F5] placeholder-white/45 font-sans text-[16px] focus:border-[#FF7A4D] transition-colors"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bookEmail" class="block font-sans text-[14px] font-semibold text-[#FAF8F5] mb-2">
+                  Work Email <span class="text-[#FF7A4D]">*</span>
+                </label>
+                <input
+                  id="bookEmail"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="tariq@company.ae"
+                  class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#111315] border border-white/15 text-[#FAF8F5] placeholder-white/45 font-sans text-[16px] focus:border-[#FF7A4D] transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="bookPhone" class="block font-sans text-[14px] font-semibold text-[#FAF8F5] mb-2">
+                  Phone / WhatsApp <span class="text-[#FF7A4D]">*</span>
+                </label>
+                <input
+                  id="bookPhone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="+971 50 123 4567"
+                  class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#111315] border border-white/15 text-[#FAF8F5] placeholder-white/45 font-sans text-[16px] focus:border-[#FF7A4D] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="bookTopic" class="block font-sans text-[14px] font-semibold text-[#FAF8F5] mb-2">
+                Short Topic / Goal
+              </label>
+              <textarea
+                id="bookTopic"
+                name="topic"
+                rows="3"
+                placeholder="e.g. Shopify Plus checkout speed, UAE SEO/GEO audit, or Odoo B2B portal scope..."
+                class="w-full min-h-[96px] px-4 py-3 rounded-[14px] bg-[#111315] border border-white/15 text-[#FAF8F5] placeholder-white/45 font-sans text-[16px] focus:border-[#FF7A4D] transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <div data-cal-error class="hidden p-4 rounded-[14px] bg-[#D94E1F]/15 border border-[#FF7A4D] text-[#FAF8F5] text-[15px] font-sans" role="alert"></div>
+
+            <button
+              type="submit"
+              data-cal-submit
+              class="btn-roll btn-roll-ember w-full justify-center min-h-[54px] text-[16px] disabled:opacity-60 disabled:cursor-wait"
+            >
+              <span class="btn-roll-track">
+                <span data-cal-submit-label class="btn-roll-label">Confirm Consultation Time &rarr;</span>
+                <span class="btn-roll-label-dup" aria-hidden="true">Confirm Consultation Time &rarr;</span>
+              </span>
+            </button>
+          </form>
+
+          <!-- Confirmation State Panel -->
+          <div data-cal-success class="hidden space-y-6 py-2" aria-live="polite">
+            <span class="inline-flex items-center gap-2 rounded-full bg-[#0D6E5B]/25 border border-[#34D399]/35 px-4 py-1.5 font-mono text-[13px] font-semibold text-[#34D399]">
+              <span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+              <span>Appointment Reserved</span>
+            </span>
+
+            <div class="space-y-2">
+              <h3 class="font-display text-[26px] font-semibold !text-[#FAF8F5] leading-snug m-0">
+                You're booked with {siteConfig.founder}.
+              </h3>
+              <p data-cal-confirm-text class="font-sans text-[16.5px] text-white/85 leading-relaxed m-0">
+                Your 30-minute consultation request has been confirmed and an .ics calendar invite is ready.
+              </p>
+            </div>
+
+            <dl class="rounded-2xl bg-[#111315] border border-white/12 p-5 space-y-3 text-[15px] m-0">
+              <div class="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                <dt class="text-white/65">Date</dt>
+                <dd data-cal-confirm-date class="font-semibold text-[#FAF8F5] m-0">—</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                <dt class="text-white/65">Dubai Time</dt>
+                <dd data-cal-confirm-time class="font-semibold text-[#FF7A4D] m-0">—</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-white/65">Format</dt>
+                <dd data-cal-confirm-format class="font-semibold text-[#34D399] m-0">—</dd>
+              </div>
+            </dl>
+
+            <div class="space-y-3 pt-1">
+              <a
+                data-cal-gcal-btn
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-roll btn-roll-ember w-full justify-center min-h-[52px]"
+              >
+                <span class="btn-roll-track">
+                  <span class="btn-roll-label">Add to Google Calendar &#8599;</span>
+                  <span class="btn-roll-label-dup" aria-hidden="true">Add to Google Calendar &#8599;</span>
+                </span>
+              </a>
+
+              <a
+                data-cal-wa-btn
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-roll btn-roll-ghost-dark w-full justify-center min-h-[50px]"
+              >
+                <span class="btn-roll-track">
+                  <span class="btn-roll-label">Confirm on WhatsApp &rarr;</span>
+                  <span class="btn-roll-label-dup" aria-hidden="true">Confirm on WhatsApp &rarr;</span>
+                </span>
+              </a>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <a
+                  data-cal-ics-btn
+                  href="#"
+                  download="omnioedge-consultation.ics"
+                  class="font-mono text-[13.5px] font-semibold text-white/80 hover:text-[#FF7A4D] underline underline-offset-4 min-h-[44px] inline-flex items-center"
+                >
+                  Download .ics Calendar File
+                </a>
+                <button
+                  type="button"
+                  data-cal-reset
+                  class="font-sans text-[14px] font-semibold text-white/75 hover:text-white cursor-pointer min-h-[44px] bg-transparent border-0"
+                >
+                  Book Another Time
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    function initBookingCalendar() {
+      const root = document.querySelector('[data-booking-calendar]');
+      if (!root || root.dataset.calBound === 'true') return;
+      root.dataset.calBound = 'true';
+
+      const gridEl = root.querySelector('[data-cal-grid]');
+      const monthLabelEl = root.querySelector('[data-cal-month-label]');
+      const prevBtn = root.querySelector('[data-cal-prev]');
+      const nextBtn = root.querySelector('[data-cal-next]');
+      const slotBtns = Array.from(root.querySelectorAll('[data-cal-slot]'));
+      const formatBtns = Array.from(root.querySelectorAll('[data-cal-format]'));
+      const summaryEl = root.querySelector('[data-cal-summary]');
+
+      const form = root.querySelector('[data-cal-form]');
+      const errorBox = root.querySelector('[data-cal-error]');
+      const submitBtn = root.querySelector('[data-cal-submit]');
+      const submitLabel = root.querySelector('[data-cal-submit-label]');
+
+      const successBox = root.querySelector('[data-cal-success]');
+      const confirmDateEl = root.querySelector('[data-cal-confirm-date]');
+      const confirmTimeEl = root.querySelector('[data-cal-confirm-time]');
+      const confirmFormatEl = root.querySelector('[data-cal-confirm-format]');
+      const confirmTextEl = root.querySelector('[data-cal-confirm-text]');
+      const gcalBtn = root.querySelector('[data-cal-gcal-btn]');
+      const waBtn = root.querySelector('[data-cal-wa-btn]');
+      const icsBtn = root.querySelector('[data-cal-ics-btn]');
+      const resetBtn = root.querySelector('[data-cal-reset]');
+
+      // Compute current Dubai date (UTC+4) reliably independent of visitor timezone
+      const nowDubai = new Date(Date.now() + 4 * 60 * 60 * 1000);
+      const todayStr = nowDubai.toISOString().slice(0, 10);
+      const baseYear = nowDubai.getUTCFullYear();
+      const baseMonth = nowDubai.getUTCMonth();
+
+      let viewYear = baseYear;
+      let viewMonth = baseMonth;
+      let selectedTime = '10:00 AM GST';
+      let selectedFormat = 'Google Meet Video';
+
+      // Pick today if not Sunday, else next Monday in Dubai time
+      const pad = (n) => String(n).padStart(2, '0');
+      const toIsoDate = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+
+      let initialDate = new Date(Date.UTC(baseYear, baseMonth, nowDubai.getUTCDate(), 12, 0, 0));
+      if (initialDate.getUTCDay() === 0) {
+        initialDate = new Date(initialDate.getTime() + 86400000);
+      }
+      let selectedDate = toIsoDate(initialDate.getUTCFullYear(), initialDate.getUTCMonth(), initialDate.getUTCDate());
+      viewYear = initialDate.getUTCFullYear();
+      viewMonth = initialDate.getUTCMonth();
+
+      const formatHumanDate = (isoStr) => {
+        const [y, m, d] = isoStr.split('-').map(Number);
+        return new Intl.DateTimeFormat('en-AE', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(new Date(Date.UTC(y, m - 1, d, 12, 0, 0)));
+      };
+
+      const updateSummary = () => {
+        if (summaryEl) {
+          summaryEl.textContent = `${formatHumanDate(selectedDate)} · ${selectedTime} · ${selectedFormat}`;
+        }
+      };
+
+      const renderMonthGrid = (animate) => {
+        if (!gridEl || !monthLabelEl) return;
+        const firstDay = new Date(Date.UTC(viewYear, viewMonth, 1, 12, 0, 0));
+        const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0, 12, 0, 0)).getUTCDate();
+        // Monday-first column index (Mon=0 ... Sun=6)
+        const startOffset = (firstDay.getUTCDay() + 6) % 7;
+
+        monthLabelEl.textContent = new Intl.DateTimeFormat('en-US', {
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(firstDay);
+
+        // Disable navigating before current Dubai month
+        if (prevBtn) {
+          const isCurrentOrPastMonth = viewYear < baseYear || (viewYear === baseYear && viewMonth <= baseMonth);
+          prevBtn.disabled = isCurrentOrPastMonth;
+          prevBtn.classList.toggle('opacity-35', isCurrentOrPastMonth);
+          prevBtn.classList.toggle('cursor-not-allowed', isCurrentOrPastMonth);
+        }
+
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) {
+          cells.push('<span aria-hidden="true" class="min-h-[44px]"></span>');
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = toIsoDate(viewYear, viewMonth, day);
+          const weekday = new Date(Date.UTC(viewYear, viewMonth, day, 12, 0, 0)).getUTCDay();
+          const isDisabled = iso < todayStr || weekday === 0;
+          const isSelected = iso === selectedDate;
+
+          if (isDisabled) {
+            cells.push(
+              `<button type="button" disabled class="min-h-[44px] rounded-xl font-mono text-[14px] text-white/30 bg-[#181B20]/40 border border-transparent cursor-not-allowed">${day}</button>`
+            );
+          } else if (isSelected) {
+            cells.push(
+              `<button type="button" data-cal-day="${iso}" aria-pressed="true" class="min-h-[44px] rounded-xl font-mono text-[14px] font-bold bg-[#B53B12] text-white border border-[#FF7A4D] shadow-md cursor-pointer transition-colors">${day}</button>`
+            );
+          } else {
+            cells.push(
+              `<button type="button" data-cal-day="${iso}" aria-pressed="false" class="min-h-[44px] rounded-xl font-mono text-[14px] font-medium bg-[#1A1D21] text-[#FAF8F5] border border-white/12 hover:border-[#FF7A4D] cursor-pointer transition-colors">${day}</button>`
+            );
+          }
+        }
+
+        gridEl.innerHTML = cells.join('');
+
+        if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          if (window.gsap) {
+            window.gsap.fromTo(gridEl, { opacity: 0.35, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' });
+          } else {
+            gridEl.animate([{ opacity: 0.4, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 220, easing: 'ease-out' });
+          }
+        }
+
+        gridEl.querySelectorAll('[data-cal-day]').forEach((dayBtn) => {
+          dayBtn.addEventListener('click', () => {
+            selectedDate = dayBtn.getAttribute('data-cal-day') || selectedDate;
+            renderMonthGrid(false);
+            updateSummary();
+          });
+        });
+      };
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (viewYear === baseYear && viewMonth <= baseMonth) return;
+          viewMonth -= 1;
+          if (viewMonth < 0) {
+            viewMonth = 11;
+            viewYear -= 1;
+          }
+          renderMonthGrid(true);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          viewMonth += 1;
+          if (viewMonth > 11) {
+            viewMonth = 0;
+            viewYear += 1;
+          }
+          renderMonthGrid(true);
+        });
+      }
+
+      slotBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTime = btn.getAttribute('data-cal-slot') || selectedTime;
+          slotBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'min-h-[46px] px-3 py-2 rounded-xl font-mono text-[13.5px] font-medium border transition-colors cursor-pointer bg-[#B53B12] text-white border-[#B53B12]'
+              : 'min-h-[46px] px-3 py-2 rounded-xl font-mono text-[13.5px] font-medium border transition-colors cursor-pointer bg-[#1A1D21] text-[#FAF8F5] border-white/15 hover:border-[#FF7A4D]';
+          });
+          updateSummary();
+        });
+      });
+
+      formatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedFormat = btn.getAttribute('data-cal-format') || selectedFormat;
+          formatBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'min-h-[46px] px-3 py-2 rounded-xl font-sans text-[14.5px] font-semibold border transition-colors cursor-pointer bg-[#FAF8F5] text-[#111315] border-[#FAF8F5]'
+              : 'min-h-[46px] px-3 py-2 rounded-xl font-sans text-[14.5px] font-semibold border transition-colors cursor-pointer bg-[#1A1D21] text-[#FAF8F5] border-white/15 hover:border-[#FF7A4D]';
+          });
+          updateSummary();
+        });
+      });
+
+      const showError = (msg) => {
+        if (!errorBox) return;
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      };
+
+      const clearError = () => {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      };
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clearError();
+
+          const fd = new FormData(form);
+          const name = String(fd.get('name') || '').trim();
+          const email = String(fd.get('email') || '').trim();
+          const phone = String(fd.get('phone') || '').trim();
+          const topic = String(fd.get('topic') || '').trim();
+          const honeypot = String(fd.get('honeypot') || '');
+
+          if (name.length < 2) return showError('Please enter your full name.');
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid work email address.');
+          if (phone.length < 6) return showError('Please enter your phone or WhatsApp number.');
+
+          if (submitBtn) submitBtn.disabled = true;
+          if (submitLabel) submitLabel.textContent = 'Reserving Slot...';
+
+          try {
+            const res = await fetch('/api/book/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                date: selectedDate,
+                timeSlot: selectedTime,
+                format: selectedFormat,
+                name,
+                email,
+                phone,
+                topic,
+                honeypot,
+              }),
+            });
+
+            const result = await res.json();
+            if (!res.ok) {
+              showError(result.error || 'Could not confirm that slot. Please verify your details.');
+              if (submitBtn) submitBtn.disabled = false;
+              if (submitLabel) submitLabel.textContent = 'Confirm Consultation Time \u2192';
+              return;
+            }
+
+            if (confirmDateEl) confirmDateEl.textContent = result.booking?.formattedDate || formatHumanDate(selectedDate);
+            if (confirmTimeEl) confirmTimeEl.textContent = result.booking?.timeSlot || selectedTime;
+            if (confirmFormatEl) confirmFormatEl.textContent = result.booking?.format || selectedFormat;
+            if (confirmTextEl && result.message) confirmTextEl.textContent = result.message;
+
+            if (gcalBtn && result.googleCalendarUrl) gcalBtn.setAttribute('href', result.googleCalendarUrl);
+            if (waBtn && result.whatsappUrl) waBtn.setAttribute('href', result.whatsappUrl);
+            if (icsBtn && result.icsContent) {
+              const icsBlob = new Blob([result.icsContent], { type: 'text/calendar;charset=utf-8' });
+              const prevUrl = icsBtn.dataset.blobUrl;
+              if (prevUrl) URL.revokeObjectURL(prevUrl);
+              const blobUrl = URL.createObjectURL(icsBlob);
+              icsBtn.dataset.blobUrl = blobUrl;
+              icsBtn.setAttribute('href', blobUrl);
+              icsBtn.setAttribute('download', `omnioedge-consultation-${selectedDate}.ics`);
+            }
+
+            form.classList.add('hidden');
+            if (successBox) successBox.classList.remove('hidden');
+          } catch {
+            showError('Network error reserving consultation. Please message on WhatsApp directly.');
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitLabel) submitLabel.textContent = 'Confirm Consultation Time \u2192';
+          }
+        });
+      }
+
+      if (resetBtn && form && successBox) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          clearError();
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = 'Confirm Consultation Time \u2192';
+          successBox.classList.add('hidden');
+          form.classList.remove('hidden');
+          updateSummary();
+        });
+      }
+
+      renderMonthGrid(false);
+      updateSummary();
+    }
+
+    if (!window.__omnioBookingBound) {
+      window.__omnioBookingBound = true;
+      document.addEventListener('astro:page-load', initBookingCalendar);
+    }
+
+    initBookingCalendar();
+  })();
+</script>
