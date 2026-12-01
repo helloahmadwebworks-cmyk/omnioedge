@@ -11,8 +11,8 @@
       <div class="lg:col-span-6 space-y-8" data-reveal>
         <div class="space-y-4">
           <div class="flex items-center gap-3">
-            <span class="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[#B53B12]">
-              07 / UAE Edge Estimator
+            <span class="font-mono text-[13px] font-semibold text-[#B53B12]">
+              08 &middot; UAE margin estimator
             </span>
           </div>
           <h2 class="font-serif text-[clamp(2.25rem,4.1vw,3.35rem)] leading-[1.08] tracking-[-0.025em] text-[#111315] font-normal">
@@ -31,7 +31,7 @@
               <label for="estRevenueRange" class="font-sans text-[16px] font-semibold text-[#111315]">
                 Current Monthly Revenue (AED)
               </label>
-              <span data-est-revenue-label class="font-mono text-[16px] font-semibold text-[#B53B12]">
+              <span data-est-revenue-label class="font-mono text-[16px] font-semibold text-[#B53B12] tabular-figures">
                 AED 350,000
               </span>
             </div>
@@ -45,7 +45,7 @@
               value="350000"
               class="edge-range"
             />
-            <div class="flex justify-between font-mono text-[13px] text-[#5B606A]">
+            <div class="flex justify-between font-mono text-[13px] text-[#5B606A] tabular-figures">
               <span>AED 50k</span>
               <span>AED 1.0M</span>
               <span>AED 2.0M+</span>
@@ -58,7 +58,7 @@
               <label for="estSpendRange" class="font-sans text-[16px] font-semibold text-[#111315]">
                 Monthly Marketing &amp; Tech Spend (AED)
               </label>
-              <span data-est-spend-label class="font-mono text-[16px] font-semibold text-[#B53B12]">
+              <span data-est-spend-label class="font-mono text-[16px] font-semibold text-[#B53B12] tabular-figures">
                 AED 45,000
               </span>
             </div>
@@ -72,7 +72,7 @@
               value="45000"
               class="edge-range"
             />
-            <div class="flex justify-between font-mono text-[13px] text-[#5B606A]">
+            <div class="flex justify-between font-mono text-[13px] text-[#5B606A] tabular-figures">
               <span>AED 5k</span>
               <span>AED 125k</span>
               <span>AED 250k</span>
@@ -89,7 +89,7 @@
                 type="button"
                 data-est-setup="multi-agency"
                 aria-pressed="true"
-                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-all cursor-pointer bg-[#111315] text-[#FAF8F5] border-[#111315]"
+                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-colors cursor-pointer bg-[#111315] text-[#FAF8F5] border-[#111315]"
               >
                 Multiple Agencies
               </button>
@@ -97,7 +97,7 @@
                 type="button"
                 data-est-setup="in-house"
                 aria-pressed="false"
-                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-all cursor-pointer bg-white text-[#111315] border-hairline hover:border-[#D94E1F]"
+                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-colors cursor-pointer bg-white text-[#111315] border-hairline hover:border-[#D94E1F]"
               >
                 In-House + Freelancers
               </button>
@@ -105,7 +105,7 @@
                 type="button"
                 data-est-setup="starting-fresh"
                 aria-pressed="false"
-                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-all cursor-pointer bg-white text-[#111315] border-hairline hover:border-[#D94E1F]"
+                class="min-h-[48px] px-4 py-2.5 rounded-xl font-sans text-[15px] font-semibold border transition-colors cursor-pointer bg-white text-[#111315] border-hairline hover:border-[#D94E1F]"
               >
                 Starting Fresh
               </button>
@@ -117,15 +117,15 @@
       <!-- Right Dark Obsidian Results Panel -->
       <div class="lg:col-span-6" data-reveal>
         <div
-          class="bg-[#111315] text-[#FAF8F5] rounded-[28px] p-8 md:p-11 border border-[#24282E] shadow-[0_28px_72px_rgba(17,19,21,0.16)] relative overflow-hidden specular-tilt-card"
+          class="bg-[#111315] text-[#FAF8F5] rounded-[28px] p-8 md:p-11 border border-[#24282E] shadow-[0_12px_36px_rgba(17,19,21,0.12)] relative overflow-hidden specular-tilt-card"
           data-tilt-card
         >
           <div class="relative z-10 space-y-8">
             <div class="flex items-center justify-between gap-4 border-b border-[#252930] pb-5">
               <div class="flex items-center gap-2.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#D94E1F]"></span>
-                <span class="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-[#B8BEC8]">
-                  Commercial Recovery Forecast
+                <span class="font-mono text-[13px] font-semibold text-[#B8BEC8]">
+                  Commercial recovery forecast
                 </span>
               </div>
               <span data-est-setup-badge class="font-mono text-[13px] px-3 py-1 rounded-full bg-[#1D2126] text-[#FAF8F5] border border-[#2C313A]">
@@ -140,7 +140,7 @@
               </p>
               <p
                 data-est-margin
-                class="font-serif text-[clamp(2.5rem,4.8vw,3.9rem)] leading-[1.04] tracking-[-0.03em] text-[#FAF8F5] font-normal m-0"
+                class="font-serif text-[clamp(2.5rem,4.8vw,3.9rem)] leading-[1.04] tracking-[-0.03em] text-[#FAF8F5] font-normal m-0 tabular-figures"
               >
                 AED 714,000
               </p>
@@ -152,7 +152,7 @@
                 <p class="font-sans text-[14px] font-medium text-[#A3AAB5] m-0">
                   Typical Ad &amp; Checkout Leakage
                 </p>
-                <p data-est-leakage class="font-serif text-[34px] leading-none text-[#FF7A4D] m-0">
+                <p data-est-leakage class="font-serif text-[34px] leading-none text-[#FF7A4D] m-0 tabular-figures">
                   24%
                 </p>
               </div>
@@ -160,7 +160,7 @@
                 <p class="font-sans text-[14px] font-medium text-[#A3AAB5] m-0">
                   Target Payback Window
                 </p>
-                <p data-est-payback class="font-serif text-[34px] leading-none text-[#34D399] m-0">
+                <p data-est-payback class="font-serif text-[34px] leading-none text-[#34D399] m-0 tabular-figures">
                   58 Days
                 </p>
               </div>

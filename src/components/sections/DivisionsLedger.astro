@@ -12,7 +12,7 @@ const divisions = getFourPillars();
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
       <div class="max-w-[820px]">
         <span class="arch-eyebrow block mb-4 !text-[#B53B12]">
-          02 / CAPABILITIES STUDIO &middot; 4 CORE DIVISIONS
+          02 &middot; Capabilities studio &middot; 4 core divisions
         </span>
         <h2 class="arch-heading m-0">
           Four connected divisions. <br class="hidden sm:inline" />
@@ -37,7 +37,7 @@ const divisions = getFourPillars();
           const isActive = idx === 0;
           return (
             <div 
-              class={`cap-tab relative rounded-[24px] border p-5 sm:p-7 cursor-pointer transition-colors duration-300 ${isActive ? 'is-active bg-white border-hairline shadow-[0_18px_45px_rgba(17,18,20,0.06)]' : 'bg-white/60 border-hairline hover:bg-white'}`}
+              class={`cap-tab relative rounded-[24px] border p-5 sm:p-7 cursor-pointer transition-colors duration-300 ${isActive ? 'is-active bg-white border-hairline shadow-[0_8px_24px_rgba(17,18,20,0.05)]' : 'bg-white/60 border-hairline hover:bg-white'}`}
               data-division-tab
               data-cursor="EXPLORE"
             >
@@ -59,14 +59,14 @@ const divisions = getFourPillars();
                 class="relative z-10 w-full flex items-baseline justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
               >
                 <span class="flex items-baseline gap-3">
-                  <span class="font-sans text-[15px] font-bold text-[#B53B12]">
+                  <span class="font-sans text-[15px] font-bold text-[#B53B12] tabular-figures">
                     {div.number}
                   </span>
                   <h3 class="font-display text-[24px] sm:text-[32px] font-semibold tracking-[-0.025em] text-[#111214] m-0">
                     {div.title}
                   </h3>
                 </span>
-                <span class="text-[13.5px] sm:text-[14px] font-semibold text-[#4E525A] shrink-0">
+                <span class="text-[13.5px] sm:text-[14px] font-semibold text-[#4E525A] shrink-0 tabular-figures">
                   {div.services.length} Services
                 </span>
               </button>
@@ -105,7 +105,7 @@ const divisions = getFourPillars();
         <div 
           data-studio-stage
           data-cursor="INTERACT"
-          class="lg:[transform-style:preserve-3d] relative rounded-[28px] bg-[#111315] text-[#FAF8F5] border border-white/15 aspect-[4/4.6] min-h-[380px] shadow-[0_28px_75px_rgba(17,18,20,0.18)] overflow-hidden"
+          class="lg:[transform-style:preserve-3d] relative rounded-[28px] bg-[#111315] text-[#FAF8F5] border border-white/15 aspect-[4/4.6] min-h-[380px] shadow-[0_16px_42px_rgba(17,18,20,0.14)] overflow-hidden"
         >
           <!-- Layer 1 (Z = 0px): Shared Architectural Coordinate Grid SVG -->
           <svg 
@@ -127,17 +127,17 @@ const divisions = getFourPillars();
             <!-- Layer 3 (Z = 72px): Floating Header Metrics -->
             <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
               <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">01 &middot; Web &amp; Commerce Studio</span>
-              <span class="rounded-full bg-[#0D6E5B]/30 border border-[#34D399]/35 text-[#34D399] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-lg backdrop-blur-md">0.6s Load Speed</span>
+              <span class="rounded-full bg-[#0D6E5B]/30 border border-[#34D399]/35 text-[#34D399] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-sm backdrop-blur-md tabular-figures">0.6s Load Speed</span>
             </div>
 
             <!-- Layer 2 (Z = 38px): Main Storefront Card + Layer 3 (Z = 72px) Badge -->
-            <div class="lg:[transform:translateZ(38px)] lg:[transform-style:preserve-3d] my-auto rounded-[20px] sm:rounded-[24px] bg-[#1A1D21] border border-white/14 p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-2xl">
+            <div class="lg:[transform:translateZ(38px)] lg:[transform-style:preserve-3d] my-auto rounded-[20px] sm:rounded-[24px] bg-[#1A1D21] border border-white/14 p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-md">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 sm:pb-4">
                 <div>
                   <span class="text-[12.5px] sm:text-[13.5px] text-white/70 block">Luxury Flagship Checkout &middot; Dubai</span>
                   <span class="font-display text-[18px] sm:text-[22px] font-semibold text-[#FAF8F5]">Shopify Plus + Odoo Sync</span>
                 </div>
-                <span class="lg:[transform:translateZ(34px)] rounded-full bg-[#B53B12] text-white px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-xl">+38% Conversion</span>
+                <span class="lg:[transform:translateZ(34px)] rounded-full bg-[#B53B12] text-white px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-sm tabular-figures">+38% Conversion</span>
               </div>
 
               <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">

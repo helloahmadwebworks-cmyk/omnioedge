@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  eyebrow = 'THE GOVERNANCE COMPARISON',
+  eyebrow = '07 · Governance & UAE scope benchmarks',
   title = 'Fragmented Agencies vs. OmnioEdge Whole-Business Model.',
   showScopeTable = true,
 } = Astro.props;
@@ -96,7 +96,7 @@ const scopeRows = [
             Comparison of Traditional UAE Agencies, Freelancers, and OmnioEdge Whole-Business Model across commercial accountability criteria.
           </caption>
           <thead>
-            <tr class="border-b border-ink font-mono text-[13px] uppercase tracking-[0.06em]">
+            <tr class="border-b border-ink font-mono text-[13px]">
               <th scope="col" class="pb-4 pr-4 font-semibold text-ink-muted w-[19%]">Criterion</th>
               <th scope="col" class="pb-4 px-4 font-semibold text-ink-muted w-[24%]">Traditional UAE Agency</th>
               <th scope="col" class="pb-4 px-4 font-semibold text-ink-muted w-[22%]">Freelancers</th>
@@ -134,7 +134,7 @@ const scopeRows = [
       <div>
         <div class="max-w-[760px] mb-8">
           <span class="arch-eyebrow block mb-3">
-            UAE SERVICE SCOPE &amp; TIMELINE MATRIX
+            UAE service scope &amp; timeline matrix
           </span>
           <h3 class="font-display text-[24px] sm:text-[30px] font-semibold tracking-[-0.02em] text-ink m-0">
             Delivery horizons &amp; fixed commercial benchmarks
@@ -148,7 +148,7 @@ const scopeRows = [
               OmnioEdge UAE service scope, deliverables, typical engagement timelines, and fixed pricing benchmarks.
             </caption>
             <thead>
-              <tr class="border-b border-ink font-mono text-[13px] uppercase tracking-[0.06em]">
+              <tr class="border-b border-ink font-mono text-[13px]">
                 <th scope="col" class="pb-4 pr-4 font-semibold text-ink-muted w-[27%]">Engagement Track</th>
                 <th scope="col" class="pb-4 px-4 font-semibold text-ink-muted w-[35%]">Core Commercial Deliverables</th>
                 <th scope="col" class="pb-4 px-4 font-semibold text-ink-muted w-[19%]">Typical Timeline</th>
@@ -164,10 +164,10 @@ const scopeRows = [
                   <td class="py-4 px-4 font-sans text-[14.5px] text-ink-secondary leading-relaxed">
                     {row.deliverable}
                   </td>
-                  <td class="py-4 px-4 font-mono text-[13.5px] text-ink font-medium">
+                  <td class="py-4 px-4 font-mono text-[13.5px] text-ink font-medium tabular-figures">
                     {row.timeline}
                   </td>
-                  <td class="py-4 pl-4 font-sans text-[14.5px] font-semibold text-[#0D6E5B]">
+                  <td class="py-4 pl-4 font-sans text-[14.5px] font-semibold text-[#0D6E5B] tabular-figures">
                     {row.model}
                   </td>
                 </tr>
