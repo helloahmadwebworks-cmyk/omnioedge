@@ -1,5 +1,5 @@
 ---
-// Hero.astro - Three.js Real-Time 3D Architectural Sculpture + WebGL2 Silk Shader + 2-Second Clarity Copy
+// Hero.astro - Editorial Opening + Restored Dark Obsidian 4-Division Interactive Console (Disconnected Agencies vs OmnioEdge Unified)
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { generalPhotos, resolvePhoto } from '../../lib/media/photography';
@@ -22,13 +22,13 @@ interface Props {
 }
 
 const {
-  eyebrow = "UAE'S WHOLE-BUSINESS DIGITAL & GROWTH PARTNER",
-  headline = 'Websites, Marketing, Brand & AI — Built Under One Roof for',
-  italicHeadline = 'UAE Growth.',
-  supportingText = 'Stop managing four disconnected agencies. OmnioEdge designs, builds, and scales your entire digital engine—from high-converting ecommerce and SEO to custom software and AI automation—with fixed scope and direct founder accountability.',
-  primaryCtaText = 'Start with an Edge Audit',
+  eyebrow = 'Dubai & GCC · Commercial Growth, Engineering & AI',
+  headline = 'One accountable partner for your website, marketing, brand, and',
+  italicHeadline = 'AI systems.',
+  supportingText = 'Most UAE businesses lose momentum juggling separate web developers, ad agencies, and software vendors. OmnioEdge brings strategy, build, and revenue accountability under one roof.',
+  primaryCtaText = 'Book an Edge Audit',
   primaryCtaLink = '#contact',
-  secondaryCtaText = 'Explore Our Services',
+  secondaryCtaText = 'Explore capabilities',
   secondaryCtaLink = '#capabilities',
   image = generalPhotos.dubaiSkyline,
   imageAlt = 'Architectural horizon representing UAE commercial clarity',
@@ -39,214 +39,334 @@ const {
 
 const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(image) : image;
 
-const hudLabels = [
-  '01 · Web & Commerce',
-  '02 · Search & Marketing',
-  '03 · Brand & Content',
-  '04 · Data & AI',
-];
+const consoleTiles = [
+  {
+    code: '01 · Web & Commerce',
+    unifiedMetric: '+38%',
+    unifiedLabel: 'Checkout CVR',
+    disconnectedMetric: '4.4s',
+    disconnectedLabel: 'Mobile Load',
+  },
+  {
+    code: '02 · Search & Marketing',
+    unifiedMetric: '#1 UAE',
+    unifiedLabel: 'Intent',
+    disconnectedMetric: 'Blind',
+    disconnectedLabel: 'Ad Spend',
+  },
+  {
+    code: '03 · Brand & Content',
+    unifiedMetric: '100%',
+    unifiedLabel: 'Cohesive',
+    disconnectedMetric: '4 Vendors',
+    disconnectedLabel: 'Off-Brand',
+  },
+  {
+    code: '04 · Data, Software & AI',
+    unifiedMetric: '< 45s',
+    unifiedLabel: 'Lead SLA',
+    disconnectedMetric: '4+ hrs',
+    disconnectedLabel: 'Manual SLA',
+  },
+] as const;
 ---
 
 {collage ? (
   <section
     id="top"
-    data-hero-shell
-    class="relative min-h-[100svh] overflow-x-clip bg-[#FAF8F5] text-[#111315] flex items-center pt-10 pb-14 sm:pt-14 sm:pb-16 lg:py-20"
+    class="relative overflow-x-clip bg-[#FAF8F5] text-[#111315] pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-hairline"
   >
-    <!-- Instant 0ms SVG Topographic Contour Backdrop before WebGL2 silk shader wakes -->
-    <svg
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 h-full w-full opacity-45"
-    >
-      <g fill="none" stroke="rgba(217,78,31,0.18)" stroke-width="1.2">
-        <path d="M-40 640 Q 340 420, 740 520 T 1500 320" />
-        <path d="M-40 700 Q 360 470, 760 570 T 1500 380" />
-        <path d="M-40 760 Q 380 520, 780 620 T 1500 440" stroke="rgba(13,110,91,0.16)" />
-        <path d="M520 -40 Q 820 260, 1060 220 T 1520 580" />
-      </g>
-    </svg>
-    <canvas
-      data-hero-shader
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 h-full w-full"
-    ></canvas>
-
-    <div class="relative z-10 mx-auto grid w-full max-w-[1340px] grid-cols-1 items-center gap-10 lg:gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-      <!-- Left Column: Immediate 2-Second Clarity -->
-      <div class="lg:col-span-7 min-w-0">
-        <span class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[#111315]/15 bg-white/85 px-4 py-2 text-[13.5px] sm:text-[14px] font-medium text-[#111315] backdrop-blur-md">
-          <span class="h-2 w-2 rounded-full bg-[#D94E1F] shrink-0"></span>
-          <span class="leading-snug">UAE's whole-business digital &amp; growth partner</span>
-        </span>
-
-        <h1 class="mt-6 font-sans font-semibold tracking-[-0.03em] text-[#111315] break-words" style="font-size: clamp(2.25rem, 6vw, 5.5rem); line-height: 1.04;">
-          Websites, Marketing, Brand &amp; AI — Built Under One Roof for
-          <span class="font-serif font-normal italic text-[#D94E1F]"> UAE Growth.</span>
-        </h1>
-
-        <p class="mt-6 max-w-2xl text-[17px] leading-[1.65] text-[#1E2024] sm:text-[18.5px]">
-          Stop managing four disconnected agencies. OmnioEdge designs, builds, and scales your entire digital engine, from high-converting ecommerce and SEO to custom software and AI automation, with fixed scope and direct founder accountability.
+    <div class="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 lg:gap-12 px-5 sm:px-8 lg:grid-cols-12">
+      <!-- Left Column: Editorial Authority -->
+      <div class="lg:col-span-6 min-w-0">
+        <p class="font-sans text-[14px] font-medium text-[#5C5E63] m-0">
+          Dubai &amp; GCC &middot; Commercial Growth, Engineering &amp; AI
         </p>
 
-        <div class="mt-8 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4">
+        <h1
+          class="mt-5 font-sans font-semibold tracking-[-0.03em] text-[#111315] break-words m-0"
+          style="font-size: clamp(2.55rem, 4.7vw, 4.35rem); line-height: 1.06;"
+        >
+          One accountable partner for your website, marketing, brand, and{' '}
+          <em class="font-serif font-normal italic text-[#D94E1F]">AI systems.</em>
+        </h1>
+
+        <p class="mt-6 max-w-[49ch] font-sans text-[18px] leading-[1.65] text-[#3F434B] m-0">
+          Most UAE businesses lose momentum juggling separate web developers, ad agencies, and software vendors. OmnioEdge brings strategy, build, and revenue accountability under one roof.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
           <a
             href="#contact"
             data-cursor="AUDIT ↗"
             class="btn-roll btn-roll-primary w-full sm:w-auto justify-center"
           >
             <span class="btn-roll-track">
-              <span class="btn-roll-label">Start with an Edge Audit &rarr;</span>
-              <span class="btn-roll-label-dup" aria-hidden="true">Start with an Edge Audit &rarr;</span>
+              <span class="btn-roll-label">Book an Edge Audit &rarr;</span>
+              <span class="btn-roll-label-dup" aria-hidden="true">Book an Edge Audit &rarr;</span>
             </span>
           </a>
+
           <a
             href="#capabilities"
-            data-cursor="EXPLORE"
-            class="btn-roll btn-roll-secondary w-full sm:w-auto justify-center"
+            data-cursor="CAPABILITIES ↓"
+            class="inline-flex min-h-[44px] items-center gap-2 font-sans text-[16px] font-semibold text-[#111315] underline decoration-[#111315]/30 underline-offset-[6px] hover:text-[#D94E1F] hover:decoration-[#D94E1F] transition-colors"
           >
-            <span class="btn-roll-track">
-              <span class="btn-roll-label">Explore Our Services</span>
-              <span class="btn-roll-label-dup" aria-hidden="true">Explore Our Services</span>
-            </span>
+            <span>Explore capabilities</span>
+            <span aria-hidden="true">&darr;</span>
           </a>
         </div>
       </div>
 
-      <!-- Right Column: Real-Time Three.js WebGL 3D Architectural Sculpture + Projected HUDs -->
-      <div class="lg:col-span-5 w-full max-w-[420px] sm:max-w-[520px] lg:max-w-none mx-auto" data-hero-3d-stage>
-        <div class="relative rounded-[28px] sm:rounded-[32px] border border-[#111315]/14 bg-white/75 backdrop-blur-xl shadow-[0_8px_28px_rgba(17,19,21,0.06)] overflow-hidden p-4 sm:p-5 space-y-4">
-          
-          <!-- 3D Viewport & Projected Orbiting HUD Labels -->
-          <div class="relative aspect-square w-full rounded-[22px] sm:rounded-[24px] bg-[#EFECE4]/65 border border-[#111315]/10 overflow-hidden" data-cursor="360° DRAG">
-            
-            <!-- Instant 0ms Vector Orbital Blueprint (Fades behind canvas as Three.js hydrates) -->
-            <svg viewBox="0 0 360 360" class="pointer-events-none absolute inset-0 h-full w-full opacity-75" aria-hidden="true">
-              <defs>
-                <radialGradient id="heroCoreGrad" cx="45%" cy="40%" r="55%">
-                  <stop offset="0%" stop-color="#2B3038" />
-                  <stop offset="65%" stop-color="#111315" />
-                  <stop offset="100%" stop-color="#451607" />
-                </radialGradient>
-              </defs>
-              <g fill="none" stroke="rgba(17,19,21,0.14)" stroke-width="1.2">
-                <ellipse cx="180" cy="180" rx="142" ry="62" transform="rotate(-18 180 180)" />
-                <ellipse cx="180" cy="180" rx="126" ry="54" transform="rotate(28 180 180)" stroke="rgba(13,110,91,0.38)" />
-                <ellipse cx="180" cy="180" rx="110" ry="46" transform="rotate(-52 180 180)" stroke="rgba(217,78,31,0.38)" />
-              </g>
-              <circle cx="180" cy="180" r="46" fill="url(#heroCoreGrad)" />
-              <circle cx="180" cy="180" r="56" fill="none" stroke="rgba(217,78,31,0.35)" stroke-dasharray="4 4" />
-            </svg>
+      <!-- Right Column: Interactive Obsidian 4-Division Console -->
+      <div class="lg:col-span-6 w-full lg:[perspective:1200px]">
+        <div
+          data-hero-console
+          data-console-state="unified"
+          class="relative rounded-[22px] bg-[#0F1312] text-[#FAF8F5] border border-[#2A302E] shadow-[0_24px_60px_rgba(17,19,21,0.18)] p-4 sm:p-6 space-y-4 overflow-hidden"
+        >
+          <!-- Top Switcher Bar (Disconnected Agencies vs OmnioEdge Unified) -->
+          <div
+            role="tablist"
+            aria-label="Operating model comparison"
+            class="grid grid-cols-1 min-[440px]:grid-cols-2 gap-1.5 rounded-xl min-[440px]:rounded-full bg-[#161B1A] p-1.5 border border-white/10"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-disconnected"
+              aria-selected="false"
+              data-console-tab="disconnected"
+              class="min-h-[42px] px-4 py-2 rounded-full font-sans text-[14px] font-medium text-white/60 hover:text-white inline-flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer"
+            >
+              <span class="hidden h-2 w-2 rounded-full bg-[#D94E1F] shrink-0" data-dot-disconnected aria-hidden="true"></span>
+              <span>Disconnected Agencies</span>
+            </button>
 
-            <div class="absolute top-3 left-3.5 sm:top-3.5 sm:left-4 z-10 pointer-events-none flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#0D6E5B]"></span>
-              <span class="text-[13px] sm:text-[13.5px] font-semibold text-[#111315]">Unified Core &middot; Drag 360&deg;</span>
-            </div>
+            <button
+              type="button"
+              role="tab"
+              id="tab-unified"
+              aria-selected="true"
+              data-console-tab="unified"
+              class="min-h-[42px] px-4 py-2 rounded-full font-sans text-[14px] font-semibold text-white bg-gradient-to-r from-[#0B6D4E] to-[#128562] border border-[#34D399]/50 shadow-[0_0_20px_rgba(16,185,129,0.28)] inline-flex items-center justify-center gap-2.5 transition-all duration-200 cursor-pointer"
+            >
+              <span class="h-3.5 w-3.5 rounded-full bg-[#4ADE80] shadow-[0_0_10px_#4ADE80] shrink-0" data-dot-unified aria-hidden="true"></span>
+              <span>OmnioEdge Unified</span>
+            </button>
+          </div>
 
-            <canvas 
-              data-hero-3d
-              class="relative z-[2] w-full h-full block touch-pan-y"
-              aria-label="Interactive 3D sculpture representing OmnioEdge's 4 connected divisions"
-            ></canvas>
-
-            <!-- 4 Crisp Projected HTML Floating HUD Pills -->
-            {hudLabels.map((lbl, idx) => (
-              <button
-                type="button"
-                data-hero-hud={idx}
-                data-base-x={idx % 2 === 0 ? '28' : '72'}
-                data-base-y={idx < 2 ? '26' : '72'}
-                class={`hero-3d-hud ${idx === 0 ? 'is-active' : ''} absolute -translate-x-1/2 -translate-y-1/2 z-20 whitespace-nowrap rounded-full border px-2.5 sm:px-3 py-1.5 text-[12px] sm:text-[13px] font-semibold shadow-md backdrop-blur-md transition-colors cursor-pointer`}
-                style={`left: ${idx % 2 === 0 ? '28%' : '72%'}; top: ${idx < 2 ? '26%' : '72%'};`}
+          <!-- 2x2 Division Telemetry Grid -->
+          <div
+            data-console-grid
+            class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+          >
+            {consoleTiles.map((tile, idx) => (
+              <article
+                data-console-tile
+                data-flip-id={`console-tile-${idx}`}
+                class="relative rounded-[14px] bg-[#151A19] border border-white/12 p-5 min-h-[168px] flex flex-col justify-between overflow-hidden transition-colors duration-300"
               >
-                {lbl}
-              </button>
+                <span class="relative z-10 font-sans text-[13.5px] font-medium text-white/70">
+                  {tile.code}
+                </span>
+
+                <div class="relative z-10 my-2">
+                  <div
+                    data-tile-metric
+                    data-unified={tile.unifiedMetric}
+                    data-disconnected={tile.disconnectedMetric}
+                    class="font-sans text-[34px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-none text-[#FAF8F5] tabular-figures"
+                  >
+                    {tile.unifiedMetric}
+                  </div>
+                  <div
+                    data-tile-label
+                    data-unified={tile.unifiedLabel}
+                    data-disconnected={tile.disconnectedLabel}
+                    class="mt-1.5 font-sans text-[16px] font-normal text-white/65"
+                  >
+                    {tile.unifiedLabel}
+                  </div>
+                </div>
+
+                {/* Tile 01: Rising Growth Line */}
+                {idx === 0 && (
+                  <div class="relative z-10 h-9 w-full" aria-hidden="true">
+                    <svg viewBox="0 0 200 40" class="w-full h-full overflow-visible">
+                      <path
+                        data-svg-unified
+                        d="M4 34 L38 28 L68 31 L98 20 L132 24 L164 13 L194 4"
+                        fill="none"
+                        stroke="#34D399"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle data-svg-unified cx="194" cy="4" r="3" fill="#4ADE80" />
+                      <path
+                        data-svg-disconnected
+                        d="M4 10 L48 16 L96 14 L142 26 L194 34"
+                        fill="none"
+                        stroke="#D94E1F"
+                        stroke-width="2"
+                        stroke-dasharray="4 4"
+                        stroke-linecap="round"
+                        class="hidden"
+                      />
+                      <circle data-svg-disconnected cx="194" cy="34" r="2.8" fill="#D94E1F" class="hidden" />
+                    </svg>
+                  </div>
+                )}
+
+                {/* Tile 02: Wireframe Globe Watermark */}
+                {idx === 1 && (
+                  <div class="pointer-events-none absolute -right-4 -bottom-5 w-32 h-32 opacity-30" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                      <g data-svg-unified stroke="rgba(255,255,255,0.45)" stroke-width="0.9" fill="none">
+                        <circle cx="60" cy="60" r="52" />
+                        <ellipse cx="60" cy="60" rx="28" ry="52" />
+                        <ellipse cx="60" cy="60" rx="12" ry="52" />
+                        <line x1="8" y1="60" x2="112" y2="60" />
+                        <ellipse cx="60" cy="38" rx="46" ry="12" />
+                        <ellipse cx="60" cy="82" rx="46" ry="12" />
+                      </g>
+                      <g data-svg-disconnected stroke="#D94E1F" stroke-width="1.2" stroke-dasharray="3 3" fill="none" class="hidden">
+                        <circle cx="60" cy="60" r="48" />
+                        <line x1="20" y1="20" x2="100" y2="100" />
+                        <line x1="100" y1="20" x2="20" y2="100" />
+                      </g>
+                    </svg>
+                  </div>
+                )}
+
+                {/* Tile 03: UI Blueprint Layout Watermark */}
+                {idx === 2 && (
+                  <div class="pointer-events-none absolute -right-2 -bottom-2 w-28 h-28 opacity-28" aria-hidden="true">
+                    <svg viewBox="0 0 110 110" class="w-full h-full">
+                      <g data-svg-unified stroke="rgba(255,255,255,0.5)" stroke-width="1" fill="none">
+                        <rect x="6" y="8" width="98" height="94" rx="4" />
+                        <line x1="6" y1="24" x2="104" y2="24" />
+                        <rect x="14" y="34" width="38" height="28" />
+                        <line x1="14" y1="34" x2="52" y2="62" />
+                        <line x1="52" y1="34" x2="14" y2="62" />
+                        <line x1="60" y1="36" x2="96" y2="36" />
+                        <line x1="60" y1="46" x2="96" y2="46" />
+                        <line x1="60" y1="56" x2="84" y2="56" />
+                        <rect x="14" y="72" width="82" height="20" />
+                      </g>
+                      <g data-svg-disconnected stroke="#D94E1F" stroke-width="1.2" fill="none" class="hidden">
+                        <rect x="10" y="14" width="36" height="36" transform="rotate(-8 28 32)" />
+                        <rect x="52" y="42" width="40" height="40" transform="rotate(10 72 62)" stroke-dasharray="3 3" />
+                      </g>
+                    </svg>
+                  </div>
+                )}
+
+                {/* Tile 04: Emerald AI Waveform */}
+                {idx === 3 && (
+                  <div class="relative z-10 h-10 w-full" aria-hidden="true">
+                    <svg viewBox="0 0 200 42" class="w-full h-full overflow-visible">
+                      <path
+                        data-svg-unified
+                        d="M4 26 Q22 24, 38 14 T72 22 T106 32 T140 12 T174 22 L196 14"
+                        fill="none"
+                        stroke="#34D399"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <text data-svg-unified x="100" y="17" text-anchor="middle" fill="#34D399" font-size="11.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">AI</text>
+                      <path
+                        data-svg-disconnected
+                        d="M4 26 H64 M84 26 H118 M140 26 H194"
+                        fill="none"
+                        stroke="#D94E1F"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        class="hidden"
+                      />
+                    </svg>
+                  </div>
+                )}
+              </article>
             ))}
           </div>
 
-          <!-- Sleek Glassmorphic Impact Card Synchronized with 3D Raycasting -->
-          <div 
-            data-hero-impact-card
-            class="rounded-[20px] bg-[#111315] text-[#FAF8F5] p-5 space-y-2.5 border border-white/10"
+          <!-- Bottom Emerald Action Banner -->
+          <div
+            data-console-banner
+            class="rounded-[10px] bg-gradient-to-r from-[#0B6D4E] to-[#0D7D59] border border-[#34D399]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] sm:text-[13px] transition-colors duration-300"
           >
-            <div class="flex items-center justify-between gap-3">
-              <span data-hero-impact-title class="font-sans text-[15px] font-semibold text-[#FF7A4D]">
-                01 &middot; Web &amp; Commerce
-              </span>
-              <a 
-                data-hero-impact-link 
-                href="/services/web-design-development/"
-                class="text-[14px] font-semibold text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors shrink-0"
-              >
-                Explore Division &rarr;
-              </a>
-            </div>
-            <p data-hero-impact-desc class="text-[15px] leading-relaxed text-white/85 m-0">
-              Sub-second Shopify Plus storefronts, corporate platforms, Odoo/Zoho sync &amp; Tabby/Tamara checkouts.
-            </p>
+            <span
+              data-console-banner-text
+              data-unified="AED 480K ILLUSTRATIVE MARGIN RECOVERED"
+              data-disconnected="FRAGMENTED VENDORS & CHECKOUT LEAKAGE DETECTED"
+              class="font-mono font-semibold tracking-[0.02em] text-[#ECFDF5]"
+            >
+              AED 480K ILLUSTRATIVE MARGIN RECOVERED
+            </span>
+            <a
+              href="#capabilities"
+              class="font-sans font-semibold text-white underline underline-offset-4 hover:text-[#D1FAE5] shrink-0"
+            >
+              Explore All 4 Divisions
+            </a>
           </div>
-
         </div>
       </div>
     </div>
   </section>
 ) : (
-  <section class="relative bg-canvas pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-hairline overflow-x-clip" id="top">
+  <section class="relative bg-canvas pt-14 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-hairline overflow-x-clip" id="top">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
         <div class="lg:col-span-7">
-          <div class="mb-5">
-            <span class="arch-pill-tag bg-white text-[#111214]">
-              <span class="w-2 h-2 rounded-full bg-[#D94E1F]"></span>
-              <span>{eyebrow}</span>
-            </span>
-          </div>
+          <p class="font-sans text-[14px] font-medium text-[#5C5E63] mb-5">
+            {eyebrow}
+          </p>
 
           <h1 class="arch-heading mb-5">
             <span>{headline}</span>
             {italicHeadline && (
               <>
                 {' '}
-                <em class="font-serif-editorial italic font-normal text-[#1E2024]">{italicHeadline}</em>
+                <em class="font-serif-editorial italic font-normal text-[#D94E1F]">{italicHeadline}</em>
               </>
             )}
           </h1>
 
-          <p class="font-sans text-[18px] leading-[1.65] text-[#1E2024] max-w-[54ch] mb-8">
+          <p class="font-sans text-[18px] leading-[1.65] text-[#3F434B] max-w-[54ch] mb-8">
             {supportingText}
           </p>
 
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 mb-8">
-            <a href={primaryCtaLink} data-cursor="AUDIT ↗" class="btn-roll btn-roll-ember w-full sm:w-auto">
+            <a href={primaryCtaLink} data-cursor="AUDIT ↗" class="btn-roll btn-roll-primary w-full sm:w-auto">
               <span class="btn-roll-track">
                 <span class="btn-roll-label">{primaryCtaText} &rarr;</span>
                 <span class="btn-roll-label-dup" aria-hidden="true">{primaryCtaText} &rarr;</span>
               </span>
             </a>
             {secondaryCtaText && (
-              <a href={secondaryCtaLink} class="btn-roll btn-roll-secondary w-full sm:w-auto">
-                <span class="btn-roll-track">
-                  <span class="btn-roll-label">{secondaryCtaText}</span>
-                  <span class="btn-roll-label-dup" aria-hidden="true">{secondaryCtaText}</span>
-                </span>
+              <a href={secondaryCtaLink} class="inline-flex min-h-[44px] items-center gap-2 font-sans text-[15.5px] font-semibold text-[#111315] underline decoration-[#111315]/30 underline-offset-[6px] hover:text-[#D94E1F] hover:decoration-[#D94E1F] transition-colors">
+                <span>{secondaryCtaText}</span>
+                <span aria-hidden="true">&darr;</span>
               </a>
             )}
           </div>
 
-          <div class="pt-5 border-t border-hairline flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-[#4E525A]">
-            <span>Founder-Led · UAE &amp; GCC</span>
+          <div class="pt-5 border-t border-hairline flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-[#5C5E63]">
+            <span>Founder-Led &middot; UAE &amp; GCC</span>
             <span>Fixed Written Scope</span>
             <span>Client Owns Everything</span>
           </div>
         </div>
 
         <div class="lg:col-span-5">
-          <div class="rounded-[28px] border border-hairline bg-surface p-4">
-            <div class="rounded-[20px] overflow-hidden aspect-[4/3] bg-canvas relative">
-              <Image 
-                src={resolvedImage} 
+          <div class="rounded-[4px] border border-hairline bg-surface p-3 sm:p-4">
+            <div class="rounded-[2px] overflow-hidden aspect-[4/3] bg-canvas relative">
+              <Image
+                src={resolvedImage}
                 alt={imageAlt}
                 widths={[600, 1200]}
                 formats={['avif', 'webp']}
@@ -257,9 +377,9 @@ const hudLabels = [
                 decoding="async"
               />
             </div>
-            <div class="pt-4 px-2 flex items-baseline justify-between gap-4">
-              <span class="text-[13.5px] font-semibold uppercase tracking-wide text-[#4E525A]">{imageEyebrow}</span>
-              <span class="text-[15px] text-[#111214] font-semibold">{imageCaption}</span>
+            <div class="pt-3.5 px-1 flex items-baseline justify-between gap-4 border-t border-hairline mt-3">
+              <span class="font-mono text-[12.5px] text-[#5C5E63]">{imageEyebrow}</span>
+              <span class="text-[14.5px] text-[#111315] font-medium">{imageCaption}</span>
             </div>
           </div>
         </div>

@@ -14,7 +14,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.includes('/team-lead'),
+      filter: (page) => !page.includes('/api/'),
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),

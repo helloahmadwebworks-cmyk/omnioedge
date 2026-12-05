@@ -28,12 +28,23 @@ export function buildOrganizationSchema() {
       'Whole-business growth partner in Dubai and the UAE unifying brand strategy, modern web engineering, search, and applied AI under one accountable partner.',
     foundingDate: '2018',
     founder: { '@id': ids.founder },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Dubai',
-      addressRegion: 'Dubai',
-      addressCountry: 'AE',
-    },
+    address: [
+      {
+        '@type': 'PostalAddress',
+        streetAddress: 'B.C. 1309709',
+        addressLocality: 'Ajman',
+        addressRegion: 'Ajman',
+        addressCountry: 'AE',
+      },
+      {
+        '@type': 'PostalAddress',
+        streetAddress: 'D-76, Sector 63',
+        addressLocality: 'Noida',
+        addressRegion: 'UP',
+        postalCode: '201301',
+        addressCountry: 'IN',
+      },
+    ],
     areaServed: [...siteConfig.areaServed],
     contactPoint: {
       '@type': 'ContactPoint',
@@ -74,14 +85,14 @@ export function buildProfessionalServiceSchema() {
     parentOrganization: { '@id': ids.organization },
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Dubai',
-      addressRegion: 'Dubai',
+      streetAddress: 'B.C. 1309709',
+      addressLocality: 'Ajman',
+      addressRegion: 'Ajman',
       addressCountry: 'AE',
     },
     areaServed: [...siteConfig.areaServed],
     email: siteConfig.email,
     telephone: `+${siteConfig.whatsappNumber}`,
-    priceRange: 'AED 35,000 - AED 180,000+',
   };
 }
 
@@ -117,10 +128,9 @@ export function buildServiceSchema(service: {
     url: resolvedUrl,
     offers: {
       '@type': 'Offer',
-      priceCurrency: 'AED',
       availability: 'https://schema.org/InStock',
       url: `${resolvedUrl}#contact`,
-      description: 'Fixed-scope, fixed-price Omni Plan agreed in writing after an initial Edge Audit.',
+      description: 'Fixed-scope Omni Plan agreed in writing after an initial Edge Audit.',
     },
   };
 }
@@ -206,7 +216,7 @@ export function buildHowToMethodSchema() {
         '@type': 'HowToStep',
         position: 2,
         name: '02 Omni Plan',
-        text: 'Every deliverable, timeline milestone, and AED price is agreed upfront in writing with 100% client ownership of domains, repos, and accounts.',
+        text: 'Every deliverable and milestone timeline is agreed upfront in writing with complete client ownership of domains, repos, and accounts.',
         url: `${ids.base}/#method`,
       },
       {

@@ -26,17 +26,17 @@ const isSearchDivision = division.slug === 'digital-marketing-seo';
 
 const costIntentFaq = isWebOrCommerce
   ? {
-      question: 'What determines website design cost in Dubai with OmnioEdge?',
-      answer: 'Website design cost in Dubai depends on commercial complexity rather than page counts. After a short Edge Audit, we issue an Omni Plan with fixed scope, fixed pricing, and written deliverables upfront—eliminating hourly surprises or unexpected change orders.'
+      question: 'How is website engineering scope defined at OmnioEdge?',
+      answer: 'Scope is defined around commercial complexity rather than arbitrary page counts. After a short Edge Audit, we issue an Omni Plan with fixed written deliverables and milestone dates upfront, eliminating hourly surprises.'
     }
   : isSearchDivision
   ? {
-      question: 'How do you approach SEO cost in Dubai versus monthly SEO packages?',
-      answer: 'We avoid cookie-cutter SEO packages in Dubai built around arbitrary link quotas. Instead, SEO cost is scoped transparently in writing based on your technical architecture, regional competition across Dubai and the GCC, and revenue targets traced through plain-language monthly Trace Reports.'
+      question: 'How do you structure SEO consulting versus cookie-cutter monthly packages?',
+      answer: 'We avoid rigid SEO packages built around arbitrary link quotas. Scope is agreed transparently in writing based on your technical architecture, regional competition across the UAE and GCC, and revenue targets traced through plain-language monthly Trace Reports.'
     }
   : {
-      question: `How do you structure pricing and scope for ${division.shortTitle} in the UAE?`,
-      answer: 'Every engagement begins with an Edge Audit and transitions into a fixed-scope, fixed-price Omni Plan written upfront. We do not bill open-ended retainers or surprise hourly overages.'
+      question: `How do you structure milestones and scope for ${division.shortTitle}?`,
+      answer: 'Every engagement begins with an Edge Audit and transitions into a fixed-scope Omni Plan written upfront. We do not bill open-ended retainers or surprise hourly overages.'
     };
 
 // Core UAE buyer-intent FAQs appended cleanly to division FAQs
@@ -63,10 +63,10 @@ const schemas = [
 ];
 
 const divisionQuickAnswer = isWebOrCommerce
-  ? `OmnioEdge's ${division.title} practice builds conversion-first corporate sites, Shopify Plus storefronts, and distributor portals for UAE & GCC companies. We begin with a 14-day Edge Audit, then execute under a fixed written AED scope (typically AED 35,000–180,000) in 4–10 weeks with full source code ownership.`
+  ? `OmnioEdge's ${division.title} practice builds conversion-first corporate sites, Shopify Plus storefronts, and distributor portals for UAE & GCC companies. We begin with a 14-day Edge Audit, then execute under a fixed written scope in 4–10 weeks with full source code ownership.`
   : isSearchDivision
   ? `OmnioEdge's ${division.title} unit combines technical SEO, Generative Engine Optimisation (GEO), bilingual Arabic/English content, and ROI-tracked paid acquisition for UAE firms. Paid campaigns deliver qualified enquiries within 14–21 days while organic search and AI citations compound over 3–6 months under fixed written governance.`
-  : `OmnioEdge delivers ${division.title} in Dubai, Abu Dhabi, Sharjah, and Riyadh as part of a connected growth system. Engagement begins with a 14-day Edge Audit followed by fixed-scope, fixed-price written deliverables and 100% client ownership of all technology, brand assets, and data.`;
+  : `OmnioEdge delivers ${division.title} across the UAE, GCC, and India as part of a connected growth system. Engagement begins with a 14-day Edge Audit followed by fixed-scope written deliverables and full client ownership of all technology, brand assets, and data.`;
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={schemas}>
@@ -91,7 +91,7 @@ const divisionQuickAnswer = isWebOrCommerce
     eyebrow={`DIVISION ${division.number} · QUICK ANSWER`}
     answer={divisionQuickAnswer}
     timeline={isSearchDivision ? '14–21d Paid · 3–6m SEO/GEO' : '14-Day Edge Audit · 4–10w Delivery'}
-    pricing={isWebOrCommerce ? 'AED 35k–180k Fixed Scope' : 'Fixed Written Scope & AED Price'}
+    pricing="Fixed Written Scope & Milestones"
   />
 
   <!-- 1. Commercial Problem vs. Fragmented Vendor Trap -->

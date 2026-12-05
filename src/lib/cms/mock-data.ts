@@ -281,7 +281,7 @@ export const servicesData: Record<string, ServiceData> = {
     title: 'Enterprise Headless Shopify & Hydrogen Platforms',
     category: 'Commerce',
     eyebrow: '13 / HEADLESS COMMERCE',
-    summary: 'Unlocking infinite front-end flexibility for high-volume retail brands using Shopify Plus APIs, Hydrogen, and edge-cached product catalogs.',
+    summary: 'Enabling full front-end flexibility for high-volume retail brands using Shopify Plus APIs, Hydrogen, and edge-cached product catalogs.',
     deliverables: ['Hydrogen / Astro Storefront', 'Custom App & Extension Build', 'Checkout Extensibility', 'ERP Integration'],
     relatedServices: ['ecommerce-development', 'web-design'],
     relatedIndustries: ['retail', 'jewellery-luxury', 'fashion-fitness'],
@@ -456,7 +456,7 @@ export const industriesData: Record<string, IndustryData> = {
     name: 'Retail & Omnichannel Commerce',
     eyebrow: 'SECTOR 06 / RETAIL',
     heroTitle: 'High-Concurrency Flagship Retail & Global Checkout Engines',
-    summary: 'Eliminating checkout friction and creating seamless omnichannel shopping experiences across digital storefronts and physical flagships.',
+    summary: 'Eliminating checkout friction and creating unified omnichannel shopping experiences across digital storefronts and physical flagships.',
     marketReality: 'Every 100ms of latency costs retail brands up to 7% in lost transactions.',
     challenges: [
       { title: 'Checkout Abandonment', desc: 'Complex multi-step checkout forms causing drop-offs at the payment threshold.' }

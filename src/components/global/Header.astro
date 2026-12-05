@@ -1,86 +1,137 @@
 ---
-// Header.astro - Warm Spacious Navigation Header + Accessible 14px+ 4-Division Architectural Drawer
+// Header.astro - Architectural Navigation Header + 4-Division Drawer (14px+ Typography)
 import { getFourPillars } from '../../lib/cms/four-pillars';
 import { flagshipProgrammes } from '../../lib/cms/programmes';
 import { siteConfig } from '../../lib/site-config';
 
 const divisions = getFourPillars();
+
+const insightsMenuItems = [
+  { label: 'Announcements', href: '/insights/?category=announcements' },
+  { label: 'Articles', href: '/insights/?category=articles' },
+  { label: 'Blogs', href: '/insights/?category=blogs' },
+  { label: 'Case Studies', href: '/insights/?category=case-studies' },
+  { label: 'Daily News', href: '/insights/?category=daily-news' },
+  { label: 'Guides', href: '/insights/?category=guides' },
+  { label: 'Testimonials', href: '/insights/?category=testimonials' },
+  { label: 'Videos', href: '/insights/?category=videos' },
+  { label: 'Awards', href: '/insights/?category=awards' },
+];
 ---
 
 <header id="siteHeader" class="sticky top-0 z-40 w-full backdrop-blur-md border-b border-hairline">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-18 lg:h-20 flex items-center justify-between gap-6">
-    
+
     <!-- Left: OmnıoEdge. Wordmark -->
     <a href="/" class="wm shrink-0" aria-label="OmnioEdge home">
       Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
     </a>
 
-    <!-- Centre: Generous 15.5px Links -->
-    <nav class="hidden lg:flex items-center gap-8 text-[15.5px] font-sans font-medium" aria-label="Primary Navigation">
+    <!-- Centre: Links + Insights Dropdown + Partnerships + Subscribe -->
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-sans font-medium" aria-label="Primary Navigation">
       <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/#reality">Why OmnioEdge</a>
-      <button type="button" id="capabilitiesMenuBtn" class="py-1 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[15.5px] font-medium">
+      <button type="button" id="capabilitiesMenuBtn" class="py-1 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[15px] font-medium">
         <span>Services</span>
-        <span class="inline-flex items-center justify-center rounded-full bg-[#FAF8F5] border border-hairline px-2.5 py-0.5 text-[13px] font-semibold text-ink">48</span>
+        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] px-2 py-0.5 font-mono text-[12px] font-medium text-[#111315] tabular-figures">48</span>
       </button>
       <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/#programmes">Programmes</a>
-      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/insights/">Insights</a>
+
+      <!-- Insights Dropdown Menu -->
+      <div class="relative group" data-insights-dropdown>
+        <button
+          type="button"
+          data-insights-trigger
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[15px] font-medium"
+        >
+          <span>Insights</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+
+        <div
+          data-insights-panel
+          class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-56 z-50"
+        >
+          <div class="rounded-[4px] bg-[#FFFFFF] border border-[#111315]/16 overflow-hidden">
+            {insightsMenuItems.map((item) => (
+              <a
+                href={item.href}
+                class="block px-4 py-2.5 text-[14.5px] font-sans font-normal text-[#3F434B] hover:bg-[#FAF8F5] hover:text-[#111315] border-b border-[#111315]/10 last:border-b-0 transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/partnerships/">Partnerships</a>
+      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/subscribe/">Subscribe</a>
     </nav>
 
-    <!-- Right: Prominent CTA + Menu Trigger (14px+ minimum) -->
+    <!-- Right: Crisp Architectural CTA + Menu Trigger -->
     <div class="flex items-center gap-3">
-      <a 
-        href="/#contact" 
-        data-magnetic
-        data-cursor="Start Audit →"
-        class="hidden md:inline-flex btn-roll btn-roll-primary !py-3 !px-6 !min-h-[44px] !text-[15px]"
+      <a
+        href="/#contact"
+        data-cursor="AUDIT →"
+        class="hidden md:inline-flex btn-roll btn-roll-primary !py-2.5 !px-5 !min-h-[44px] !text-[14.5px]"
       >
         <span class="btn-roll-track">
-          <span class="btn-roll-label">Start with an Edge Audit</span>
-          <span class="btn-roll-label-dup" aria-hidden="true">Start with an Edge Audit</span>
+          <span class="btn-roll-label">Book an Edge Audit</span>
+          <span class="btn-roll-label-dup" aria-hidden="true">Book an Edge Audit</span>
         </span>
       </a>
 
-      <button 
-        id="archMenuToggle" 
-        type="button" 
-        class="min-h-[44px] px-5 rounded-full border border-hairline bg-surface text-ink hover:border-ink transition-colors inline-flex items-center gap-2.5 cursor-pointer" 
+      <button
+        id="archMenuToggle"
+        type="button"
+        class="min-h-[44px] px-4 rounded-[6px] border border-[#111315]/20 bg-white text-[#111315] hover:border-[#111315] transition-colors inline-flex items-center gap-2.5 cursor-pointer"
         aria-label="Open Services Directory"
         aria-expanded="false"
       >
-        <span class="w-2 h-2 rounded-full bg-[#D94E1F]"></span>
-        <span class="font-sans text-[14px] font-semibold">Menu</span>
+        <span class="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
+          <span class="h-[1.5px] w-full bg-current block"></span>
+          <span class="h-[1.5px] w-2.5 bg-[#D94E1F] block"></span>
+        </span>
+        <span class="font-sans text-[14px] font-semibold">Index</span>
       </button>
     </div>
 
   </div>
 </header>
 
-<!-- Full-Screen Architectural Directory Drawer (14px+ Generous Typography) -->
-<div 
-  id="archMenuDrawer" 
-  class="fixed inset-0 z-50 bg-[#111315] text-[#FAF8F5] hidden overflow-y-auto"
+<!-- Full-Screen Architectural Directory Drawer -->
+<div
+  id="archMenuDrawer"
+  data-lenis-prevent
+  data-lenis-prevent-wheel
+  data-lenis-prevent-touch
+  class="fixed inset-0 z-50 h-[100dvh] w-full bg-[#111315] text-[#FAF8F5] hidden overflow-y-auto overscroll-contain"
   role="dialog"
   aria-modal="true"
   aria-label="OmnioEdge Complete Services Directory"
   hidden
 >
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 min-h-screen flex flex-col justify-between py-6 lg:py-10">
-    
+
     <!-- Drawer Header -->
-    <div class="flex items-center justify-between border-b border-white/15 pb-5 mb-8">
+    <div class="flex items-center justify-between border-b border-white/14 pb-5 mb-8">
       <div class="flex items-center gap-6">
         <a href="/" class="wm !text-[#FAF8F5] drawer-close-link" aria-label="OmnioEdge home">
           Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
         </a>
-        <span class="hidden sm:inline-block font-sans text-[14px] font-medium text-white/70">
+        <span class="hidden sm:inline-block font-mono text-[13px] text-white/60">
           4 Divisions &middot; 48 Capabilities
         </span>
       </div>
 
-      <button 
-        id="archMenuClose" 
-        type="button" 
-        class="min-h-[46px] px-6 rounded-full border border-white/25 bg-[#1A1D21] text-[#FAF8F5] hover:border-[#D94E1F] font-sans text-[14px] font-semibold cursor-pointer transition-colors"
+      <button
+        id="archMenuClose"
+        type="button"
+        class="min-h-[44px] px-5 rounded-[6px] border border-white/22 bg-[#171A1E] text-[#FAF8F5] hover:border-[#D94E1F] font-sans text-[14px] font-semibold cursor-pointer transition-colors"
         aria-label="Close Directory"
       >
         Close &times;
@@ -89,43 +140,64 @@ const divisions = getFourPillars();
 
     <!-- Navigation + 4 Core Divisions -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 flex-grow items-start">
-      
+
       <div class="lg:col-span-4 space-y-8">
         <div>
-          <span class="font-sans text-[14px] font-semibold text-[#FF7A4D] block mb-4">
-            Navigation
+          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block mb-4">
+            NAVIGATION
           </span>
           <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/#reality" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+            <a href="/#reality" class="drawer-close-link min-h-[50px] flex items-center justify-between py-3 text-[17.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Why OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/how-we-work/" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+            <a href="/how-we-work/" class="drawer-close-link min-h-[50px] flex items-center justify-between py-3 text-[17.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>4-Step Method</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/services/" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+            <a href="/services/" class="drawer-close-link min-h-[50px] flex items-center justify-between py-3 text-[17.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>All 48+ Services</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/insights/" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
-              <span>UAE Edge Notes &amp; Insights</span><span class="text-[15px]">&rarr;</span>
+            <a href="/insights/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-3 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Insights Hub</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/about/" class="drawer-close-link min-h-[52px] flex items-center justify-between py-3 text-[18px] font-medium text-[#FAF8F5] hover:text-[#D94E1F] transition-colors">
+            <a href="/partnerships/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-3 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Partnerships &amp; Referrals</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/subscribe/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-3 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Subscribe to Edge Notes</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/about/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-3 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>About OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
           </nav>
+
+          <!-- Insights Categories -->
+          <div class="mt-6">
+            <span class="font-mono text-[12.5px] text-white/55 block mb-2.5">INSIGHTS CATEGORIES</span>
+            <div class="flex flex-wrap gap-2">
+              {insightsMenuItems.map((item) => (
+                <a
+                  href={item.href}
+                  class="drawer-close-link rounded-[4px] border border-white/14 bg-[#171A1E] px-3 py-1.5 text-[13px] text-[#FAF8F5]/85 hover:border-[#FF7A4D] hover:text-white transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div class="rounded-[24px] border border-white/15 bg-[#1A1D21] p-6 space-y-4">
-          <span class="font-sans text-[14px] font-semibold text-[#FF7A4D] block">
-            4 flagship programmes
+        <div class="rounded-[4px] border border-white/14 bg-[#171A1E] p-6 space-y-4">
+          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">
+            4 FLAGSHIP PROGRAMMES
           </span>
-          <ul class="space-y-4 divide-y divide-white/12">
+          <ul class="space-y-4 divide-y divide-white/12 m-0 pl-0 list-none">
             {flagshipProgrammes.map((prog) => (
               <li class="pt-4 first:pt-0">
                 <a href={`/programmes/${prog.slug}/`} class="drawer-close-link group block">
-                  <span class="font-display text-[17px] font-semibold text-[#FAF8F5] group-hover:text-[#D94E1F] transition-colors block">
+                  <span class="font-display text-[17px] font-semibold text-[#FAF8F5] group-hover:text-[#FF7A4D] transition-colors block">
                     {prog.number}. {prog.title}
                   </span>
-                  <span class="font-sans text-[14px] text-white/75 block mt-1">{prog.tagline}</span>
+                  <span class="font-sans text-[14px] text-white/70 block mt-1">{prog.tagline}</span>
                 </a>
               </li>
             ))}
@@ -134,34 +206,34 @@ const divisions = getFourPillars();
       </div>
 
       <div class="lg:col-span-8">
-        <span class="font-sans text-[14px] font-semibold text-white/65 block mb-4">
-          Complete capabilities directory
+        <span class="font-mono text-[13px] font-medium text-white/60 block mb-4">
+          COMPLETE CAPABILITIES DIRECTORY
         </span>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {divisions.map((div) => (
-            <div class="rounded-[24px] border border-white/14 bg-[#1A1D21] p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 border border-white/14 bg-[#171A1E] rounded-[4px] overflow-hidden">
+          {divisions.map((div, idx) => (
+            <div class={`p-6 space-y-4 border-white/12 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} last:border-b-0`}>
               <div class="flex items-center justify-between">
-                <span class="font-sans text-[14px] font-semibold text-[#D94E1F]">
+                <span class="font-mono text-[13px] font-medium text-[#FF7A4D]">
                   {div.number} &middot; {div.services.length} Services
                 </span>
-                <a href={div.overviewHref} class="drawer-close-link font-sans text-[14px] font-medium text-white/80 hover:text-white">
+                <a href={div.overviewHref} class="drawer-close-link font-sans text-[13.5px] font-medium text-white/75 hover:text-white">
                   View Division &rarr;
                 </a>
               </div>
 
               <h3 class="font-display text-[22px] font-semibold !text-[#FAF8F5] m-0">
-                <a href={div.overviewHref} class="drawer-close-link hover:text-[#D94E1F] transition-colors">{div.title}</a>
+                <a href={div.overviewHref} class="drawer-close-link hover:text-[#FF7A4D] transition-colors">{div.title}</a>
               </h3>
 
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-white/12 pt-4">
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-white/12 pt-4 list-none pl-0 m-0">
                 {div.services.map((srv) => (
                   <li>
-                    <a 
+                    <a
                       href={`/services/${srv.divisionSlug}/${srv.slug}/`}
-                      class="drawer-close-link text-[14.5px] text-white/80 hover:text-white hover:underline underline-offset-2 flex items-baseline justify-between gap-1.5 py-1"
+                      class="drawer-close-link text-[14.5px] text-white/80 hover:text-white hover:underline underline-offset-4 flex items-baseline justify-between gap-1.5 py-1"
                     >
                       <span>{srv.name}</span>
-                      <span class="text-[13px] text-[#D94E1F] shrink-0">&rarr;</span>
+                      <span class="text-[13px] text-[#FF7A4D] shrink-0">&rarr;</span>
                     </a>
                   </li>
                 ))}
@@ -174,9 +246,9 @@ const divisions = getFourPillars();
     </div>
 
     <!-- Drawer Bottom Strip -->
-    <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="font-sans text-[14px] text-white/70">
-        {siteConfig.legalName} &middot; {siteConfig.jurisdiction}
+    <div class="mt-10 pt-6 border-t border-white/14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="font-sans text-[13.5px] text-white/70">
+        {siteConfig.legalName} &middot; {siteConfig.uaeAddress} &middot; {siteConfig.indiaAddress}
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <a href="/#contact" class="drawer-close-link btn-roll btn-roll-ember !py-3 !px-6 !text-[15px]">
@@ -211,10 +283,15 @@ const divisions = getFourPillars();
       const openDrawer = () => {
         drawer.removeAttribute('hidden');
         drawer.classList.remove('hidden');
+        drawer.scrollTop = 0;
         if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
+        if (window.__omnioLenis && typeof window.__omnioLenis.stop === 'function') {
+          window.__omnioLenis.stop();
+        }
         if (window.gsap) {
-          window.gsap.fromTo(drawer, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+          window.gsap.fromTo(drawer, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'expo.out' });
         }
       };
 
@@ -222,7 +299,11 @@ const divisions = getFourPillars();
         drawer.classList.add('hidden');
         drawer.setAttribute('hidden', '');
         if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
+        if (window.__omnioLenis && typeof window.__omnioLenis.start === 'function') {
+          window.__omnioLenis.start();
+        }
       };
 
       window.__omnioCloseArchDrawer = closeDrawer;
@@ -233,6 +314,24 @@ const divisions = getFourPillars();
       drawer.querySelectorAll('.drawer-close-link').forEach((link) => {
         link.addEventListener('click', closeDrawer);
       });
+
+      const insWrapper = document.querySelector('[data-insights-dropdown]');
+      const insTrigger = document.querySelector('[data-insights-trigger]');
+      const insPanel = document.querySelector('[data-insights-panel]');
+      if (insWrapper && insTrigger && insPanel) {
+        insTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = insPanel.classList.contains('!block');
+          insPanel.classList.toggle('!block', !isOpen);
+          insTrigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        });
+        document.addEventListener('click', (e) => {
+          if (!insWrapper.contains(e.target)) {
+            insPanel.classList.remove('!block');
+            insTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
     }
 
     if (!window.__omnioMenuEscBound) {
@@ -246,7 +345,11 @@ const divisions = getFourPillars();
         }
       });
       document.addEventListener('astro:before-preparation', () => {
+        document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
+        if (window.__omnioLenis && typeof window.__omnioLenis.start === 'function') {
+          window.__omnioLenis.start();
+        }
         if (typeof window.__omnioCloseArchDrawer === 'function') {
           window.__omnioCloseArchDrawer();
         }

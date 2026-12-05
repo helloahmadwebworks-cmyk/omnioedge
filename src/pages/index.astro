@@ -1,11 +1,10 @@
 ---
-// index.astro - Clear Creative Studio Homepage (Preserving 100% of OmnioEdge SEO, Routes, Divisions & Schemas)
+// index.astro - Editorial & Architectural Homepage (Preserving 100% of OmnioEdge SEO, Routes, Divisions & Schemas)
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import ProblemSection from '../components/sections/ProblemSection.astro';
 import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
 import MethodSection from '../components/sections/MethodSection.astro';
-import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
 import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
 import ComparisonMatrix from '../components/sections/ComparisonMatrix.astro';
@@ -19,7 +18,7 @@ import { homeFaqs } from '../lib/cms/home-faqs';
 
 const seo = constructMetadata({
   title: 'Websites, Marketing, Brand & AI for UAE Growth | OmnioEdge',
-  description: 'OmnioEdge designs, builds, and scales your entire digital engine—websites, ecommerce, SEO, brand, custom software, and AI automation—under one UAE partner.',
+  description: 'OmnioEdge designs, builds, and scales your commercial engine across websites, ecommerce, SEO, brand, custom software, and AI automation under one UAE partner.',
 });
 
 const homeSchemas = [
@@ -29,39 +28,36 @@ const homeSchemas = [
 ---
 
 <MarketingLayout seo={seo} customSchema={homeSchemas}>
-  <!-- 1. Instant-Clarity Hero + WebGL2 Ribbon Shader + 3D Growth Sculpture -->
+  <!-- 1. Editorial & Architectural Opening + Interactive Practice Ledger -->
   <Hero collage={true} />
 
-  <!-- 2. Why Hiring Separate Agencies Slows UAE Businesses Down -->
+  <!-- 2. The Reality (Full-Bleed #111315 Chapter, 4/8 Split) -->
   <ProblemSection />
 
-  <!-- 3. Interactive Capabilities Studio (GSAP Flip + 3D Gyro Artwork) -->
+  <!-- 3. Interactive Capabilities Index Ledger + 4:5 Specimen Stage -->
   <DivisionsLedger />
 
-  <!-- 4. Intuitive 4-Step Method Timeline -->
+  <!-- 4. Structured 4-Step Method -->
   <MethodSection />
 
-  <!-- 5. Stage 04 Verified Commercial Proof: Draggable Laser X-Ray Split Curtain + Edge Notes -->
-  <DeliverablesPreview />
-
-  <!-- 6. 4 Flagship Growth Programmes -->
+  <!-- 5. 4 Flagship Programmes (Swiss 2x2 Internal Border Grid) -->
   <FlagshipProgrammesStrip />
 
-  <!-- 7. 3 Priority UAE Sectors -->
+  <!-- 6. 3 Priority UAE Sectors (Tall Lookbook Frames) -->
   <IndustriesSection />
 
-  <!-- 8. Quotable Governance & UAE Scope Comparison Tables -->
+  <!-- 7. Governance & UAE Scope Comparison Tables -->
   <ComparisonMatrix />
 
-  <!-- 9. Interactive UAE Margin & Growth Edge Estimator -->
+  <!-- 8. Interactive UAE Margin & Growth Edge Estimator -->
   <EdgeEstimator />
 
-  <!-- 10. Interactive Seemant Appointment Calendar (Dubai GST) -->
+  <!-- 9. Interactive Seemant Appointment Calendar (Dubai GST) -->
   <BookingCalendar />
 
-  <!-- 11. Executive Contact Studio & Edge Audit Intake -->
+  <!-- 10. Executive Contact Intake & GCC Globe -->
   <ContactSection showPortrait={true} />
 
-  <!-- 12. Buyer-Intent Executive FAQ -->
+  <!-- 11. 2-Column Editorial Governance FAQ Index -->
   <FaqSection />
 </MarketingLayout>

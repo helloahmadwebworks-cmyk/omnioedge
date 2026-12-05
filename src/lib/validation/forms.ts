@@ -82,18 +82,82 @@ export function validateBookingForm(data: unknown) {
   return bookingFormSchema.safeParse(data);
 }
 
-export const employeeLeadSchema = z.object({
-  employeeName: z.string().trim().min(2, 'Please enter the employee full name.'),
-  employeeEmail: z.string().trim().email('Please enter a valid employee email address.'),
-  clientName: z.string().trim().min(2, 'Please enter the client full name.'),
-  clientPhone: z.string().trim().min(6, 'Please enter the client phone or WhatsApp number.'),
-  clientEmail: z.string().trim().email('Please enter a valid client email address.'),
-  clientDescription: z.string().trim().min(5, 'Please enter a short description of the client requirement.').max(4000),
+export const subscribeFormSchema = z.object({
+  email: z.string().trim().email('Please enter a valid work email address.'),
+  name: z.string().trim().max(120).optional().default(''),
+  company: z.string().trim().max(160).optional().default(''),
+  interests: z.array(z.string()).optional().default([]),
   honeypot: z.string().max(0, 'Spam detected.').optional(),
 });
 
-export type EmployeeLeadInput = z.infer<typeof employeeLeadSchema>;
+export type SubscribeFormInput = z.infer<typeof subscribeFormSchema>;
 
-export function validateEmployeeLeadForm(data: unknown) {
-  return employeeLeadSchema.safeParse(data);
+export function validateSubscribeForm(data: unknown) {
+  return subscribeFormSchema.safeParse(data);
+}
+
+export const PARTNER_CATEGORIES = [
+  'Company Setup / Formation Advisor',
+  'Free Zone Representative',
+  'Corporate Bank Account Consultant',
+  'Telecom / Connectivity Provider (e.g. e&, du)',
+  'Accounting, Tax, Legal or PRO Advisor',
+  'Business / Management Consultant',
+  'Real Estate, ERP, POS or Logistics Partner',
+  'Existing Client',
+  'Personal / Professional Network',
+  'Other',
+] as const;
+
+export const REFERRAL_PRIMARY_NEEDS = [
+  'Whole-Business Edge Audit',
+  'Website & Web Application Development',
+  'SEO, AEO, GEO & AI Visibility',
+  'Ecommerce & Marketplace Growth',
+  'AI Chatbots & Workflow Automation',
+  'Brand Strategy & Content',
+  'Not Sure Yet — Needs Discovery',
+] as const;
+
+export const PARTNERSHIP_STRUCTURES = [
+  'Referral Fee / Revenue Share',
+  'Reciprocal Referrals (Two-way client introductions — e.g. company formation, bank account advisory, accounting, or telecom/enterprise setup)',
+  'Co-Delivered Project Scope',
+  "Let's Discuss What Fits Best",
+] as const;
+
+export const INTRODUCTION_STYLES = [
+  'I will make a warm intro via email or WhatsApp',
+  'Reach out directly and mention my name',
+  'Speak with me first before contacting the prospect',
+] as const;
+
+export const referralFormSchema = z.object({
+  referrerName: z.string().trim().min(2, 'Please enter your full name.'),
+  referrerCompany: z.string().trim().min(2, 'Please enter your company name.'),
+  partnerCategory: z.enum(PARTNER_CATEGORIES, {
+    errorMap: () => ({ message: 'Please select your partner category.' }),
+  }),
+  referrerContact: z.string().trim().min(5, 'Please enter your email or WhatsApp number.'),
+  prospectCompany: z.string().trim().min(2, 'Please enter the prospect company name.'),
+  prospectContactName: z.string().trim().min(2, 'Please enter the prospect contact name and role.'),
+  prospectContact: z.string().trim().min(5, 'Please enter the prospect email or phone/WhatsApp.'),
+  prospectWebsite: z.string().trim().max(300).optional().default(''),
+  primaryNeed: z.enum(REFERRAL_PRIMARY_NEEDS, {
+    errorMap: () => ({ message: 'Please select the primary need.' }),
+  }),
+  partnershipStructure: z.enum(PARTNERSHIP_STRUCTURES, {
+    errorMap: () => ({ message: 'Please select a preferred partnership structure.' }),
+  }),
+  introductionStyle: z.enum(INTRODUCTION_STYLES, {
+    errorMap: () => ({ message: 'Please select an introduction style.' }),
+  }),
+  notes: z.string().trim().max(3000).optional().default(''),
+  honeypot: z.string().max(0, 'Spam detected.').optional(),
+});
+
+export type ReferralFormInput = z.infer<typeof referralFormSchema>;
+
+export function validateReferralForm(data: unknown) {
+  return referralFormSchema.safeParse(data);
 }

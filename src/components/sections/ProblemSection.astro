@@ -1,124 +1,122 @@
 ---
-// ProblemSection.astro - True Z-Axis 3D Perspective Card Stack on Desktop (1024px+) + Clean Vertical Flow on Mobile
+// ProblemSection.astro - Full-Bleed #111315 Deep Obsidian Chapter (Asymmetric 4/8 Architectural Split)
 const issues = [
   {
     num: '01',
-    title: 'Disconnected Teams',
-    body: 'When one agency builds your website, another runs ads, and a freelancer handles code, nothing connects cleanly, leaving slow checkouts, broken tracking, and leaked sales.',
+    title: 'Fragmented Execution',
+    body: 'When one vendor builds your storefront, another buys media, and an outside contractor maintains integrations, handoffs break cleanly along vendor boundaries. Slow checkouts, missing CRM tracking, and leaked inquiries go unowned.',
     splitLeft: '4 Separate Vendors',
     splitRight: '1 Connected Partner',
   },
   {
     num: '02',
-    title: 'Nobody Owns the Revenue',
-    body: 'Each agency claims credit using vanity clicks while junior account managers pass briefs down the line. With OmnioEdge, founder Seemant owns your commercial outcome directly.',
+    title: 'Unowned Revenue',
+    body: 'Conventional agencies report vanity clicks through rotating junior account coordinators while strategy disconnects from actual margins. At OmnioEdge, founder Seemant owns commercial outcomes directly.',
     splitLeft: 'Revolving Handoffs',
-    splitRight: 'Direct Accountability',
+    splitRight: 'Direct Founder Ownership',
   },
   {
     num: '03',
-    title: 'Wasted Budget & Retainers',
-    body: 'Hourly retainers reward slow progress instead of net profit. We lock every deliverable, timeline, and AED investment in writing before work starts, with full client ownership.',
+    title: 'Compounding Retainers',
+    body: 'Hourly billable retainers incentivize drawn-out schedules rather than shipping finished commercial systems. We fix every scope, milestone, and acceptance criterion in writing before work starts, with full client ownership.',
     splitLeft: 'Open-Ended Retainers',
-    splitRight: 'Fixed Scope & Price',
+    splitRight: 'Fixed Written Scope',
   },
 ];
 ---
 
-<section class="bg-canvas py-12 lg:py-16 px-4 sm:px-6 lg:px-8 overflow-x-clip" id="reality">
-  <div class="max-w-[1320px] mx-auto rounded-[28px] sm:rounded-[32px] bg-[#111315] text-[#FAF8F5] px-5 py-12 sm:px-10 sm:py-20 lg:px-14 lg:py-20 overflow-hidden">
-    
-    <!-- Header -->
-    <div class="max-w-[860px] mb-10 sm:mb-12 lg:mb-14">
-      <span class="font-sans text-[14px] font-medium text-[#FF7A4D] block mb-4">
-        01 &middot; Why traditional agencies fall short
-      </span>
-      <h2 class="arch-heading !text-[clamp(1.85rem,4.4vw,3.75rem)] !text-[#FAF8F5] mb-5">
-        Why hiring separate agencies slows{' '}
-        <em class="font-serif-editorial italic font-normal text-[#FAF8F5]">UAE businesses down.</em>
-      </h2>
-      <p class="font-sans text-[17.5px] sm:text-[18px] leading-[1.65] text-[#FAF8F5]/80 max-w-[58ch] m-0">
-        Growth stalls in the gaps between disconnected contractors. Scroll through the 3 core bottlenecks we replace with one accountable partner.
-      </p>
-    </div>
+<section class="w-full bg-[#111315] text-[#FAF8F5] py-20 lg:py-28 border-b border-white/14 overflow-x-clip" id="reality">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-    <!-- True Z-Axis 3D Perspective Stacking Stage on Desktop / Clean Stack on Mobile & Tablet -->
-    <div id="reality-stack" class="lg:min-h-[82vh] lg:flex lg:flex-col lg:justify-center">
-      <div 
-        class="lg:[perspective:1400px] lg:[transform-style:preserve-3d] relative space-y-6 lg:space-y-0 lg:h-[460px] w-full"
-      >
+      <!-- Left 4 Cols: Sticky Editorial Thesis -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5" data-reveal>
+        <p class="font-mono text-[13px] font-medium text-[#FF7A4D] m-0">
+          01 &middot; The Reality
+        </p>
+        <h2 class="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-semibold tracking-[-0.025em] leading-[1.08] !text-[#FAF8F5] m-0">
+          Why separate agencies <em class="font-serif font-normal italic text-[#FF7A4D]">stall growth.</em>
+        </h2>
+        <p class="font-sans text-[17.5px] leading-[1.68] text-[#FAF8F5]/75 m-0">
+          Growth stalls in the seams between independent contractors. Replacing fragmented retainers with one senior architecture removes coordination drag and restores margin clarity.
+        </p>
+      </div>
+
+      <!-- Right 8 Cols: 3 Architectural Hairline Rows -->
+      <div class="lg:col-span-8 border-t border-white/14 divide-y divide-white/14">
         {issues.map((issue, idx) => (
-          <article 
-            data-stack-card
-            style="transform-origin: center top;"
-            class="lg:absolute lg:inset-0 rounded-[28px] border border-white/16 bg-[#1A1D21] p-7 sm:p-10 lg:p-12 flex flex-col justify-between shadow-[0_14px_36px_rgba(0,0,0,0.42)]"
-          >
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
-              <div class="lg:col-span-7 space-y-4">
-                <div class="flex items-center justify-between lg:justify-start gap-4">
-                  <span class="text-[14px] font-semibold text-[#FF7A4D] tabular-figures">Issue {issue.num} of 03</span>
-                  <span class="rounded-full bg-[#0D6E5B]/25 text-[#34D399] px-3.5 py-1 text-[13.5px] font-semibold">{issue.splitRight}</span>
-                </div>
-                <h3 class="font-display text-[26px] sm:text-[34px] font-semibold !text-[#FAF8F5] leading-tight m-0">
+          <article data-reveal class="py-10 sm:py-12 first:pt-2 last:pb-2 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-7 space-y-4">
+              <div class="flex items-baseline gap-3">
+                <span class="font-mono text-[13.5px] font-medium text-[#FF7A4D] tabular-figures">
+                  {issue.num}
+                </span>
+                <h3 class="font-display text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em] !text-[#FAF8F5] m-0">
                   {issue.title}
                 </h3>
-                <p class="font-sans text-[18px] leading-[1.65] text-[#FAF8F5]/85 m-0">
-                  {issue.body}
-                </p>
               </div>
 
-              <!-- Bespoke Animated SVG Comparison Diagram -->
-              <div class="lg:col-span-5 rounded-[20px] bg-[#111315] border border-white/12 p-5 h-52 sm:h-60 flex items-center justify-center">
-                {idx === 0 && (
-                  <svg viewBox="0 0 320 150" class="w-full h-full" aria-hidden="true">
-                    <rect x="14" y="20" width="84" height="32" rx="8" fill="#1A1D21" stroke="rgba(255,255,255,0.25)" />
-                    <text x="56" y="40" text-anchor="middle" fill="#FAF8F5" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Ad Agency</text>
-                    <rect x="14" y="62" width="84" height="32" rx="8" fill="#1A1D21" stroke="rgba(255,255,255,0.25)" />
-                    <text x="56" y="82" text-anchor="middle" fill="#FAF8F5" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Web Studio</text>
-                    <rect x="14" y="104" width="84" height="32" rx="8" fill="#1A1D21" stroke="rgba(255,255,255,0.25)" />
-                    <text x="56" y="124" text-anchor="middle" fill="#FAF8F5" font-size="11" font-family="Plus Jakarta Sans, sans-serif">IT Vendor</text>
-                    <path d="M108 36 L146 75 M108 78 L146 75 M108 120 L146 75" stroke="#D94E1F" stroke-width="2" stroke-dasharray="4 4" />
-                    <path d="M168 75 L202 75" stroke="#0D6E5B" stroke-width="2.5" />
-                    <rect x="202" y="35" width="104" height="80" rx="16" fill="#1A1D21" stroke="#0D6E5B" stroke-width="2" />
-                    <circle cx="254" cy="60" r="10" fill="#D94E1F" />
-                    <text x="254" y="88" text-anchor="middle" fill="#FAF8F5" font-size="12" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">OmnioEdge</text>
-                    <text x="254" y="103" text-anchor="middle" fill="#34D399" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">1 Unified Team</text>
-                  </svg>
-                )}
+              <p class="font-sans text-[17px] leading-[1.68] text-[#FAF8F5]/80 m-0">
+                {issue.body}
+              </p>
 
-                {idx === 1 && (
-                  <svg viewBox="0 0 320 150" class="w-full h-full" aria-hidden="true">
-                    <rect x="16" y="24" width="128" height="102" rx="14" fill="#1A1D21" stroke="rgba(255,255,255,0.16)" />
-                    <text x="80" y="54" text-anchor="middle" fill="rgba(250,248,245,0.55)" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Typical Agency</text>
-                    <text x="80" y="78" text-anchor="middle" fill="#FAF8F5" font-size="13" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">10k Clicks</text>
-                    <text x="80" y="98" text-anchor="middle" fill="#D94E1F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">No Revenue Link</text>
-                    <rect x="174" y="24" width="130" height="102" rx="14" fill="#1A1D21" stroke="#D94E1F" stroke-width="1.8" />
-                    <text x="239" y="54" text-anchor="middle" fill="#D94E1F" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">OmnioEdge Trace</text>
-                    <text x="239" y="78" text-anchor="middle" fill="#FAF8F5" font-size="14" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">AED Closed ROI</text>
-                    <text x="239" y="98" text-anchor="middle" fill="#34D399" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Founder Owned</text>
-                  </svg>
-                )}
-
-                {idx === 2 && (
-                  <svg viewBox="0 0 320 150" class="w-full h-full" aria-hidden="true">
-                    <line x1="28" y1="120" x2="292" y2="120" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-                    <path d="M36 96 C90 102, 145 106, 280 112" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="5 5" />
-                    <path d="M36 104 C105 94, 175 62, 280 28" fill="none" stroke="#D94E1F" stroke-width="3" />
-                    <circle cx="280" cy="28" r="6" fill="#34D399" stroke="#FAF8F5" stroke-width="2" />
-                    <text x="40" y="42" fill="#D94E1F" font-size="12" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Fixed Scope &rarr; Compounding Margin</text>
-                  </svg>
-                )}
+              <div class="pt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-sans">
+                <span class="text-[#FAF8F5]/45 line-through">{issue.splitLeft}</span>
+                <span class="text-[#FAF8F5]/35" aria-hidden="true">/</span>
+                <span class="font-medium text-[#34D399]">{issue.splitRight}</span>
               </div>
             </div>
 
-            <div class="pt-4 mt-4 border-t border-white/12 flex items-center justify-between text-[14px] font-medium">
-              <span class="text-white/55 line-through">{issue.splitLeft}</span>
-              <span class="text-[#34D399] font-semibold">{issue.splitRight}</span>
+            <!-- Crisp Editorial Architectural Diagram (1px Geometric Rules, Zero Cards/Glows) -->
+            <div class="md:col-span-5 border border-white/12 rounded-[4px] bg-[#171A1E] p-4 h-48 flex items-center justify-center">
+              {idx === 0 && (
+                <svg viewBox="0 0 320 140" class="w-full h-full" aria-hidden="true">
+                  <rect x="12" y="16" width="84" height="28" fill="none" stroke="rgba(250,248,245,0.28)" stroke-width="1" />
+                  <text x="54" y="34" text-anchor="middle" fill="#FAF8F5" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">Web Vendor</text>
+                  <rect x="12" y="56" width="84" height="28" fill="none" stroke="rgba(250,248,245,0.28)" stroke-width="1" />
+                  <text x="54" y="74" text-anchor="middle" fill="#FAF8F5" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">Ad Agency</text>
+                  <rect x="12" y="96" width="84" height="28" fill="none" stroke="rgba(250,248,245,0.28)" stroke-width="1" />
+                  <text x="54" y="114" text-anchor="middle" fill="#FAF8F5" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">IT / ERP</text>
+                  <path d="M96 30 H134 V70 M96 70 H134 M96 110 H134 V70" fill="none" stroke="#D94E1F" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <line x1="150" y1="70" x2="196" y2="70" stroke="#34D399" stroke-width="1.5" />
+                  <rect x="196" y="32" width="112" height="76" fill="none" stroke="#34D399" stroke-width="1.4" />
+                  <text x="252" y="65" text-anchor="middle" fill="#FAF8F5" font-size="12" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">OmnioEdge</text>
+                  <text x="252" y="84" text-anchor="middle" fill="#34D399" font-size="10" font-family="JetBrains Mono, monospace">SINGLE ARCHITECTURE</text>
+                </svg>
+              )}
+
+              {idx === 1 && (
+                <svg viewBox="0 0 320 140" class="w-full h-full" aria-hidden="true">
+                  <rect x="16" y="22" width="126" height="96" fill="none" stroke="rgba(250,248,245,0.2)" stroke-width="1" />
+                  <text x="79" y="48" text-anchor="middle" fill="rgba(250,248,245,0.55)" font-size="10" font-family="JetBrains Mono, monospace">VANITY LAYER</text>
+                  <text x="79" y="74" text-anchor="middle" fill="#FAF8F5" font-size="13" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Ad Impressions</text>
+                  <text x="79" y="96" text-anchor="middle" fill="#FF7A4D" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">No P&amp;L link</text>
+
+                  <line x1="142" y1="70" x2="176" y2="70" stroke="rgba(250,248,245,0.35)" stroke-width="1" />
+
+                  <rect x="176" y="22" width="128" height="96" fill="none" stroke="#D94E1F" stroke-width="1.4" />
+                  <text x="240" y="48" text-anchor="middle" fill="#FF7A4D" font-size="10" font-family="JetBrains Mono, monospace">TRACE LEDGER</text>
+                  <text x="240" y="74" text-anchor="middle" fill="#FAF8F5" font-size="13" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Closed AED ROI</text>
+                  <text x="240" y="96" text-anchor="middle" fill="#34D399" font-size="10.5" font-family="Plus Jakarta Sans, sans-serif">Founder Owned</text>
+                </svg>
+              )}
+
+              {idx === 2 && (
+                <svg viewBox="0 0 320 140" class="w-full h-full" aria-hidden="true">
+                  <line x1="28" y1="112" x2="292" y2="112" stroke="rgba(250,248,245,0.2)" stroke-width="1" />
+                  <line x1="28" y1="24" x2="28" y2="112" stroke="rgba(250,248,245,0.2)" stroke-width="1" />
+                  <path d="M28 90 H140 L290 100" fill="none" stroke="rgba(250,248,245,0.38)" stroke-width="1.3" stroke-dasharray="4 4" />
+                  <path d="M28 96 L120 76 L208 52 L288 28" fill="none" stroke="#D94E1F" stroke-width="1.8" />
+                  <rect x="284" y="24" width="8" height="8" fill="#34D399" />
+                  <text x="42" y="40" fill="#FAF8F5" font-size="10.5" font-family="JetBrains Mono, monospace">FIXED WRITTEN SCOPE</text>
+                  <text x="42" y="55" fill="#34D399" font-size="10" font-family="JetBrains Mono, monospace">CLIENT OWNS 100% IP</text>
+                </svg>
+              )}
             </div>
           </article>
         ))}
       </div>
-    </div>
 
+    </div>
   </div>
 </section>

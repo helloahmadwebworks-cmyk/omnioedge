@@ -1,4 +1,3 @@
-import { mountHero3DSculpture, type Hero3DHandle } from './hero-3d';
 import { mountGCCGlobe, type GCCGlobeHandle } from './gcc-globe';
 
 let activeCleanup: (() => void) | null = null;
@@ -12,13 +11,152 @@ export function initOmnioEdgeMotion() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cleanups: Array<() => void> = [];
 
-  // 1. Mount Lazy 3D Growth Sculpture & GCC Globe (both self-defer past LCP via idle/observer)
-  const hero3dStage = document.querySelector<HTMLElement>('[data-hero-3d-stage]');
-  const hero3dCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-3d]');
-  let hero3dHandle: Hero3DHandle | null = null;
-  if (hero3dCanvas && hero3dStage) {
-    hero3dHandle = mountHero3DSculpture(hero3dCanvas, hero3dStage);
-    cleanups.push(() => hero3dHandle?.destroy());
+  // 1. Mount Restored Obsidian 4-Division Hero Console (Disconnected Agencies vs OmnioEdge Unified)
+  const heroConsole = document.querySelector<HTMLElement>('[data-hero-console]');
+  if (heroConsole) {
+    const tabs = Array.from(heroConsole.querySelectorAll<HTMLButtonElement>('[data-console-tab]'));
+    const tiles = Array.from(heroConsole.querySelectorAll<HTMLElement>('[data-console-tile]'));
+    const banner = heroConsole.querySelector<HTMLElement>('[data-console-banner]');
+    const bannerText = heroConsole.querySelector<HTMLElement>('[data-console-banner-text]');
+
+    let currentMode: 'unified' | 'disconnected' = 'unified';
+    let userInteracted = false;
+    let autoTimer: ReturnType<typeof setInterval> | null = null;
+
+    const applyConsoleMode = async (mode: 'unified' | 'disconnected', withFlip = true) => {
+      if (currentMode === mode) return;
+      currentMode = mode;
+      heroConsole.setAttribute('data-console-state', mode);
+
+      const isUnified = mode === 'unified';
+
+      let flipState: unknown = null;
+      let FlipPlugin: typeof import('gsap/Flip').Flip | null = null;
+      if (withFlip && !reducedMotion) {
+        try {
+          const [{ default: gsapLib }, { Flip }] = await Promise.all([
+            import('gsap'),
+            import('gsap/Flip'),
+          ]);
+          gsapLib.registerPlugin(Flip);
+          FlipPlugin = Flip;
+          flipState = Flip.getState(tiles);
+        } catch {}
+      }
+
+      tabs.forEach((tab) => {
+        const isUnifiedTab = tab.getAttribute('data-console-tab') === 'unified';
+        const active = (isUnified && isUnifiedTab) || (!isUnified && !isUnifiedTab);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+
+        if (isUnifiedTab) {
+          tab.className = active
+            ? 'min-h-[42px] px-4 py-2 rounded-full font-sans text-[14px] font-semibold text-white bg-gradient-to-r from-[#0B6D4E] to-[#128562] border border-[#34D399]/50 shadow-[0_0_20px_rgba(16,185,129,0.28)] inline-flex items-center justify-center gap-2.5 transition-all duration-200 cursor-pointer'
+            : 'min-h-[42px] px-4 py-2 rounded-full font-sans text-[14px] font-medium text-white/60 hover:text-white inline-flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer';
+          tab.querySelector<HTMLElement>('[data-dot-unified]')?.classList.toggle('hidden', !active);
+        } else {
+          tab.className = active
+            ? 'min-h-[42px] px-4 py-2 rounded-full font-sans text-[14px] font-semibold text-white bg-gradient-to-r from-[#9A3412] to-[#D94E1F] border border-[#FF7A4D]/50 inline-flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer'
+            : 'min-h-[42px] px-4 py-2 rounded-full font-sans text-[14px] font-medium text-white/60 hover:text-white inline-flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer';
+          tab.querySelector<HTMLElement>('[data-dot-disconnected]')?.classList.toggle('hidden', !active);
+        }
+      });
+
+      tiles.forEach((tile) => {
+        const metricEl = tile.querySelector<HTMLElement>('[data-tile-metric]');
+        const labelEl = tile.querySelector<HTMLElement>('[data-tile-label]');
+        if (metricEl) {
+          metricEl.textContent = metricEl.getAttribute(`data-${mode}`) || '';
+          metricEl.classList.toggle('text-[#FAF8F5]', isUnified);
+          metricEl.classList.toggle('text-[#FF7A4D]', !isUnified);
+        }
+        if (labelEl) {
+          labelEl.textContent = labelEl.getAttribute(`data-${mode}`) || '';
+        }
+
+        tile.classList.toggle('border-white/12', isUnified);
+        tile.classList.toggle('border-[#D94E1F]/35', !isUnified);
+
+        tile.querySelectorAll<SVGElement>('[data-svg-unified]').forEach((el) => {
+          el.classList.toggle('hidden', !isUnified);
+        });
+        tile.querySelectorAll<SVGElement>('[data-svg-disconnected]').forEach((el) => {
+          el.classList.toggle('hidden', isUnified);
+        });
+      });
+
+      if (banner && bannerText) {
+        bannerText.textContent = bannerText.getAttribute(`data-${mode}`) || '';
+        banner.className = isUnified
+          ? 'rounded-[10px] bg-gradient-to-r from-[#0B6D4E] to-[#0D7D59] border border-[#34D399]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] sm:text-[13px] transition-colors duration-300'
+          : 'rounded-[10px] bg-gradient-to-r from-[#7C2D12] to-[#B53B12] border border-[#FF7A4D]/35 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] sm:text-[13px] transition-colors duration-300';
+      }
+
+      if (FlipPlugin && flipState) {
+        FlipPlugin.from(flipState as Flip.FlipState, {
+          duration: 0.36,
+          ease: 'expo.out',
+          stagger: 0.03,
+          simple: true,
+        });
+      }
+    };
+
+    const stopAutoPreview = () => {
+      userInteracted = true;
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+
+    tabs.forEach((tab) => {
+      const onClick = () => {
+        stopAutoPreview();
+        const nextMode = tab.getAttribute('data-console-tab') === 'disconnected' ? 'disconnected' : 'unified';
+        void applyConsoleMode(nextMode, true);
+      };
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          stopAutoPreview();
+          void applyConsoleMode(currentMode === 'unified' ? 'disconnected' : 'unified', true);
+        }
+      };
+      tab.addEventListener('click', onClick);
+      tab.addEventListener('keydown', onKeyDown);
+      cleanups.push(() => {
+        tab.removeEventListener('click', onClick);
+        tab.removeEventListener('keydown', onKeyDown);
+      });
+    });
+
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      const consoleObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !userInteracted && !autoTimer) {
+              autoTimer = setInterval(() => {
+                if (userInteracted) {
+                  stopAutoPreview();
+                  return;
+                }
+                void applyConsoleMode(currentMode === 'unified' ? 'disconnected' : 'unified', true);
+              }, 5200);
+            } else if (!entry.isIntersecting && autoTimer) {
+              clearInterval(autoTimer);
+              autoTimer = null;
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      consoleObserver.observe(heroConsole);
+      cleanups.push(() => {
+        consoleObserver.disconnect();
+        if (autoTimer) clearInterval(autoTimer);
+      });
+    }
   }
 
   const globeCanvas = document.querySelector<HTMLCanvasElement>('[data-gcc-globe]');
@@ -28,7 +166,7 @@ export function initOmnioEdgeMotion() {
     cleanups.push(() => globeHandle?.destroy());
   }
 
-  // 2. Zero-Reflow CSS Reveal Observer (Replaces synchronous GSAP ScrollTrigger reveals)
+  // 2. Zero-Reflow Architectural Reveal Observer
   const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
   if (revealEls.length > 0) {
     if (reducedMotion || !('IntersectionObserver' in window)) {
@@ -50,7 +188,7 @@ export function initOmnioEdgeMotion() {
     }
   }
 
-  // 3. Instant 0ms Split Curtain ("Laser X-Ray") without mount-time reflow
+  // 3. Instant 0ms Split Curtain ("Trace Report Sheet vs Technical Blueprint")
   document.querySelectorAll<HTMLElement>('[data-split-curtain]').forEach((curtain) => {
     const handle = curtain.querySelector<HTMLElement>('[data-split-handle]');
     if (handle) handle.removeAttribute('aria-valuenow');
@@ -122,7 +260,7 @@ export function initOmnioEdgeMotion() {
     });
   });
 
-  // 4. Capabilities Studio Tabs (0ms native toggle + lazy Flip morphing)
+  // 4. Capabilities Index Ledger (Sliding Marker + Adjacent Showcase)
   const divisionTabs = Array.from(document.querySelectorAll<HTMLElement>('[data-division-tab]'));
   const divisionPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-division-panel]'));
   const flipFrame = document.querySelector<HTMLElement>('[data-flip-id="active-division-frame"]');
@@ -158,8 +296,8 @@ export function initOmnioEdgeMotion() {
     if (flipState && flipFrame && !reducedMotion && flipModPromise) {
       const { Flip } = await flipModPromise;
       Flip.from(flipState as Flip.FlipState, {
-        duration: 0.55,
-        ease: 'expo.inOut',
+        duration: 0.48,
+        ease: 'expo.out',
         absolute: true,
       });
     }
@@ -179,7 +317,7 @@ export function initOmnioEdgeMotion() {
     cleanups.push(() => tab.removeEventListener('click', handler));
   });
 
-  // 5. Instant 0ms UAE Margin & Growth Edge Estimator (#estimator) with smooth rAF counter
+  // 5. Interactive UAE Margin & Growth Edge Estimator (#estimator)
   const estimator = document.querySelector<HTMLElement>('[data-edge-estimator]');
   if (estimator) {
     const revInput = estimator.querySelector<HTMLInputElement>('[data-est-revenue]');
@@ -264,7 +402,7 @@ export function initOmnioEdgeMotion() {
 
       const step = (now: number) => {
         const t = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
+        const eased = 1 - Math.pow(1 - t, 4);
         counterState.margin = startMargin + (annualRecoverable - startMargin) * eased;
         counterState.leakage = startLeakage + (leakagePct - startLeakage) * eased;
         counterState.payback = startPayback + (paybackDays - startPayback) * eased;
@@ -281,7 +419,7 @@ export function initOmnioEdgeMotion() {
         btn.classList.toggle('bg-[#111315]', isSelected);
         btn.classList.toggle('text-[#FAF8F5]', isSelected);
         btn.classList.toggle('border-[#111315]', isSelected);
-        btn.classList.toggle('bg-white', !isSelected);
+        btn.classList.toggle('bg-[#FAF8F5]', !isSelected);
         btn.classList.toggle('text-[#111315]', !isSelected);
         btn.classList.toggle('border-hairline', !isSelected);
       });
@@ -345,22 +483,22 @@ export function initOmnioEdgeMotion() {
     recalculate(false);
   }
 
-  // 6. Instant 0ms Buyer-Intent FAQ Accordion (#faq)
+  // 6. Editorial + / − FAQ Accordion (#faq)
   document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
     const items = Array.from(group.querySelectorAll<HTMLElement>('[data-faq-item]'));
     items.forEach((item) => {
       const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
       const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
-      const icon = item.querySelector<HTMLElement>('[data-faq-icon]');
+      const vbar = item.querySelector<HTMLElement>('[data-faq-vbar]');
       if (!trigger || !panel) return;
 
-      panel.style.transition = reducedMotion ? 'none' : 'height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease';
-      if (icon) icon.style.transition = reducedMotion ? 'none' : 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)';
+      panel.style.transition = reducedMotion ? 'none' : 'height 0.36s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.3s ease';
+      if (vbar) vbar.style.transition = reducedMotion ? 'none' : 'opacity 0.24s cubic-bezier(0.19, 1, 0.22, 1)';
 
       const setItemState = (open: boolean) => {
         item.setAttribute('data-open', open ? 'true' : 'false');
         trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (icon) icon.style.transform = open ? 'rotate(45deg)' : 'rotate(0deg)';
+        if (vbar) vbar.style.opacity = open ? '0' : '1';
 
         if (open) {
           panel.style.overflow = 'hidden';
@@ -385,10 +523,10 @@ export function initOmnioEdgeMotion() {
             if (other !== item && other.getAttribute('data-open') === 'true') {
               const otherTrigger = other.querySelector<HTMLButtonElement>('[data-faq-trigger]');
               const otherPanel = other.querySelector<HTMLElement>('[data-faq-panel]');
-              const otherIcon = other.querySelector<HTMLElement>('[data-faq-icon]');
+              const otherVbar = other.querySelector<HTMLElement>('[data-faq-vbar]');
               other.setAttribute('data-open', 'false');
               otherTrigger?.setAttribute('aria-expanded', 'false');
-              if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+              if (otherVbar) otherVbar.style.opacity = '1';
               if (otherPanel) {
                 if (otherPanel.style.height === 'auto') otherPanel.style.height = `${otherPanel.scrollHeight}px`;
                 otherPanel.style.overflow = 'hidden';
@@ -406,7 +544,7 @@ export function initOmnioEdgeMotion() {
     });
   });
 
-  // 7. Lazy-Load Heavy Desktop Choreography + Hero WebGL2 Shader After Critical LCP Settling
+  // 7. Lazy-Load Desktop Smooth Scroll & Weighted Architectural Tilt
   let heavyLoaded = false;
   let heavyDestroy: (() => void) | null = null;
   let cancelled = false;
@@ -423,37 +561,11 @@ export function initOmnioEdgeMotion() {
     window.removeEventListener('scroll', onUserWake);
     window.removeEventListener('touchstart', onUserWake);
 
-    const yieldSlice = () => new Promise<void>((r) => setTimeout(r, 16));
-
-    const shaderCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-shader]');
-    let shaderHandle: { setScroll: (p: number) => void; destroy: () => void } | null = null;
-    if (shaderCanvas) {
-      const { mountHeroShader } = await import('./hero-shader');
-      if (!cancelled) {
-        await yieldSlice();
-        if (!cancelled) shaderHandle = mountHeroShader(shaderCanvas);
-      }
-    }
-
-    if (cancelled) {
-      shaderHandle?.destroy();
-      return;
-    }
-
-    await yieldSlice();
-    if (cancelled) {
-      shaderHandle?.destroy();
-      return;
-    }
-
     const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
       import('gsap'),
       import('gsap/ScrollTrigger'),
     ]);
-    if (cancelled) {
-      shaderHandle?.destroy();
-      return;
-    }
+    if (cancelled) return;
 
     gsap.registerPlugin(ScrollTrigger);
     const localCleanups: Array<() => void> = [];
@@ -461,17 +573,22 @@ export function initOmnioEdgeMotion() {
 
     mm.add('(min-width: 1024px)', () => {
       const supportsHover = window.matchMedia('(hover: hover)').matches;
-      let lenisInstance: { raf: (t: number) => void; destroy: () => void; on: (e: string, cb: (data: { velocity: number }) => void) => void } | null = null;
+      let lenisInstance: { raf: (t: number) => void; destroy: () => void; stop: () => void; start: () => void; on: (e: string, cb: (data: { velocity: number }) => void) => void } | null = null;
       let tickerFn: ((time: number) => void) | null = null;
 
       if (!reducedMotion) {
         void import('lenis').then(({ default: Lenis }) => {
           if (cancelled) return;
           lenisInstance = new Lenis({
-            duration: 1.15,
+            duration: 1.05,
             easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             smoothWheel: true,
           });
+          (window as Window & { __omnioLenis?: typeof lenisInstance }).__omnioLenis = lenisInstance;
+          const openDrawerEl = document.getElementById('archMenuDrawer');
+          if (openDrawerEl && !openDrawerEl.classList.contains('hidden')) {
+            lenisInstance.stop();
+          }
           lenisInstance.on('scroll', (e: { velocity: number }) => {
             ScrollTrigger.update();
             globeHandle?.addScrollVelocity(e.velocity || 0);
@@ -482,64 +599,17 @@ export function initOmnioEdgeMotion() {
         });
       }
 
-      const heroShell = document.querySelector<HTMLElement>('[data-hero-shell]');
-      if (heroShell && !reducedMotion) {
-        gsap.to(heroShell, {
-          scale: 0.94,
-          borderRadius: '32px',
-          filter: 'brightness(0.92)',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroShell,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
-            onUpdate: (self) => {
-              shaderHandle?.setScroll(self.progress);
-              hero3dHandle?.setScroll(self.progress);
-            },
-          },
-        });
-      }
-
-      const stackStage = document.querySelector<HTMLElement>('#reality-stack');
-      const stackCards = gsap.utils.toArray<HTMLElement>('[data-stack-card]');
-      if (stackStage && stackCards.length > 1 && !reducedMotion) {
-        gsap.set(stackCards[0], { z: 0, scale: 1, rotateX: 0, yPercent: 0, filter: 'brightness(1)' });
-        gsap.set(stackCards.slice(1), { yPercent: 108, z: 0 });
-
-        const stackTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: stackStage,
-            start: 'top 10%',
-            end: `+=${stackCards.length * 100}%`,
-            pin: true,
-            scrub: 0.65,
-            anticipatePin: 1,
-          },
-        });
-
-        stackCards.forEach((card, i) => {
-          if (i === 0) return;
-          const prev = stackCards[i - 1];
-          stackTl
-            .to(prev, { z: -130, rotateX: -7, scale: 0.9, filter: 'brightness(0.45)', duration: 1, ease: 'power2.inOut' }, i - 1)
-            .to(card, { yPercent: 0, duration: 1, ease: 'power2.inOut' }, i - 1);
-        });
-      }
-
+      // Weighted architectural 3D perspective tilt on showcase panel (no glow)
       const studioStage = document.querySelector<HTMLElement>('[data-studio-stage]');
       if (studioStage && !reducedMotion && supportsHover) {
-        const tiltX = gsap.quickTo(studioStage, 'rotateX', { duration: 0.45, ease: 'power3.out' });
-        const tiltY = gsap.quickTo(studioStage, 'rotateY', { duration: 0.45, ease: 'power3.out' });
+        const tiltX = gsap.quickTo(studioStage, 'rotateX', { duration: 0.55, ease: 'expo.out' });
+        const tiltY = gsap.quickTo(studioStage, 'rotateY', { duration: 0.55, ease: 'expo.out' });
         const onMove = (e: PointerEvent) => {
           const rect = studioStage.getBoundingClientRect();
           const px = (e.clientX - rect.left) / rect.width;
           const py = (e.clientY - rect.top) / rect.height;
-          tiltY((px - 0.5) * 22);
-          tiltX(-(py - 0.5) * 18);
-          studioStage.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
-          studioStage.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
+          tiltY((px - 0.5) * 9);
+          tiltX(-(py - 0.5) * 7);
         };
         const onLeave = () => { tiltX(0); tiltY(0); };
         studioStage.addEventListener('pointermove', onMove, { passive: true });
@@ -550,53 +620,12 @@ export function initOmnioEdgeMotion() {
         });
       }
 
-      if (!reducedMotion && supportsHover) {
-        document.querySelectorAll<HTMLElement>('[data-tilt-card]').forEach((card) => {
-          const rx = gsap.quickTo(card, 'rotateX', { duration: 0.4, ease: 'power3.out' });
-          const ry = gsap.quickTo(card, 'rotateY', { duration: 0.4, ease: 'power3.out' });
-          const onMove = (e: PointerEvent) => {
-            const rect = card.getBoundingClientRect();
-            const px = (e.clientX - rect.left) / Math.max(rect.width, 1);
-            const py = (e.clientY - rect.top) / Math.max(rect.height, 1);
-            ry((px - 0.5) * 12);
-            rx(-(py - 0.5) * 12);
-            card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-            card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-          };
-          const onLeave = () => { rx(0); ry(0); };
-          card.addEventListener('pointermove', onMove, { passive: true });
-          card.addEventListener('pointerleave', onLeave, { passive: true });
-          localCleanups.push(() => {
-            card.removeEventListener('pointermove', onMove);
-            card.removeEventListener('pointerleave', onLeave);
-          });
-        });
-
-        document.querySelectorAll<HTMLElement>('.btn-roll').forEach((btn) => {
-          const pullX = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
-          const pullY = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
-          const onMove = (e: PointerEvent) => {
-            const rect = btn.getBoundingClientRect();
-            const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 28;
-            const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 22;
-            pullX(gsap.utils.clamp(-14, 14, dx));
-            pullY(gsap.utils.clamp(-14, 14, dy));
-          };
-          const onLeave = () => { pullX(0); pullY(0); };
-          btn.addEventListener('pointermove', onMove, { passive: true });
-          btn.addEventListener('pointerleave', onLeave, { passive: true });
-          localCleanups.push(() => {
-            btn.removeEventListener('pointermove', onMove);
-            btn.removeEventListener('pointerleave', onLeave);
-          });
-        });
-      }
-
+      // Weighted subtle cursor tracking
       const cursor = document.querySelector<HTMLElement>('#editorialCursor');
       const cursorLabel = cursor?.querySelector<HTMLElement>('[data-cursor-label]');
       if (cursor && window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
-        const cx = gsap.quickTo(cursor, 'x', { duration: 0.26, ease: 'power3.out' });
-        const cy = gsap.quickTo(cursor, 'y', { duration: 0.26, ease: 'power3.out' });
+        const cx = gsap.quickTo(cursor, 'x', { duration: 0.28, ease: 'expo.out' });
+        const cy = gsap.quickTo(cursor, 'y', { duration: 0.28, ease: 'expo.out' });
         const onPointer = (e: PointerEvent) => {
           cx(e.clientX);
           cy(e.clientY);
@@ -616,6 +645,9 @@ export function initOmnioEdgeMotion() {
 
       return () => {
         if (tickerFn) gsap.ticker.remove(tickerFn);
+        if ((window as Window & { __omnioLenis?: unknown }).__omnioLenis === lenisInstance) {
+          (window as Window & { __omnioLenis?: unknown }).__omnioLenis = null;
+        }
         lenisInstance?.destroy();
       };
     });
@@ -627,7 +659,6 @@ export function initOmnioEdgeMotion() {
     }
 
     heavyDestroy = () => {
-      shaderHandle?.destroy();
       mm.revert();
       localCleanups.forEach((fn) => fn());
       ScrollTrigger.getAll().forEach((st) => st.kill());
@@ -646,18 +677,18 @@ export function initOmnioEdgeMotion() {
     if ('requestIdleCallback' in window) {
       (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
         () => void hydrateHeavyMotion(),
-        { timeout: 3200 }
+        { timeout: 2800 }
       );
     } else {
-      idleTimer = setTimeout(() => void hydrateHeavyMotion(), 2600);
+      idleTimer = setTimeout(() => void hydrateHeavyMotion(), 2200);
     }
   };
 
   if (document.readyState === 'complete') {
-    idleTimer = setTimeout(scheduleHeavyIdle, 2200);
+    idleTimer = setTimeout(scheduleHeavyIdle, 1800);
   } else {
     window.addEventListener('load', () => {
-      idleTimer = setTimeout(scheduleHeavyIdle, 2200);
+      idleTimer = setTimeout(scheduleHeavyIdle, 1800);
     }, { once: true });
   }
 

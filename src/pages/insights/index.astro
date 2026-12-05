@@ -8,9 +8,25 @@ import { cmsClient } from '../../lib/cms/client';
 import { constructMetadata } from '../../lib/seo/metadata';
 import { generalPhotos, resolvePhoto } from '../../lib/media/photography';
 
+import { caseStudiesData } from '../../lib/cms/mock-data';
+
 const articles = await cmsClient.getArticles();
 const flagshipTeardowns = articles.slice(0, 4);
 const researchMonographs = articles.slice(4);
+const caseStudies = Object.values(caseStudiesData);
+
+const insightTabs = [
+  { id: 'all', label: 'All Insights' },
+  { id: 'announcements', label: 'Announcements' },
+  { id: 'articles', label: 'Articles' },
+  { id: 'blogs', label: 'Blogs' },
+  { id: 'case-studies', label: 'Case Studies' },
+  { id: 'daily-news', label: 'Daily News' },
+  { id: 'guides', label: 'Guides' },
+  { id: 'testimonials', label: 'Testimonials' },
+  { id: 'videos', label: 'Videos' },
+  { id: 'awards', label: 'Awards' },
+];
 
 const seo = constructMetadata({
   title: 'Edge Notes | UAE Commercial Teardowns & Strategy Insights | OmnioEdge',
@@ -38,21 +54,51 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
     showCredibilityStrip={false}
   />
 
-  <!-- Flagship UAE Sector Teardowns Grid -->
-  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline" id="teardowns">
+  <!-- Insights Category Switcher & Editorial Stream -->
+  <section class="py-16 lg:py-24 bg-canvas border-t border-hairline" id="teardowns">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-      <div class="max-w-[780px] mb-12">
-        <span class="arch-eyebrow block mb-4">
-          FLAGSHIP UAE &amp; GCC TEARDOWNS
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-hairline">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Insights categories">
+          {insightTabs.map((tab) => (
+            <button
+              type="button"
+              data-insight-tab={tab.id}
+              aria-pressed={tab.id === 'all' ? 'true' : 'false'}
+              class={`min-h-[40px] px-4 py-1.5 rounded-full font-sans text-[14px] font-medium border transition-colors cursor-pointer ${
+                tab.id === 'all'
+                  ? 'bg-[#1C1B18] text-[#F7F4EE] border-[#1C1B18]'
+                  : 'bg-white text-[#45423B] border-hairline hover:border-[#1C1B18]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <a href="/subscribe/" class="font-sans text-[14.5px] font-semibold text-[#B84C32] hover:underline underline-offset-4">
+          Subscribe to Insights &rarr;
+        </a>
+      </div>
+
+      <!-- Empty / Editorial Honesty Notice for Non-Populated Verified Categories -->
+      <div data-insight-notice class="hidden mb-10 rounded-[18px] bg-white border border-hairline p-8 space-y-2">
+        <span class="font-mono text-[13px] font-medium text-[#2E6454] block" data-insight-notice-tag>Verified Archive Policy</span>
+        <h3 class="font-display text-2xl font-normal text-[#1C1B18] m-0" data-insight-notice-title></h3>
+        <p class="font-sans text-[16px] text-[#45423B] m-0 max-w-[62ch]" data-insight-notice-body></p>
+      </div>
+
+      <div class="max-w-[780px] mb-10" data-insight-heading-block>
+        <span class="font-mono text-[13px] text-[#2E6454] block mb-3">
+          Flagship UAE &amp; GCC teardowns
         </span>
-        <h2 class="arch-heading">
+        <h2 class="arch-heading m-0">
           Commercial reality behind digital growth.
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-insight-articles-grid>
         {flagshipTeardowns.map((art) => (
-          <article class="arch-bento group flex flex-col justify-between">
+          <article class="arch-bento group flex flex-col justify-between" data-insight-item="articles,blogs,guides">
             <div>
               <a href={`/perspectives/${art.slug}/`} class="block parallax-wrap rounded-[14px] overflow-hidden aspect-[16/10] bg-canvas border border-hairline mb-5 relative">
                 <Image 
@@ -103,11 +149,23 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
           </article>
         ))}
       </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12" data-insight-cases-grid>
+        {caseStudies.map((cs) => (
+          <article class="arch-bento group flex flex-col justify-between" data-insight-item="case-studies">
+            <div>
+              <span class="font-mono text-[12.5px] text-[#B84C32] block mb-2">Case Study &middot; {cs.timeline}</span>
+              <h3 class="font-display text-xl font-normal text-[#1C1B18] mb-2">{cs.client}</h3>
+              <p class="font-sans text-[15px] text-[#45423B] m-0 mb-5">{cs.heroTitle}</p>
+            </div>
+            <a href={`/case-studies/${cs.slug}/`} class="arch-link">Read Case Study &rarr;</a>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- Technical & Architectural Monographs -->
-  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
+  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline" data-insight-monographs>
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
       <div class="max-w-[760px] mb-12">
         <span class="arch-eyebrow block mb-3">
@@ -144,4 +202,85 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
   </section>
 
   <ContactSection />
+
+  <script is:inline>
+    (function () {
+      function initInsightsTabs() {
+        var buttons = Array.from(document.querySelectorAll('[data-insight-tab]'));
+        var articleCards = Array.from(document.querySelectorAll('[data-insight-item]'));
+        var articlesGrid = document.querySelector('[data-insight-articles-grid]');
+        var casesGrid = document.querySelector('[data-insight-cases-grid]');
+        var monographs = document.querySelector('[data-insight-monographs]');
+        var headingBlock = document.querySelector('[data-insight-heading-block]');
+        var notice = document.querySelector('[data-insight-notice]');
+        var noticeTitle = document.querySelector('[data-insight-notice-title]');
+        var noticeBody = document.querySelector('[data-insight-notice-body]');
+
+        if (buttons.length === 0) return;
+
+        var emptyNotes = {
+          announcements: ['Company Announcements', 'Product milestones, new UAE/India operational dispatches, and named partner updates appear here as issued. Subscribe for direct notification.'],
+          'daily-news': ['Daily News & Market Briefings', 'Timely regulatory, marketplace, and platform updates affecting UAE and GCC operators are published directly here and via subscriber dispatch.'],
+          testimonials: ['Client & Partner Testimonials', 'OmnioEdge never publishes anonymous or fabricated quotes. Signed executive testimonials are added alongside attributed client engagements.'],
+          videos: ['Video Teardowns & Briefings', 'Founder architecture walkthroughs and product teardowns are published selectively when a full live system demonstration is ready.'],
+          awards: ['Verified Recognition & Awards', 'Only third-party awards and official client recognitions with verifiable public attribution are listed in this section—zero self-declared badges or unverified claims.'],
+        };
+
+        function applyCategory(cat) {
+          buttons.forEach(function (btn) {
+            var active = btn.getAttribute('data-insight-tab') === cat;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.classList.toggle('bg-[#1C1B18]', active);
+            btn.classList.toggle('text-[#F7F4EE]', active);
+            btn.classList.toggle('border-[#1C1B18]', active);
+            btn.classList.toggle('bg-white', !active);
+            btn.classList.toggle('text-[#45423B]', !active);
+          });
+
+          if (emptyNotes[cat]) {
+            if (notice && noticeTitle && noticeBody) {
+              noticeTitle.textContent = emptyNotes[cat][0];
+              noticeBody.textContent = emptyNotes[cat][1];
+              notice.classList.remove('hidden');
+            }
+            if (articlesGrid) articlesGrid.classList.add('hidden');
+            if (casesGrid) casesGrid.classList.add('hidden');
+            if (monographs) monographs.classList.add('hidden');
+            if (headingBlock) headingBlock.classList.add('hidden');
+          } else {
+            if (notice) notice.classList.add('hidden');
+            if (headingBlock) headingBlock.classList.remove('hidden');
+            if (articlesGrid) articlesGrid.classList.remove('hidden');
+            if (casesGrid) casesGrid.classList.remove('hidden');
+            if (monographs) monographs.classList.toggle('hidden', cat === 'case-studies');
+
+            articleCards.forEach(function (el) {
+              var tags = (el.getAttribute('data-insight-item') || '').split(',');
+              var show = cat === 'all' || tags.indexOf(cat) !== -1;
+              el.classList.toggle('hidden', !show);
+            });
+          }
+        }
+
+        buttons.forEach(function (btn) {
+          if (btn.dataset.tabBound === 'true') return;
+          btn.dataset.tabBound = 'true';
+          btn.addEventListener('click', function () {
+            var cat = btn.getAttribute('data-insight-tab') || 'all';
+            applyCategory(cat);
+            var url = new URL(window.location.href);
+            if (cat === 'all') url.searchParams.delete('category');
+            else url.searchParams.set('category', cat);
+            window.history.replaceState({}, '', url.toString());
+          });
+        });
+
+        var initialCat = new URLSearchParams(window.location.search).get('category') || 'all';
+        applyCategory(initialCat);
+      }
+
+      document.addEventListener('astro:page-load', initInsightsTabs);
+      initInsightsTabs();
+    })();
+  </script>
 </MarketingLayout>

@@ -1,0 +1,20 @@
+{
+  "skills": {
+    "vibe-to-ui": {
+      "commit": "08b4bc5866852338040c3bd054a1f2becbdba9ac",
+      "computedHash": "f1ae0b4ae6503b0401d01ccd454ba5a364f5211e596117d349528fc4c48e2301",
+      "ref": "v0.6.0",
+      "skillPath": "SKILL.md",
+      "source": "MonkeyUI-dev/vibe-to-ui",
+      "sourceType": "github"
+    },
+    "vibefather": {
+      "commit": "869b7c3d81d522f5a35d722e2819c3a3be07213b",
+      "computedHash": "6fb5d561caebf95a869fe461947cfa090b32d3f8ed40d2b44cdbbf1bb13aaa7d",
+      "skillPath": "skills/vibefather/SKILL.md",
+      "source": "liyupi/awesome-vibe-coding-websites",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,133 +1,159 @@
 ---
-// DeliverablesPreview.astro - Draggable "Laser X-Ray" Trace Report Curtain + Authentic UAE Edge Notes
+// DeliverablesPreview.astro - Printed Financial Audit Sheet vs Dark Technical Blueprint + UAE Edge Notes Index
 import { caseStudiesData } from '../../lib/cms/mock-data';
 
 const teardowns = Object.values(caseStudiesData);
 ---
 
-<section class="bg-[#FAF8F5] py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="deliverables">
-  <div class="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-    <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
-      <div>
-        <span class="inline-block rounded-full border border-[#111315]/15 bg-white px-4 py-1.5 text-[14px] font-medium text-[#111315]">
-          04 &middot; Verified commercial proof
-        </span>
-        <h2 class="mt-4 font-sans font-semibold tracking-tight text-[#111315]" style="font-size: clamp(1.85rem, 4.4vw, 3.75rem); line-height: 1.1;">
-          Drag the laser to inspect the <span class="font-serif font-normal italic text-[#D94E1F]">Trace Report.</span>
+<section class="bg-[#FAF8F5] py-20 lg:py-26 border-b border-hairline overflow-x-clip" id="deliverables">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+
+    <div class="mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="max-w-[740px]">
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
+          Commercial Attribution Specimen &middot; Drag to Compare
+        </p>
+        <h2 class="arch-heading m-0">
+          Printed financial statement vs. <em class="font-serif-editorial italic font-normal text-[#D94E1F]">technical blueprint.</em>
         </h2>
       </div>
-      <p class="max-w-md text-[18px] leading-[1.6] text-[#5C5E63]">
-        Compare what a standard board summary shows against the underlying attribution and margin telemetry we deliver.
+      <p class="max-w-[44ch] text-[17px] leading-[1.65] text-[#3F434B] m-0">
+        Inspect how our monthly Trace Report translates underlying engineering and campaign telemetry directly into board-level dirham contribution.
       </p>
     </div>
 
-    <!-- Interactive Split Curtain -->
+    <!-- Architectural Trace Comparison Slider (1.5px #D94E1F Divider) -->
     <div
       data-split-curtain
-      data-cursor="DRAG X-RAY"
+      data-cursor="DRAG"
       role="slider"
-      aria-label="Compare Executive Board View and X-Ray Telemetry (use Left and Right arrow keys or drag)"
+      aria-label="Compare Financial Audit Sheet and Technical Telemetry Blueprint (use Left and Right arrow keys or drag)"
       aria-valuemin="8"
       aria-valuemax="92"
       aria-valuenow="52"
       tabindex="0"
-      class="split-curtain-stage relative min-h-[540px] sm:min-h-[460px] md:h-[430px] w-full select-none overflow-hidden rounded-[28px] border border-[#111315]/15 bg-white shadow-[0_10px_28px_rgba(17,19,21,0.08)] touch-pan-y mb-16 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F]"
+      class="split-curtain-stage relative min-h-[520px] sm:min-h-[440px] md:h-[420px] w-full select-none overflow-hidden rounded-[4px] border border-[#111315]/16 bg-white touch-pan-y mb-14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F]"
       style="--split: 52%;"
     >
-      <!-- Layer 1: Paper Executive Board View -->
-      <div class="flex min-h-[540px] sm:min-h-[460px] md:h-full w-full flex-col justify-between gap-6 bg-white p-5 sm:p-10 md:p-12">
-        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="rounded-full bg-[#FAF8F5] px-3.5 py-1.5 text-[13px] sm:text-[14px] font-semibold text-[#111315]">
-            Executive board summary
+      <!-- Base Layer: Printed Financial Audit Sheet -->
+      <div class="flex min-h-[520px] sm:min-h-[440px] md:h-full w-full flex-col justify-between gap-6 bg-white p-6 sm:p-10 md:p-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#111315]/14 pb-3.5">
+          <span class="font-mono text-[12.5px] font-medium text-[#111315] uppercase tracking-[0.04em]">
+            Sheet A &middot; Financial Audit Summary
           </span>
-          <span class="text-[13.5px] sm:text-[15px] font-medium text-[#5C5E63]">Illustrative UAE sector teardown</span>
+          <span class="font-mono text-[12.5px] text-[#5C5E63]">Illustrative UAE Sector Teardown</span>
         </div>
 
-        <div class="grid gap-6 md:gap-8 md:grid-cols-2 items-center my-auto">
-          <div>
-            <p class="text-[15px] sm:text-[16px] font-medium text-[#5C5E63] m-0">Annualised Recovered Margin</p>
-            <p class="mt-2 font-serif text-4xl sm:text-5xl md:text-6xl italic text-[#111315] m-0 tabular-figures">AED 480,000</p>
-            <p class="mt-3 sm:mt-4 text-[16px] sm:text-[18px] leading-[1.6] text-[#1E2024] m-0">
-              Achieved by unifying storefront checkout speed, Arabic/English search intent, and automated WhatsApp lead qualification.
+        <div class="grid gap-8 md:grid-cols-12 items-end my-auto">
+          <div class="md:col-span-6">
+            <p class="font-mono text-[13px] text-[#5C5E63] m-0">Annualised Recovered Margin</p>
+            <p class="mt-2 font-serif text-4xl sm:text-5xl md:text-[3.5rem] italic text-[#111315] leading-none m-0 tabular-figures">
+              AED 480,000
+            </p>
+            <p class="mt-4 font-sans text-[16px] sm:text-[17px] leading-[1.6] text-[#3F434B] m-0">
+              Achieved by unifying storefront checkout speed, bilingual Arabic/English search intent, and automated WhatsApp lead qualification.
             </p>
           </div>
-          <div class="flex flex-col justify-center gap-3.5 sm:gap-4 rounded-2xl bg-[#FAF8F5] p-5 sm:p-6">
-            <div class="flex items-center justify-between gap-3 border-b border-[#111315]/10 pb-3">
-              <span class="text-[15px] sm:text-[16px] text-[#5C5E63]">Engagement Payback</span>
-              <span class="text-[16px] sm:text-[18px] font-semibold text-[#111315] tabular-figures">21 Working Days</span>
+
+          <div class="md:col-span-6 border-t md:border-t-0 md:border-l border-[#111315]/14 pt-5 md:pt-0 md:pl-8 divide-y divide-[#111315]/10">
+            <div class="flex items-baseline justify-between gap-3 pb-3.5">
+              <span class="font-sans text-[15px] text-[#5C5E63]">Engagement Payback</span>
+              <span class="font-mono text-[16px] font-semibold text-[#111315] tabular-figures">21 Working Days</span>
             </div>
-            <div class="flex items-center justify-between gap-3">
-              <span class="text-[15px] sm:text-[16px] text-[#5C5E63]">Governance Model</span>
-              <span class="text-[16px] sm:text-[18px] font-semibold text-[#0D6E5B]">Fixed Scope &amp; Price</span>
+            <div class="flex items-baseline justify-between gap-3 py-3.5">
+              <span class="font-sans text-[15px] text-[#5C5E63]">Commercial Governance</span>
+              <span class="font-sans text-[15.5px] font-semibold text-[#0D6E5B]">Fixed Written Scope</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 pt-3.5">
+              <span class="font-sans text-[15px] text-[#5C5E63]">Account Custody</span>
+              <span class="font-sans text-[15.5px] font-semibold text-[#111315]">100% Client Owned</span>
             </div>
           </div>
         </div>
+
+        <div class="flex items-center justify-between border-t border-[#111315]/12 pt-3 font-mono text-[12px] text-[#5C5E63]">
+          <span>REF: OE-TRACE-04</span>
+          <span>AUDIT PERIOD: 12 MONTHS</span>
+        </div>
       </div>
 
-      <!-- Layer 2: Deep Obsidian X-Ray Telemetry Overlay -->
+      <!-- Overlay Layer: Dark Technical Blueprint -->
       <div
-        class="pointer-events-none absolute inset-0 flex min-h-[540px] sm:min-h-[460px] md:h-full w-full flex-col justify-between gap-5 bg-[#111315] p-5 sm:p-10 md:p-12 text-[#FAF8F5]"
+        class="pointer-events-none absolute inset-0 flex min-h-[520px] sm:min-h-[440px] md:h-full w-full flex-col justify-between gap-5 bg-[#111315] p-6 sm:p-10 md:p-12 text-[#FAF8F5]"
         style="clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);"
       >
-        <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="rounded-full border border-[#FF7A4D]/50 bg-[#D94E1F]/15 px-3.5 py-1.5 text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">
-            X-ray attribution telemetry
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/14 pb-3.5">
+          <span class="font-mono text-[12.5px] font-medium text-[#FF7A4D] uppercase tracking-[0.04em]">
+            Blueprint B &middot; Attribution Telemetry Ledger
           </span>
-          <span class="font-mono text-[13px] sm:text-[14px] text-[#34D399] tabular-figures">21-day payback verified</span>
+          <span class="font-mono text-[12.5px] text-[#34D399] tabular-figures">21-Day Payback Verified</span>
         </div>
 
-        <div class="grid gap-3.5 sm:gap-6 md:grid-cols-3 my-auto">
-          <div class="rounded-2xl border border-white/12 bg-[#181B1E] p-4 sm:p-6">
-            <p class="text-[14px] sm:text-[15px] text-white/75 m-0">SEO &amp; AI Search (GEO)</p>
-            <p class="mt-1.5 sm:mt-2 font-serif text-3xl sm:text-4xl italic text-[#FAF8F5] m-0 tabular-figures">AED 184,000</p>
-            <p class="mt-1.5 sm:mt-2 text-[14px] sm:text-[15px] text-[#34D399] m-0 tabular-figures">+68% organic commercial pipeline</p>
+        <div class="grid gap-6 md:grid-cols-3 my-auto border-y border-white/14 py-6 md:divide-x md:divide-white/14">
+          <div class="md:pr-5">
+            <p class="font-mono text-[12.5px] text-white/60 m-0">01 &middot; SEO &amp; AI Search (GEO)</p>
+            <p class="mt-2 font-serif text-3xl sm:text-4xl italic text-[#FAF8F5] leading-none m-0 tabular-figures">
+              AED 184,000
+            </p>
+            <p class="mt-2.5 font-sans text-[14.5px] text-[#34D399] m-0 tabular-figures">
+              +68% organic commercial pipeline
+            </p>
           </div>
-          <div class="rounded-2xl border border-white/12 bg-[#181B1E] p-4 sm:p-6">
-            <p class="text-[14px] sm:text-[15px] text-white/75 m-0">WhatsApp AI Qualification</p>
-            <p class="mt-1.5 sm:mt-2 font-serif text-3xl sm:text-4xl italic text-[#FAF8F5] m-0 tabular-figures">AED 142,000</p>
-            <p class="mt-1.5 sm:mt-2 text-[14px] sm:text-[15px] text-[#34D399] m-0 tabular-figures">Sub-45s response SLA in UAE</p>
+          <div class="md:px-5">
+            <p class="font-mono text-[12.5px] text-white/60 m-0">02 &middot; WhatsApp AI Intake</p>
+            <p class="mt-2 font-serif text-3xl sm:text-4xl italic text-[#FAF8F5] leading-none m-0 tabular-figures">
+              AED 142,000
+            </p>
+            <p class="mt-2.5 font-sans text-[14.5px] text-[#34D399] m-0 tabular-figures">
+              Sub-45s qualification SLA in UAE
+            </p>
           </div>
-          <div class="rounded-2xl border border-white/12 bg-[#181B1E] p-4 sm:p-6">
-            <p class="text-[14px] sm:text-[15px] text-white/75 m-0">Ad &amp; Checkout Leakage Cut</p>
-            <p class="mt-1.5 sm:mt-2 font-serif text-3xl sm:text-4xl italic text-[#FF7A4D] m-0 tabular-figures">-34% Waste</p>
-            <p class="mt-1.5 sm:mt-2 text-[14px] sm:text-[15px] text-white/85 m-0 tabular-figures">AED 154,000 direct spend saved</p>
+          <div class="md:pl-5">
+            <p class="font-mono text-[12.5px] text-white/60 m-0">03 &middot; Funnel Leakage Cut</p>
+            <p class="mt-2 font-serif text-3xl sm:text-4xl italic text-[#FF7A4D] leading-none m-0 tabular-figures">
+              -34% Waste
+            </p>
+            <p class="mt-2.5 font-sans text-[14.5px] text-white/80 m-0 tabular-figures">
+              AED 154,000 direct spend retained
+            </p>
           </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1 font-mono text-[12px] text-white/55">
+          <span>BLUEPRINT LAYER &middot; CRM + ANALYTICS SYNC</span>
+          <span>DRAG HAIRLINE &harr;</span>
         </div>
       </div>
 
-      <!-- Draggable Ember Laser Handle -->
+      <!-- Razor-Sharp 1.5px #D94E1F Hairline Divider -->
       <div
         data-split-handle
         class="pointer-events-none absolute inset-y-0 z-20 -translate-x-1/2"
         style="left: var(--split, 52%);"
       >
-        <div class="h-full w-[2px] bg-[#D94E1F]"></div>
-        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-[#B53B12] px-4 py-2 text-[14px] font-semibold text-white shadow-md inline-flex items-center gap-1.5">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 4L2 8l3 4" />
-            <path d="M11 4l3 4-3 4" />
-          </svg>
-          <span>Drag</span>
+        <div class="h-full w-[1.5px] bg-[#D94E1F]"></div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[4px] bg-[#D94E1F] px-3 py-1.5 font-mono text-[12px] font-medium tracking-[0.04em] text-white">
+          &harr; DRAG
         </div>
       </div>
     </div>
 
-    <!-- Open UAE Edge Notes Teardowns -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Clean Hairline Index Row for UAE Edge Notes -->
+    <div class="border border-[#111315]/14 bg-white rounded-[4px] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#111315]/12">
       {teardowns.map((item) => (
-        <a 
+        <a
           href={`/case-studies/${item.slug}/`}
           data-reveal
-          class="rounded-[24px] border border-hairline bg-white p-7 flex flex-col justify-between group hover:border-[#111214] transition-colors"
+          class="p-6 sm:p-7 flex flex-col justify-between gap-5 group hover:bg-[#FAF8F5] transition-colors"
         >
           <div>
-            <span class="text-[14px] font-semibold text-[#B53B12] block mb-2">
+            <span class="font-mono text-[12.5px] font-medium text-[#B53B12] block mb-2">
               {item.timeline} &middot; {item.industry}
             </span>
-            <h3 class="font-display text-[22px] font-semibold text-[#111214] leading-snug mb-2 group-hover:text-[#D94E1F] transition-colors">
+            <h3 class="font-display text-[21px] font-semibold text-[#111315] leading-snug mb-2 group-hover:text-[#D94E1F] transition-colors">
               {item.client}
             </h3>
-            <p class="font-sans text-[16.5px] text-[#1E2024] leading-relaxed m-0 mb-5">
+            <p class="font-sans text-[15.5px] text-[#3F434B] leading-[1.6] m-0">
               {item.heroTitle}
             </p>
           </div>

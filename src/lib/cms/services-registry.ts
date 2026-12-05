@@ -82,7 +82,7 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
       { slug: 'custom-website-development', name: 'Custom Corporate Website Development', shortDesc: 'Bespoke corporate digital flagships engineered for speed, authority, and lead capture.', isPopular: true },
       { slug: 'enterprise-web-portals', name: 'Enterprise Web Portals & Platforms', shortDesc: 'Scalable corporate portals with custom authentication, role permissions, and ERP sync.', isPopular: true },
       { slug: 'headless-cms-development', name: 'Headless CMS Architecture', shortDesc: 'Decoupled content architecture on Storyblok, WordPress, or Webflow with visual editing.' },
-      { slug: 'website-redesign', name: 'Website Redesign & Modernisation', shortDesc: 'Transforming legacy, low-converting websites into cutting-edge digital flagships.' },
+      { slug: 'website-redesign', name: 'Website Redesign & Modernisation', shortDesc: 'Replacing legacy, slow websites with high-converting commercial digital flagships.' },
       { slug: 'landing-page-systems', name: 'High-Conversion Landing Page Systems', shortDesc: 'Modular, fast-loading landing pages designed to maximize paid campaign ROI.' },
     ],
     seo: {
@@ -281,7 +281,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'UI/UX Design & Product Interfaces',
     category: 'UI/UX Design & Branding',
     eyebrow: 'PRACTICE 01 / INTERFACE DESIGN',
-    summary: 'We architect intuitive, visually unforgettable digital product interfaces and web experiences. Built from comprehensive user research to eliminate friction, elevate brand stature, and maximize conversion.',
+    summary: 'We architect clear, high-trust digital product interfaces and web experiences grounded in user research to eliminate friction, strengthen market stature, and improve conversion.',
     valueProposition: 'Great UI/UX is not decoration — it is a direct driver of commercial velocity. We design interfaces where users effortlessly find what they need and convert without second-guessing.',
     targetAudience: ['Enterprise Leadership', 'Digital Product Managers', 'Scaling E-Commerce & Tech Companies'],
     problemsSolved: [
@@ -312,7 +312,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ],
     relatedServices: ['brand-identity-design', 'custom-website-development', 'product-design'],
     relatedIndustries: ['Real Estate', 'FinTech', 'Healthcare', 'Luxury & Lifestyle'],
-    ctaTitle: 'Ready to elevate your digital user experience?',
+    ctaTitle: 'Ready to strengthen your digital user experience?',
     ctaButtonText: 'Discuss Your UI/UX Project',
     seo: {
       title: 'UI/UX Design Agency | Product & Web Interfaces | OMNIOEDGE',
@@ -478,7 +478,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'Enterprise Web Portals & Platforms',
     category: 'Web Design & Development',
     eyebrow: 'PRACTICE 02 / WEB PORTALS',
-    summary: 'We build secure, authenticated web portals for enterprise clients, partners, and internal teams. Role-based access control, real-time data sync, and seamless integration with legacy ERPs.',
+    summary: 'We build secure, authenticated web portals for enterprise clients, partners, and internal teams. Role-based access control, real-time data sync, and direct integration with legacy ERPs.',
     valueProposition: 'Manual phone calls and spreadsheets waste thousands of operational hours. Our enterprise portals automate transactions, document sharing, and client account management.',
     targetAudience: ['COOs & Operations Directors', 'Enterprise IT Managers', 'Distribution & Trading Firms'],
     problemsSolved: [
@@ -757,7 +757,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ],
     relatedServices: ['shopify-plus-development', 'ui-ux-design', 'technical-seo-audit'],
     relatedIndustries: ['Retail & Consumer Goods', 'E-Commerce Brands', 'Luxury & Jewellery'],
-    ctaTitle: 'Unlock hidden revenue in your existing storefront traffic.',
+    ctaTitle: 'Recover conversion revenue inside your existing storefront traffic.',
     ctaButtonText: 'Request a CRO Diagnostic Audit',
     seo: {
       title: 'E-Commerce CRO & Conversion Rate Optimisation Agency | OMNIOEDGE',
@@ -802,7 +802,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaButtonText: 'Discuss Your Mobile App Project',
     seo: {
       title: 'Ecommerce App Development Dubai & Mobile Apps | OmnioEdge',
-      description: 'Custom iOS, Android, and ecommerce app development in Dubai built on React Native and Flutter with ERP sync and seamless biometric checkout.'
+      description: 'Custom iOS, Android, and ecommerce app development in Dubai built on React Native and Flutter with ERP sync and native biometric checkout.'
     }
   },
 
@@ -1121,7 +1121,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
       { phase: 'STAGE 02', title: 'Define', desc: 'Specifying firewall rule sets, rate-limiting thresholds, and CSP directives.', output: 'Hardening Roadmap' },
       { phase: 'STAGE 03', title: 'Design', desc: 'Configuring custom challenge pages (Turnstile) that block bots without annoying users.', output: 'WAF Security Rules' },
       { phase: 'STAGE 04', title: 'Develop', desc: 'Implementing security headers, sanitizing form inputs, and disabling insecure protocols.', output: 'Hardened Staging Environment' },
-      { phase: 'STAGE 05', title: 'Launch', desc: 'Deploying security policies to live traffic and verifying A+ ratings on security scanners.', output: 'Security Certification' },
+      { phase: 'STAGE 05', title: 'Launch', desc: 'Deploying security policies to live traffic and verifying TLS and response-header configurations.', output: 'Security Hardening Review' },
       { phase: 'STAGE 06', title: 'Optimise', desc: 'Reviewing blocked attack logs weekly and updating threat rules continuously.', output: 'Monthly Security Review' },
     ],
     faqs: [

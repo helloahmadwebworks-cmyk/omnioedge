@@ -1,67 +1,73 @@
 ---
-// FaqSection.astro — Buyer-Intent Executive FAQ Accordion (1:1 synced with FAQPage JSON-LD via homeFaqs)
+// FaqSection.astro - Two-Column Editorial Index FAQ with + / - Typographic Toggles (1:1 synced with FAQPage JSON-LD)
 import { homeFaqs } from '../../lib/cms/home-faqs';
 ---
 
-<section id="faq" class="bg-[#FAF8F5] py-20 lg:py-28 border-t border-hairline overflow-x-clip">
+<section id="faq" class="bg-[#FAF8F5] py-20 lg:py-28 overflow-x-clip">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-      <!-- Left Sticky Intro Column -->
-      <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5" data-reveal>
-        <div class="flex items-center gap-3">
-          <span class="font-mono text-[13px] font-semibold text-[#B53B12]">
-            11 &middot; Executive FAQ
-          </span>
-        </div>
-        <h2 class="font-serif text-[clamp(1.95rem,3.9vw,3.15rem)] leading-[1.09] tracking-[-0.025em] text-[#111315] font-normal">
-          Straight answers on pricing, timelines, and <span class="italic text-[#D94E1F]">ownership.</span>
+      <!-- Left Sticky Editorial Index -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4" data-reveal>
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+          10 &middot; Governance Index
+        </p>
+        <h2 class="arch-heading m-0">
+          Questions on scope, timelines, and <em class="font-serif-editorial italic font-normal text-[#D94E1F]">ownership.</em>
         </h2>
-        <p class="font-sans text-[18px] leading-[1.68] text-[#3F434B] max-w-[44ch]">
-          The five practical questions UAE founders and commercial directors ask before kicking off an Edge Audit or build programme.
+        <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] max-w-[40ch] m-0">
+          Direct answers to what UAE founders and managing directors examine before signing an Edge Audit or fixed-scope build.
         </p>
         <div class="pt-2">
           <a
             href="#contact"
-            class="inline-flex min-h-[44px] items-center gap-2 font-sans text-[16px] font-semibold text-[#111315] hover:text-[#D94E1F] transition-colors"
+            class="arch-link"
           >
             Ask a specific question directly &rarr;
           </a>
         </div>
       </div>
 
-      <!-- Right Accordion Column -->
-      <div class="lg:col-span-7 divide-y divide-hairline border-y border-hairline" data-faq-group>
+      <!-- Right Classic Hairline Index Accordion with Clean + / - Toggles -->
+      <div class="lg:col-span-8 divide-y divide-[#111315]/14 border-y border-[#111315]/16" data-faq-group>
         {homeFaqs.map((item, idx) => {
           const isFirst = idx === 0;
           return (
-            <div class="py-1" data-faq-item data-open={isFirst ? 'true' : 'false'}>
+            <div data-faq-item data-open={isFirst ? 'true' : 'false'}>
               <button
                 type="button"
                 data-faq-trigger
                 aria-expanded={isFirst ? 'true' : 'false'}
-                class="w-full min-h-[56px] py-5 sm:py-6 flex items-start justify-between gap-5 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F]/40 rounded-lg"
+                class="w-full min-h-[60px] py-6 flex items-baseline justify-between gap-6 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F]"
               >
-                <span class="font-sans text-[18px] md:text-[20px] font-semibold leading-[1.4] text-[#111315] group-hover:text-[#D94E1F] transition-colors">
-                  {item.q}
+                <span class="flex items-baseline gap-4 min-w-0">
+                  <span class="font-mono text-[13px] text-[#5C5E63] tabular-figures shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span class="font-display text-[18px] md:text-[20px] font-semibold leading-[1.4] text-[#111315] group-hover:text-[#D94E1F] transition-colors">
+                    {item.q}
+                  </span>
                 </span>
+
                 <span
-                  data-faq-icon
                   aria-hidden="true"
-                  class="shrink-0 w-10 h-10 rounded-full border border-hairline flex items-center justify-center text-[#111315] group-hover:border-[#D94E1F] group-hover:text-[#D94E1F] transition-colors"
-                  style={isFirst ? 'transform: rotate(45deg);' : ''}
+                  class="shrink-0 w-6 h-6 flex items-center justify-center relative text-[#111315] group-hover:text-[#D94E1F] transition-colors"
                 >
-                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M8 3.25v9.5M3.25 8h9.5" stroke-linecap="round" />
-                  </svg>
+                  <span class="block w-3.5 h-[1.5px] bg-current"></span>
+                  <span
+                    data-faq-vbar
+                    class="block w-[1.5px] h-3.5 bg-current absolute"
+                    style={isFirst ? 'opacity: 0;' : 'opacity: 1;'}
+                  ></span>
                 </span>
               </button>
+
               <div
                 data-faq-panel
                 style={isFirst ? 'height: auto; opacity: 1;' : 'height: 0px; opacity: 0; overflow: hidden;'}
               >
-                <div class="pb-6 pr-2 md:pr-12">
-                  <p class="font-sans text-[17.5px] leading-[1.72] text-[#3F434B] m-0">
+                <div class="pb-7 pl-9 sm:pl-10 pr-2 md:pr-12">
+                  <p class="font-sans text-[17px] leading-[1.7] text-[#3F434B] m-0">
                     {item.a}
                   </p>
                 </div>

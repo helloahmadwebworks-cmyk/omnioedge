@@ -1,0 +1,185 @@
+---
+// src/pages/subscribe.astro — OmnioEdge Insights Briefing Subscription Page
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import { constructMetadata } from '../lib/seo/metadata';
+
+const seo = constructMetadata(
+  {
+    title: 'Subscribe to OmnioEdge Insights | Edge Notes & Case Briefings',
+    description:
+      'Receive OmnioEdge announcements, commercial teardowns, technical SEO/GEO guides, and UAE business notes directly in your inbox.',
+  },
+  'subscribe'
+);
+
+const breadcrumbs = [{ name: 'Subscribe', url: '/subscribe/' }];
+
+const topics = [
+  'Announcements',
+  'Articles & Edge Notes',
+  'Case Studies',
+  'Technical Guides',
+  'Daily News & Briefings',
+  'Videos & Talks',
+];
+---
+
+<MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
+  <section class="bg-canvas py-20 lg:py-28 min-h-[75vh]">
+    <div class="max-w-[740px] mx-auto px-5 sm:px-8">
+      <div class="space-y-4 mb-10">
+        <span class="seaglass-chip">
+          <span class="w-2 h-2 rounded-full bg-[#2E6454]"></span>
+          <span>OmnioEdge Insights &middot; Executive Dispatch</span>
+        </span>
+        <h1 class="arch-heading m-0">
+          Subscribe to <em class="font-serif-editorial italic text-[#B84C32]">Edge Notes.</em>
+        </h1>
+        <p class="font-sans text-[18px] leading-[1.68] text-[#45423B] m-0">
+          Practical UAE and GCC notes on commerce architecture, search and AI visibility, workflow automation, and case teardowns. Sent only when a full analysis is ready.
+        </p>
+      </div>
+
+      <div class="folio-card rounded-[20px] p-7 sm:p-10">
+        <form id="subscribeForm" class="space-y-6" novalidate>
+          <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+          <div>
+            <label for="subEmail" class="block font-sans text-[14px] font-semibold text-[#1C1B18] mb-2">
+              Work Email <span class="text-[#B84C32]">*</span>
+            </label>
+            <input
+              id="subEmail"
+              name="email"
+              type="email"
+              required
+              placeholder="name@company.ae"
+              class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#F7F4EE] border border-hairline text-[#1C1B18] font-sans text-[16px]"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="subName" class="block font-sans text-[14px] font-semibold text-[#1C1B18] mb-2">
+                Full Name
+              </label>
+              <input
+                id="subName"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#F7F4EE] border border-hairline text-[#1C1B18] font-sans text-[16px]"
+              />
+            </div>
+            <div>
+              <label for="subCompany" class="block font-sans text-[14px] font-semibold text-[#1C1B18] mb-2">
+                Company / Advisory Role
+              </label>
+              <input
+                id="subCompany"
+                name="company"
+                type="text"
+                placeholder="Company or role"
+                class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#F7F4EE] border border-hairline text-[#1C1B18] font-sans text-[16px]"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <span class="block font-sans text-[14px] font-semibold text-[#1C1B18]">
+              Categories to follow
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {topics.map((topic) => (
+                <label class="flex items-center gap-3 rounded-[12px] border border-hairline bg-[#F7F4EE]/75 px-4 py-3 cursor-pointer hover:border-[#1C1B18]/30 transition-colors">
+                  <input type="checkbox" name="interests" value={topic} checked class="h-4 w-4 accent-[#B84C32]" />
+                  <span class="font-sans text-[14.5px] text-[#1C1B18]">{topic}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div id="subError" class="hidden rounded-[12px] border border-[#B84C32] bg-[#B84C32]/10 p-4 text-[14.5px] font-medium text-[#963923]" role="alert"></div>
+
+          <button
+            id="subSubmitBtn"
+            type="submit"
+            class="btn-roll btn-roll-primary w-full justify-center min-h-[52px]"
+          >
+            <span class="btn-roll-track">
+              <span class="btn-roll-label">Subscribe to Insights &rarr;</span>
+              <span class="btn-roll-label-dup" aria-hidden="true">Subscribe to Insights &rarr;</span>
+            </span>
+          </button>
+        </form>
+
+        <div id="subSuccess" class="hidden space-y-4 py-4" aria-live="polite">
+          <span class="seaglass-chip">Subscription Confirmed</span>
+          <h2 class="font-display text-[28px] font-normal text-[#1C1B18] m-0">
+            You are subscribed to OmnioEdge Insights.
+          </h2>
+          <p class="font-sans text-[16px] text-[#45423B] m-0">
+            New articles, case studies, announcements, and guides will arrive directly in your inbox as published.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      function bindSubForm() {
+        var form = document.getElementById('subscribeForm');
+        var errBox = document.getElementById('subError');
+        var okBox = document.getElementById('subSuccess');
+        var btn = document.getElementById('subSubmitBtn');
+
+        if (!form || form.dataset.bound === 'true') return;
+        form.dataset.bound = 'true';
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (errBox) {
+            errBox.textContent = '';
+            errBox.classList.add('hidden');
+          }
+          var fd = new FormData(form);
+          var payload = {
+            email: fd.get('email'),
+            name: fd.get('name'),
+            company: fd.get('company'),
+            interests: fd.getAll('interests'),
+            honeypot: fd.get('honeypot'),
+          };
+          if (btn) btn.disabled = true;
+          try {
+            var res = await fetch('/api/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            var json = await res.json();
+            if (!res.ok) {
+              if (errBox) {
+                errBox.textContent = json.error || 'Please check your email address and try again.';
+                errBox.classList.remove('hidden');
+              }
+            } else {
+              form.classList.add('hidden');
+              if (okBox) okBox.classList.remove('hidden');
+            }
+          } catch (err) {
+            if (errBox) {
+              errBox.textContent = 'Network error. Please try again.';
+              errBox.classList.remove('hidden');
+            }
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+        });
+      }
+      document.addEventListener('astro:page-load', bindSubForm);
+      bindSubForm();
+    })();
+  </script>
+</MarketingLayout>

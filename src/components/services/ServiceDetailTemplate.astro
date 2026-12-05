@@ -42,17 +42,17 @@ const isSearchService = slugLower.includes('seo') || slugLower.includes('geo') |
 
 const costIntentFaq = isWebOrCommerceService
   ? {
-      question: 'How is website design cost in Dubai determined at OmnioEdge?',
-      answer: 'Website design cost in Dubai is fixed in writing after our initial Edge Audit rather than billed through vague hourly retainers. Your Omni Plan specifies exact architectural deliverables, milestones, and total price upfront.'
+      question: 'How is website architecture scoped in the UAE at OmnioEdge?',
+      answer: 'Every website build is scoped in writing after our initial Edge Audit rather than billed through vague hourly retainers. Your Omni Plan specifies exact architectural deliverables, integration specs, and milestone timelines upfront.'
     }
   : isSearchService
   ? {
-      question: 'How do you price SEO consulting versus standard SEO packages in Dubai?',
-      answer: 'We reject rigid monthly SEO packages in Dubai that sell arbitrary link counts. SEO cost is scoped in writing around technical remediation, high-intent commercial content, and regional search authority, measured plainly in our monthly Trace Report.'
+      question: 'How do you structure SEO consulting versus generic SEO packages in the UAE?',
+      answer: 'We reject rigid monthly packages that sell arbitrary link counts. Technical remediation, commercial content priorities, and regional search authority are scoped in writing and measured plainly in our monthly Trace Report.'
     }
   : {
-      question: `How is ${service.title} priced and scoped?`,
-      answer: 'We start with an Edge Audit to verify that this work solves your highest-margin commercial constraint. Once confirmed, we deliver a fixed-scope, fixed-price written agreement—never open-ended hourly billing.'
+      question: `How is ${service.title} scoped and structured?`,
+      answer: 'We start with an Edge Audit to verify that this work resolves your primary operational constraint. Once confirmed, we deliver a fixed written scope and milestone plan—never open-ended hourly billing.'
     };
 
 const uaeBuyerFaqs = [
@@ -78,10 +78,10 @@ const combinedSchemas = [
 ];
 
 const quickAnswerText = isWebOrCommerceService
-  ? `OmnioEdge delivers ${service.title.toLowerCase()} for UAE and GCC businesses as a complete commercial system—integrating UI/UX, conversion checkout (Tabby, Tamara, Apple Pay), technical SEO, and CRM tracking under a single accountable partner. Projects launch in 4–10 weeks under fixed written AED pricing with 100% client ownership.`
+  ? `OmnioEdge delivers ${service.title.toLowerCase()} for UAE and GCC businesses as a complete commercial system—integrating UI/UX, conversion checkout (Tabby, Tamara, Apple Pay), technical SEO, and CRM tracking under a single accountable partner. Projects launch in 4–10 weeks under fixed written scope with full client ownership.`
   : isSearchService
   ? `OmnioEdge's ${service.title.toLowerCase()} connects technical crawl engineering, Generative Engine Optimisation (GEO), bilingual Arabic/English intent, and revenue tracking for UAE companies. Paid acquisition pipelines activate within 14–21 days while organic search and AI citation authority compound over 3–6 months under fixed-scope governance.`
-  : `OmnioEdge delivers ${service.title.toLowerCase()} across Dubai, Abu Dhabi, Sharjah, and Riyadh following an initial 14-day Edge Audit. Every engagement operates under a fixed written scope and AED price with direct founder accountability, clean source-to-revenue reporting, and full client ownership of all code, accounts, and intellectual property.`;
+  : `OmnioEdge delivers ${service.title.toLowerCase()} across Ajman, Dubai, Abu Dhabi, Sharjah, and Noida following an initial 14-day Edge Audit. Every engagement operates under a fixed written scope with direct founder accountability, clean attribution reporting, and full client ownership of all code, accounts, and intellectual property.`;
 
 const jumpItems = [
   { label: 'Quick Answer', href: '#quick-answer' },
@@ -114,7 +114,7 @@ const jumpItems = [
       eyebrow={`${service.title.toUpperCase()} · UAE QUICK ANSWER`}
       answer={quickAnswerText}
       timeline={isSearchService ? '14–21d Paid · 3–6m Search/GEO' : '14-Day Edge Audit · 4–10w Build'}
-      pricing={isWebOrCommerceService ? 'AED 35k–180k Fixed Scope' : 'Fixed Written Scope & AED Price'}
+      pricing="Fixed Written Scope & Milestones"
     />
   </div>
 

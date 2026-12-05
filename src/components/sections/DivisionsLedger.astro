@@ -1,5 +1,5 @@
 ---
-// DivisionsLedger.astro - Apple VisionOS Multi-Layer 3D Z-Depth Capabilities Studio (0px Grid -> 38px Core Card -> 72px Floating Metrics)
+// DivisionsLedger.astro - Editorial Index Ledger + Sticky Architectural 4:5 Showcase Panel
 import { getFourPillars } from '../../lib/cms/four-pillars';
 
 const divisions = getFourPillars();
@@ -7,46 +7,43 @@ const divisions = getFourPillars();
 
 <section class="bg-canvas py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="capabilities">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
-    
-    <!-- Header -->
+
+    <!-- Left-Aligned Architectural Header -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
-      <div class="max-w-[820px]">
-        <span class="arch-eyebrow block mb-4 !text-[#B53B12]">
-          02 &middot; Capabilities studio &middot; 4 core divisions
-        </span>
+      <div class="max-w-[780px]">
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
+          02 &middot; Capabilities Index &middot; Four Core Divisions
+        </p>
         <h2 class="arch-heading m-0">
-          Four connected divisions. <br class="hidden sm:inline" />
-          <em class="font-serif-editorial italic font-normal text-[#1E2024]">Everything built in one studio.</em>
+          Four connected practices.<br class="hidden sm:inline" />
+          <em class="font-serif-editorial italic font-normal text-[#D94E1F]">Engineered under one roof.</em>
         </h2>
       </div>
 
-      <a href="/services/" class="btn-roll btn-roll-secondary shrink-0 self-start lg:self-end">
-        <span class="btn-roll-track">
-          <span class="btn-roll-label">Browse All 48+ Services &rarr;</span>
-          <span class="btn-roll-label-dup" aria-hidden="true">Browse All 48+ Services &rarr;</span>
-        </span>
+      <a href="/services/" class="arch-link shrink-0 self-start lg:self-end">
+        <span>Browse all 48+ capabilities &rarr;</span>
       </a>
     </div>
 
-    <!-- Interactive 2-Column Studio Showcase -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      
-      <!-- Left 6 Cols: Accessible Division Accordion Tabs + GSAP Flip Indicator -->
-      <div class="lg:col-span-6 space-y-4">
+    <!-- 6/6 Architectural Index Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+      <!-- Left 6 Cols: Pentagram / Work & Co Style Unboxed Index Ledger -->
+      <div class="lg:col-span-6 border-y border-[#111315]/16 divide-y divide-[#111315]/12">
         {divisions.map((div, idx) => {
           const isActive = idx === 0;
           return (
-            <div 
-              class={`cap-tab relative rounded-[24px] border p-5 sm:p-7 cursor-pointer transition-colors duration-300 ${isActive ? 'is-active bg-white border-hairline shadow-[0_8px_24px_rgba(17,18,20,0.05)]' : 'bg-white/60 border-hairline hover:bg-white'}`}
+            <div
+              class={`cap-tab relative pl-6 py-6 sm:py-7 cursor-pointer transition-colors duration-200 ${isActive ? 'is-active' : 'hover:bg-[#F3EFE8]/45'}`}
               data-division-tab
-              data-cursor="EXPLORE"
+              data-cursor="INSPECT"
             >
-              <!-- GSAP Flip Shared Layout Indicator Frame -->
-              <div class="pointer-events-none absolute inset-0" data-flip-slot>
+              <!-- GSAP Flip Sliding Architectural Rule -->
+              <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-[3px]" data-flip-slot>
                 {isActive && (
-                  <div 
-                    data-flip-id="active-division-frame" 
-                    class="w-full h-full rounded-[24px] border-2 border-[#D94E1F]"
+                  <div
+                    data-flip-id="active-division-frame"
+                    class="w-[3px] h-full bg-[#D94E1F]"
                     aria-hidden="true"
                   ></div>
                 )}
@@ -58,39 +55,39 @@ const divisions = getFourPillars();
                 aria-expanded={isActive ? 'true' : 'false'}
                 class="relative z-10 w-full flex items-baseline justify-between gap-4 text-left bg-transparent border-0 p-0 cursor-pointer"
               >
-                <span class="flex items-baseline gap-3">
-                  <span class="font-sans text-[15px] font-bold text-[#B53B12] tabular-figures">
+                <span class="flex items-baseline gap-4 min-w-0">
+                  <span class="font-mono text-[13.5px] font-medium text-[#B53B12] tabular-figures shrink-0">
                     {div.number}
                   </span>
-                  <h3 class="font-display text-[24px] sm:text-[32px] font-semibold tracking-[-0.025em] text-[#111214] m-0">
+                  <h3 class="font-display text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] text-[#111315] m-0 leading-tight">
                     {div.title}
                   </h3>
                 </span>
-                <span class="text-[13.5px] sm:text-[14px] font-semibold text-[#4E525A] shrink-0 tabular-figures">
+                <span class="font-mono text-[13px] text-[#5C5E63] shrink-0 tabular-figures">
                   {div.services.length} Services
                 </span>
               </button>
 
               <div class="cap-tab-body relative z-10 pt-4 space-y-5">
-                <p class="font-sans text-[17.5px] sm:text-[18px] leading-[1.6] text-[#1E2024] m-0">
+                <p class="font-sans text-[17px] leading-[1.65] text-[#3F434B] m-0">
                   {div.lead}
                 </p>
 
-                <!-- Top 6 Popular Services (Large 14px Pills with 44px+ touch height) -->
-                <div class="flex flex-wrap gap-2.5">
+                <!-- Sharp Hairline Capability Grid Links (No Rounded Pill Clouds) -->
+                <div class="flex flex-wrap gap-2">
                   {div.services.slice(0, 6).map((srv) => (
-                    <a 
+                    <a
                       href={`/services/${srv.divisionSlug}/${srv.slug}/`}
-                      class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-[#FAF8F5] px-4 py-2 text-[14px] font-medium text-[#111214] hover:border-[#D94E1F] hover:bg-white hover:text-[#D94E1F] transition-colors"
+                      class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#111315]/14 bg-white px-3.5 py-1.5 text-[14px] font-medium text-[#111315] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
                     >
                       <span>{srv.name}</span>
-                      <span>&rarr;</span>
+                      <span class="text-[#5C5E63]" aria-hidden="true">&rarr;</span>
                     </a>
                   ))}
                 </div>
 
-                <div class="pt-2">
-                  <a href={div.overviewHref} class="arch-link min-h-[44px]">
+                <div class="pt-1">
+                  <a href={div.overviewHref} class="arch-link">
                     <span>View all {div.services.length} services in {div.title} &rarr;</span>
                   </a>
                 </div>
@@ -100,164 +97,161 @@ const divisions = getFourPillars();
         })}
       </div>
 
-      <!-- Right 6 Cols: Sticky 4:5 VisionOS 3-Layer Z-Depth Studio Canvas -->
-      <div class="lg:col-span-6 lg:sticky lg:top-28 w-full max-w-[540px] mx-auto lg:max-w-none lg:[perspective:1100px]">
-        <div 
+      <!-- Right 6 Cols: Sticky 4:5 Architectural Specimen Stage -->
+      <div class="lg:col-span-6 lg:sticky lg:top-28 w-full max-w-[560px] mx-auto lg:max-w-none lg:[perspective:1200px]">
+        <div
           data-studio-stage
-          data-cursor="INTERACT"
-          class="lg:[transform-style:preserve-3d] relative rounded-[28px] bg-[#111315] text-[#FAF8F5] border border-white/15 aspect-[4/4.6] min-h-[380px] shadow-[0_16px_42px_rgba(17,18,20,0.14)] overflow-hidden"
+          data-cursor="SPECIMEN"
+          class="lg:[transform-style:preserve-3d] relative rounded-[6px] bg-[#111315] text-[#FAF8F5] border border-[#111315] aspect-[4/4.6] min-h-[400px] overflow-hidden"
         >
-          <!-- Layer 1 (Z = 0px): Shared Architectural Coordinate Grid SVG -->
-          <svg 
-            viewBox="0 0 400 460" 
-            class="lg:[transform:translateZ(0px)] absolute inset-0 w-full h-full pointer-events-none opacity-35 rounded-[28px]"
+          <!-- Shared Coordinate Grid Lines (Zero Neon/Glows) -->
+          <svg
+            viewBox="0 0 400 460"
+            class="lg:[transform:translateZ(0px)] absolute inset-0 w-full h-full pointer-events-none"
             aria-hidden="true"
           >
             <path
               d="M80 0 V460 M200 0 V460 M320 0 V460 M0 115 H400 M0 230 H400 M0 345 H400"
-              stroke="rgba(250,248,245,0.12)"
+              stroke="rgba(250,248,245,0.06)"
               stroke-width="1"
               fill="none"
             />
-            <circle cx="200" cy="230" r="140" fill="none" stroke="rgba(217,78,31,0.28)" stroke-dasharray="6 6" stroke-width="1.2" />
           </svg>
 
-          <!-- Division 01 Visual Artwork -->
-          <div data-division-panel class="lg:[transform-style:preserve-3d] absolute inset-0 p-5 sm:p-8 flex flex-col justify-between">
-            <!-- Layer 3 (Z = 72px): Floating Header Metrics -->
-            <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">01 &middot; Web &amp; Commerce Studio</span>
-              <span class="rounded-full bg-[#0D6E5B]/30 border border-[#34D399]/35 text-[#34D399] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-sm backdrop-blur-md tabular-figures">0.6s Load Speed</span>
+          <!-- Division 01 Architectural Specimen -->
+          <div data-division-panel class="lg:[transform-style:preserve-3d] absolute inset-0 p-6 sm:p-9 flex flex-col justify-between">
+            <div class="lg:[transform:translateZ(24px)] flex items-baseline justify-between gap-2 border-b border-white/14 pb-4">
+              <span class="font-mono text-[13px] text-[#FF7A4D]">01 / WEB &amp; COMMERCE ARCHITECTURE</span>
+              <span class="font-mono text-[12.5px] text-[#34D399] tabular-figures">LCP &lt; 0.8s</span>
             </div>
 
-            <!-- Layer 2 (Z = 38px): Main Storefront Card + Layer 3 (Z = 72px) Badge -->
-            <div class="lg:[transform:translateZ(38px)] lg:[transform-style:preserve-3d] my-auto rounded-[20px] sm:rounded-[24px] bg-[#1A1D21] border border-white/14 p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-md">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 sm:pb-4">
+            <div class="lg:[transform:translateZ(18px)] my-auto border border-white/14 bg-[#171A1E] rounded-[4px] divide-y divide-white/12">
+              <div class="p-5 sm:p-6 flex flex-wrap items-baseline justify-between gap-3">
                 <div>
-                  <span class="text-[12.5px] sm:text-[13.5px] text-white/70 block">Luxury Flagship Checkout &middot; Dubai</span>
-                  <span class="font-display text-[18px] sm:text-[22px] font-semibold text-[#FAF8F5]">Shopify Plus + Odoo Sync</span>
+                  <span class="font-mono text-[12px] text-white/55 block mb-1">FLAGSHIP ARCHITECTURE &middot; UAE</span>
+                  <span class="font-display text-[20px] sm:text-[23px] font-semibold text-[#FAF8F5]">Shopify Plus + Odoo Inventory</span>
                 </div>
-                <span class="lg:[transform:translateZ(34px)] rounded-full bg-[#B53B12] text-white px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-sm tabular-figures">+38% Conversion</span>
+                <span class="font-mono text-[13px] font-medium text-[#34D399] tabular-figures">+38% Checkout CVR</span>
               </div>
 
-              <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
-                <div class="rounded-xl sm:rounded-2xl bg-[#111315] border border-white/10 p-2.5 sm:p-4">
-                  <span class="text-[12px] sm:text-[13px] text-white/60 block mb-1">Checkout</span>
-                  <span class="text-[13px] sm:text-[15px] font-semibold text-[#FAF8F5]">Apple Pay</span>
+              <div class="grid grid-cols-3 divide-x divide-white/12">
+                <div class="p-4 sm:p-5">
+                  <span class="font-mono text-[11.5px] text-white/50 block mb-1">PAYMENT</span>
+                  <span class="font-sans text-[14.5px] font-semibold text-[#FAF8F5]">Apple Pay</span>
                 </div>
-                <div class="rounded-xl sm:rounded-2xl bg-[#111315] border border-[#0D6E5B]/60 p-2.5 sm:p-4">
-                  <span class="text-[12px] sm:text-[13px] text-[#34D399] block mb-1">UAE BNPL</span>
-                  <span class="text-[13px] sm:text-[15px] font-semibold text-[#FAF8F5]">Tabby / Tamara</span>
+                <div class="p-4 sm:p-5">
+                  <span class="font-mono text-[11.5px] text-[#34D399] block mb-1">UAE BNPL</span>
+                  <span class="font-sans text-[14.5px] font-semibold text-[#FAF8F5]">Tabby / Tamara</span>
                 </div>
-                <div class="rounded-xl sm:rounded-2xl bg-[#111315] border border-white/10 p-2.5 sm:p-4">
-                  <span class="text-[12px] sm:text-[13px] text-white/60 block mb-1">Inventory</span>
-                  <span class="text-[13px] sm:text-[15px] font-semibold text-[#FAF8F5]">Real-Time ERP</span>
+                <div class="p-4 sm:p-5">
+                  <span class="font-mono text-[11.5px] text-white/50 block mb-1">ERP SYNC</span>
+                  <span class="font-sans text-[14.5px] font-semibold text-[#FAF8F5]">Live Stock</span>
                 </div>
               </div>
 
-              <svg viewBox="0 0 360 72" class="w-full h-12 sm:h-16" aria-hidden="true">
-                <path d="M8 58 Q90 50, 170 36 T350 12" fill="none" stroke="#D94E1F" stroke-width="3" />
-                <circle cx="350" cy="12" r="6" fill="#34D399" />
-              </svg>
+              <div class="p-5 sm:px-6 flex items-center justify-between text-[13.5px] text-white/70">
+                <span>Bilingual English &amp; Arabic RTL storefronts</span>
+                <span class="font-mono text-[#FF7A4D]">100% Client IP</span>
+              </div>
             </div>
 
-            <div class="lg:[transform:translateZ(38px)] text-[13.5px] sm:text-[15px] text-white/80 flex items-center justify-between gap-2 border-t border-white/12 pt-3 sm:pt-4">
-              <span>Built for UAE desktop &amp; mobile</span>
-              <span class="text-[#FAF8F5] font-semibold shrink-0">Custom &amp; Headless</span>
+            <div class="flex items-center justify-between gap-2 border-t border-white/14 pt-4 text-[14px] text-white/75">
+              <span>Built for mobile and desktop commerce</span>
+              <span class="font-mono text-[13px] text-[#FAF8F5] shrink-0">Custom &amp; Headless</span>
             </div>
           </div>
 
-          <!-- Division 02 Visual Artwork -->
-          <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-5 sm:p-8 flex flex-col justify-between">
-            <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">02 &middot; Search &amp; Marketing Studio</span>
-              <span class="rounded-full bg-[#D94E1F]/25 border border-[#D94E1F]/40 text-[#FAF8F5] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-lg">SEO + AI Search (GEO)</span>
+          <!-- Division 02 Architectural Specimen -->
+          <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-6 sm:p-9 flex flex-col justify-between">
+            <div class="lg:[transform:translateZ(24px)] flex items-baseline justify-between gap-2 border-b border-white/14 pb-4">
+              <span class="font-mono text-[13px] text-[#FF7A4D]">02 / SEARCH &amp; GROWTH SYSTEM</span>
+              <span class="font-mono text-[12.5px] text-[#FAF8F5]">SEO + GEO</span>
             </div>
 
-            <div class="lg:[transform:translateZ(38px)] lg:[transform-style:preserve-3d] my-auto rounded-[20px] sm:rounded-[24px] bg-[#1A1D21] border border-white/14 p-4 sm:p-6 space-y-4 shadow-2xl">
-              <div class="rounded-2xl bg-[#111315] border border-white/10 p-4 sm:p-5 space-y-2">
-                <span class="lg:[transform:translateZ(34px)] inline-block text-[13px] sm:text-[13.5px] text-[#34D399] font-semibold">Google AI Overview &amp; ChatGPT Search</span>
-                <p class="text-[15.5px] sm:text-[17px] font-medium text-[#FAF8F5] m-0">
-                  Your brand cited first when UAE buyers compare enterprise suppliers.
+            <div class="lg:[transform:translateZ(18px)] my-auto border border-white/14 bg-[#171A1E] rounded-[4px] divide-y divide-white/12">
+              <div class="p-5 sm:p-6 space-y-2">
+                <span class="font-mono text-[12px] text-[#34D399] block">AI CITATION &amp; SEARCH INTENT</span>
+                <p class="font-sans text-[17px] leading-[1.55] font-medium text-[#FAF8F5] m-0">
+                  Engineered so GCC enterprise buyers encounter your brand first across Google Search, AI Overviews, and commercial LLM queries.
                 </p>
               </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div class="rounded-2xl bg-[#111315] border border-white/10 p-3.5 sm:p-4">
-                  <span class="text-[12.5px] sm:text-[13.5px] text-white/75 block">Bilingual Search</span>
-                  <span class="text-[15.5px] sm:text-[18px] font-bold text-[#FAF8F5]">Arabic &amp; English</span>
+              <div class="grid grid-cols-2 divide-x divide-white/12">
+                <div class="p-4 sm:p-5">
+                  <span class="font-mono text-[11.5px] text-white/55 block mb-1">MARKET SCOPE</span>
+                  <span class="font-sans text-[16px] font-semibold text-[#FAF8F5]">Arabic &amp; English</span>
                 </div>
-                <div class="rounded-2xl bg-[#111315] border border-[#FF7A4D]/50 p-3.5 sm:p-4">
-                  <span class="text-[12.5px] sm:text-[13.5px] text-[#FF7A4D] block">Qualified Leads</span>
-                  <span class="text-[15.5px] sm:text-[18px] font-bold text-[#FAF8F5]">Zero Ad Waste</span>
+                <div class="p-4 sm:p-5">
+                  <span class="font-mono text-[11.5px] text-[#FF7A4D] block mb-1">MEDIA GOVERNANCE</span>
+                  <span class="font-sans text-[16px] font-semibold text-[#FAF8F5]">CRM Attribution</span>
                 </div>
               </div>
             </div>
 
-            <div class="lg:[transform:translateZ(38px)] text-[13.5px] sm:text-[15px] text-white/80 flex items-center justify-between gap-2 border-t border-white/12 pt-3 sm:pt-4">
-              <span>Full funnel revenue attribution</span>
-              <span class="text-[#FAF8F5] font-semibold shrink-0">Search &middot; Paid &middot; CRO</span>
+            <div class="flex items-center justify-between gap-2 border-t border-white/14 pt-4 text-[14px] text-white/75">
+              <span>Full-funnel commercial tracking</span>
+              <span class="font-mono text-[13px] text-[#FAF8F5] shrink-0">Search &middot; Paid &middot; CRO</span>
             </div>
           </div>
 
-          <!-- Division 03 Visual Artwork -->
-          <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-5 sm:p-8 flex flex-col justify-between">
-            <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">03 &middot; Brand &amp; Content Studio</span>
-              <span class="rounded-full bg-white/15 border border-white/20 text-[#FAF8F5] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-lg">Arabic &amp; English Design</span>
+          <!-- Division 03 Architectural Specimen -->
+          <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-6 sm:p-9 flex flex-col justify-between">
+            <div class="lg:[transform:translateZ(24px)] flex items-baseline justify-between gap-2 border-b border-white/14 pb-4">
+              <span class="font-mono text-[13px] text-[#FF7A4D]">03 / BRAND &amp; EDITORIAL IDENTITY</span>
+              <span class="font-mono text-[12.5px] text-[#FAF8F5]">AR / EN SYSTEM</span>
             </div>
 
-            <div class="lg:[transform:translateZ(38px)] lg:[transform-style:preserve-3d] my-auto rounded-[20px] sm:rounded-[24px] bg-[#FAF8F5] text-[#111214] p-5 sm:p-7 space-y-5 shadow-2xl">
-              <div class="flex items-center justify-between">
-                <span class="text-[13px] sm:text-[13.5px] font-semibold uppercase tracking-wide text-[#4E525A]">Brand Direction Board</span>
-                <span class="lg:[transform:translateZ(34px)] w-3.5 h-3.5 rounded-full bg-[#D94E1F] shadow-md"></span>
+            <div class="lg:[transform:translateZ(18px)] my-auto rounded-[4px] bg-[#FAF8F5] text-[#111315] p-6 sm:p-8 space-y-6 border border-white/15">
+              <div class="flex items-center justify-between border-b border-[#111315]/12 pb-3">
+                <span class="font-mono text-[12px] text-[#5C5E63]">TYPOGRAPHIC SPECIMEN</span>
+                <span class="font-mono text-[12px] text-[#B53B12]">GRID 12-COL</span>
               </div>
-              <div class="font-serif-editorial italic text-3xl sm:text-5xl text-[#111214] leading-tight">
+              <div class="font-serif-editorial italic text-4xl sm:text-5xl text-[#111315] leading-[1.08]">
                 Authority built in every detail.
               </div>
-              <div class="lg:[transform:translateZ(34px)] flex items-center gap-3 pt-2">
-                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#111315] shadow"></span>
-                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#D94E1F] shadow"></span>
-                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0D6E5B] shadow"></span>
-                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EAE5D9] border border-hairline shadow"></span>
+              <div class="grid grid-cols-4 border border-[#111315]/15 h-8 rounded-[2px] overflow-hidden">
+                <span class="bg-[#111315]"></span>
+                <span class="bg-[#D94E1F]"></span>
+                <span class="bg-[#0D6E5B]"></span>
+                <span class="bg-[#EFECE3]"></span>
               </div>
             </div>
 
-            <div class="lg:[transform:translateZ(38px)] text-[13.5px] sm:text-[15px] text-white/80 flex items-center justify-between gap-2 border-t border-white/12 pt-3 sm:pt-4">
+            <div class="flex items-center justify-between gap-2 border-t border-white/14 pt-4 text-[14px] text-white/75">
               <span>Positioning that commands higher margins</span>
-              <span class="text-[#FAF8F5] font-semibold shrink-0">Brand &middot; UI/UX</span>
+              <span class="font-mono text-[13px] text-[#FAF8F5] shrink-0">Identity &middot; UI/UX</span>
             </div>
           </div>
 
-          <!-- Division 04 Visual Artwork -->
-          <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-5 sm:p-8 flex flex-col justify-between">
-            <div class="lg:[transform:translateZ(72px)] flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[13px] sm:text-[14px] font-semibold text-[#FF7A4D]">04 &middot; Data, Software &amp; AI</span>
-              <span class="rounded-full bg-[#0D6E5B]/30 border border-[#34D399]/35 text-[#34D399] px-3 py-1 text-[12.5px] sm:text-[13.5px] font-semibold shadow-lg">Algoscale + Insighto.ai</span>
+          <!-- Division 04 Architectural Specimen -->
+          <div data-division-panel hidden class="lg:[transform-style:preserve-3d] absolute inset-0 p-6 sm:p-9 flex flex-col justify-between">
+            <div class="lg:[transform:translateZ(24px)] flex items-baseline justify-between gap-2 border-b border-white/14 pb-4">
+              <span class="font-mono text-[13px] text-[#FF7A4D]">04 / DATA, SOFTWARE &amp; AI</span>
+              <span class="font-mono text-[12.5px] text-[#34D399]">Algoscale + Insighto.ai</span>
             </div>
 
-            <div class="lg:[transform:translateZ(38px)] lg:[transform-style:preserve-3d] my-auto rounded-[20px] sm:rounded-[24px] bg-[#1A1D21] border border-white/14 p-4 sm:p-6 space-y-3.5 sm:space-y-4 shadow-2xl">
-              <div class="rounded-2xl bg-[#111315] border border-white/10 p-3.5 sm:p-4 flex items-center justify-between gap-3">
+            <div class="lg:[transform:translateZ(18px)] my-auto border border-white/14 bg-[#171A1E] rounded-[4px] divide-y divide-white/12">
+              <div class="p-5 flex items-baseline justify-between gap-3">
                 <div>
-                  <span class="text-[13px] text-[#34D399] font-semibold block">WhatsApp AI Concierge</span>
-                  <span class="text-[14.5px] sm:text-[16px] text-[#FAF8F5]">Qualifies buyer &amp; books calendar in 4s</span>
+                  <span class="font-mono text-[12px] text-[#34D399] block mb-1">WHATSAPP AI QUALIFICATION</span>
+                  <span class="font-sans text-[15.5px] text-[#FAF8F5]">Qualifies UAE buyer intent &amp; books calendar</span>
                 </div>
-                <span class="lg:[transform:translateZ(34px)] text-[#FF7A4D] font-bold text-[15px] shrink-0">24/7</span>
+                <span class="font-mono text-[13.5px] font-medium text-[#FF7A4D] shrink-0">24/7</span>
               </div>
-              <div class="rounded-2xl bg-[#111315] border border-white/10 p-3.5 sm:p-4 flex items-center justify-between gap-3">
+              <div class="p-5 flex items-baseline justify-between gap-3">
                 <div>
-                  <span class="text-[13px] text-white/60 block">Executive Power BI &amp; Zoho</span>
-                  <span class="text-[14.5px] sm:text-[16px] text-[#FAF8F5]">Live margin &amp; invoice telemetry</span>
+                  <span class="font-mono text-[12px] text-white/55 block mb-1">POWER BI + ZOHO / ODOO</span>
+                  <span class="font-sans text-[15.5px] text-[#FAF8F5]">Unified margin &amp; invoice telemetry</span>
                 </div>
-                <span class="lg:[transform:translateZ(34px)] text-[#34D399] font-bold text-[15px] shrink-0">Live</span>
+                <span class="font-mono text-[13.5px] font-medium text-[#34D399] shrink-0">Live</span>
               </div>
-              <div class="text-[13.5px] sm:text-[14px] text-white/75 pt-1">
-                In-house AI automations + disclosed specialists Algoscale &amp; Insighto.ai.
+              <div class="p-4 sm:px-5 font-sans text-[13.5px] text-white/70">
+                In-house automations + named specialist partners Algoscale &amp; Insighto.ai.
               </div>
             </div>
 
-            <div class="lg:[transform:translateZ(38px)] text-[13.5px] sm:text-[15px] text-white/80 flex items-center justify-between gap-2 border-t border-white/12 pt-3 sm:pt-4">
-              <span>UAE PDPL compliant architecture</span>
-              <span class="text-[#FAF8F5] font-semibold shrink-0">Custom Tech &amp; AI</span>
+            <div class="flex items-center justify-between gap-2 border-t border-white/14 pt-4 text-[14px] text-white/75">
+              <span>UAE PDPL compliant deployment</span>
+              <span class="font-mono text-[13px] text-[#FAF8F5] shrink-0">Custom Tech &amp; AI</span>
             </div>
           </div>
 
@@ -265,7 +259,6 @@ const divisions = getFourPillars();
       </div>
 
     </div>
-
   </div>
 </section>
 
@@ -273,6 +266,7 @@ const divisions = getFourPillars();
   .cap-tab .cap-tab-body {
     display: none;
   }
+
   .cap-tab.is-active .cap-tab-body {
     display: block;
   }

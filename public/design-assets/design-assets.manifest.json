@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "project": "OmnioEdge",
+  "concept_id": "vellum-sea-glass",
+  "style_seed": "vellum-sea-glass-v1",
+  "reference_seed": "material-paper-glass.png",
+  "checked_at": "2026-12-06",
+  "license_default": "ai-generated",
+  "visual_family": {
+    "version": 1,
+    "preset": "quiet-stationery-material",
+    "line_language": "thin_line",
+    "perspective": "overhead_three_quarter",
+    "material": "cotton_rag_paper + frosted_vellum + terracotta_slip + tumbled_sea_glass",
+    "lighting": "soft_diffused_morning_window_light",
+    "shadow": "soft_paper_edge_contact_shadow",
+    "background_mode": "scene",
+    "background_complexity": "low"
+  },
+  "assets": [
+    {
+      "id": "dir-c-hero-v1",
+      "role": "hero",
+      "path": "/design-assets/dir-c-hero.webp",
+      "aspect_ratio": "16:9",
+      "width_px": 1376,
+      "height_px": 768,
+      "target_display_px": null,
+      "background_mode": "scene",
+      "file_size_kb": 44.7,
+      "alt": "Layered cotton rag paper, frosted vellum, terracotta tab, and sage sea-glass weight in quiet morning light",
+      "decorative": false,
+      "generation": {
+        "provider": "host",
+        "selection": "default",
+        "model": "host-managed",
+        "reference_mode": "style_anchor",
+        "output_format": "webp",
+        "alpha_verified": false
+      },
+      "style_reference_id": null,
+      "visual_family_preset": "quiet-stationery-material",
+      "placement": {
+        "slot": "hero_visual",
+        "purpose": "emotional_anchor",
+        "size_rule": "full_bleed_hero_stage_left_45_copy_zone",
+        "copy_safe_zone": "left_45_percent",
+        "responsive_behavior": {
+          "desktop": "right_focal_calm_editorial",
+          "mobile": "ambient_top_right_crop"
+        }
+      },
+      "preview": false
+    },
+    {
+      "id": "dir-c-feature-v1",
+      "role": "feature",
+      "path": "/design-assets/dir-c-feature.webp",
+      "aspect_ratio": "3:2",
+      "width_px": 1264,
+      "height_px": 848,
+      "target_display_px": null,
+      "background_mode": "scene",
+      "file_size_kb": 51.3,
+      "alt": "Three staggered executive audit folios bound with a matte brass clip and sea-glass prism",
+      "decorative": false,
+      "generation": {
+        "provider": "host",
+        "selection": "default",
+        "model": "host-managed",
+        "reference_mode": "style_anchor_derived",
+        "output_format": "webp",
+        "alpha_verified": false
+      },
+      "style_reference_id": "dir-c-hero-v1",
+      "visual_family_preset": "quiet-stationery-material",
+      "placement": {
+        "slot": "feature_card",
+        "purpose": "explain_feature",
+        "size_rule": "dossier_module_visual_column",
+        "responsive_behavior": {
+          "desktop": "beside_14_day_edge_audit_dossier",
+          "mobile": "stacked_full_width_3_2"
+        }
+      },
+      "preview": false
+    },
+    {
+      "id": "dir-c-texture-v1",
+      "role": "texture",
+      "path": "/design-assets/dir-c-texture.webp",
+      "aspect_ratio": "1:1",
+      "width_px": 1024,
+      "height_px": 1024,
+      "target_display_px": null,
+      "background_mode": "texture",
+      "file_size_kb": 19.1,
+      "alt": "",
+      "decorative": true,
+      "generation": {
+        "provider": "host",
+        "selection": "default",
+        "model": "host-managed",
+        "reference_mode": "style_anchor_derived",
+        "output_format": "webp",
+        "alpha_verified": false
+      },
+      "style_reference_id": "dir-c-hero-v1",
+      "visual_family_preset": "quiet-stationery-material",
+      "placement": {
+        "slot": "paper_dossier_surface",
+        "purpose": "material_tactility",
+        "size_rule": "flat_cotton_grain_backdrop",
+        "responsive_behavior": {
+          "desktop": "paper_sheet_backdrop",
+          "mobile": "paper_sheet_backdrop"
+        }
+      },
+      "preview": false
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checked_at": "2026-12-06",
+    "issues": []
+  }
+}

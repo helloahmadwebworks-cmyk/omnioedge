@@ -1,0 +1,738 @@
+---
+// src/pages/partnerships.astro — OmnioEdge Partnerships & Referrals Page
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { constructMetadata } from '../lib/seo/metadata';
+import { siteConfig } from '../lib/site-config';
+import {
+  PARTNER_CATEGORIES,
+  REFERRAL_PRIMARY_NEEDS,
+  PARTNERSHIP_STRUCTURES,
+  INTRODUCTION_STYLES,
+} from '../lib/validation/forms';
+
+const seo = constructMetadata(
+  {
+    title: 'Partnerships & Referrals | Whole-Business Growth Partner | OmnioEdge',
+    description:
+      'Refer a business across the UAE, GCC, and international markets. Keep client relationships clean, track milestones transparently, and align on referral fee, reciprocal referrals, or co-delivered scope.',
+  },
+  'partnerships'
+);
+
+const partnerCards = [
+  {
+    title: 'Company Setup, Free Zones & PRO Advisors',
+    desc: 'Founders launching or expanding in the UAE and GCC frequently need a credible website, brand positioning, search/AI visibility, or commercial launch support right after licensing.',
+    icon: 'building',
+  },
+  {
+    title: 'Corporate Bank Account & Financial Consultants',
+    desc: 'Businesses setting up banking, compliance, or new entities often need a stronger digital presence, clear commercial structure, or better reporting.',
+    icon: 'landmark',
+  },
+  {
+    title: 'Telecom & Connectivity Providers (e.g. e&, du & Enterprise Reps)',
+    desc: 'When new companies, branches, or offices activate business lines and connectivity, they are actively building their customer-facing footprint.',
+    icon: 'signal',
+  },
+  {
+    title: 'Accounting, Tax, Legal & Compliance Advisors',
+    desc: 'Professionals who see revenue growth, margin pressure, or expansion plans early can introduce OmnioEdge when digital or commercial execution is the bottleneck.',
+    icon: 'scale',
+  },
+  {
+    title: 'Commercial Real Estate, ERP, POS & Logistics Partners',
+    desc: 'Office moves, system upgrades, and supply-chain or marketplace expansion often trigger immediate web, ecommerce, and data integration needs.',
+    icon: 'layers',
+  },
+  {
+    title: 'Existing Clients, Specialists & Trusted Network',
+    desc: 'Clients, independent consultants, and non-competing peers who know business owners seeking one accountable partner rather than fragmented vendors.',
+    icon: 'network',
+  },
+] as const;
+
+const processSteps = [
+  {
+    num: '01',
+    title: 'Share the Introduction',
+    body: "Submit your contact details and the prospect's details below, or initiate a brief email or WhatsApp introduction.",
+  },
+  {
+    num: '02',
+    title: 'Commercial Scoping Conversation',
+    body: 'We start by understanding how the business operates and where it needs help — whether a focused build or a whole-business Edge Audit — with zero hard-selling.',
+  },
+  {
+    num: '03',
+    title: 'Plain-Language Status Updates',
+    body: 'You receive straightforward updates at each stage (introduction received, discovery/audit held, proposal agreed, project active) so nothing goes silent.',
+  },
+  {
+    num: '04',
+    title: 'Agreed Partner Arrangement',
+    body: 'We confirm your preferred partnership structure upfront — referral fee / revenue share, reciprocal client referrals, or co-delivered project scope.',
+  },
+];
+---
+
+<BaseLayout seo={seo}>
+  <div
+    class="bg-[#F4F1E8] text-[#202B2B] min-h-screen flex flex-col justify-between"
+    style="font-family: 'IBM Plex Sans', 'DM Sans', system-ui, sans-serif;"
+  >
+    <!-- 1. Navigation Bar (Obsidian Teal #102E32 on Warm Porcelain #F4F1E8) -->
+    <header class="sticky top-0 z-40 border-b border-[#102E32]/12 bg-[#F4F1E8]/95 backdrop-blur-md">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <a
+            href="/"
+            class="text-[24px] font-semibold tracking-[-0.03em] text-[#102E32] no-underline"
+            style="font-family: 'Newsreader', Georgia, serif;"
+            aria-label="OmnioEdge home"
+          >
+            Omnio<em class="italic font-normal">Edge</em>.
+          </a>
+          <span class="hidden sm:inline-block h-4 w-px bg-[#102E32]/20" aria-hidden="true"></span>
+          <a href="/" class="hidden sm:inline-block text-[13.5px] font-medium text-[#102E32]/75 hover:text-[#102E32] transition-colors">
+            &larr; Main Site
+          </a>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-[#202B2B]" aria-label="Partnerships Navigation">
+          <a href="#overview" class="hover:text-[#102E32] transition-colors">Overview</a>
+          <a href="#who-we-partner-with" class="hover:text-[#102E32] transition-colors">Who We Partner With</a>
+          <a href="#how-it-works" class="hover:text-[#102E32] transition-colors">How It Works</a>
+          <a href="#refer-a-business" class="hover:text-[#102E32] transition-colors">Refer a Business</a>
+          <a href="#partner-contact" class="hover:text-[#102E32] transition-colors">Contact</a>
+        </nav>
+
+        <a
+          href="#refer-a-business"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#102E32] hover:brightness-95 transition-all shrink-0"
+        >
+          Submit a Referral
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 2. Hero Section (Obsidian Teal #102E32 Anchor) -->
+      <section id="overview" class="bg-[#102E32] text-[#F4F1E8] py-16 sm:py-22 lg:py-24 overflow-x-clip">
+        <div class="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span
+              class="inline-flex items-center gap-2 rounded-full bg-[#D5F36B]/12 border border-[#D5F36B]/40 px-4 py-1.5 text-[12.5px] font-medium tracking-[0.06em] text-[#D5F36B]"
+              style="font-family: 'IBM Plex Mono', monospace;"
+            >
+              PARTNERSHIPS &amp; REFERRALS &middot; WHOLE-BUSINESS GROWTH PARTNER
+            </span>
+
+            <h1
+              class="!text-[#F4F1E8] font-normal tracking-[-0.025em] leading-[1.08] m-0"
+              style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(2.35rem, 4.6vw, 4.1rem);"
+            >
+              Refer a business. Keep the relationship clean. <em class="italic text-[#D5F36B]">Track every step.</em>
+            </h1>
+
+            <p class="text-[17.5px] sm:text-[18.5px] leading-[1.68] text-[#F4F1E8]/88 max-w-[58ch] m-0">
+              OmnioEdge works with company formation advisors, free zone teams, corporate banking and PRO specialists, telecom and enterprise reps, accounting and legal advisors, consultants, and clients across the UAE, GCC, and international markets. When you introduce a business that needs a website, search and AI visibility, ecommerce growth, AI chat or automation, or a whole-business Edge Audit, we handle the scoping and keep you informed.
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+              <a
+                href="#refer-a-business"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#D5F36B] px-7 py-3 text-[15.5px] font-semibold text-[#102E32] hover:brightness-95 transition-all"
+              >
+                Submit a Referral
+              </a>
+              <a
+                href="#how-it-works"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-full border border-[#F4F1E8]/45 px-7 py-3 text-[15.5px] font-medium text-[#F4F1E8] hover:bg-[#F4F1E8] hover:text-[#102E32] transition-colors"
+              >
+                How Partner Terms Work
+              </a>
+            </div>
+          </div>
+
+          <!-- Right-Side Summary Card (Subtle dark surface with Mineral Sage #729B96 & Digital Citrus #D5F36B accents) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-[20px] bg-[#163A3F] border border-[#729B96]/35 p-7 sm:p-9 space-y-6">
+              <div class="flex items-center justify-between gap-3 border-b border-[#729B96]/25 pb-4">
+                <span
+                  class="text-[12.5px] font-medium tracking-[0.08em] text-[#D5F36B]"
+                  style="font-family: 'IBM Plex Mono', monospace;"
+                >
+                  PARTNER COMMITMENT
+                </span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#D5F36B]"></span>
+              </div>
+
+              <ul class="space-y-5 m-0 p-0 list-none">
+                <li class="flex items-start gap-3.5">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#102E32] border border-[#729B96]/40 text-[#D5F36B]">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong class="block text-[16px] font-semibold text-[#F4F1E8]">Respect for your relationship</strong>
+                    <span class="text-[15px] text-[#F4F1E8]/80 leading-relaxed">We never bypass, undercut, or crowd your existing client work.</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3.5">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#102E32] border border-[#729B96]/40 text-[#D5F36B]">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong class="block text-[16px] font-semibold text-[#F4F1E8]">Clear status visibility</strong>
+                    <span class="text-[15px] text-[#F4F1E8]/80 leading-relaxed">Straightforward milestone updates from introduction through scoping and launch.</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3.5">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#102E32] border border-[#729B96]/40 text-[#D5F36B]">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M8 12h8M12 8v8" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong class="block text-[16px] font-semibold text-[#F4F1E8]">Flexible partner structures</strong>
+                    <span class="text-[15px] text-[#F4F1E8]/80 leading-relaxed">Choose between referral fee / revenue share, reciprocal referrals, or co-delivered scope.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Who We Partner With (Warm Porcelain #F4F1E8 Canvas) -->
+      <section id="who-we-partner-with" class="bg-[#F4F1E8] py-20 lg:py-24 border-b border-[#102E32]/12">
+        <div class="max-w-[1280px] mx-auto px-5 sm:px-8">
+          <div class="max-w-[820px] space-y-4 mb-12 lg:mb-14">
+            <span
+              class="block text-[13px] font-medium tracking-[0.08em] text-[#102E32]"
+              style="font-family: 'IBM Plex Mono', monospace;"
+            >
+              WHO WE PARTNER WITH
+            </span>
+            <h2
+              class="!text-[#102E32] font-normal leading-[1.12] tracking-[-0.02em] m-0"
+              style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.95rem, 3.6vw, 3rem);"
+            >
+              Built for advisors, operators, and service providers who see businesses at key inflection points.
+            </h2>
+            <p class="text-[17.5px] leading-[1.65] text-[#202B2B] max-w-[60ch] m-0">
+              You often hear about growth, launch, or operational bottlenecks before a marketing or technology supplier ever enters the room.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {partnerCards.map((card) => (
+              <article class="rounded-[18px] bg-[#FFFFFF] border border-[#102E32]/12 p-7 flex flex-col justify-between space-y-5 shadow-[4px_4px_0_rgba(16,46,50,0.06)]">
+                <div class="space-y-4">
+                  <!-- Crisp Icon Container using #102E32 & #D5F36B strictly on dark chip -->
+                  <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#102E32] text-[#D5F36B]">
+                    {card.icon === 'building' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="3" width="16" height="18" rx="2" />
+                        <path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 17h6" />
+                      </svg>
+                    )}
+                    {card.icon === 'landmark' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M9 10v11M15 10v11M20 10v11" />
+                      </svg>
+                    )}
+                    {card.icon === 'signal' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                        <circle cx="12" cy="19" r="1.5" />
+                      </svg>
+                    )}
+                    {card.icon === 'scale' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v18M5 21h14M4 8l8-2 8 2" />
+                        <path d="M4 8l-2 5h4l-2-5zM20 8l-2 5h4l-2-5z" />
+                      </svg>
+                    )}
+                    {card.icon === 'layers' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                        <polyline points="2 12 12 17 22 12" />
+                        <polyline points="2 17 12 22 22 17" />
+                      </svg>
+                    )}
+                    {card.icon === 'network' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="5" r="2.5" />
+                        <circle cx="5.5" cy="18" r="2.5" />
+                        <circle cx="18.5" cy="18" r="2.5" />
+                        <path d="M10.8 7.2 6.7 15.8M13.2 7.2l4.1 8.6M8 18h8" />
+                      </svg>
+                    )}
+                  </div>
+
+                  <h3
+                    class="!text-[#102E32] text-[21px] font-normal leading-snug m-0"
+                    style="font-family: 'Newsreader', Georgia, serif;"
+                  >
+                    {card.title}
+                  </h3>
+                  <p class="text-[15.5px] leading-[1.62] text-[#202B2B] m-0">
+                    {card.desc}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. How Referrals Work (Obsidian Teal #102E32 Band) -->
+      <section id="how-it-works" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24">
+        <div class="max-w-[1280px] mx-auto px-5 sm:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+            <div class="max-w-[740px] space-y-3">
+              <span
+                class="block text-[13px] font-medium tracking-[0.08em] text-[#D5F36B]"
+                style="font-family: 'IBM Plex Mono', monospace;"
+              >
+                HOW IT WORKS
+              </span>
+              <h2
+                class="!text-[#F4F1E8] font-normal leading-[1.1] tracking-[-0.02em] m-0"
+                style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.95rem, 3.6vw, 3rem);"
+              >
+                Four clear steps from introduction to outcome.
+              </h2>
+            </div>
+            <p class="text-[16.5px] leading-[1.6] text-[#F4F1E8]/82 max-w-[44ch] m-0">
+              No lengthy partner onboarding or guesswork — just a clear, accountable process.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {processSteps.map((st) => (
+              <article class="rounded-[18px] bg-[#163A3F] border border-[#729B96]/35 p-7 space-y-4">
+                <span
+                  class="inline-block text-[14px] font-medium text-[#D5F36B] tabular-figures"
+                  style="font-family: 'IBM Plex Mono', monospace;"
+                >
+                  Step {st.num}
+                </span>
+                <h3
+                  class="!text-[#F4F1E8] text-[22px] font-normal leading-snug m-0"
+                  style="font-family: 'Newsreader', Georgia, serif;"
+                >
+                  {st.title}
+                </h3>
+                <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  {st.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Referral Submission Form (Warm Porcelain #F4F1E8 Canvas) -->
+      <section id="refer-a-business" class="bg-[#F4F1E8] py-20 lg:py-24 border-b border-[#102E32]/12">
+        <div class="max-w-[820px] mx-auto px-5 sm:px-8">
+          <div class="space-y-3 mb-10">
+            <span
+              class="block text-[13px] font-medium tracking-[0.08em] text-[#102E32]"
+              style="font-family: 'IBM Plex Mono', monospace;"
+            >
+              REFER A BUSINESS
+            </span>
+            <h2
+              class="!text-[#102E32] font-normal leading-[1.12] tracking-[-0.02em] m-0"
+              style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.95rem, 3.6vw, 2.9rem);"
+            >
+              Submit a referral in under a minute.
+            </h2>
+            <p class="text-[17px] leading-[1.65] text-[#202B2B] m-0">
+              Share your details, the prospect's details, and how you prefer to structure the partnership. We reply within one working day.
+            </p>
+          </div>
+
+          <div class="rounded-[20px] bg-[#FFFFFF] border border-[#102E32]/14 p-6 sm:p-10 shadow-[5px_5px_0_rgba(16,46,50,0.07)]">
+            <form id="referralSubmissionForm" class="space-y-8" novalidate>
+              <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+              <!-- Part 1 — Your Details (Referrer) -->
+              <fieldset class="space-y-4 border-0 p-0 m-0">
+                <legend
+                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#102E32]/12 w-full mb-2"
+                  style="font-family: 'IBM Plex Mono', monospace;"
+                >
+                  Part 1 &mdash; Your Details (Referrer)
+                </legend>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="referrerName" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Your Full Name <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <input
+                      id="referrerName"
+                      name="referrerName"
+                      type="text"
+                      required
+                      placeholder="Your full name"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    />
+                  </div>
+                  <div>
+                    <label for="referrerCompany" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Your Company Name <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <input
+                      id="referrerCompany"
+                      name="referrerCompany"
+                      type="text"
+                      required
+                      placeholder="Advisory, free zone, bank, or firm"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="partnerCategory" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Your Partner Category <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <select
+                      id="partnerCategory"
+                      name="partnerCategory"
+                      required
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    >
+                      {PARTNER_CATEGORIES.map((cat) => (
+                        <option value={cat}>{cat}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label for="referrerContact" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Your Email or WhatsApp Number <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <input
+                      id="referrerContact"
+                      name="referrerContact"
+                      type="text"
+                      required
+                      placeholder="name@company.ae or +971 50 ..."
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Part 2 — Prospect Details -->
+              <fieldset class="space-y-4 border-0 p-0 m-0">
+                <legend
+                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#102E32]/12 w-full mb-2"
+                  style="font-family: 'IBM Plex Mono', monospace;"
+                >
+                  Part 2 &mdash; Prospect Details
+                </legend>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="prospectCompany" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Prospect Company Name <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <input
+                      id="prospectCompany"
+                      name="prospectCompany"
+                      type="text"
+                      required
+                      placeholder="Prospect business name"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    />
+                  </div>
+                  <div>
+                    <label for="prospectContactName" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Prospect Contact Name &amp; Role <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <input
+                      id="prospectContactName"
+                      name="prospectContactName"
+                      type="text"
+                      required
+                      placeholder="e.g. Tariq Al Mansoori, Managing Director"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="prospectContact" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Prospect Email or Phone / WhatsApp <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <input
+                      id="prospectContact"
+                      name="prospectContact"
+                      type="text"
+                      required
+                      placeholder="prospect@company.ae or +971 ..."
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    />
+                  </div>
+                  <div>
+                    <label for="prospectWebsite" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Prospect Website (if available)
+                    </label>
+                    <input
+                      id="prospectWebsite"
+                      name="prospectWebsite"
+                      type="text"
+                      placeholder="https://example.ae"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Part 3 — Opportunity & Partnership Preference -->
+              <fieldset class="space-y-4 border-0 p-0 m-0">
+                <legend
+                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#102E32]/12 w-full mb-2"
+                  style="font-family: 'IBM Plex Mono', monospace;"
+                >
+                  Part 3 &mdash; Opportunity &amp; Partnership Preference
+                </legend>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="primaryNeed" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Primary Need <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <select
+                      id="primaryNeed"
+                      name="primaryNeed"
+                      required
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    >
+                      {REFERRAL_PRIMARY_NEEDS.map((need) => (
+                        <option value={need}>{need}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="introductionStyle" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                      Introduction Style <span class="text-[#B84C32]">*</span>
+                    </label>
+                    <select
+                      id="introductionStyle"
+                      name="introductionStyle"
+                      required
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    >
+                      {INTRODUCTION_STYLES.map((style) => (
+                        <option value={style}>{style}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="partnershipStructure" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                    Preferred Partnership Structure <span class="text-[#B84C32]">*</span>
+                  </label>
+                  <select
+                    id="partnershipStructure"
+                    name="partnershipStructure"
+                    required
+                    class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                  >
+                    {PARTNERSHIP_STRUCTURES.map((str) => (
+                      <option value={str}>{str}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="referralNotes" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
+                    Brief Context or Notes (Optional)
+                  </label>
+                  <textarea
+                    id="referralNotes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Timing, business stage, or specific challenges..."
+                    class="w-full min-h-[96px] px-4 py-3 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px] resize-y"
+                  ></textarea>
+                </div>
+              </fieldset>
+
+              <div id="referralError" class="hidden rounded-[12px] border border-[#B84C32] bg-[#B84C32]/10 p-4 text-[14.5px] font-medium text-[#963923]" role="alert"></div>
+
+              <button
+                id="referralSubmitBtn"
+                type="submit"
+                class="inline-flex w-full min-h-[52px] items-center justify-center rounded-full bg-[#D5F36B] px-7 py-3.5 text-[16px] font-semibold text-[#102E32] border border-[#102E32]/15 hover:brightness-95 transition-all cursor-pointer"
+              >
+                Submit Referral
+              </button>
+            </form>
+
+            <div id="referralSuccess" class="hidden space-y-4 py-4" aria-live="polite">
+              <span class="inline-flex items-center gap-2 rounded-full bg-[#102E32] px-4 py-1.5 text-[13px] font-medium text-[#D5F36B]">
+                Referral Logged
+              </span>
+              <h3
+                class="!text-[#102E32] text-[26px] font-normal m-0"
+                style="font-family: 'Newsreader', Georgia, serif;"
+              >
+                Thank you. Your referral has been received.
+              </h3>
+              <p class="text-[16px] text-[#202B2B] m-0">
+                Founder Seemant will review the brief and follow up using your chosen introduction style within one working day.
+              </p>
+              <button
+                type="button"
+                id="referralResetBtn"
+                class="inline-flex min-h-[44px] items-center rounded-full border border-[#102E32]/25 px-5 py-2 text-[14px] font-semibold text-[#102E32] hover:bg-[#102E32] hover:text-[#F4F1E8] transition-colors cursor-pointer"
+              >
+                Submit another referral
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Direct Partner Note & Footer (Obsidian Teal #102E32 Anchor) -->
+    <footer id="partner-contact" class="bg-[#102E32] text-[#F4F1E8] py-16 lg:py-20">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 border-b border-[#729B96]/30">
+          <div class="lg:col-span-8 space-y-3">
+            <span
+              class="block text-[13px] font-medium tracking-[0.08em] text-[#D5F36B]"
+              style="font-family: 'IBM Plex Mono', monospace;"
+            >
+              DIRECT CONTACT
+            </span>
+            <h2
+              class="!text-[#F4F1E8] font-normal leading-[1.15] m-0"
+              style="font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.75rem, 3vw, 2.5rem);"
+            >
+              Prefer to discuss an ongoing referral relationship first?
+            </h2>
+            <p class="text-[16.5px] leading-[1.65] text-[#F4F1E8]/85 max-w-[60ch] m-0">
+              If you advise newly formed companies, growing SMEs, or regional enterprises regularly and want to align on reciprocal introductions or partner terms before submitting a lead, reach out directly. You will hear from the founder within one working day.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3">
+            <a
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#D5F36B] px-6 py-3 text-[15px] font-semibold text-[#102E32] hover:brightness-95 transition-all"
+            >
+              Message via WhatsApp
+            </a>
+            <a
+              href={`mailto:${siteConfig.partnershipsEmail}`}
+              class="inline-flex min-h-[44px] items-center text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
+            >
+              {siteConfig.partnershipsEmail}
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 text-[14px] text-[#F4F1E8]/75">
+          <div>
+            OmnioEdge &middot; Whole-business growth partner &middot; Everything considered. One edge. &middot; See the whole. Find the edge. Build it.
+          </div>
+          <div class="text-[13.5px]">
+            UAE: {siteConfig.uaeAddress} &middot; India: {siteConfig.indiaAddress}
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script is:inline>
+    (function () {
+      function bindReferralForm() {
+        var form = document.getElementById('referralSubmissionForm');
+        var errBox = document.getElementById('referralError');
+        var okBox = document.getElementById('referralSuccess');
+        var submitBtn = document.getElementById('referralSubmitBtn');
+        var resetBtn = document.getElementById('referralResetBtn');
+
+        if (!form || form.dataset.bound === 'true') return;
+        form.dataset.bound = 'true';
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            form.reset();
+            if (okBox) okBox.classList.add('hidden');
+            form.classList.remove('hidden');
+          });
+        }
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (errBox) {
+            errBox.textContent = '';
+            errBox.classList.add('hidden');
+          }
+
+          var fd = new FormData(form);
+          var payload = Object.fromEntries(fd.entries());
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting referral...';
+          }
+
+          try {
+            var res = await fetch('/api/referral', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            var json = await res.json();
+            if (!res.ok) {
+              if (errBox) {
+                errBox.textContent = json.error || 'Please check the required fields and try again.';
+                errBox.classList.remove('hidden');
+              }
+            } else {
+              form.classList.add('hidden');
+              if (okBox) okBox.classList.remove('hidden');
+            }
+          } catch (err) {
+            if (errBox) {
+              errBox.textContent = 'Connection error while submitting referral. Please use WhatsApp or email.';
+              errBox.classList.remove('hidden');
+            }
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Submit Referral';
+            }
+          }
+        });
+      }
+
+      document.addEventListener('astro:page-load', bindReferralForm);
+      bindReferralForm();
+    })();
+  </script>
+</BaseLayout>

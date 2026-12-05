@@ -1,5 +1,5 @@
 ---
-// IndustriesSection.astro - High-Aesthetic Photography Cards for 3 Priority UAE Sectors (28px Titles, 17px Summaries, Smooth Zoom)
+// IndustriesSection.astro - Tall Clean Editorial Lookbook Frames for 3 Priority UAE Sectors
 import { Image } from 'astro:assets';
 import { generalPhotos } from '../../lib/media/photography';
 
@@ -11,7 +11,7 @@ const sectors = [
     image: generalPhotos.retailSpace,
     imageAlt: 'Architectural UAE flagship retail interior showcasing modern retail clarity',
     href: '/industries/retail/',
-    tradeOff: 'Recover contribution margin lost between paid ads, Amazon/Noon commissions, and slow mobile checkouts.',
+    tradeOff: 'Recover contribution margin lost between paid ads, Amazon and Noon commissions, and slow mobile checkouts.',
   },
   {
     num: '02',
@@ -25,7 +25,7 @@ const sectors = [
   {
     num: '03',
     name: 'Professional Services',
-    tag: 'Pipeline & Pricing Power',
+    tag: 'Pipeline & Commercial Authority',
     image: generalPhotos.professionalServices,
     imageAlt: 'Calm executive advisory suite designed for high-trust client conversations',
     href: '/industries/legal/',
@@ -36,15 +36,15 @@ const sectors = [
 
 <section class="bg-canvas py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="sectors">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
-    
-    <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
-      <div class="max-w-[840px]">
-        <span class="arch-eyebrow block mb-4 !text-[#B53B12]">
-          06 &middot; Priority UAE sectors
-        </span>
+
+    <!-- Left-Aligned Editorial Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+      <div class="max-w-[780px]">
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
+          05 &middot; Priority UAE Sectors
+        </p>
         <h2 class="arch-heading m-0">
-          Tailored for <em class="font-serif-editorial italic font-normal">UAE Industries</em> with real commercial stakes.
+          Built for <em class="font-serif-editorial italic font-normal text-[#D94E1F]">UAE industries</em> with commercial stakes.
         </h2>
       </div>
       <a href="/insights/" class="arch-link shrink-0">
@@ -52,46 +52,49 @@ const sectors = [
       </a>
     </div>
 
-    <!-- 3 High-Aesthetic Photo Cards (2-col on tablet md:, 3-col on desktop lg:) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <!-- 3 Tall Clean Editorial Lookbook Frames (Zero Dark Gradients / Floating Photo Pills) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
       {sectors.map((sec) => (
-        <a 
+        <a
           href={sec.href}
           data-reveal
-          data-cursor="Explore Sector →"
-          class="studio-reveal group rounded-[28px] overflow-hidden bg-white border border-hairline hover:border-[#111214] transition-colors duration-300 flex flex-col justify-between shadow-[0_6px_20px_rgba(17,18,20,0.04)] hover:shadow-[0_12px_28px_rgba(17,18,20,0.07)]"
+          data-cursor="SECTOR →"
+          class="group flex flex-col justify-between border-b border-[#111315]/14 pb-7 hover:border-[#D94E1F] transition-colors"
         >
-          <div class="aspect-[4/3] overflow-hidden bg-[#111315] relative">
-            <Image 
-              src={sec.image} 
-              alt={sec.imageAlt}
-              widths={[600, 1100]}
-              formats={['avif', 'webp']}
-              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-              class="w-full h-full object-cover object-center"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#111315]/60 via-transparent to-transparent"></div>
-            <span class="absolute top-5 left-5 rounded-full bg-white/95 backdrop-blur-md px-4 py-1.5 font-sans text-[13.5px] font-semibold text-[#111214]">
-              {sec.num} &middot; {sec.tag}
-            </span>
-          </div>
-
-          <div class="p-7 sm:p-8 space-y-3 flex-grow flex flex-col justify-between">
-            <div>
-              <h3 class="font-display text-[28px] font-semibold tracking-[-0.02em] text-[#111214] mb-3 group-hover:text-[#D94E1F] transition-colors">
-                {sec.name}
-              </h3>
-              <p class="font-sans text-[17px] leading-[1.6] text-[#1E2024] m-0">
-                {sec.tradeOff}
-              </p>
+          <div>
+            <div class="aspect-[4/5] overflow-hidden rounded-[4px] border border-[#111315]/12 bg-[#F3EFE8] mb-5">
+              <Image
+                src={sec.image}
+                alt={sec.imageAlt}
+                widths={[600, 1100]}
+                formats={['avif', 'webp']}
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <div class="pt-4">
-              <span class="arch-link">
-                <span>Explore Sector Solutions &rarr;</span>
+
+            <div class="flex items-baseline justify-between gap-3 mb-2">
+              <span class="font-mono text-[12.5px] font-medium text-[#B53B12]">
+                {sec.num} &middot; {sec.tag}
               </span>
             </div>
+
+            <h3 class="font-display text-[25px] sm:text-[27px] font-semibold tracking-[-0.02em] text-[#111315] mb-2.5 group-hover:text-[#D94E1F] transition-colors">
+              {sec.name}
+            </h3>
+
+            <p class="font-sans text-[16.5px] leading-[1.65] text-[#3F434B] m-0">
+              {sec.tradeOff}
+            </p>
+          </div>
+
+          <div class="pt-5">
+            <span class="font-sans text-[15px] font-semibold text-[#111315] group-hover:text-[#D94E1F] transition-colors inline-flex items-center gap-1.5">
+              <span>Explore sector solutions</span>
+              <span aria-hidden="true">&rarr;</span>
+            </span>
           </div>
         </a>
       ))}
