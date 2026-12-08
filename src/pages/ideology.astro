@@ -1,0 +1,339 @@
+---
+// src/pages/ideology.astro — Our Ideology & Why OmnioEdge Exists
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import { constructMetadata } from '../lib/seo/metadata';
+import { buildFAQSchema } from '../lib/seo/schema';
+import { siteConfig } from '../lib/site-config';
+
+const seo = constructMetadata(
+  {
+    title: 'Why OmnioEdge Exists | UAE Commercial Strategy & Digital Execution Partner',
+    description:
+      'Founded on 16 years of UAE commercial experience and backed by a 70+ specialist team, OmnioEdge delivers UAE market execution at India-aligned value—recommending only what drives real ROI.',
+  },
+  'ideology'
+);
+
+const breadcrumbs = [{ name: 'Ideology', url: '/ideology/' }];
+
+const ideologyFaqs = [
+  {
+    question: 'What makes OmnioEdge different from a traditional UAE marketing agency?',
+    answer:
+      'OmnioEdge combines 16 years of first-hand UAE commercial and business operator experience with honest, ROI-first counsel. Rather than selling rigid monthly retainers or uncoordinated agency checklists, we act as an extended commercial team backed by 70+ technical and creative specialists, recommending only the platforms and builds that measurably improve revenue and efficiency.',
+  },
+  {
+    question: 'How does OmnioEdge offer UAE market expertise at India pricing?',
+    answer:
+      'Our senior commercial strategy, UAE customer insight, and client accountability are led directly from the UAE, while design, engineering, search, and AI delivery run directly through our family-business sister concern and dedicated 70+ person team in India. This avoids inflated Dubai agency overheads while maintaining full accountability and commercial quality.',
+  },
+  {
+    question: 'Who is OmnioEdge built for?',
+    answer:
+      'We serve UAE, GCC, India, and international SMEs, MSMEs, real estate brokerages, ecommerce brands, B2B distributors, and service leaders who want a high-ownership technology and growth partner rather than managing separate web, SEO, branding, and software vendors.',
+  },
+];
+
+const ideologySchemas = [
+  {
+    '@type': 'AboutPage',
+    '@id': 'https://omnioedge.com/ideology/#webpage',
+    url: 'https://omnioedge.com/ideology/',
+    name: 'Why OmnioEdge Exists | UAE Commercial Strategy & Digital Execution Partner',
+    description:
+      'Founder ideology and operating structure uniting 16 years of UAE commercial experience with a dedicated 70+ specialist delivery team at India-aligned value.',
+    inLanguage: 'en-AE',
+  },
+  buildFAQSchema(ideologyFaqs),
+];
+
+const beliefs = [
+  {
+    num: '01',
+    title: 'Engagements Over Volume',
+    body: 'Most agencies chase client count because their model relies on thin retainers and churn. We intentionally work closely with a select number of businesses at any time so founder leadership stays directly connected to your architecture, priorities, and commercial momentum.',
+  },
+  {
+    num: '02',
+    title: 'Consultative Candour—Even When It Costs Us Revenue',
+    body: 'If you ask for an expensive custom build, paid ad blitz, or standalone AI tool that your current stage does not need, we will tell you straight. We diagnose before pitching—because earning long-term trust matters more than booking a short-term invoice that will not deliver ROI.',
+  },
+  {
+    num: '03',
+    title: 'Tech-Agnostic, Never Cookie-Cutter',
+    body: 'We do not force every business into one agency template or pre-packaged software licence. We choose platforms, frameworks, search architecture, and automations strictly around your unit margins, customer habits, and operational capacity.',
+  },
+  {
+    num: '04',
+    title: 'Grounded in Four Pillars That Actually Work',
+    body: 'Sustainable growth rarely comes from one isolated channel. Our engagements unite four practical capabilities: technology (websites, stores, CRM, ERP, custom workflows, applied AI), creativity (clear identity, positioning, design, content), hands-on marketing experience (SEO/GEO, paid acquisition, lead conversion), and commercial market understanding (buyer behaviour across UAE, GCC, India, and global corridors).',
+  },
+  {
+    num: '05',
+    title: 'Commit Less, Deliver More',
+    body: 'We avoid inflated pitch decks and dramatic promises. Every scope is documented plainly in writing with honest delivery dates, and we let finished work, execution speed, and monthly revenue attribution do the talking.',
+  },
+];
+---
+
+<MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={ideologySchemas}>
+  <!-- 1. Hero Section -->
+  <section class="bg-[#FAF8F5] text-[#111315] pt-14 pb-18 sm:pt-18 sm:pb-22 lg:pt-22 lg:pb-26 border-b border-hairline overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+      <div class="lg:col-span-9 space-y-6">
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+          OUR IDEOLOGY &middot; WHOLE-BUSINESS GROWTH PARTNER
+        </p>
+
+        <h1
+          class="font-sans font-semibold tracking-[-0.03em] text-[#111315] m-0"
+          style="font-size: clamp(2.35rem, 4.7vw, 4.35rem); line-height: 1.07;"
+        >
+          Why OmnioEdge Exists: Honest Counsel, UAE Market Depth, and{' '}
+          <em class="font-serif font-normal italic text-[#D94E1F]">India-Aligned Value.</em>
+        </h1>
+
+        <p class="max-w-[60ch] font-sans text-[18.5px] leading-[1.68] text-[#3F434B] m-0">
+          Most agencies sell volume, rigid retainers, and shiny deliverables. We built OmnioEdge to work differently—as an extended commercial arm for SMEs, MSMEs, and ambitious leaders who want straight answers, practical technology, and measurable return on investment.
+        </p>
+
+        <div class="pt-3 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
+          <a href="/#contact" class="btn-roll btn-roll-primary w-full sm:w-auto justify-center">
+            <span class="btn-roll-track">
+              <span class="btn-roll-label">Start with an Edge Audit &rarr;</span>
+              <span class="btn-roll-label-dup" aria-hidden="true">Start with an Edge Audit &rarr;</span>
+            </span>
+          </a>
+          <a
+            href="/#method"
+            class="inline-flex min-h-[44px] items-center gap-2 font-sans text-[16px] font-semibold text-[#111315] underline decoration-[#111315]/30 underline-offset-[6px] hover:text-[#D94E1F] hover:decoration-[#D94E1F] transition-colors"
+          >
+            <span>See How We Work</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-[#111315]/14 pt-6 lg:pt-0 lg:pl-8 space-y-2">
+        <div class="font-mono text-[12.5px] text-[#5C5E63]">OPERATING CORE</div>
+        <div class="font-serif italic text-[32px] text-[#111315] leading-tight">16 Years UAE</div>
+        <div class="font-sans text-[15px] text-[#0D6E5B] font-medium">Backed by 70+ specialists in India</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The Gap We Saw From the Inside (#111315 Deep Obsidian Asymmetric Split) -->
+  <section class="bg-[#111315] text-[#FAF8F5] py-20 lg:py-28 border-b border-white/14 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+        <p class="font-mono text-[13px] font-medium text-[#FF7A4D] m-0">
+          01 &middot; FOUNDER OBSERVATION
+        </p>
+        <h2 class="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-semibold tracking-[-0.025em] leading-[1.08] !text-[#FAF8F5] m-0">
+          Sixteen years on the <em class="font-serif-editorial italic font-normal text-[#FF7A4D]">buyer's side</em> of the table.
+        </h2>
+        <p class="font-sans text-[17px] leading-[1.68] text-[#FAF8F5]/80 m-0">
+          Founder Seemant spent sixteen years leading commercial, retail, distribution, and ecommerce growth across the UAE—backed by both a technical degree and a marketing degree from reputed institutes known for shaping global marketing leaders, including industry alumni such as Prasoon Joshi, CEO &amp; CCO of McCann Worldgroup.
+        </p>
+        <p class="font-sans text-[16.5px] leading-[1.68] text-[#FAF8F5]/75 m-0">
+          Over those years as a client hiring external digital partners across the region, three patterns repeated across nearly every industry:
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 border-t border-white/14 divide-y divide-white/14">
+        <article class="py-8 sm:py-10 first:pt-2 space-y-3">
+          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">01</span>
+          <h3 class="font-display text-[25px] font-semibold !text-[#FAF8F5] m-0">
+            Agencies sold checklists, not outcomes.
+          </h3>
+          <p class="font-sans text-[17px] leading-[1.68] text-[#FAF8F5]/80 m-0">
+            Deliverables were packaged around standardised agency hours and monthly slide decks—regardless of whether the recommended work actually moved inventory, shortened sales cycles, or lowered acquisition costs.
+          </p>
+        </article>
+
+        <article class="py-8 sm:py-10 space-y-3">
+          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">02</span>
+          <h3 class="font-display text-[25px] font-semibold !text-[#FAF8F5] m-0">
+            Nobody connected the whole picture.
+          </h3>
+          <p class="font-sans text-[17px] leading-[1.68] text-[#FAF8F5]/80 m-0">
+            Branding studios rarely spoke with performance marketers; SEO teams had no view into checkout friction; software vendors delivered code without commercial conversion ownership. Revenue leaked quietly in the spaces between contractors.
+          </p>
+        </article>
+
+        <article class="py-8 sm:py-10 space-y-3">
+          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">03</span>
+          <h3 class="font-display text-[25px] font-semibold !text-[#FAF8F5] m-0">
+            SMEs and MSMEs paid the highest price.
+          </h3>
+          <p class="font-sans text-[17px] leading-[1.68] text-[#FAF8F5]/80 m-0">
+            Mid-market and growing businesses carried enterprise agency fees while receiving junior account management—paying twice once for broken builds and again to replace them months later.
+          </p>
+        </article>
+
+        <div class="pt-8">
+          <p class="font-serif-editorial italic text-[22px] leading-[1.45] text-[#34D399] m-0">
+            OmnioEdge was built to become the partner we always wished existed when running P&amp;Ls in the UAE: candid, commercially fluent, technically disciplined, and measured strictly on business impact.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Why We Deliver UAE Expertise at India Pricing -->
+  <section class="bg-[#FAF8F5] text-[#111315] py-20 lg:py-28 border-b border-hairline overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+            02 &middot; INFRASTRUCTURE &amp; VALUE MODEL
+          </p>
+          <h2 class="arch-heading m-0">
+            Built on real infrastructure, not <em class="font-serif-editorial italic font-normal text-[#D94E1F]">empty discounting.</em>
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] m-0">
+            Most "affordable agencies" cut senior thinking or outsource quietly to unvetted freelancers. OmnioEdge removes bloated UAE agency overheads without compromising strategy, senior oversight, or engineering execution.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Architectural Pillars Separated by 1px Hairlines -->
+      <div class="grid grid-cols-1 md:grid-cols-3 border-y border-[#111315]/16 divide-y md:divide-y-0 md:divide-x divide-[#111315]/14">
+        <article class="py-8 md:pr-8 space-y-3">
+          <span class="font-mono text-[13px] font-medium text-[#B53B12] block">PILLAR 01</span>
+          <h3 class="font-display text-[23px] font-semibold text-[#111315] m-0">
+            UAE Commercial Leadership
+          </h3>
+          <p class="font-sans text-[16.5px] leading-[1.65] text-[#3F434B] m-0">
+            Every diagnostic, commercial architecture decision, bilingual positioning choice, and client governance milestone stays led directly from our UAE practice ({siteConfig.uaeAddress})—grounded in regional buyer behaviour and commercial realities.
+          </p>
+        </article>
+
+        <article class="py-8 md:px-8 space-y-3">
+          <span class="font-mono text-[13px] font-medium text-[#B53B12] block">PILLAR 02</span>
+          <h3 class="font-display text-[23px] font-semibold text-[#111315] m-0">
+            70+ Dedicated Specialists in India
+          </h3>
+          <p class="font-sans text-[16.5px] leading-[1.65] text-[#3F434B] m-0">
+            Design, full-stack engineering, ecommerce systems, search engineering, and AI execution operate through our family-business sister concern and dedicated 70+ person team ({siteConfig.indiaAddress}) managing large-scale international technology and digital projects.
+          </p>
+        </article>
+
+        <article class="py-8 md:pl-8 space-y-3">
+          <span class="font-mono text-[13px] font-medium text-[#B53B12] block">PILLAR 03</span>
+          <h3 class="font-display text-[23px] font-semibold text-[#111315] m-0">
+            Driven by Mastery, Not Margin Chasing
+          </h3>
+          <p class="font-sans text-[16.5px] leading-[1.65] text-[#3F434B] m-0">
+            We align commercial scopes around India-efficient engineering and production economics so ambitious UAE SMEs and MSMEs can afford institutional-grade execution—investing capital into working systems instead of gleaming glass office overheads.
+          </p>
+        </article>
+      </div>
+
+      <p class="font-sans text-[17px] leading-[1.68] text-[#111315] font-medium border-l-2 border-[#D94E1F] pl-5 max-w-[68ch] m-0">
+        The result is direct: senior UAE market judgement paired with full-bench delivery depth, accountable under a single contract and schedule.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. How We Think: Our Five Core Beliefs (01-05 Index) -->
+  <section class="bg-[#FAF8F5] text-[#111315] py-20 lg:py-28 border-b border-hairline overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+          03 &middot; FIVE OPERATING BELIEFS
+        </p>
+        <h2 class="arch-heading m-0">
+          What you can expect when you <em class="font-serif-editorial italic font-normal text-[#D94E1F]">work with us.</em>
+        </h2>
+        <p class="font-sans text-[17px] leading-[1.65] text-[#3F434B] m-0">
+          These five principles govern every discovery call, scope document, technology recommendation, and monthly report we issue.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 border-y border-[#111315]/16 divide-y divide-[#111315]/12">
+        {beliefs.map((belief) => (
+          <article class="py-8 sm:py-9 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-baseline">
+            <div class="sm:col-span-2">
+              <span class="font-serif-editorial italic text-[42px] leading-none text-[#D94E1F] tabular-figures">
+                {belief.num}
+              </span>
+            </div>
+            <div class="sm:col-span-10 space-y-2.5">
+              <h3 class="font-display text-[23px] font-semibold tracking-[-0.02em] text-[#111315] m-0">
+                {belief.title}
+              </h3>
+              <p class="font-sans text-[17px] leading-[1.68] text-[#3F434B] m-0">
+                {belief.body}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Direct Answers for Buyers & AI Search (FAQPage Synced) -->
+  <section class="bg-[#FAF8F5] text-[#111315] py-20 lg:py-24 border-b border-hairline overflow-x-clip" id="ideology-faq">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4 space-y-3">
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+          04 &middot; DIRECT BUYER ANSWERS
+        </p>
+        <h2 class="arch-heading m-0">
+          Key questions on our <em class="font-serif-editorial italic font-normal text-[#D94E1F]">model.</em>
+        </h2>
+      </div>
+
+      <div class="lg:col-span-8 border-y border-[#111315]/16 divide-y divide-[#111315]/12">
+        {ideologyFaqs.map((faq, idx) => (
+          <article class="py-7 space-y-2.5">
+            <span class="font-mono text-[12.5px] text-[#5C5E63] tabular-figures block">
+              Q{String(idx + 1).padStart(2, '0')}
+            </span>
+            <h3 class="font-display text-[21px] font-semibold text-[#111315] leading-snug m-0">
+              {faq.question}
+            </h3>
+            <p class="font-sans text-[16.5px] leading-[1.7] text-[#3F434B] m-0">
+              {faq.answer}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Closing Call to Action -->
+  <section class="bg-[#111315] text-[#FAF8F5] py-20 lg:py-26 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <p class="font-mono text-[13px] font-medium text-[#FF7A4D] m-0">
+          LET&apos;S TALK HONESTLY
+        </p>
+        <h2 class="font-display text-[clamp(2rem,3.8vw,3.15rem)] font-semibold tracking-[-0.025em] leading-[1.09] !text-[#FAF8F5] m-0">
+          Tell us what you are trying to solve—not what you think you need to buy.
+        </h2>
+        <p class="font-sans text-[18px] leading-[1.68] text-[#FAF8F5]/80 max-w-[58ch] m-0">
+          Share your website and your main commercial bottleneck. We will review it and give you a straight view—even if the right answer is to spend less.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-4">
+        <a href="/#contact" class="btn-roll btn-roll-ember w-full sm:w-auto justify-center">
+          <span class="btn-roll-track">
+            <span class="btn-roll-label">Start with an Edge Audit &rarr;</span>
+            <span class="btn-roll-label-dup" aria-hidden="true">Start with an Edge Audit &rarr;</span>
+          </span>
+        </a>
+        <a
+          href="/#capabilities"
+          class="font-sans text-[15.5px] font-semibold text-[#FAF8F5]/85 underline underline-offset-4 hover:text-[#FF7A4D] transition-colors"
+        >
+          Explore Our Capabilities &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</MarketingLayout>

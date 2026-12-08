@@ -3,6 +3,7 @@ import { getFourPillars } from '../lib/cms/four-pillars';
 import { flagshipProgrammes } from '../lib/cms/programmes';
 import { serviceDivisionsData } from '../lib/cms/services-registry';
 import { industriesData, locationsData, articlesData } from '../lib/cms/mock-data';
+import { portfolioProjects } from '../data/portfolio';
 import { siteConfig } from '../lib/site-config';
 
 export const prerender = true;
@@ -75,6 +76,19 @@ export const GET: APIRoute = async () => {
   lines.push(`## Regional Hubs Served`);
   for (const loc of Object.values(locationsData)) {
     lines.push(`- **${loc.city}, ${loc.country}** (${siteUrl}/locations/${loc.slug}/): ${loc.summary}`);
+  }
+  lines.push('');
+
+  lines.push(`## Ideology, Portfolio & Dedicated Sector Practice Pages`);
+  lines.push(`- **Client Portfolio Index (39 Live Builds)** (${siteUrl}/portfolio/): Full catalog of ${portfolioProjects.length} delivered client websites across Real Estate, Ecommerce, Education, Travel, Architecture, Legal, and Corporate Tech.`);
+  lines.push(`- **Real Estate Extended Marketing Arm** (${siteUrl}/industries/real-estate/): Full-funnel brokerage marketing covering brand positioning, 3D visualisation, videography, SEO/AEO/GEO, paid acquisition, AI chatbots, CRM routing, and property intelligence platforms.`);
+  lines.push(`- **Our Ideology & Why OmnioEdge Exists** (${siteUrl}/ideology/): Built on 16 years of UAE commercial experience and supported by a 70+ specialist execution bench in India.`);
+  lines.push(`- **Partnerships & Referrals** (${siteUrl}/partnerships/): Structured partner and referral collaboration across UAE, GCC, and international markets.`);
+  lines.push('');
+
+  lines.push(`## Selected Client Portfolio (${portfolioProjects.length} Live Websites)`);
+  for (const proj of portfolioProjects) {
+    lines.push(`- **${proj.index}. ${proj.name}** (${proj.url}) — ${proj.category}: ${proj.deliverable}`);
   }
   lines.push('');
 

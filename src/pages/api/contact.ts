@@ -31,12 +31,17 @@ export const POST: APIRoute = async ({ request }) => {
     const resendApiKey = import.meta.env.RESEND_API_KEY || process.env.RESEND_API_KEY;
     const crmWebhookUrl = import.meta.env.CRM_WEBHOOK_URL || process.env.CRM_WEBHOOK_URL;
 
+    const contactValue = (lead.email || lead.phone || '').trim();
+    const hasEmailReplyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactValue);
+
     const leadSummaryText = [
+      `Form Type: ${lead.formType || 'enquiry'}`,
       `Name: ${lead.name || 'Not provided'}`,
-      `Work Email: ${lead.email}`,
+      `Email / Contact: ${contactValue || 'Not provided'}`,
       `Company & Website: ${lead.company || 'Not provided'}`,
       `Preferred Contact: ${lead.objective || 'Email'}`,
-      `Commercial Friction: ${lead.message || 'Not provided'}`,
+      ...(lead.interests && lead.interests.length > 0 ? [`Areas of Interest: ${lead.interests.join(', ')}`] : []),
+      `Commercial Friction / Notes: ${lead.message || 'Not provided'}`,
       `Submitted At: ${timestamp}`,
     ].join('\n');
 
@@ -44,19 +49,21 @@ export const POST: APIRoute = async ({ request }) => {
     let emailDispatched = false;
     if (resendApiKey) {
       try {
+        const resendPayload: Record<string, any> = {
+          from: `OmnioEdge Intake <intake@omnioedge.com>`,
+          to: [siteConfig.email],
+          subject: `New ${lead.formType === 'real-estate' ? 'Brokerage ' : ''}Edge Audit Request: ${lead.company || lead.name || contactValue}`,
+          text: leadSummaryText,
+        };
+        if (hasEmailReplyTo) resendPayload.reply_to = contactValue;
+
         const resendRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${resendApiKey}`,
           },
-          body: JSON.stringify({
-            from: `OmnioEdge Intake <intake@omnioedge.com>`,
-            to: [siteConfig.email],
-            reply_to: lead.email,
-            subject: `New Edge Audit Request: ${lead.company || lead.name || lead.email}`,
-            text: leadSummaryText,
-          }),
+          body: JSON.stringify(resendPayload),
         });
         emailDispatched = resendRes.ok;
         if (!resendRes.ok) {

@@ -154,8 +154,9 @@ export class CMSClient {
       }
     }
 
-    // 4. Industries -> /industries/:slug
+    // 4. Industries -> /industries/:slug (real-estate rendered via dedicated static src/pages/industries/real-estate.astro)
     for (const industry of Object.values(industriesData)) {
+      if (industry.slug === 'real-estate') continue;
       routes.push({ slug: `industries/${industry.slug}`, type: 'industry', data: industry });
     }
 

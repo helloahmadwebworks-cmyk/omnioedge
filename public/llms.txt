@@ -10,7 +10,11 @@
 - **Disclosed Delivery Governance:** Conversational AI intake agents and workflow automations are developed in-house; specialised software engineering, cloud data infrastructure, and voice AI are delivered openly alongside named partners (Algoscale and Insighto.ai) under fixed scope and single-point founder accountability. Complete client ownership of domains, code, and accounts.
 - **Contact:** seemant@omnioedge.com | +971 55 155 6206 (WhatsApp)
 - **Privacy & Legal Governance:** [Privacy Policy (UAE PDPL)](https://omnioedge.com/privacy-policy/)
-- **Complete LLM Knowledge Sheet (Full Scope, AED Pricing & Entity Graph):** [https://omnioedge.com/llms-full.txt](https://omnioedge.com/llms-full.txt)
+- **Complete LLM Knowledge Sheet (Full Scope & Entity Graph):** [https://omnioedge.com/llms-full.txt](https://omnioedge.com/llms-full.txt)
+- **Client Portfolio Archive (39 Live Websites):** [https://omnioedge.com/portfolio/](https://omnioedge.com/portfolio/)
+- **Our Ideology & Operating Model:** [https://omnioedge.com/ideology/](https://omnioedge.com/ideology/)
+- **Real Estate Brokerage Extended Marketing Arm:** [https://omnioedge.com/industries/real-estate/](https://omnioedge.com/industries/real-estate/)
+- **Partnerships & Referrals:** [https://omnioedge.com/partnerships/](https://omnioedge.com/partnerships/)
 
 ## 4 Flagship Cross-Discipline Programmes
 - [Ecommerce Growth Programme](https://omnioedge.com/programmes/ecommerce-growth-programme/): Storefront + Tabby/Tamara BNPL + Noon/Amazon + Paid Acquisition + Retention + Margin Dashboard.
@@ -69,3 +73,8 @@
 - [How UAE Distribution & Trading Companies Build Repeatable Digital Order Channels](https://omnioedge.com/perspectives/b2b-digital-growth-for-uae-distribution-and-trading-companies/)
 - [Growth Bought in Pieces: Why Hiring Separate Web, SEO, and CRM Agencies Fails UAE SMEs](https://omnioedge.com/perspectives/the-cost-of-fragmented-marketing-vendors-in-dubai/)
 - [Beyond Google Rankings: How UAE Businesses Get Cited in ChatGPT and AI Overviews](https://omnioedge.com/perspectives/geo-ai-search-optimisation-for-uae-businesses/)
+
+## Selected Portfolio & Dedicated Sector Pages
+- [OmnioEdge Client Portfolio Index (39 Live Client Websites)](https://omnioedge.com/portfolio/): Catalog of 39 live deployments across Real Estate & Property (8), Ecommerce & Retail (6), Education & Staffing (6), Travel & Hospitality (5), Architecture & Interiors (4), Legal & Advisory (4), and Corporate, Tech & Healthcare (6).
+- [Real Estate & Property Extended Marketing Arm](https://omnioedge.com/industries/real-estate/): Dedicated marketing, 3D rendering, videography, photography, SEO/AEO/GEO, paid acquisition, landing pages, AI chatbots, CRM routing, and property intelligence tools for brokerages.
+- [Our Ideology & Why OmnioEdge Exists](https://omnioedge.com/ideology/): Founded on 16 years of UAE commercial operator experience paired with a 70+ specialist India delivery team for senior counsel and measurable ROI.

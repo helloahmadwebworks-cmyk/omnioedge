@@ -1,0 +1,1041 @@
+---
+// src/pages/industries/real-estate.astro — Dedicated Real Estate & Property Marketing Extended Arm Page
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { constructMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../lib/site-config';
+
+const seo = constructMetadata(
+  {
+    title: 'Real Estate & Property Marketing Arm | OmnioEdge',
+    description:
+      'Your extended marketing arm built for real estate brokerages that want pipeline, not noise. Brand, 3D rendering, videography, photography, SEO/AEO/GEO, paid media, AI chatbots, CRM workflows, and property intelligence.',
+  },
+  'industries/real-estate'
+);
+
+const breadcrumbs = [
+  { name: 'Industries', url: '/industries/' },
+  { name: 'Real Estate & Property', url: '/industries/real-estate/' },
+];
+
+const realEstateSchemas = [
+  {
+    '@type': 'WebPage',
+    '@id': 'https://omnioedge.com/industries/real-estate/#webpage',
+    url: 'https://omnioedge.com/industries/real-estate/',
+    name: 'Real Estate & Property Marketing Arm | OmnioEdge',
+    description:
+      'Extended marketing arm for real estate brokerages across the UAE, GCC, and international markets unifying brand, 3D visualisation, videography, SEO/AEO/GEO, paid media, AI chatbots, CRM, and market intelligence.',
+    inLanguage: 'en-AE',
+  },
+  buildServiceSchema({
+    title: 'Real Estate Brokerage Extended Marketing Arm',
+    summary:
+      'End-to-end real estate marketing, 3D rendering, property films, search and AI visibility, landing pages, conversational AI agents, CRM routing, and property intelligence systems.',
+    slug: 'industries/real-estate',
+    url: 'https://omnioedge.com/industries/real-estate/',
+  }),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const advantages = [
+  {
+    num: '01',
+    title: 'Whole-funnel alignment',
+    body: 'Connect market positioning, area and project pages, paid campaigns, chat intake, and CRM routing so leads do not slip between marketing and sales.',
+  },
+  {
+    num: '02',
+    title: 'Visual & technical depth in one place',
+    body: 'Pair 3D visualisation, videography, photography, and content with SEO/AEO/GEO, landing pages, and AI agents.',
+  },
+  {
+    num: '03',
+    title: 'Senior, accountable execution',
+    body: 'Work directly with founder-led oversight and named specialists, with clear scope before work starts.',
+  },
+  {
+    num: '04',
+    title: 'Traceable commercial focus',
+    body: 'Judge activity by qualified enquiries, viewing intent, and pipeline clarity rather than vanity impressions alone.',
+  },
+];
+
+const capabilityGroups = [
+  {
+    groupNum: 'GROUP 01',
+    title: 'Brand, Visuals & Production',
+    items: [
+      {
+        name: 'Real Estate Branding & Positioning',
+        desc: 'Brokerage identity, sub-brands, investment and off-plan positioning, pitch decks, and sales collateral.',
+      },
+      {
+        name: '3D Rendering & Architectural Visualisation',
+        desc: 'Interior and exterior 3D renders, project visualisations, and visual storytelling for launches and listings.',
+      },
+      {
+        name: 'Videography & Photography',
+        desc: 'Property walkthroughs, agent and founder reels, area and lifestyle films, and high-resolution architectural and interior photography.',
+      },
+      {
+        name: 'Content & Editorial',
+        desc: 'Community guides, investor explainers, project comparisons, and structured answers for search and AI platforms.',
+      },
+    ],
+  },
+  {
+    groupNum: 'GROUP 02',
+    title: 'Search, AI Visibility & Paid Acquisition',
+    items: [
+      {
+        name: 'SEO, AEO & GEO for Real Estate',
+        desc: 'Area, community, building, developer, and buyer-intent search visibility across Google, answer engines, and generative AI platforms.',
+      },
+      {
+        name: 'Paid Ads & Social Media',
+        desc: 'Targeted campaigns across Google, Meta, LinkedIn, YouTube, and short-form social channels tailored to local and international property buyers.',
+      },
+      {
+        name: 'High-Converting Landing Pages',
+        desc: 'Focused project, community, and investor pages built for fast load times, clear value framing, and direct enquiry capture.',
+      },
+    ],
+  },
+  {
+    groupNum: 'GROUP 03',
+    title: 'AI Chatbots, CRM & Property Intelligence',
+    items: [
+      {
+        name: 'AI Chatbots & Conversational Agents',
+        desc: 'Instant 24/7 response across web chat and messaging to answer property and process questions, qualify buyers, and book viewings or calls.',
+      },
+      {
+        name: 'CRM & Lead Routing Setup',
+        desc: 'Connect web forms, ad leads, and chat enquiries into your CRM with clean tagging, assignment rules, and follow-up visibility.',
+      },
+      {
+        name: 'Custom Intelligence & Interactive Map Tools',
+        desc: 'Market intelligence interfaces and interactive location and area map experiences that help buyers explore opportunities with clarity.',
+      },
+    ],
+  },
+];
+
+const interestAreas = [
+  'Branding',
+  '3D/Video/Photo',
+  'SEO/AEO/GEO',
+  'Paid Ads',
+  'Landing Pages',
+  'AI Chatbot',
+  'CRM',
+  'Intelligence/Map Tools',
+] as const;
+
+const googleFontsUrl =
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
+---
+
+<BaseLayout seo={seo} customSchema={realEstateSchemas}>
+  <link rel="stylesheet" href={googleFontsUrl} />
+
+  <div class="re-shell bg-[#F4F1E8] text-[#202B2B] min-h-screen flex flex-col justify-between overflow-x-clip">
+    <!-- 1. Sticky In-Page Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-[#102E32]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-5">
+        <div class="flex items-center gap-4 min-w-0">
+          <a
+            href="/"
+            class="re-serif text-[26px] font-medium tracking-[-0.03em] text-[#102E32] no-underline shrink-0"
+            aria-label="OmnioEdge home"
+          >
+            OmnioEdge
+          </a>
+          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#102E32]/20" aria-hidden="true"></span>
+          <span class="hidden md:inline-block re-mono text-[12px] text-[#202B2B]/75 truncate">
+            Real Estate Sector Practice
+          </span>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-6 text-[14.5px] font-medium text-[#202B2B]" aria-label="Real estate sections">
+          <a href="#overview" class="hover:text-[#102E32] transition-colors">Overview</a>
+          <a href="#capabilities" class="hover:text-[#102E32] transition-colors">Capabilities</a>
+          <a href="#platforms" class="hover:text-[#102E32] transition-colors">Platforms</a>
+          <a href="#case-studies" class="hover:text-[#102E32] transition-colors">Case Studies</a>
+          <a href="#video-reel" class="hover:text-[#102E32] transition-colors">Video Reel</a>
+          <a href="#partner-with-us" class="hover:text-[#102E32] transition-colors">Partner With Us</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="/portfolio/"
+            class="hidden sm:inline-flex min-h-[42px] items-center px-3 font-medium text-[14px] text-[#102E32] underline underline-offset-4"
+          >
+            Portfolio
+          </a>
+          <a
+            href="#partner-with-us"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+          >
+            Partner With Us
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-grow">
+      <!-- 2. Hero Section (Obsidian Teal #102E32 Anchor) -->
+      <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block re-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+              REAL ESTATE &amp; PROPERTY MARKETING &middot; EXTENDED MARKETING ARM
+            </span>
+
+            <h1
+              class="re-serif font-normal tracking-[-0.025em] !text-[#F4F1E8] m-0"
+              style="font-size: clamp(2.45rem, 4.7vw, 4.25rem); line-height: 1.07;"
+            >
+              Your extended marketing arm—built for real estate brokerages that want pipeline, not noise.
+            </h1>
+
+            <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[58ch] m-0">
+              OmnioEdge partners with real estate brokerages across the UAE, GCC, and international markets to plan, produce, and execute brand, 3D rendering, videography, photography, SEO/AEO/GEO, paid acquisition, landing pages, AI chatbots, CRM workflows, and property intelligence tools under one accountable team.
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+              <a
+                href="#partner-with-us"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors text-center"
+              >
+                Start an Edge Audit for Your Brokerage
+              </a>
+              <a
+                href="#case-studies"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] border border-[#F4F1E8]/45 px-6 py-3.5 text-[15.5px] font-medium text-[#F4F1E8] hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors text-center"
+              >
+                View Case Studies &amp; Video Work
+              </a>
+            </div>
+          </div>
+
+          <!-- Right-Side Summary Card (#0B2225 with Mineral Sage hairline) -->
+          <div class="lg:col-span-5">
+            <aside
+              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-9 space-y-6"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <div class="border-b border-[#729B96]/25 pb-4">
+                <span class="re-mono text-[12px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
+                  WHY BROKERAGES PLUG IN OMNIOEDGE
+                </span>
+              </div>
+
+              <div class="divide-y divide-[#729B96]/20 space-y-5">
+                <div class="pt-1 space-y-1.5">
+                  <h2 class="re-serif text-[22px] font-normal !text-[#D5F36B] m-0">
+                    One commercial view
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.6] text-[#F4F1E8]/85 m-0">
+                    Connects brand, visuals, search/AI, paid media, and lead routing instead of running isolated campaigns.
+                  </p>
+                </div>
+
+                <div class="pt-5 space-y-1.5">
+                  <h2 class="re-serif text-[22px] font-normal !text-[#D5F36B] m-0">
+                    Production + performance under one roof
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.6] text-[#F4F1E8]/85 m-0">
+                    From 3D renders and property shoots to landing pages, AI chat, and CRM handoffs.
+                  </p>
+                </div>
+
+                <div class="pt-5 space-y-1.5">
+                  <h2 class="re-serif text-[22px] font-normal !text-[#D5F36B] m-0">
+                    Built for serious buyers and agents
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.6] text-[#F4F1E8]/85 m-0">
+                    Structured around community and project intent, fast follow-up, and traceable leads.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Why Partner as an Extended Marketing Arm (#F4F1E8 Warm Porcelain Canvas) -->
+      <section id="overview" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="re-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+                THE EXTENDED ARM MODEL
+              </span>
+              <h2
+                class="re-serif font-normal tracking-[-0.02em] !text-[#102E32] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1;"
+              >
+                Scale marketing output without building an oversized in-house department.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+                Brokerage leaders need consistent campaigns, sharp visual assets, and fast lead capture—without managing five disconnected freelancers and agencies.
+              </p>
+            </div>
+          </div>
+
+          <!-- Clean 1px Architectural 4-Column Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-y border-[#102E32]/16 divide-y md:divide-y-0 lg:divide-x divide-[#102E32]/14">
+            {advantages.map((adv, idx) => (
+              <article
+                class={`py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 space-y-4 ${idx === 1 ? 'md:border-l md:border-[#102E32]/14 lg:border-l-0' : ''} ${idx === 2 ? 'md:border-t md:border-[#102E32]/14 lg:border-t-0' : ''} ${idx === 3 ? 'md:border-t md:border-l md:border-[#102E32]/14 lg:border-t-0' : ''}`}
+              >
+                <span class="re-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">
+                  {adv.num}
+                </span>
+                <h3 class="re-serif text-[24px] font-normal !text-[#102E32] leading-snug m-0">
+                  {adv.title}
+                </h3>
+                <p class="text-[16px] leading-[1.65] text-[#202B2B] m-0">
+                  {adv.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Full Real Estate Marketing & Digital Capabilities (#102E32 Obsidian Teal Band) -->
+      <section id="capabilities" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-26 border-b border-[#729B96]/25">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+          <div class="max-w-[780px] space-y-4">
+            <span class="re-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
+              CAPABILITIES
+            </span>
+            <h2
+              class="re-serif font-normal tracking-[-0.02em] !text-[#F4F1E8] m-0"
+              style="font-size: clamp(2rem, 3.8vw, 3.15rem); line-height: 1.09;"
+            >
+              Everything a modern brokerage needs from positioning to lead capture.
+            </h2>
+          </div>
+
+          <div class="space-y-12">
+            {capabilityGroups.map((group) => (
+              <div class="border-t border-[#729B96]/30 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-4 space-y-2">
+                  <span class="re-mono text-[12.5px] font-medium text-[#D5F36B] block">
+                    {group.groupNum}
+                  </span>
+                  <h3 class="re-serif text-[26px] sm:text-[29px] font-normal !text-[#F4F1E8] leading-snug m-0">
+                    {group.title}
+                  </h3>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {group.items.map((item) => (
+                    <div
+                      class="rounded-[4px] bg-[#0B2225] p-6 space-y-2.5"
+                      style="border: 1px solid rgba(114, 155, 150, 0.28);"
+                    >
+                      <h4 class="text-[17.5px] font-semibold !text-[#D5F36B] leading-snug m-0">
+                        {item.name}
+                      </h4>
+                      <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                        {item.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Platforms, Intelligence & Interactive Experiences (#F4F1E8 Warm Porcelain Canvas) -->
+      <section id="platforms" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="re-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+                PLATFORMS &amp; EXPERIENCES
+              </span>
+              <h2
+                class="re-serif font-normal tracking-[-0.02em] !text-[#102E32] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1;"
+              >
+                Data intelligence, interactive maps, and connected workflows.
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+                Beyond standard websites and campaigns, we build and work with tools that give buyers and brokerages a clearer view of the market.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            <!-- Platform 01 -->
+            <article class="rounded-[4px] border border-[#102E32]/16 bg-white flex flex-col justify-between overflow-hidden">
+              <div>
+                <div class="bg-[#102E32] p-6 border-b border-[#102E32]/14">
+                  <svg viewBox="0 0 320 150" class="w-full h-36" aria-hidden="true">
+                    <rect x="10" y="12" width="300" height="126" fill="#0B2225" stroke="#729B96" stroke-width="1" />
+                    <line x1="10" y1="38" x2="310" y2="38" stroke="#729B96" stroke-opacity="0.35" stroke-width="1" />
+                    <text x="22" y="29" fill="#D5F36B" font-size="10" font-family="IBM Plex Mono, monospace">BELOWMARKET TELEMETRY · YIELD &amp; PPSF</text>
+                    <rect x="24" y="54" width="128" height="68" fill="#102E32" stroke="#729B96" stroke-opacity="0.4" />
+                    <text x="34" y="76" fill="#F4F1E8" font-size="11" font-family="IBM Plex Sans, sans-serif">Median Yield</text>
+                    <text x="34" y="102" fill="#D5F36B" font-size="18" font-family="Newsreader, serif" font-style="italic">7.4% Net</text>
+                    <path d="M172 112 L202 92 L232 98 L262 72 L292 60" fill="none" stroke="#D5F36B" stroke-width="1.8" />
+                    <circle cx="292" cy="60" r="3.5" fill="#D5F36B" />
+                  </svg>
+                </div>
+                <div class="p-7 space-y-3">
+                  <span class="re-mono text-[12px] font-medium text-[#102E32]/75 block">01 &middot; INTELLIGENCE INTERFACE</span>
+                  <h3 class="re-serif text-[23px] font-normal !text-[#102E32] leading-snug m-0">
+                    Market Intelligence Platform (BelowMarket-style Intelligence)
+                  </h3>
+                  <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                    Data-driven property intelligence interfaces designed around community signals, pricing and yield context, and structured buyer insights rather than static listing pages alone.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Platform 02 -->
+            <article class="rounded-[4px] border border-[#102E32]/16 bg-white flex flex-col justify-between overflow-hidden">
+              <div>
+                <div class="bg-[#102E32] p-6 border-b border-[#102E32]/14">
+                  <svg viewBox="0 0 320 150" class="w-full h-36" aria-hidden="true">
+                    <rect x="10" y="12" width="300" height="126" fill="#0B2225" stroke="#729B96" stroke-width="1" />
+                    <path d="M10 60 H310 M10 100 H310 M110 12 V138 M210 12 V138" stroke="#729B96" stroke-opacity="0.25" stroke-width="1" />
+                    <path d="M40 120 Q120 40 280 35" fill="none" stroke="#729B96" stroke-width="1.4" stroke-dasharray="4 3" />
+                    <circle cx="95" cy="72" r="14" fill="none" stroke="#D5F36B" stroke-width="1.4" />
+                    <circle cx="95" cy="72" r="4" fill="#D5F36B" />
+                    <circle cx="220" cy="48" r="10" fill="none" stroke="#D5F36B" stroke-width="1.2" />
+                    <circle cx="220" cy="48" r="3" fill="#D5F36B" />
+                    <text x="22" y="28" fill="#F4F1E8" font-size="10" font-family="IBM Plex Mono, monospace">LEAP-STYLE AREA &amp; COMMUNITY MAP</text>
+                  </svg>
+                </div>
+                <div class="p-7 space-y-3">
+                  <span class="re-mono text-[12px] font-medium text-[#102E32]/75 block">02 &middot; SPATIAL DISCOVERY</span>
+                  <h3 class="re-serif text-[23px] font-normal !text-[#102E32] leading-snug m-0">
+                    Interactive City &amp; Area Map Experiences (LEAP-style Map Discovery)
+                  </h3>
+                  <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                    Visual, map-led property and neighbourhood exploration that helps prospects compare locations, surrounding context, and opportunities intuitively.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Platform 03 -->
+            <article class="rounded-[4px] border border-[#102E32]/16 bg-white flex flex-col justify-between overflow-hidden">
+              <div>
+                <div class="bg-[#102E32] p-6 border-b border-[#102E32]/14">
+                  <svg viewBox="0 0 320 150" class="w-full h-36" aria-hidden="true">
+                    <rect x="18" y="28" width="76" height="40" fill="#102E32" stroke="#729B96" />
+                    <text x="56" y="52" text-anchor="middle" fill="#F4F1E8" font-size="10" font-family="IBM Plex Mono, monospace">LANDING</text>
+                    <rect x="18" y="84" width="76" height="40" fill="#102E32" stroke="#729B96" />
+                    <text x="56" y="108" text-anchor="middle" fill="#F4F1E8" font-size="10" font-family="IBM Plex Mono, monospace">AI CHAT</text>
+                    <path d="M94 48 H142 M94 104 H142 M142 48 V104 M142 76 H184" fill="none" stroke="#D5F36B" stroke-width="1.5" />
+                    <rect x="184" y="42" width="118" height="68" fill="#0B2225" stroke="#D5F36B" stroke-width="1.4" />
+                    <text x="243" y="70" text-anchor="middle" fill="#D5F36B" font-size="11" font-family="IBM Plex Mono, monospace">CRM ROUTING</text>
+                    <text x="243" y="90" text-anchor="middle" fill="#F4F1E8" font-size="10.5" font-family="IBM Plex Sans, sans-serif">Tagged Broker Queue</text>
+                  </svg>
+                </div>
+                <div class="p-7 space-y-3">
+                  <span class="re-mono text-[12px] font-medium text-[#102E32]/75 block">03 &middot; COMMERCIAL STACK</span>
+                  <h3 class="re-serif text-[23px] font-normal !text-[#102E32] leading-snug m-0">
+                    CRM, Chat &amp; Marketing Stack
+                  </h3>
+                  <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                    Integrated workflows linking landing pages, AI chat agents, analytics, and CRM pipelines so sales teams receive organised, actionable leads.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Selected Case Studies & Client Work (#102E32 Obsidian Teal Band) -->
+      <section id="case-studies" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#729B96]/25">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="re-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
+                CASE STUDIES
+              </span>
+              <h2
+                class="re-serif font-normal tracking-[-0.02em] !text-[#F4F1E8] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1;"
+              >
+                Selected real estate and client engagements.
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-[17px] leading-[1.68] text-[#F4F1E8]/85 m-0">
+                A look at how we structure positioning, digital presence, content, and commercial tools for real estate and advisory clients.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Case Study 01 -->
+            <article
+              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                  <span class="re-mono text-[12px] text-[#D5F36B]">CASE STUDY 01</span>
+                  <a
+                    href="https://mineola-uae.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="re-mono text-[12px] text-[#F4F1E8] underline underline-offset-4 hover:text-[#D5F36B]"
+                  >
+                    mineola-uae.com &#8599;
+                  </a>
+                </div>
+                <h3 class="re-serif text-[25px] font-normal !text-[#F4F1E8] leading-snug m-0">
+                  Case Study 01 — Mineola UAE (mineola-uae.com)
+                </h3>
+                <p class="re-mono text-[12.5px] text-[#729B96] m-0">
+                  Brand &amp; Digital Presence &middot; Commercial Positioning &middot; Web &amp; Search Structure
+                </p>
+                <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  Add your Mineola UAE engagement overview here: starting point, commercial goal, what was built or optimised, and the measurable business or lead impact.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#729B96]/20">
+                <a
+                  href="https://mineola-uae.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#D5F36B] hover:underline underline-offset-4"
+                >
+                  <span>Visit mineola-uae.com</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Case Study 02 -->
+            <article
+              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                  <span class="re-mono text-[12px] text-[#D5F36B]">CASE STUDY 02</span>
+                  <span class="re-mono text-[12px] text-[#F4F1E8]/70">DOSSIER SLOT</span>
+                </div>
+                <h3 class="re-serif text-[25px] font-normal !text-[#F4F1E8] leading-snug m-0">
+                  Case Study 02 — Additional Real Estate / Advisory Client Slot
+                </h3>
+                <p class="re-mono text-[12.5px] text-[#729B96] m-0">
+                  Lead Generation &middot; Landing Pages / CRM / Content
+                </p>
+                <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  Add a second client case study here: target buyer audience, campaign, content or system deliverables, and lead, viewing or conversion outcomes.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#729B96]/20">
+                <a
+                  href="/portfolio/"
+                  class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
+                >
+                  <span>See 8 real estate builds in Portfolio</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Case Study 03 -->
+            <article
+              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                  <span class="re-mono text-[12px] text-[#D5F36B]">CASE STUDY 03</span>
+                  <span class="re-mono text-[12px] text-[#F4F1E8]/70">SYSTEM SLOT</span>
+                </div>
+                <h3 class="re-serif text-[25px] font-normal !text-[#F4F1E8] leading-snug m-0">
+                  Case Study 03 — Platform, Map or Intelligence Build Slot
+                </h3>
+                <p class="re-mono text-[12.5px] text-[#729B96] m-0">
+                  Interactive Map / Market Intelligence / AI Chat
+                </p>
+                <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  Add a third project highlight here showing how data, map discovery, 3D or video assets, or automated lead capture was structured for the client.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#729B96]/20">
+                <a
+                  href="#platforms"
+                  class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
+                >
+                  <span>Inspect platform architecture</span>
+                  <span aria-hidden="true">&uarr;</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Videography & Visual Portfolio Section (#F4F1E8 Warm Porcelain Canvas) -->
+      <section id="video-reel" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="re-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+                VIDEOGRAPHY &amp; VISUAL PORTFOLIO
+              </span>
+              <h2
+                class="re-serif font-normal tracking-[-0.02em] !text-[#102E32] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1;"
+              >
+                Property films, walkthroughs, and visual storytelling.
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+                A dedicated showcase area for your real estate videography reels, 3D render showcases, and photography.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            <!-- Reel 01 -->
+            <article class="rounded-[4px] border border-[#102E32]/16 bg-white overflow-hidden">
+              <div class="aspect-video bg-[#102E32] text-[#F4F1E8] p-6 flex flex-col justify-between border-b border-[#102E32]/14">
+                <div class="flex items-center justify-between">
+                  <span class="re-mono text-[12px] text-[#D5F36B]">REEL 01 &middot; 16:9 MASTER</span>
+                  <span class="re-mono text-[11.5px] text-[#F4F1E8]/65">EMBED READY</span>
+                </div>
+                <div class="my-auto flex items-center justify-center">
+                  <div class="h-12 w-12 rounded-[4px] border border-[#D5F36B] flex items-center justify-center text-[#D5F36B]">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M4 2.5v11l9-5.5-9-5.5z" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="re-mono text-[11.5px] text-[#F4F1E8]/70">
+                  BROKERAGE &amp; BRAND OVERVIEW FILM
+                </div>
+              </div>
+              <div class="p-6 space-y-2">
+                <h3 class="re-serif text-[21px] font-normal !text-[#102E32] m-0">
+                  Reel 01 — Brokerage &amp; Brand Overview Film
+                </h3>
+                <p class="text-[15px] leading-[1.6] text-[#202B2B] m-0">
+                  Brand narrative, founding perspective, and senior market credentials tailored for principal buyers and institutional developers.
+                </p>
+              </div>
+            </article>
+
+            <!-- Reel 02 -->
+            <article class="rounded-[4px] border border-[#102E32]/16 bg-white overflow-hidden">
+              <div class="aspect-video bg-[#102E32] text-[#F4F1E8] p-6 flex flex-col justify-between border-b border-[#102E32]/14">
+                <div class="flex items-center justify-between">
+                  <span class="re-mono text-[12px] text-[#D5F36B]">REEL 02 &middot; 16:9 MASTER</span>
+                  <span class="re-mono text-[11.5px] text-[#F4F1E8]/65">EMBED READY</span>
+                </div>
+                <div class="my-auto flex items-center justify-center">
+                  <div class="h-12 w-12 rounded-[4px] border border-[#D5F36B] flex items-center justify-center text-[#D5F36B]">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M4 2.5v11l9-5.5-9-5.5z" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="re-mono text-[11.5px] text-[#F4F1E8]/70">
+                  3D VISUALISATION &amp; WALKTHROUGH
+                </div>
+              </div>
+              <div class="p-6 space-y-2">
+                <h3 class="re-serif text-[21px] font-normal !text-[#102E32] m-0">
+                  Reel 02 — Property / Project Walkthrough &amp; Visuals
+                </h3>
+                <p class="text-[15px] leading-[1.6] text-[#202B2B] m-0">
+                  Architectural walkthrough films, interior photography compositions, and photorealistic 3D off-plan development renders.
+                </p>
+              </div>
+            </article>
+
+            <!-- Reel 03 -->
+            <article class="rounded-[4px] border border-[#102E32]/16 bg-white overflow-hidden">
+              <div class="aspect-video bg-[#102E32] text-[#F4F1E8] p-6 flex flex-col justify-between border-b border-[#102E32]/14">
+                <div class="flex items-center justify-between">
+                  <span class="re-mono text-[12px] text-[#D5F36B]">REEL 03 &middot; 16:9 MASTER</span>
+                  <span class="re-mono text-[11.5px] text-[#F4F1E8]/65">EMBED READY</span>
+                </div>
+                <div class="my-auto flex items-center justify-center">
+                  <div class="h-12 w-12 rounded-[4px] border border-[#D5F36B] flex items-center justify-center text-[#D5F36B]">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M4 2.5v11l9-5.5-9-5.5z" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="re-mono text-[11.5px] text-[#F4F1E8]/70">
+                  AREA &amp; BUYER GUIDE REEL
+                </div>
+              </div>
+              <div class="p-6 space-y-2">
+                <h3 class="re-serif text-[21px] font-normal !text-[#102E32] m-0">
+                  Reel 03 — Area &amp; Buyer Guide Short-Form Video
+                </h3>
+                <p class="text-[15px] leading-[1.6] text-[#202B2B] m-0">
+                  Structured neighbourhood explainers and agent-led market updates cut cleanly for paid social distribution and investor follow-up.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Partnership & Inquiry Block (#102E32 Obsidian Teal Anchor, #partner-with-us) -->
+      <section id="partner-with-us" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-26">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <span class="re-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
+              PARTNER WITH OMNIOEDGE
+            </span>
+
+            <h2
+              class="re-serif font-normal tracking-[-0.02em] !text-[#F4F1E8] m-0"
+              style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.09;"
+            >
+              Bring a focused, accountable marketing arm to your brokerage.
+            </h2>
+
+            <p class="text-[17.5px] leading-[1.68] text-[#F4F1E8]/85 m-0">
+              Share your brokerage focus (off-plan, secondary, luxury, commercial, or mixed), current marketing bottlenecks, and what you want to build next. You will hear directly from the founder within one working day.
+            </p>
+
+            <div class="pt-4 border-t border-[#729B96]/30 space-y-2 text-[14.5px] text-[#F4F1E8]/80">
+              <div class="font-semibold text-[#F4F1E8]">{siteConfig.legalName}</div>
+              <div>UAE: {siteConfig.uaeAddress}</div>
+              <div>India: {siteConfig.indiaAddress}</div>
+              <div class="pt-2">
+                <a href={`mailto:${siteConfig.email}`} class="text-[#D5F36B] underline underline-offset-4">
+                  {siteConfig.email}
+                </a>
+                <span class="mx-2 text-[#729B96]">|</span>
+                <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-[#F4F1E8] underline underline-offset-4">
+                  {siteConfig.whatsappDisplay}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div
+              class="rounded-[4px] bg-[#0B2225] p-6 sm:p-10"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <form id="realEstateBrokerageForm" class="space-y-6" novalidate>
+                <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="reName" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                      Name <span class="text-[#D5F36B]">*</span>
+                    </label>
+                    <input
+                      id="reName"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Your full name"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="reCompany" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                      Brokerage / Company <span class="text-[#D5F36B]">*</span>
+                    </label>
+                    <input
+                      id="reCompany"
+                      name="company"
+                      type="text"
+                      required
+                      placeholder="Brokerage LLC"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="reContact" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                    Email or WhatsApp <span class="text-[#D5F36B]">*</span>
+                  </label>
+                  <input
+                    id="reContact"
+                    name="email"
+                    type="text"
+                    required
+                    placeholder="director@brokerage.ae or +971 50 000 0000"
+                    class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                  />
+                </div>
+
+                <!-- Interactive Multi-Select Areas of Interest -->
+                <div class="space-y-3">
+                  <span class="block text-[14px] font-medium text-[#F4F1E8]">
+                    Areas of Interest
+                  </span>
+                  <div class="flex flex-wrap gap-2" role="group" aria-label="Areas of Interest">
+                    {interestAreas.map((area) => (
+                      <button
+                        type="button"
+                        data-re-interest={area}
+                        aria-pressed="false"
+                        class="min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#729B96]/45 bg-[#102E32] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]"
+                      >
+                        {area}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label for="reNotes" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                    Notes
+                  </label>
+                  <textarea
+                    id="reNotes"
+                    name="message"
+                    rows="4"
+                    placeholder="Off-plan, secondary, luxury or commercial focus, active bottlenecks, and immediate goals..."
+                    class="w-full min-h-[112px] px-4 py-3 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B] resize-none"
+                  ></textarea>
+                </div>
+
+                <div
+                  id="reFormError"
+                  class="hidden p-4 rounded-[4px] border border-[#D5F36B] bg-[#102E32] text-[#D5F36B] text-[15px]"
+                  role="alert"
+                ></div>
+
+                <button
+                  id="reFormSubmitBtn"
+                  type="submit"
+                  class="w-full min-h-[54px] rounded-[4px] bg-[#D5F36B] text-[#102E32] text-[16px] font-semibold cursor-pointer border-0 hover:bg-[#e0fa85] transition-colors disabled:opacity-60 disabled:cursor-wait"
+                >
+                  Request a Brokerage Edge Audit
+                </button>
+              </form>
+
+              <div id="reFormSuccess" class="hidden space-y-5 py-4" aria-live="polite">
+                <span class="re-mono text-[12.5px] font-semibold bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px] inline-block">
+                  REQUEST RECEIVED
+                </span>
+                <h3 class="re-serif text-[28px] font-normal !text-[#F4F1E8] m-0">
+                  Your brokerage Edge Audit request has been logged.
+                </h3>
+                <p id="reFormSuccessMsg" class="text-[16px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  Founder Seemant will review your brokerage requirements and respond personally within one working day.
+                </p>
+                <div class="pt-3 flex flex-wrap gap-4">
+                  <a
+                    href={siteConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#102E32]"
+                  >
+                    Continue on WhatsApp
+                  </a>
+                  <button
+                    id="reFormResetBtn"
+                    type="button"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#729B96]/45 px-5 py-2.5 text-[14.5px] font-medium text-[#F4F1E8] bg-transparent cursor-pointer"
+                  >
+                    Submit another request
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scoped Obsidian Teal Footer -->
+    <footer class="bg-[#0B2225] text-[#F4F1E8] border-t border-[#729B96]/25 py-12">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#729B96]/25 pb-6">
+          <div class="flex flex-wrap items-center gap-6 text-[14.5px]">
+            <a href="/" class="hover:text-[#D5F36B] transition-colors">Home</a>
+            <a href="/portfolio/" class="hover:text-[#D5F36B] transition-colors">Portfolio</a>
+            <a href="/ideology/" class="hover:text-[#D5F36B] transition-colors">Ideology</a>
+            <a href="/partnerships/" class="hover:text-[#D5F36B] transition-colors">Partnerships</a>
+            <a href="/services/" class="hover:text-[#D5F36B] transition-colors">Services</a>
+            <a href="/privacy-policy/" class="hover:text-[#D5F36B] transition-colors">Privacy Policy</a>
+          </div>
+          <span class="re-mono text-[13px] text-[#729B96]">
+            {siteConfig.legalName} &middot; Everything considered. One edge.
+          </span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 text-[13.5px] text-[#F4F1E8]/75">
+          <div>UAE: {siteConfig.uaeAddress}</div>
+          <div>India: {siteConfig.indiaAddress}</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <style>
+    .re-shell {
+      font-family: 'IBM Plex Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .re-serif {
+      font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+    }
+    .re-mono {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    .re-arabic {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      font-size: 1.18em;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      function initRealEstateForm() {
+        var form = document.getElementById('realEstateBrokerageForm');
+        if (!form || form.dataset.reBound === 'true') return;
+        form.dataset.reBound = 'true';
+
+        var interestBtns = Array.from(form.querySelectorAll('[data-re-interest]'));
+        var selectedInterests = new Set();
+
+        interestBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-re-interest') || '';
+            if (!val) return;
+            var isSelected = selectedInterests.has(val);
+            if (isSelected) {
+              selectedInterests.delete(val);
+              btn.setAttribute('aria-pressed', 'false');
+              btn.className =
+                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#729B96]/45 bg-[#102E32] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]';
+            } else {
+              selectedInterests.add(val);
+              btn.setAttribute('aria-pressed', 'true');
+              btn.className =
+                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#D5F36B] bg-[#D5F36B] text-[#102E32] text-[14px] font-semibold cursor-pointer transition-colors';
+            }
+          });
+        });
+
+        var errBox = document.getElementById('reFormError');
+        var submitBtn = document.getElementById('reFormSubmitBtn');
+        var successPanel = document.getElementById('reFormSuccess');
+        var successMsg = document.getElementById('reFormSuccessMsg');
+        var resetBtn = document.getElementById('reFormResetBtn');
+
+        var showErr = function (msg) {
+          if (!errBox) return;
+          errBox.textContent = msg;
+          errBox.classList.remove('hidden');
+        };
+
+        var clearErr = function () {
+          if (!errBox) return;
+          errBox.textContent = '';
+          errBox.classList.add('hidden');
+        };
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            form.reset();
+            selectedInterests.clear();
+            interestBtns.forEach(function (btn) {
+              btn.setAttribute('aria-pressed', 'false');
+              btn.className =
+                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#729B96]/45 bg-[#102E32] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]';
+            });
+            clearErr();
+            if (successPanel) successPanel.classList.add('hidden');
+            form.classList.remove('hidden');
+          });
+        }
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          clearErr();
+
+          var fd = new FormData(form);
+          var name = String(fd.get('name') || '').trim();
+          var company = String(fd.get('company') || '').trim();
+          var contact = String(fd.get('email') || '').trim();
+          var notes = String(fd.get('message') || '').trim();
+          var honeypot = String(fd.get('honeypot') || '');
+
+          if (!name) return showErr('Please enter your name.');
+          if (!company) return showErr('Please enter your brokerage or company name.');
+          if (!contact || contact.length < 5) return showErr('Please enter your work email or WhatsApp number.');
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting Request...';
+          }
+
+          try {
+            var interestsList = Array.from(selectedInterests);
+            var res = await fetch('/api/contact/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: name,
+                company: company,
+                email: contact,
+                objective: 'Real Estate Brokerage Edge Audit',
+                interests: interestsList,
+                message: notes || (interestsList.length ? 'Selected areas: ' + interestsList.join(', ') : 'Brokerage marketing inquiry'),
+                honeypot: honeypot,
+                formType: 'real-estate',
+              }),
+            });
+
+            var result = await res.json();
+            if (!res.ok) {
+              showErr(result.error || 'Please verify your submission details and try again.');
+              return;
+            }
+
+            if (successMsg && result.message) {
+              successMsg.textContent = result.message;
+            }
+            form.classList.add('hidden');
+            if (successPanel) successPanel.classList.remove('hidden');
+          } catch (err) {
+            showErr('Unable to submit automatically. Please contact via email or WhatsApp below.');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Request a Brokerage Edge Audit';
+            }
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', initRealEstateForm);
+      document.addEventListener('astro:page-load', initRealEstateForm);
+      initRealEstateForm();
+    })();
+  </script>
+</BaseLayout>

@@ -27,14 +27,15 @@ const insightsMenuItems = [
       Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
     </a>
 
-    <!-- Centre: Links + Insights Dropdown + Partnerships + Subscribe -->
-    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-sans font-medium" aria-label="Primary Navigation">
-      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/#reality">Why OmnioEdge</a>
-      <button type="button" id="capabilitiesMenuBtn" class="py-1 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[15px] font-medium">
+    <!-- Centre: Links + Insights Dropdown + Portfolio + Real Estate + Ideology + Partnerships + Subscribe -->
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
+      <button type="button" id="capabilitiesMenuBtn" class="py-1 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium">
         <span>Services</span>
-        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] px-2 py-0.5 font-mono text-[12px] font-medium text-[#111315] tabular-figures">48</span>
+        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] px-1.5 py-0.5 font-mono text-[11.5px] font-medium text-[#111315] tabular-figures">48</span>
       </button>
-      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/#programmes">Programmes</a>
+      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/portfolio/">Portfolio</a>
+      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/industries/real-estate/">Real Estate</a>
+      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/ideology/">Ideology</a>
 
       <!-- Insights Dropdown Menu -->
       <div class="relative group" data-insights-dropdown>
@@ -147,25 +148,34 @@ const insightsMenuItems = [
             NAVIGATION
           </span>
           <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/#reality" class="drawer-close-link min-h-[50px] flex items-center justify-between py-3 text-[17.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/#reality" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Why OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/how-we-work/" class="drawer-close-link min-h-[50px] flex items-center justify-between py-3 text-[17.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/portfolio/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Portfolio (39 Live Builds)</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/industries/real-estate/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Real Estate Marketing Arm</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/ideology/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Our Ideology &amp; Why We Exist</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/how-we-work/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>4-Step Method</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/services/" class="drawer-close-link min-h-[50px] flex items-center justify-between py-3 text-[17.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/services/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>All 48+ Services</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/insights/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-3 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/insights/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Insights Hub</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/partnerships/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-3 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/partnerships/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Partnerships &amp; Referrals</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/subscribe/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-3 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/subscribe/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Subscribe to Edge Notes</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/about/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-3 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/about/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>About OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
           </nav>
