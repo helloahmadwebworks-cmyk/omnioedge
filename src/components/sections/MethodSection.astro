@@ -1,91 +1,128 @@
 ---
-// MethodSection.astro - Clean 4-Column Hairline Architectural Grid (Algoscale & Insighto.ai partner disclosure)
+// MethodSection.astro - Pinned Horizontal Architectural Cinema Track (>=1024px) & Clean Stack (<1024px)
 const steps = [
   {
     num: '01',
     name: 'Edge Audit',
     deliverable: '1-Page Edge Map · 3 Ranked Moves',
-    detail: 'Founder Seemant reviews unit margins, site UX, search visibility, and sales bottlenecks before recommending any build spend, delivered in 14 calendar days.',
+    detail: 'Founder Seemant inspects unit margins, storefront friction, search/GEO visibility, and lead response delays before recommending build spend—delivered in 14 calendar days.',
+    spec: 'PHASE 01 · DIAGNOSTIC & MARGIN MAP',
   },
   {
     num: '02',
     name: 'Omni Plan',
     deliverable: 'Fixed Written Scope & Milestones',
-    detail: 'Every deliverable and milestone is agreed upfront in writing. You retain direct ownership of every domain, code repository, analytics property, and ad account.',
+    detail: 'Every architectural deliverable, integration requirement, and release gate is locked upfront in writing. You retain direct custody of every code repository, domain, and ad account.',
+    spec: 'PHASE 02 · WRITTEN GOVERNANCE CONTRACT',
   },
   {
     num: '03',
     name: 'Build & Launch',
     deliverable: 'Web, Marketing, Brand & AI Delivery',
-    detail: 'Senior execution uniting web engineering, bilingual SEO, and in-house AI workflows alongside our disclosed engineering partners Algoscale and Insighto.ai.',
+    detail: 'Senior product engineering uniting headless storefronts, bilingual EN/AR SEO, and operational AI intake alongside our named specialist partners Algoscale and Insighto.ai.',
+    spec: 'PHASE 03 · INTEGRATED PRODUCTION SPRINT',
   },
   {
     num: '04',
     name: 'Trace Report',
     deliverable: 'Monthly Source-to-Revenue Statement',
-    detail: 'Plain-English monthly accounting tracing dirham investment from search click or AI inquiry through your CRM stages directly to closed company revenue.',
+    detail: 'Plain-English commercial ledger tracing every dirham invested from initial Google, ChatGPT, or paid click across CRM stages straight to settled company revenue.',
+    spec: 'PHASE 04 · CONTINUOUS DIRHAM ATTRIBUTION',
   },
 ];
 ---
 
-<section class="bg-canvas py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="method">
-  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+<section
+  class="bg-[#FAF8F5] text-[#111315] border-b border-hairline overflow-x-clip relative"
+  id="method"
+  data-method-cinema
+>
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-20 lg:py-16 lg:min-h-[82vh] flex flex-col justify-between">
 
-    <!-- Editorial Header & Audit Specimen -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-14 lg:mb-16">
-      <div class="lg:col-span-5">
-        <div class="rounded-[4px] overflow-hidden border border-[#111315]/14 bg-[#F3EFE8]">
-          <img
-            src="/design-assets/dir-c-feature.webp"
-            alt="Three printed executive audit folios arranged on architectural stone surface"
-            width="1264"
-            height="848"
-            loading="lazy"
-            decoding="async"
-            class="w-full h-full aspect-[3/2] object-cover block"
-          />
+    <!-- Top Cinema Control Bar & Ember Ruler -->
+    <div class="space-y-6 pb-8 lg:pb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-[740px]">
+          <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3 m-0">
+            03 &middot; Method &middot; Four-Stage Execution
+          </p>
+          <h2 data-reveal-lines class="arch-heading m-0">
+            One structured <em class="font-serif-editorial italic font-normal text-[#D94E1F]">four-step</em> method from audit to attribution.
+          </h2>
+        </div>
+
+        <div class="flex items-baseline gap-4 font-mono text-[14px] shrink-0">
+          <span class="text-[#5C5E63] hidden sm:inline">SCROLL SEQUENCE</span>
+          <span
+            data-method-counter
+            class="text-[18px] font-semibold text-[#111315] tabular-figures"
+          >
+            01 / 04
+          </span>
         </div>
       </div>
 
-      <div class="lg:col-span-7 space-y-5">
-        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
-          03 &middot; Method &middot; Four-Stage Delivery
-        </p>
-        <h2 class="arch-heading m-0">
-          One structured <em class="font-serif-editorial italic font-normal text-[#D94E1F]">four-step</em> method from audit to attribution.
-        </h2>
-        <p class="font-sans text-[18px] leading-[1.68] text-[#3F434B] max-w-[54ch] m-0">
-          Four disciplined phases with written acceptance criteria, fixed milestones, and direct accountability, opening with your 1-page Edge Map delivered in 14 calendar days.
-        </p>
+      <!-- Live #D94E1F Deep Ember Ruler Progress Track -->
+      <div class="relative h-[2px] w-full bg-[#111315]/14 overflow-hidden" aria-hidden="true">
+        <div
+          data-method-progress
+          class="h-full w-full bg-[#D94E1F] origin-left scale-x-[0.25] will-change-transform"
+        ></div>
       </div>
     </div>
 
-    <!-- Clean 4-Column Architectural Grid Divided by 1px Hairlines -->
-    <div
-      data-method-track
-      class="w-full border-y border-[#111315]/15 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 lg:divide-x divide-[#111315]/12"
-    >
-      {steps.map((step, idx) => (
-        <article
-          data-reveal
-          class={`py-8 sm:py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between space-y-8 ${idx === 1 ? 'md:border-l md:border-[#111315]/12 lg:border-l-0' : ''} ${idx === 2 ? 'md:border-t md:border-[#111315]/12 lg:border-t-0' : ''} ${idx === 3 ? 'md:border-t md:border-l md:border-[#111315]/12 lg:border-t-0' : ''}`}
-        >
-          <div>
-            <span class="font-serif-editorial italic font-normal text-[54px] leading-[0.9] text-[#D94E1F] block mb-5 tabular-figures">
-              {step.num}
-            </span>
-            <h3 class="font-display text-[24px] font-semibold tracking-[-0.02em] text-[#111315] mb-3">
-              {step.name}
-            </h3>
-            <p class="font-sans text-[16.5px] leading-[1.65] text-[#3F434B] m-0">
-              {step.detail}
-            </p>
-          </div>
-          <div class="pt-4 border-t border-[#111315]/12 font-mono text-[12.5px] font-medium text-[#0D6E5B]">
-            {step.deliverable}
-          </div>
-        </article>
-      ))}
+    <!-- Horizontal Cinema Viewport (Clips horizontally on desktop, stacks on mobile) -->
+    <div class="overflow-hidden lg:my-auto" data-method-viewport>
+      <div
+        data-method-track
+        class="grid grid-cols-1 gap-8 lg:flex lg:flex-nowrap lg:gap-0 lg:w-[220%] xl:w-[190%] border-y border-[#111315]/16"
+      >
+        {steps.map((step, idx) => (
+          <article
+            data-method-panel={idx}
+            class={`py-10 sm:py-12 lg:px-10 first:lg:pl-2 lg:w-1/4 shrink-0 flex flex-col justify-between gap-10 border-b lg:border-b-0 border-[#111315]/14 ${
+              idx > 0 ? 'lg:border-l lg:border-[#111315]/14' : ''
+            } last:border-b-0`}
+          >
+            <div class="space-y-6">
+              <div class="flex items-baseline justify-between gap-4">
+                <span
+                  data-parallax-depth={idx % 2 === 0 ? '4' : '-4'}
+                  class="font-serif-editorial italic font-normal text-[56px] sm:text-[64px] leading-[0.88] text-[#D94E1F] tabular-figures"
+                >
+                  {step.num}
+                </span>
+                <span class="font-mono text-[11.5px] tracking-[0.04em] text-[#5C5E63]">
+                  {step.spec}
+                </span>
+              </div>
+
+              <h3 class="font-display text-[30px] sm:text-[34px] font-medium tracking-[-0.025em] leading-[1.08] text-[#111315] m-0">
+                {step.name}
+              </h3>
+
+              <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] max-w-[42ch] m-0">
+                {step.detail}
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-[#111315]/12 flex items-baseline justify-between gap-4">
+              <span class="font-mono text-[13px] font-medium text-[#0D6E5B]">
+                {step.deliverable}
+              </span>
+              <span class="font-mono text-[12px] text-[#5C5E63] tabular-figures">
+                Step {step.num}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Subtle Bottom Anchor Guidance -->
+    <div class="pt-6 hidden lg:flex items-center justify-between font-mono text-[12px] text-[#5C5E63]">
+      <span>ALGOSCALE &amp; INSIGHTO.AI DISCLOSED TECHNICAL PARTNERS</span>
+      <span>SCROLL TO ADVANCE STAGES &darr;</span>
     </div>
 
   </div>

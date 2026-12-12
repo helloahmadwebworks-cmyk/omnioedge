@@ -1,0 +1,111 @@
+---
+// src/pages/ecommerce/catalogue-content.astro — Page 4: Catalogue & Product Content
+import EcommerceShell from '../../components/ecommerce/EcommerceShell.astro';
+import EcommerceIntakeSection from '../../components/ecommerce/EcommerceIntakeSection.astro';
+import { constructMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
+
+const seo = constructMetadata(
+  {
+    title: 'E-Commerce Catalogue & Product Content | A+ Content, 3D & Studio Visuals | OmnioEdge',
+    description:
+      'Turn raw product data and visuals into listings that earn clicks and trust. Bulk uploads, attribute hygiene, A+/A++ pages, photography, 3D visuals, and product videos.',
+  },
+  'ecommerce/catalogue-content'
+);
+
+const breadcrumbs = [
+  { name: 'E-Commerce', url: '/ecommerce/' },
+  { name: 'Catalogue & Product Content', url: '/ecommerce/catalogue-content/' },
+];
+
+const schemas = [
+  buildServiceSchema({
+    title: 'Catalogue & Product Content',
+    summary:
+      'Product data standardisation, parent-child SKU mapping, benefit-led titles and A+/A++ brand pages, studio photography, 3D visuals, and product demo videos.',
+    slug: 'ecommerce/catalogue-content',
+    url: 'https://omnioedge.com/ecommerce/catalogue-content/',
+  }),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const deliverables = [
+  {
+    num: '01',
+    title: 'Catalogue Hygiene & Uploads',
+    body: 'Data standardisation, category and attribute mapping, parent-child variations, bulk uploads, and ongoing SKU updates.',
+  },
+  {
+    num: '02',
+    title: 'Listing Copy & A+ Content',
+    body: 'Benefit-led titles, bullet points, technical specifications, buying guides, and A+/A++ brand storytelling.',
+  },
+  {
+    num: '03',
+    title: 'Photography, 3D & Video',
+    body: 'Clean white-background shots, lifestyle and 3D visuals, 360 views, feature infographics, and short product or demo videos.',
+  },
+];
+---
+
+<EcommerceShell
+  seo={seo}
+  currentPath="/ecommerce/catalogue-content/"
+  ctaLabel="Review Your Catalogue"
+  customSchema={schemas}
+>
+  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
+      <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+        CATALOGUE &amp; PRODUCT CONTENT
+      </span>
+      <h1
+        class="ec-serif font-normal tracking-[-0.025em] text-[#D94E1F] max-w-[19ch] m-0"
+        style="font-size: clamp(2.5rem, 4.7vw, 4.25rem); line-height: 1.07;"
+      >
+        Turn raw product data and visuals into listings that earn clicks and trust.
+      </h1>
+      <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[54ch] m-0">
+        Clear titles, accurate specifications, structured attributes, and purposeful visuals reduce buyer hesitation and avoidable returns.
+      </p>
+      <div class="pt-2">
+        <a
+          href="#ecommerce-intake"
+          class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+        >
+          Review Your Catalogue
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="max-w-[700px] space-y-3">
+        <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+          DELIVERABLES
+        </span>
+        <h2 class="ec-serif text-[clamp(2rem,3.6vw,3rem)] font-normal text-[#102E32] leading-[1.1] m-0">
+          Structured SKU data paired with retail photography and clear product communication.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-[#102E32]/12">
+        {deliverables.map((item) => (
+          <article class="p-8 sm:p-10 space-y-3">
+            <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">{item.num}</span>
+            <h3 class="ec-serif text-[26px] font-normal text-[#102E32] m-0">{item.title}</h3>
+            <p class="text-[16px] leading-[1.68] text-[#202B2B] m-0">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <EcommerceIntakeSection
+    headline="Upgrade your digital shelf across web and marketplaces."
+    buttonText="Get a Catalogue & Content Quote"
+    contextTag="Catalogue & Product Content"
+  />
+</EcommerceShell>

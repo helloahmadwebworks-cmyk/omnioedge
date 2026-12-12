@@ -40,29 +40,29 @@ const operatingRules = [
 ---
 
 <section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     <div class="max-w-[780px] mb-12">
-      <span class="arch-eyebrow block mb-4">
+      <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3 m-0">
         {eyebrow}
-      </span>
-      <h2 class="arch-heading">
+      </p>
+      <h2 class="arch-heading m-0">
         {headline}
       </h2>
     </div>
 
-    <div class="grid grid-cols-1 gap-4">
+    <div class="border-y border-[#111315]/16 divide-y divide-[#111315]/12">
       {operatingRules.map((rule) => (
-        <div class="arch-bento grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-baseline">
-          <div class="lg:col-span-2 font-mono text-sm text-ember-dot font-medium">
-            ({rule.num})
+        <div class="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
+          <div class="lg:col-span-2 font-mono text-[14px] text-[#B53B12] font-medium tabular-figures">
+            {rule.num}
           </div>
           <div class="lg:col-span-4">
-            <h3 class="font-display text-[20px] font-semibold tracking-[-0.02em] text-ink m-0">
+            <h3 class="font-display text-[21px] font-semibold tracking-[-0.02em] text-[#111315] m-0">
               {rule.heading}
             </h3>
           </div>
           <div class="lg:col-span-6">
-            <p class="font-sans text-ink-secondary text-[15px] leading-relaxed m-0">
+            <p class="font-sans text-[#3F434B] text-[16.5px] leading-[1.65] m-0">
               {rule.text}
             </p>
           </div>

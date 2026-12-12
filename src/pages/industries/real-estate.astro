@@ -1,6 +1,7 @@
 ---
 // src/pages/industries/real-estate.astro — Dedicated Real Estate & Property Marketing Extended Arm Page
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import InteractiveHotspotImage, { type HotspotItem } from '../../components/ui/InteractiveHotspotImage.astro';
 import { constructMetadata } from '../../lib/seo/metadata';
 import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
 import { siteConfig } from '../../lib/site-config';
@@ -134,6 +135,49 @@ const interestAreas = [
   'Intelligence/Map Tools',
 ] as const;
 
+const realEstateMapHotspots: HotspotItem[] = [
+  {
+    id: 'yield-telemetry',
+    num: '01',
+    label: 'BELOWMARKET INTELLIGENCE',
+    title: 'Community Yield & Price-Per-Sq-Ft Signal',
+    detail: 'Structured buyer intelligence surfaces comparing historical handover comps, service-charge deltas, and net rental yield so investors engage with substance instead of generic brochure claims.',
+    metric: '7.4% Median Net Yield Benchmark',
+    x: 22,
+    y: 38,
+  },
+  {
+    id: 'leap-spatial',
+    num: '02',
+    label: 'LEAP-STYLE MAP DISCOVERY',
+    title: 'Interactive District & Corridor Comparison',
+    detail: 'Spatial map layers allow local and overseas buyers to inspect transit corridors, master-plan phases, and surrounding community infrastructure without leaving your brokerage site.',
+    metric: '12 Dubai & GCC Districts',
+    x: 52,
+    y: 52,
+  },
+  {
+    id: 'ai-intake',
+    num: '03',
+    label: 'INSTANT BUYER QUALIFICATION',
+    title: '24/7 Conversational AI & Viewing Intake',
+    detail: 'Bilingual chat triage captures buyer budget, mortgage vs. cash status, and preferred community within seconds—routing warm viewing requests straight to the right agent.',
+    metric: '< 45s First Response',
+    x: 74,
+    y: 34,
+  },
+  {
+    id: 'crm-sync',
+    num: '04',
+    label: 'BROKER CRM PIPELINE',
+    title: 'Source-Tagged Lead Assignment & Audit',
+    detail: 'Every landing page form, paid social lead, and AI conversation logs into your brokerage CRM with campaign source, ad group, and agent SLA accountability.',
+    metric: '100% Attribution Coverage',
+    x: 80,
+    y: 72,
+  },
+];
+
 const googleFontsUrl =
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
 ---
@@ -159,7 +203,7 @@ const googleFontsUrl =
           </span>
         </div>
 
-        <nav class="hidden lg:flex items-center gap-6 text-[14.5px] font-medium text-[#202B2B]" aria-label="Real estate sections">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[14.5px] font-medium text-[#202B2B] whitespace-nowrap" aria-label="Real estate sections">
           <a href="#overview" class="hover:text-[#102E32] transition-colors">Overview</a>
           <a href="#capabilities" class="hover:text-[#102E32] transition-colors">Capabilities</a>
           <a href="#platforms" class="hover:text-[#102E32] transition-colors">Platforms</a>
@@ -171,13 +215,13 @@ const googleFontsUrl =
         <div class="flex items-center gap-3 shrink-0">
           <a
             href="/portfolio/"
-            class="hidden sm:inline-flex min-h-[42px] items-center px-3 font-medium text-[14px] text-[#102E32] underline underline-offset-4"
+            class="hidden sm:inline-flex min-h-[42px] items-center px-3 font-medium text-[14px] text-[#102E32] underline underline-offset-4 whitespace-nowrap"
           >
             Portfolio
           </a>
           <a
             href="#partner-with-us"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 sm:px-5 py-2 text-[14px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors whitespace-nowrap shrink-0"
           >
             Partner With Us
           </a>
@@ -198,7 +242,8 @@ const googleFontsUrl =
               class="re-serif font-normal tracking-[-0.025em] !text-[#F4F1E8] m-0"
               style="font-size: clamp(2.45rem, 4.7vw, 4.25rem); line-height: 1.07;"
             >
-              Your extended marketing arm—built for real estate brokerages that want pipeline, not noise.
+              Your extended marketing arm—built for real estate brokerages that want{' '}
+              <em class="italic text-[#D5F36B]">pipeline, not noise.</em>
             </h1>
 
             <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[58ch] m-0">
@@ -379,6 +424,51 @@ const googleFontsUrl =
               </p>
             </div>
           </div>
+
+          <!-- Interactive Spatial Intelligence & Map Inspector (Pin 01-04 Zoom/Pan) -->
+          <InteractiveHotspotImage
+            eyebrow="INTERACTIVE SCHEMATIC"
+            title="BelowMarket Intelligence + LEAP Area Map & CRM Stack"
+            badge="Click pins 01–04 to zoom & inspect"
+            theme="obsidian-teal"
+            aspectClass="aspect-[16/9] sm:aspect-[21/9] min-h-[260px]"
+            hotspots={realEstateMapHotspots}
+            caption="Use pins 01–04 or Left/Right arrow keys to inspect each brokerage layer."
+          >
+            <svg slot="visual" viewBox="0 0 1000 420" class="w-full h-full block" aria-hidden="true">
+              <rect width="1000" height="420" fill="#08191C" />
+              <!-- Architectural Coordinate Grid -->
+              <path
+                d="M100 0 V420 M250 0 V420 M400 0 V420 M550 0 V420 M700 0 V420 M850 0 V420 M0 84 H1000 M0 168 H1000 M0 252 H1000 M0 336 H1000"
+                stroke="#729B96"
+                stroke-opacity="0.16"
+                stroke-width="1"
+                fill="none"
+              />
+              <!-- BelowMarket Left Panel -->
+              <rect x="44" y="48" width="276" height="324" fill="#0B2225" stroke="#729B96" stroke-opacity="0.4" />
+              <text x="64" y="82" fill="#D5F36B" font-size="13" font-family="IBM Plex Mono, monospace">BELOWMARKET TELEMETRY</text>
+              <line x1="64" y1="98" x2="300" y2="98" stroke="#729B96" stroke-opacity="0.28" />
+              <text x="64" y="138" fill="#F4F1E8" font-size="16" font-family="IBM Plex Sans, sans-serif">Median Yield · AED / SqFt</text>
+              <text x="64" y="182" fill="#D5F36B" font-size="38" font-family="Newsreader, serif" font-style="italic">7.4% Net</text>
+              <path d="M64 316 L116 286 L168 294 L220 252 L288 228" fill="none" stroke="#D5F36B" stroke-width="2.5" />
+              <!-- LEAP Interactive Corridor Center -->
+              <rect x="352" y="48" width="320" height="324" fill="#102E32" stroke="#729B96" stroke-opacity="0.45" />
+              <text x="372" y="82" fill="#F4F1E8" font-size="13" font-family="IBM Plex Mono, monospace">LEAP SPATIAL CORRIDOR MAP</text>
+              <path d="M380 326 Q470 210 644 126" fill="none" stroke="#D5F36B" stroke-width="1.8" stroke-dasharray="6 4" />
+              <circle cx="520" cy="218" r="36" fill="none" stroke="#D5F36B" stroke-opacity="0.65" stroke-width="1.4" />
+              <circle cx="520" cy="218" r="6" fill="#D5F36B" />
+              <!-- AI Intake & Broker CRM Right Column -->
+              <rect x="704" y="48" width="252" height="148" fill="#0B2225" stroke="#729B96" stroke-opacity="0.45" />
+              <text x="724" y="82" fill="#D5F36B" font-size="12.5" font-family="IBM Plex Mono, monospace">24/7 BUYER TRIAGE</text>
+              <text x="724" y="118" fill="#F4F1E8" font-size="16" font-family="IBM Plex Sans, sans-serif">WhatsApp + Web AI</text>
+              <text x="724" y="148" fill="#729B96" font-size="13.5" font-family="IBM Plex Sans, sans-serif">Sub-45s qualification &amp; booking</text>
+              <rect x="704" y="224" width="252" height="148" fill="#0B2225" stroke="#D5F36B" stroke-opacity="0.7" />
+              <text x="724" y="258" fill="#D5F36B" font-size="12.5" font-family="IBM Plex Mono, monospace">BROKER CRM QUEUE</text>
+              <text x="724" y="294" fill="#F4F1E8" font-size="16" font-family="IBM Plex Sans, sans-serif">Assigned &amp; Tracked</text>
+              <text x="724" y="324" fill="#729B96" font-size="13.5" font-family="IBM Plex Sans, sans-serif">Source-tagged to closed commission</text>
+            </svg>
+          </InteractiveHotspotImage>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
             <!-- Platform 01 -->

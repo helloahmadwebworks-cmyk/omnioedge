@@ -1,0 +1,54 @@
+---
+// EditorialBeforeAfter.astro — Razor-Sharp 1.5px #D94E1F Split-Curtain Comparison Slider
+interface Props {
+  initialSplit?: number;
+  ariaLabel?: string;
+  minHeightClass?: string;
+  extraClass?: string;
+}
+
+const {
+  initialSplit = 52,
+  ariaLabel = 'Interactive before and after comparison slider (drag or press Left and Right arrow keys)',
+  minHeightClass = 'min-h-[520px] sm:min-h-[440px] md:h-[420px]',
+  extraClass = '',
+} = Astro.props;
+---
+
+<div
+  data-split-curtain
+  data-cursor="DRAG"
+  role="slider"
+  aria-label={ariaLabel}
+  aria-valuemin="8"
+  aria-valuemax="92"
+  aria-valuenow={String(initialSplit)}
+  tabindex="0"
+  class={`split-curtain-stage relative ${minHeightClass} w-full select-none overflow-hidden rounded-[4px] border border-[#111315]/16 bg-white touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F] ${extraClass}`}
+  style={`--split: ${initialSplit}%;`}
+>
+  <!-- Base Layer -->
+  <div class="w-full h-full">
+    <slot name="before" />
+  </div>
+
+  <!-- Clipped Reveal Layer -->
+  <div
+    class="pointer-events-none absolute inset-0 w-full h-full"
+    style="clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);"
+  >
+    <slot name="after" />
+  </div>
+
+  <!-- Razor-Sharp 1.5px #D94E1F Hairline Divider -->
+  <div
+    data-split-handle
+    class="pointer-events-none absolute inset-y-0 z-20 -translate-x-1/2"
+    style={`left: var(--split, ${initialSplit}%);`}
+  >
+    <div class="h-full w-[1.5px] bg-[#D94E1F]"></div>
+    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[4px] bg-[#D94E1F] px-3 py-1.5 font-mono text-[12px] font-medium tracking-[0.04em] text-white">
+      &harr; DRAG
+    </div>
+  </div>
+</div>

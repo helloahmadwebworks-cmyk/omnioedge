@@ -1,0 +1,148 @@
+---
+// src/components/ecommerce/EcommerceShell.astro — Shared Obsidian Teal & Warm Porcelain Shell for E-Commerce Hub & 6 Sub-Pages
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../lib/site-config';
+import type { SEOData } from '../../types/content';
+
+interface Props {
+  seo: SEOData;
+  currentPath: string;
+  ctaLabel?: string;
+  customSchema?: Record<string, any> | Array<Record<string, any>>;
+}
+
+const {
+  seo,
+  currentPath,
+  ctaLabel = 'Book an E-commerce Audit',
+  customSchema,
+} = Astro.props;
+
+const ecommerceNav = [
+  { label: 'Hub', href: '/ecommerce/' },
+  { label: 'Store Builds', href: '/ecommerce/store-development/' },
+  { label: 'Marketplaces', href: '/ecommerce/marketplace-qcommerce/' },
+  { label: 'Account Ops', href: '/ecommerce/account-management/' },
+  { label: 'Catalogue', href: '/ecommerce/catalogue-content/' },
+  { label: 'Ads & CRO', href: '/ecommerce/growth-analytics/' },
+  { label: 'Cross-Border', href: '/ecommerce/cross-border/' },
+] as const;
+
+const googleFontsUrl =
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
+---
+
+<BaseLayout seo={seo} customSchema={customSchema}>
+  <link rel="stylesheet" href={googleFontsUrl} />
+
+  <div class="ec-shell bg-[#F4F1E8] text-[#202B2B] min-h-screen flex flex-col justify-between overflow-x-clip">
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-[#102E32]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 shrink-0">
+          <a
+            href="/"
+            class="ec-serif text-[25px] font-medium tracking-[-0.03em] text-[#102E32] no-underline"
+            aria-label="OmnioEdge home"
+          >
+            OmnioEdge
+          </a>
+          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#102E32]/20" aria-hidden="true"></span>
+          <a href="/ecommerce/" class="hidden xl:inline-block ec-mono text-[12px] text-[#102E32] no-underline hover:underline underline-offset-4">
+            E-Commerce Practice
+          </a>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-3 xl:gap-5 text-[13.5px] xl:text-[14px] font-medium text-[#202B2B] whitespace-nowrap" aria-label="E-commerce pages">
+          {ecommerceNav.map((item) => {
+            const isActive = currentPath === item.href;
+            return (
+              <a
+                href={item.href}
+                class={`py-1.5 px-2.5 rounded-[3px] whitespace-nowrap transition-colors ${
+                  isActive
+                    ? 'bg-[#102E32] text-[#F4F1E8] font-semibold'
+                    : 'text-[#202B2B] hover:text-[#102E32] hover:bg-[#102E32]/06'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <a
+          href="#ecommerce-intake"
+          class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 py-2 text-[13.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors shrink-0 whitespace-nowrap"
+        >
+          {ctaLabel}
+        </a>
+      </div>
+
+      <!-- Mobile Horizontal Sub-Nav -->
+      <div class="lg:hidden border-t border-[#102E32]/10 bg-[#F4F1E8]">
+        <div class="max-w-[1320px] mx-auto px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-[13px] font-medium whitespace-nowrap">
+          {ecommerceNav.map((item) => {
+            const isActive = currentPath === item.href;
+            return (
+              <a
+                href={item.href}
+                class={`py-1.5 px-3 rounded-[3px] shrink-0 ${
+                  isActive
+                    ? 'bg-[#102E32] text-[#F4F1E8] font-semibold'
+                    : 'border border-[#102E32]/14 bg-white text-[#102E32]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-grow">
+      <slot />
+    </main>
+
+    <!-- Scoped Obsidian Teal Footer -->
+    <footer class="bg-[#0B2225] text-[#F4F1E8] border-t border-[#729B96]/25 py-12">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#729B96]/25 pb-6">
+          <div class="flex flex-wrap items-center gap-5 text-[14px]">
+            <a href="/" class="hover:text-[#D5F36B] transition-colors">Home</a>
+            <a href="/ecommerce/" class="hover:text-[#D5F36B] transition-colors">E-Commerce Hub</a>
+            <a href="/portfolio/" class="hover:text-[#D5F36B] transition-colors">Portfolio</a>
+            <a href="/industries/consultants-advisory/" class="hover:text-[#D5F36B] transition-colors">Consultants &amp; Advisory</a>
+            <a href="/industries/real-estate/" class="hover:text-[#D5F36B] transition-colors">Real Estate</a>
+            <a href="/ideology/" class="hover:text-[#D5F36B] transition-colors">Ideology</a>
+          </div>
+          <span class="ec-mono text-[12.5px] text-[#729B96]">
+            {siteConfig.legalName} &middot; Everything considered. One edge.
+          </span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 text-[13.5px] text-[#F4F1E8]/75">
+          <div>UAE: {siteConfig.uaeAddress}</div>
+          <div>India: {siteConfig.indiaAddress}</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <style>
+    .ec-shell {
+      font-family: 'IBM Plex Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .ec-serif {
+      font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+    }
+    .ec-mono {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    .ec-arabic {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      font-size: 1.18em;
+    }
+  </style>
+</BaseLayout>

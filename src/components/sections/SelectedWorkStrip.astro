@@ -1,0 +1,121 @@
+---
+// SelectedWorkStrip.astro - Flagship Homepage Showcase (ProRealtor, Libas, Usamont, WorldTrips) -> /portfolio/
+import EditorialPreviewFrame from '../ui/EditorialPreviewFrame.astro';
+import { portfolioProjects } from '../../data/portfolio';
+
+const featuredNames = ['ProRealtor', 'Libas', 'Usamont', 'WorldTrips'];
+const featuredProjects = featuredNames
+  .map((name) => portfolioProjects.find((p) => p.name === name))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+---
+
+<section class="bg-[#FAF8F5] text-[#111315] py-28 lg:py-36 border-b border-hairline overflow-x-clip" id="selected-work">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#111315]/14">
+      <div class="max-w-[780px] space-y-3">
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+          Selected Client Platforms &middot; Live Deployments
+        </p>
+        <h2 data-reveal-lines class="arch-heading m-0">
+          Production websites, storefronts &amp; <em class="font-serif-editorial italic font-normal text-[#D94E1F]">sector portals.</em>
+        </h2>
+      </div>
+
+      <a
+        href="/portfolio/"
+        data-magnetic
+        data-cursor="39+ SITES →"
+        class="btn-roll btn-roll-primary shrink-0 self-start lg:self-end"
+      >
+        <span class="btn-roll-track">
+          <span class="btn-roll-label">View All 39+ Live Websites &rarr;</span>
+          <span class="btn-roll-label-dup" aria-hidden="true">View All 39+ Live Websites &rarr;</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- 4 Flagship Previews (2-Column Editorial Strip on Tablet, 4-Column on Wide Desktop) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {featuredProjects.map((project) => (
+        <article class="group flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <EditorialPreviewFrame
+              chromeLabelCenter={project.domain}
+              chromeLabelRight={project.index}
+              hintText="Live Preview"
+              curtainReveal={true}
+              tiltEnabled={true}
+            >
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block aspect-[16/11] bg-[#EFECE3] overflow-hidden"
+                aria-label={`Inspect live deployment ${project.name}`}
+              >
+                {project.screenshot ? (
+                  <img
+                    src={project.screenshot}
+                    alt={`${project.name} (${project.domain}) production website`}
+                    width="720"
+                    height="495"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div class="w-full h-full p-5 flex items-center justify-center font-mono text-[13px] text-[#5C5E63]">
+                    {project.domain}
+                  </div>
+                )}
+              </a>
+            </EditorialPreviewFrame>
+
+            <div class="space-y-1.5">
+              <div class="font-mono text-[12px] text-[#B53B12]">
+                {project.category}
+              </div>
+              <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-[#111315] m-0">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-[#D94E1F] transition-colors"
+                >
+                  {project.name}
+                </a>
+              </h3>
+              <p class="font-sans text-[15px] leading-[1.55] text-[#3F434B] m-0">
+                {project.deliverable}
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#111315]/12">
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-between w-full font-sans text-[14.5px] font-semibold text-[#111315] hover:text-[#D94E1F] transition-colors"
+            >
+              <span>Visit Live Website</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Bottom Archive Callout Strip -->
+    <div class="pt-6 border-t border-[#111315]/14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <span class="font-sans text-[16px] text-[#3F434B]">
+        Includes builds across Real Estate, D2C Ecommerce, Education Staffing, Travel, Legal, and Enterprise Tech.
+      </span>
+      <a href="/portfolio/" class="arch-link shrink-0">
+        <span>Open Full 39-Project Client Index &rarr;</span>
+      </a>
+    </div>
+
+  </div>
+</section>

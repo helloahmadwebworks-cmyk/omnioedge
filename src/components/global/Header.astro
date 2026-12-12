@@ -1,12 +1,21 @@
 ---
-// Header.astro - Architectural Navigation Header + 4-Division Drawer (14px+ Typography)
+// Header.astro - Quiet Architectural Navigation Bar + Unified Dropdowns + 4-Division Index Drawer
 import { getFourPillars } from '../../lib/cms/four-pillars';
 import { flagshipProgrammes } from '../../lib/cms/programmes';
 import { siteConfig } from '../../lib/site-config';
 
 const divisions = getFourPillars();
 
+const sectorMenuItems = [
+  { label: 'Real Estate Brokerage Arm', desc: 'Brand, 3D, GEO, AI & CRM pipelines', href: '/industries/real-estate/' },
+  { label: 'Consultants & Advisory', desc: 'Partner authority & mandate generation', href: '/industries/consultants-advisory/' },
+  { label: 'E-Commerce & Marketplaces', desc: 'D2C storefronts, Amazon, Noon & Q-commerce', href: '/ecommerce/' },
+  { label: 'Retail & Consumer', desc: 'Unit economics & checkout conversion', href: '/industries/retail/' },
+  { label: 'Distribution & Trading', desc: 'B2B customer portals & ERP inventory sync', href: '/industries/logistics/' },
+];
+
 const insightsMenuItems = [
+  { label: 'All Insights & Teardowns', href: '/insights/' },
   { label: 'Announcements', href: '/insights/?category=announcements' },
   { label: 'Articles', href: '/insights/?category=articles' },
   { label: 'Blogs', href: '/insights/?category=blogs' },
@@ -17,50 +26,104 @@ const insightsMenuItems = [
   { label: 'Videos', href: '/insights/?category=videos' },
   { label: 'Awards', href: '/insights/?category=awards' },
 ];
+
+const practiceMenuItems = [
+  { label: 'Our Ideology & Why We Exist', href: '/ideology/' },
+  { label: 'Partnerships & Referrals', href: '/partnerships/' },
+  { label: '4-Step Method & Trace Reports', href: '/how-we-work/' },
+  { label: 'Subscribe to Edge Notes', href: '/subscribe/' },
+  { label: 'About OmnioEdge', href: '/about/' },
+];
 ---
 
-<header id="siteHeader" class="sticky top-0 z-40 w-full backdrop-blur-md border-b border-hairline">
-  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-18 lg:h-20 flex items-center justify-between gap-6">
+<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#111315]/10">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-4 xl:gap-8">
 
     <!-- Left: OmnıoEdge. Wordmark -->
     <a href="/" class="wm shrink-0" aria-label="OmnioEdge home">
       Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
     </a>
 
-    <!-- Centre: Links + Insights Dropdown + Portfolio + Real Estate + Ideology + Partnerships + Subscribe -->
-    <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
-      <button type="button" id="capabilitiesMenuBtn" class="py-1 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium">
+    <!-- Centre: 5 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
+      <button
+        type="button"
+        id="capabilitiesMenuBtn"
+        class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+      >
         <span>Services</span>
-        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] px-1.5 py-0.5 font-mono text-[11.5px] font-medium text-[#111315] tabular-figures">48</span>
+        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#111315] tabular-figures">
+          48
+        </span>
       </button>
-      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/portfolio/">Portfolio</a>
-      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/industries/real-estate/">Real Estate</a>
-      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/ideology/">Ideology</a>
 
-      <!-- Insights Dropdown Menu -->
-      <div class="relative group" data-insights-dropdown>
+      <a class="py-2 text-ink-secondary hover:text-ink transition-colors whitespace-nowrap" href="/portfolio/">
+        Portfolio
+      </a>
+
+      <!-- Sectors Dropdown -->
+      <div class="relative group" data-nav-dropdown>
         <button
           type="button"
-          data-insights-trigger
+          data-dropdown-trigger
           aria-expanded="false"
           aria-haspopup="true"
-          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[15px] font-medium"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
         >
-          <span>Insights</span>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
+          <span>Sectors</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
             <path d="M4 6l4 4 4-4" />
           </svg>
         </button>
 
         <div
-          data-insights-panel
-          class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-56 z-50"
+          data-dropdown-panel
+          class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-72 z-50"
         >
-          <div class="rounded-[4px] bg-[#FFFFFF] border border-[#111315]/16 overflow-hidden">
-            {insightsMenuItems.map((item) => (
+          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
+            {sectorMenuItems.map((item) => (
               <a
                 href={item.href}
-                class="block px-4 py-2.5 text-[14.5px] font-sans font-normal text-[#3F434B] hover:bg-[#FAF8F5] hover:text-[#111315] border-b border-[#111315]/10 last:border-b-0 transition-colors"
+                class="block px-4 py-3 hover:bg-[#FAF8F5] transition-colors group/item"
+              >
+                <span class="block text-[14px] font-semibold text-[#111315] group-hover/item:text-[#D94E1F] transition-colors">
+                  {item.label}
+                </span>
+                <span class="block text-[12.5px] font-normal text-[#5C5E63] mt-0.5 whitespace-normal">
+                  {item.desc}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Insights Dropdown -->
+      <div class="relative group" data-nav-dropdown>
+        <button
+          type="button"
+          data-dropdown-trigger
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+        >
+          <span>Insights</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+
+        <div
+          data-dropdown-panel
+          class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-56 z-50"
+        >
+          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
+            {insightsMenuItems.map((item, idx) => (
+              <a
+                href={item.href}
+                class={`block px-4 py-2.5 text-[14px] font-sans hover:bg-[#FAF8F5] hover:text-[#D94E1F] transition-colors ${
+                  idx === 0 ? 'font-semibold text-[#111315] bg-[#FAF8F5]/60' : 'font-normal text-[#3F434B]'
+                }`}
               >
                 {item.label}
               </a>
@@ -69,16 +132,45 @@ const insightsMenuItems = [
         </div>
       </div>
 
-      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/partnerships/">Partnerships</a>
-      <a class="py-1 text-ink-secondary hover:text-ink transition-colors" href="/subscribe/">Subscribe</a>
+      <!-- Practice / Firm Dropdown -->
+      <div class="relative group" data-nav-dropdown>
+        <button
+          type="button"
+          data-dropdown-trigger
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+        >
+          <span>Firm</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+
+        <div
+          data-dropdown-panel
+          class="hidden group-hover:block group-focus-within:block absolute right-0 top-full pt-2 w-64 z-50"
+        >
+          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
+            {practiceMenuItems.map((item) => (
+              <a
+                href={item.href}
+                class="block px-4 py-2.5 text-[14px] font-sans font-medium text-[#3F434B] hover:bg-[#FAF8F5] hover:text-[#D94E1F] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
     </nav>
 
-    <!-- Right: Crisp Architectural CTA + Menu Trigger -->
-    <div class="flex items-center gap-3">
+    <!-- Right: Crisp Unclipped Primary CTA + Directory Trigger -->
+    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
       <a
         href="/#contact"
         data-cursor="AUDIT →"
-        class="hidden md:inline-flex btn-roll btn-roll-primary !py-2.5 !px-5 !min-h-[44px] !text-[14.5px]"
+        class="hidden sm:inline-flex btn-roll btn-roll-primary !min-h-[42px] !py-2.5 !px-4 xl:!px-5 !text-[14px] whitespace-nowrap shrink-0"
       >
         <span class="btn-roll-track">
           <span class="btn-roll-label">Book an Edge Audit</span>
@@ -89,8 +181,8 @@ const insightsMenuItems = [
       <button
         id="archMenuToggle"
         type="button"
-        class="min-h-[44px] px-4 rounded-[6px] border border-[#111315]/20 bg-white text-[#111315] hover:border-[#111315] transition-colors inline-flex items-center gap-2.5 cursor-pointer"
-        aria-label="Open Services Directory"
+        class="min-h-[42px] px-3.5 sm:px-4 rounded-[4px] border border-[#111315]/20 bg-white text-[#111315] hover:border-[#111315] transition-colors inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
+        aria-label="Open Complete Directory"
         aria-expanded="false"
       >
         <span class="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
@@ -110,7 +202,7 @@ const insightsMenuItems = [
   data-lenis-prevent
   data-lenis-prevent-wheel
   data-lenis-prevent-touch
-  class="fixed inset-0 z-50 h-[100dvh] w-full bg-[#111315] text-[#FAF8F5] hidden overflow-y-auto overscroll-contain"
+  class="fixed inset-0 z-50 h-[100dvh] w-full bg-[#111315] text-[#FAF8F5] hidden overflow-y-auto overscroll-contain touch-pan-y"
   role="dialog"
   aria-modal="true"
   aria-label="OmnioEdge Complete Services Directory"
@@ -124,7 +216,7 @@ const insightsMenuItems = [
         <a href="/" class="wm !text-[#FAF8F5] drawer-close-link" aria-label="OmnioEdge home">
           Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
         </a>
-        <span class="hidden sm:inline-block font-mono text-[13px] text-white/60">
+        <span class="hidden sm:inline-block font-mono text-[13px] text-white/60 tabular-figures">
           4 Divisions &middot; 48 Capabilities
         </span>
       </div>
@@ -132,7 +224,7 @@ const insightsMenuItems = [
       <button
         id="archMenuClose"
         type="button"
-        class="min-h-[44px] px-5 rounded-[6px] border border-white/22 bg-[#171A1E] text-[#FAF8F5] hover:border-[#D94E1F] font-sans text-[14px] font-semibold cursor-pointer transition-colors"
+        class="min-h-[44px] px-5 rounded-[4px] border border-white/22 bg-[#171A1E] text-[#FAF8F5] hover:border-[#D94E1F] font-sans text-[14px] font-semibold cursor-pointer transition-colors"
         aria-label="Close Directory"
       >
         Close &times;
@@ -145,46 +237,52 @@ const insightsMenuItems = [
       <div class="lg:col-span-4 space-y-8">
         <div>
           <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block mb-4">
-            NAVIGATION
+            Navigation
           </span>
           <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/#reality" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/#reality" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Why OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/portfolio/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/portfolio/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Portfolio (39 Live Builds)</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/industries/real-estate/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/industries/real-estate/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Real Estate Marketing Arm</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/ideology/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/industries/consultants-advisory/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Consultants &amp; Advisory Arm</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/ecommerce/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>E-Commerce &amp; Marketplaces Hub</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/ideology/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Our Ideology &amp; Why We Exist</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/how-we-work/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/how-we-work/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>4-Step Method</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/services/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/services/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>All 48+ Services</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/insights/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/insights/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Insights Hub</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/partnerships/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/partnerships/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Partnerships &amp; Referrals</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/subscribe/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/subscribe/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Subscribe to Edge Notes</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/about/" class="drawer-close-link min-h-[48px] flex items-center justify-between py-2.5 text-[17px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/about/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>About OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
           </nav>
 
           <!-- Insights Categories -->
           <div class="mt-6">
-            <span class="font-mono text-[12.5px] text-white/55 block mb-2.5">INSIGHTS CATEGORIES</span>
+            <span class="font-mono text-[12.5px] text-white/55 block mb-2.5">Insights Categories</span>
             <div class="flex flex-wrap gap-2">
-              {insightsMenuItems.map((item) => (
+              {insightsMenuItems.slice(1).map((item) => (
                 <a
                   href={item.href}
                   class="drawer-close-link rounded-[4px] border border-white/14 bg-[#171A1E] px-3 py-1.5 text-[13px] text-[#FAF8F5]/85 hover:border-[#FF7A4D] hover:text-white transition-colors"
@@ -198,7 +296,7 @@ const insightsMenuItems = [
 
         <div class="rounded-[4px] border border-white/14 bg-[#171A1E] p-6 space-y-4">
           <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">
-            4 FLAGSHIP PROGRAMMES
+            4 Flagship Programmes
           </span>
           <ul class="space-y-4 divide-y divide-white/12 m-0 pl-0 list-none">
             {flagshipProgrammes.map((prog) => (
@@ -217,7 +315,7 @@ const insightsMenuItems = [
 
       <div class="lg:col-span-8">
         <span class="font-mono text-[13px] font-medium text-white/60 block mb-4">
-          COMPLETE CAPABILITIES DIRECTORY
+          Complete Capabilities Directory
         </span>
         <div class="grid grid-cols-1 md:grid-cols-2 border border-white/14 bg-[#171A1E] rounded-[4px] overflow-hidden">
           {divisions.map((div, idx) => (
@@ -261,13 +359,13 @@ const insightsMenuItems = [
         {siteConfig.legalName} &middot; {siteConfig.uaeAddress} &middot; {siteConfig.indiaAddress}
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a href="/#contact" class="drawer-close-link btn-roll btn-roll-ember !py-3 !px-6 !text-[15px]">
+        <a href="/#contact" class="drawer-close-link btn-roll btn-roll-ember !py-3 !px-6 !text-[15px] whitespace-nowrap">
           <span class="btn-roll-track">
             <span class="btn-roll-label">Request Edge Audit &rarr;</span>
             <span class="btn-roll-label-dup" aria-hidden="true">Request Edge Audit &rarr;</span>
           </span>
         </a>
-        <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-roll btn-roll-ghost-dark !py-3 !px-6 !text-[15px]">
+        <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-roll btn-roll-ghost-dark !py-3 !px-6 !text-[15px] whitespace-nowrap">
           <span class="btn-roll-track">
             <span class="btn-roll-label">WhatsApp Direct</span>
             <span class="btn-roll-label-dup" aria-hidden="true">WhatsApp Direct</span>
@@ -290,7 +388,10 @@ const insightsMenuItems = [
       if (!drawer || drawer.dataset.menuBound === 'true') return;
       drawer.dataset.menuBound = 'true';
 
+      let previousFocus = null;
+
       const openDrawer = () => {
+        previousFocus = document.activeElement;
         drawer.removeAttribute('hidden');
         drawer.classList.remove('hidden');
         drawer.scrollTop = 0;
@@ -303,6 +404,7 @@ const insightsMenuItems = [
         if (window.gsap) {
           window.gsap.fromTo(drawer, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'expo.out' });
         }
+        if (closeBtn) closeBtn.focus();
       };
 
       const closeDrawer = () => {
@@ -313,6 +415,10 @@ const insightsMenuItems = [
         document.body.style.overflow = '';
         if (window.__omnioLenis && typeof window.__omnioLenis.start === 'function') {
           window.__omnioLenis.start();
+        }
+        if (previousFocus && typeof previousFocus.focus === 'function') {
+          previousFocus.focus();
+          previousFocus = null;
         }
       };
 
@@ -325,33 +431,51 @@ const insightsMenuItems = [
         link.addEventListener('click', closeDrawer);
       });
 
-      const insWrapper = document.querySelector('[data-insights-dropdown]');
-      const insTrigger = document.querySelector('[data-insights-trigger]');
-      const insPanel = document.querySelector('[data-insights-panel]');
-      if (insWrapper && insTrigger && insPanel) {
-        insTrigger.addEventListener('click', (e) => {
+      const dropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
+      const closeAllDropdowns = (exceptEl) => {
+        dropdowns.forEach((wrap) => {
+          if (wrap === exceptEl) return;
+          const trig = wrap.querySelector('[data-dropdown-trigger]');
+          const pan = wrap.querySelector('[data-dropdown-panel]');
+          pan?.classList.remove('!block');
+          trig?.setAttribute('aria-expanded', 'false');
+        });
+      };
+
+      dropdowns.forEach((wrap) => {
+        const trigger = wrap.querySelector('[data-dropdown-trigger]');
+        const panel = wrap.querySelector('[data-dropdown-panel]');
+        if (!trigger || !panel) return;
+        trigger.addEventListener('click', (e) => {
           e.stopPropagation();
-          const isOpen = insPanel.classList.contains('!block');
-          insPanel.classList.toggle('!block', !isOpen);
-          insTrigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          const willOpen = !panel.classList.contains('!block');
+          closeAllDropdowns(willOpen ? wrap : null);
+          panel.classList.toggle('!block', willOpen);
+          trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         });
-        document.addEventListener('click', (e) => {
-          if (!insWrapper.contains(e.target)) {
-            insPanel.classList.remove('!block');
-            insTrigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!dropdowns.some((wrap) => wrap.contains(e.target))) {
+          closeAllDropdowns(null);
+        }
+      });
     }
 
     if (!window.__omnioMenuEscBound) {
       window.__omnioMenuEscBound = true;
       document.addEventListener('keydown', (e) => {
-        const drawer = document.getElementById('archMenuDrawer');
-        if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
-          if (typeof window.__omnioCloseArchDrawer === 'function') {
-            window.__omnioCloseArchDrawer();
+        if (e.key === 'Escape') {
+          const drawer = document.getElementById('archMenuDrawer');
+          if (drawer && !drawer.classList.contains('hidden')) {
+            if (typeof window.__omnioCloseArchDrawer === 'function') {
+              window.__omnioCloseArchDrawer();
+            }
           }
+          document.querySelectorAll('[data-nav-dropdown]').forEach((wrap) => {
+            wrap.querySelector('[data-dropdown-panel]')?.classList.remove('!block');
+            wrap.querySelector('[data-dropdown-trigger]')?.setAttribute('aria-expanded', 'false');
+          });
         }
       });
       document.addEventListener('astro:before-preparation', () => {

@@ -11,7 +11,7 @@ interface Props {
 const { showPortrait = true } = Astro.props;
 ---
 
-<section class="bg-canvas py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="contact">
+<section class="bg-canvas py-28 lg:py-36 border-b border-hairline overflow-x-clip" id="contact">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -22,7 +22,7 @@ const { showPortrait = true } = Astro.props;
           <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
             09 &middot; Direct Intake &amp; Offices
           </p>
-          <h2 class="arch-heading mb-4">
+          <h2 data-reveal-lines class="arch-heading mb-4">
             Everything considered.<br />
             <em class="font-serif-editorial italic font-normal text-[#D94E1F]">One edge.</em>
           </h2>
@@ -193,6 +193,7 @@ const { showPortrait = true } = Astro.props;
             <button
               id="edgeAuditSubmitBtn"
               type="submit"
+              data-magnetic
               data-cursor="SUBMIT"
               class="btn-roll btn-roll-primary w-full justify-center disabled:opacity-60 disabled:cursor-wait"
             >

@@ -154,24 +154,24 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
 
       <!-- Sector Dynamics -->
       <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
-        <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
           <div class="max-w-[820px] mb-12 pb-10 border-b border-hairline">
-            <span class="arch-eyebrow block mb-4">
-              SECTOR DYNAMICS
-            </span>
-            <h2 class="arch-heading">
+            <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3 m-0">
+              Sector Dynamics
+            </p>
+            <h2 class="arch-heading m-0">
               {data.marketReality}
             </h2>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 border border-[#111315]/15 bg-white rounded-[4px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#111315]/12">
             {data.challenges.map((c: any, idx: number) => (
-              <div class="arch-bento space-y-3">
-                <span class="font-mono text-xs text-ember-dot font-medium block">
-                  (0{idx + 1})
+              <div class="p-7 sm:p-8 space-y-3">
+                <span class="font-serif-editorial italic text-[30px] leading-none text-[#D94E1F] block tabular-figures">
+                  0{idx + 1}
                 </span>
-                <h3 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink leading-snug m-0">{c.title}</h3>
-                <p class="font-sans text-[14.5px] text-ink-secondary leading-relaxed m-0">{c.desc}</p>
+                <h3 class="font-display text-[21px] font-semibold tracking-[-0.02em] text-[#111315] leading-snug m-0">{c.title}</h3>
+                <p class="font-sans text-[16px] text-[#3F434B] leading-[1.65] m-0">{c.desc}</p>
               </div>
             ))}
           </div>
@@ -181,27 +181,27 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
       <!-- Engineered Solutions -->
       {data.strategicSolutions && (
         <section class="py-20 lg:py-24 bg-canvas border-t border-hairline">
-          <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
             <div class="max-w-[760px] mb-12">
-              <span class="arch-eyebrow block mb-3">
-                ENGINEERED SOLUTIONS
-              </span>
-              <h2 class="arch-heading">
+              <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3 m-0">
+                Engineered Solutions
+              </p>
+              <h2 class="arch-heading m-0">
                 How we build defensible advantage for {data.name}.
               </h2>
             </div>
 
-            <div class="border-t border-b border-hairline divide-y divide-hairline">
+            <div class="border-y border-[#111315]/16 divide-y divide-[#111315]/12">
               {data.strategicSolutions.map((sol: any, idx: number) => (
                 <div class="py-7 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-baseline">
-                  <div class="lg:col-span-2 font-mono text-xs text-ember-dot font-medium">
-                    SOLUTION (0{idx + 1})
+                  <div class="lg:col-span-2 font-mono text-[13.5px] text-[#B53B12] font-medium tabular-figures">
+                    Solution 0{idx + 1}
                   </div>
                   <div class="lg:col-span-4">
-                    <h3 class="font-display text-xl text-ink font-semibold tracking-[-0.02em] m-0">{sol.title}</h3>
+                    <h3 class="font-display text-[21px] text-[#111315] font-semibold tracking-[-0.02em] m-0">{sol.title}</h3>
                   </div>
                   <div class="lg:col-span-6">
-                    <p class="font-sans text-ink-secondary text-[15px] leading-relaxed m-0">{sol.desc}</p>
+                    <p class="font-sans text-[#3F434B] text-[16.5px] leading-[1.65] m-0">{sol.desc}</p>
                   </div>
                 </div>
               ))}
@@ -246,25 +246,25 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
       />
 
       <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
-        <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div class="arch-bento p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+          <div class="rounded-[4px] border border-[#111315]/15 bg-white p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div class="lg:col-span-6 space-y-4">
-              <span class="arch-eyebrow block">
-                REGIONAL MARKET CONTEXT
+              <span class="font-mono text-[13px] font-medium text-[#B53B12] block">
+                Regional Market Context
               </span>
-              <h2 class="arch-heading !text-3xl sm:!text-4xl">
+              <h2 class="arch-heading !text-3xl sm:!text-4xl m-0">
                 {data.marketContext}
               </h2>
             </div>
             <div class="lg:col-span-6 space-y-4">
-              <span class="arch-eyebrow block">
-                ACTIVE PRACTICES IN {data.city.toUpperCase()}
+              <span class="font-mono text-[13px] font-medium text-[#5C5E63] block">
+                Active practices in {data.city}
               </span>
-              <ul class="border-t border-hairline divide-y divide-hairline">
+              <ul class="border-t border-hairline divide-y divide-hairline m-0 pl-0 list-none">
                 {data.keyPractices.map((prac: string) => (
-                  <li class="py-4 flex items-center justify-between gap-3 font-sans text-[15px] text-ink">
+                  <li class="py-4 flex items-center justify-between gap-3 font-sans text-[16px] text-[#111315]">
                     <span>{prac}</span>
-                    <span class="arch-pill-tag !text-[13px] !text-status-green shrink-0">ACTIVE</span>
+                    <span class="font-mono text-[12.5px] font-medium text-[#0D6E5B] shrink-0">Active</span>
                   </li>
                 ))}
               </ul>

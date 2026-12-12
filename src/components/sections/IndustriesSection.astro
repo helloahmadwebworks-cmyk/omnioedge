@@ -34,40 +34,46 @@ const sectors = [
 ];
 ---
 
-<section class="bg-canvas py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="sectors">
+<section class="bg-canvas py-28 lg:py-36 border-b border-hairline overflow-x-clip" id="sectors">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <!-- Left-Aligned Editorial Header -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
       <div class="max-w-[780px]">
         <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
           05 &middot; Priority UAE Sectors
         </p>
-        <h2 class="arch-heading m-0">
+        <h2 data-reveal-lines class="arch-heading m-0">
           Built for <em class="font-serif-editorial italic font-normal text-[#D94E1F]">UAE industries</em> with commercial stakes.
         </h2>
       </div>
       <div class="flex flex-wrap items-center gap-6 shrink-0">
         <a href="/industries/real-estate/" class="arch-link">
-          <span>Real Estate Practice &rarr;</span>
+          <span>Real Estate Brokerage Arm &rarr;</span>
         </a>
-        <a href="/insights/" class="arch-link">
-          <span>Read Sector Insights &rarr;</span>
+        <a href="/industries/consultants-advisory/" class="arch-link">
+          <span>Consultants &amp; Advisory &rarr;</span>
+        </a>
+        <a href="/ecommerce/" class="arch-link">
+          <span>E-Commerce Hub &rarr;</span>
+        </a>
+        <a href="/ideology/" class="arch-link">
+          <span>Our Ideology &rarr;</span>
         </a>
       </div>
     </div>
 
-    <!-- 3 Tall Clean Editorial Lookbook Frames (Zero Dark Gradients / Floating Photo Pills) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-      {sectors.map((sec) => (
+    <!-- 3 Tall Clean Editorial Lookbook Frames with Shared 1px Vertical Rules -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-y border-[#111315]/16 divide-y md:divide-y-0 lg:divide-x divide-[#111315]/14">
+      {sectors.map((sec, idx) => (
         <a
           href={sec.href}
           data-reveal
           data-cursor="SECTOR →"
-          class="group flex flex-col justify-between border-b border-[#111315]/14 pb-7 hover:border-[#D94E1F] transition-colors"
+          class={`group flex flex-col justify-between py-8 lg:py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 hover:bg-white/60 transition-colors ${idx === 1 ? 'md:border-l md:border-[#111315]/14 lg:border-l-0' : ''} ${idx === 2 ? 'md:col-span-2 lg:col-span-1 md:border-t md:border-[#111315]/14 lg:border-t-0' : ''}`}
         >
           <div>
-            <div class="aspect-[4/5] overflow-hidden rounded-[4px] border border-[#111315]/12 bg-[#F3EFE8] mb-5">
+            <div class="aspect-[4/5] overflow-hidden rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] mb-6">
               <Image
                 src={sec.image}
                 alt={sec.imageAlt}

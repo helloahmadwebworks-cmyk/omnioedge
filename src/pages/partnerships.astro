@@ -157,7 +157,7 @@ const processSteps = [
 
           <!-- Right-Side Summary Card (Subtle dark surface with Mineral Sage #729B96 & Digital Citrus #D5F36B accents) -->
           <div class="lg:col-span-5">
-            <div class="rounded-[20px] bg-[#163A3F] border border-[#729B96]/35 p-7 sm:p-9 space-y-6">
+            <div class="rounded-[4px] bg-[#0B2225] border border-[#729B96]/35 p-7 sm:p-9 space-y-6">
               <div class="flex items-center justify-between gap-3 border-b border-[#729B96]/25 pb-4">
                 <span
                   class="text-[12.5px] font-medium tracking-[0.08em] text-[#D5F36B]"
@@ -363,7 +363,7 @@ const processSteps = [
             </p>
           </div>
 
-          <div class="rounded-[20px] bg-[#FFFFFF] border border-[#102E32]/14 p-6 sm:p-10 shadow-[5px_5px_0_rgba(16,46,50,0.07)]">
+          <div class="rounded-[4px] bg-[#FFFFFF] border border-[#102E32]/16 p-6 sm:p-10">
             <form id="referralSubmissionForm" class="space-y-8" novalidate>
               <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
@@ -379,7 +379,7 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="referrerName" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Your Full Name <span class="text-[#B84C32]">*</span>
+                      Your Full Name <span class="text-[#D94E1F]">*</span>
                     </label>
                     <input
                       id="referrerName"
@@ -387,12 +387,12 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="Your full name"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     />
                   </div>
                   <div>
                     <label for="referrerCompany" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Your Company Name <span class="text-[#B84C32]">*</span>
+                      Your Company Name <span class="text-[#D94E1F]">*</span>
                     </label>
                     <input
                       id="referrerCompany"
@@ -400,7 +400,7 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="Advisory, free zone, bank, or firm"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     />
                   </div>
                 </div>
@@ -408,13 +408,13 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="partnerCategory" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Your Partner Category <span class="text-[#B84C32]">*</span>
+                      Your Partner Category <span class="text-[#D94E1F]">*</span>
                     </label>
                     <select
                       id="partnerCategory"
                       name="partnerCategory"
                       required
-                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     >
                       {PARTNER_CATEGORIES.map((cat) => (
                         <option value={cat}>{cat}</option>
@@ -423,7 +423,7 @@ const processSteps = [
                   </div>
                   <div>
                     <label for="referrerContact" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Your Email or WhatsApp Number <span class="text-[#B84C32]">*</span>
+                      Your Email or WhatsApp Number <span class="text-[#D94E1F]">*</span>
                     </label>
                     <input
                       id="referrerContact"
@@ -431,7 +431,7 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="name@company.ae or +971 50 ..."
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     />
                   </div>
                 </div>
@@ -449,7 +449,7 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="prospectCompany" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Prospect Company Name <span class="text-[#B84C32]">*</span>
+                      Prospect Company Name <span class="text-[#D94E1F]">*</span>
                     </label>
                     <input
                       id="prospectCompany"
@@ -457,12 +457,12 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="Prospect business name"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     />
                   </div>
                   <div>
                     <label for="prospectContactName" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Prospect Contact Name &amp; Role <span class="text-[#B84C32]">*</span>
+                      Prospect Contact Name &amp; Role <span class="text-[#D94E1F]">*</span>
                     </label>
                     <input
                       id="prospectContactName"
@@ -470,7 +470,7 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="e.g. Tariq Al Mansoori, Managing Director"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     />
                   </div>
                 </div>
@@ -478,7 +478,7 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="prospectContact" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Prospect Email or Phone / WhatsApp <span class="text-[#B84C32]">*</span>
+                      Prospect Email or Phone / WhatsApp <span class="text-[#D94E1F]">*</span>
                     </label>
                     <input
                       id="prospectContact"
@@ -486,7 +486,7 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="prospect@company.ae or +971 ..."
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     />
                   </div>
                   <div>
@@ -498,7 +498,7 @@ const processSteps = [
                       name="prospectWebsite"
                       type="text"
                       placeholder="https://example.ae"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     />
                   </div>
                 </div>
@@ -516,13 +516,13 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="primaryNeed" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Primary Need <span class="text-[#B84C32]">*</span>
+                      Primary Need <span class="text-[#D94E1F]">*</span>
                     </label>
                     <select
                       id="primaryNeed"
                       name="primaryNeed"
                       required
-                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     >
                       {REFERRAL_PRIMARY_NEEDS.map((need) => (
                         <option value={need}>{need}</option>
@@ -532,13 +532,13 @@ const processSteps = [
 
                   <div>
                     <label for="introductionStyle" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Introduction Style <span class="text-[#B84C32]">*</span>
+                      Introduction Style <span class="text-[#D94E1F]">*</span>
                     </label>
                     <select
                       id="introductionStyle"
                       name="introductionStyle"
                       required
-                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                     >
                       {INTRODUCTION_STYLES.map((style) => (
                         <option value={style}>{style}</option>
@@ -549,13 +549,13 @@ const processSteps = [
 
                 <div>
                   <label for="partnershipStructure" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                    Preferred Partnership Structure <span class="text-[#B84C32]">*</span>
+                    Preferred Partnership Structure <span class="text-[#D94E1F]">*</span>
                   </label>
                   <select
                     id="partnershipStructure"
                     name="partnershipStructure"
                     required
-                    class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
                   >
                     {PARTNERSHIP_STRUCTURES.map((str) => (
                       <option value={str}>{str}</option>
@@ -572,12 +572,12 @@ const processSteps = [
                     name="notes"
                     rows="3"
                     placeholder="Timing, business stage, or specific challenges..."
-                    class="w-full min-h-[96px] px-4 py-3 rounded-[12px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px] resize-y"
+                    class="w-full min-h-[96px] px-4 py-3 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px] resize-y"
                   ></textarea>
                 </div>
               </fieldset>
 
-              <div id="referralError" class="hidden rounded-[12px] border border-[#B84C32] bg-[#B84C32]/10 p-4 text-[14.5px] font-medium text-[#963923]" role="alert"></div>
+              <div id="referralError" class="hidden rounded-[4px] border border-[#D94E1F] bg-[#D94E1F]/10 p-4 text-[14.5px] font-medium text-[#B53B12]" role="alert"></div>
 
               <button
                 id="referralSubmitBtn"

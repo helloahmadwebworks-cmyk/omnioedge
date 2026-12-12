@@ -28,7 +28,7 @@ export const contactFormSchema = z
     objective: z.string().optional(),
     interests: z.array(z.string()).optional(),
     message: z.string().max(3000).optional(),
-    formType: z.enum(['enquiry', 'audit', 'real-estate']).optional().default('enquiry'),
+    formType: z.enum(['enquiry', 'audit', 'real-estate', 'advisory', 'ecommerce']).optional().default('enquiry'),
     honeypot: z.string().max(0, 'Spam detected.').optional(),
   })
   .superRefine((val, ctx) => {
@@ -37,7 +37,7 @@ export const contactFormSchema = z
     const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrim);
     const isPhoneValid = (emailTrim.length >= 6 && /[0-9]{6,}/.test(emailTrim.replace(/[^0-9]/g, ''))) || (phoneTrim.length >= 6 && /[0-9]{6,}/.test(phoneTrim.replace(/[^0-9]/g, '')));
 
-    if (val.formType === 'real-estate') {
+    if (val.formType === 'real-estate' || val.formType === 'advisory' || val.formType === 'ecommerce') {
       if (!isEmailValid && !isPhoneValid) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,

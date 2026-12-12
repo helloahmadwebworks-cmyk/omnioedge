@@ -13,7 +13,9 @@
 - **Complete LLM Knowledge Sheet (Full Scope & Entity Graph):** [https://omnioedge.com/llms-full.txt](https://omnioedge.com/llms-full.txt)
 - **Client Portfolio Archive (39 Live Websites):** [https://omnioedge.com/portfolio/](https://omnioedge.com/portfolio/)
 - **Our Ideology & Operating Model:** [https://omnioedge.com/ideology/](https://omnioedge.com/ideology/)
+- **Consultants & Advisory Firms Extended Arm:** [https://omnioedge.com/industries/consultants-advisory/](https://omnioedge.com/industries/consultants-advisory/)
 - **Real Estate Brokerage Extended Marketing Arm:** [https://omnioedge.com/industries/real-estate/](https://omnioedge.com/industries/real-estate/)
+- **E-Commerce & Marketplaces Hub:** [https://omnioedge.com/ecommerce/](https://omnioedge.com/ecommerce/)
 - **Partnerships & Referrals:** [https://omnioedge.com/partnerships/](https://omnioedge.com/partnerships/)
 
 ## 4 Flagship Cross-Discipline Programmes
@@ -76,5 +78,7 @@
 
 ## Selected Portfolio & Dedicated Sector Pages
 - [OmnioEdge Client Portfolio Index (39 Live Client Websites)](https://omnioedge.com/portfolio/): Catalog of 39 live deployments across Real Estate & Property (8), Ecommerce & Retail (6), Education & Staffing (6), Travel & Hospitality (5), Architecture & Interiors (4), Legal & Advisory (4), and Corporate, Tech & Healthcare (6).
+- [Consultants & Advisory Firms Marketing Arm](https://omnioedge.com/industries/consultants-advisory/): Partner-led LinkedIn personal branding, firm positioning and collaterals, practice portals, search/AI visibility, and mandate pipeline systems across UAE and GCC advisory firms.
 - [Real Estate & Property Extended Marketing Arm](https://omnioedge.com/industries/real-estate/): Dedicated marketing, 3D rendering, videography, photography, SEO/AEO/GEO, paid acquisition, landing pages, AI chatbots, CRM routing, and property intelligence tools for brokerages.
+- [E-Commerce & Marketplaces Hub](https://omnioedge.com/ecommerce/): D2C storefronts ([Store Builds](https://omnioedge.com/ecommerce/store-development/)), regional marketplaces and Q-commerce ([Marketplaces](https://omnioedge.com/ecommerce/marketplace-qcommerce/)), daily account operations ([Account Management](https://omnioedge.com/ecommerce/account-management/)), SKU content and A+ visuals ([Catalogue](https://omnioedge.com/ecommerce/catalogue-content/)), paid/CRO analytics ([Growth & Analytics](https://omnioedge.com/ecommerce/growth-analytics/)), and regional/international scaling ([Cross-Border](https://omnioedge.com/ecommerce/cross-border/)).
 - [Our Ideology & Why OmnioEdge Exists](https://omnioedge.com/ideology/): Founded on 16 years of UAE commercial operator experience paired with a 70+ specialist India delivery team for senior counsel and measurable ROI.

@@ -122,24 +122,24 @@ const jumpItems = [
 
   <!-- 1. Commercial Problem vs. Fragmented Vendor Trap -->
   <section id="vendor-trap" class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
-    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pb-12 border-b border-hairline">
         <div class="lg:col-span-5 space-y-4">
-          <span class="arch-eyebrow block">
-            THE FRAGMENTED VENDOR TRAP
-          </span>
-          <h2 class="arch-heading !text-[clamp(1.75rem,3.4vw,2.65rem)]">
+          <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+            The Fragmented Vendor Trap
+          </p>
+          <h2 class="arch-heading !text-[clamp(1.75rem,3.4vw,2.65rem)] m-0">
             Why standalone {service.title.toLowerCase()} underperforms.
           </h2>
         </div>
 
         <div class="lg:col-span-7 space-y-6">
-          <p class="font-sans text-ink-secondary text-[16px] leading-relaxed m-0">
+          <p class="font-sans text-[#3F434B] text-[17.5px] leading-[1.68] m-0">
             Buying {service.title.toLowerCase()} from an isolated vendor fails when landing page conversion, commercial positioning, and CRM attribution remain broken. Traffic arrives without closing, or code launches without commercial alignment. OmnioEdge solves the connected whole across Dubai, Abu Dhabi, Sharjah, and Riyadh.
           </p>
           {service.valueProposition && (
-            <p class="font-display text-xl sm:text-2xl font-medium tracking-[-0.02em] text-ink leading-snug border-l-2 border-ember-dot pl-5 m-0">
+            <p class="font-serif-editorial italic text-2xl sm:text-[26px] font-normal tracking-[-0.015em] text-[#111315] leading-snug border-l-2 border-[#D94E1F] pl-5 m-0">
               &ldquo;{service.valueProposition}&rdquo;
             </p>
           )}
@@ -149,19 +149,19 @@ const jumpItems = [
       <!-- Business Problems Solved -->
       {service.problemsSolved && service.problemsSolved.length > 0 && (
         <div class="pt-12">
-          <span class="arch-eyebrow block mb-8">
-            COMMERCIAL FRICTION POINTS WE ELIMINATE
-          </span>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <p class="font-mono text-[13px] font-medium text-[#5C5E63] mb-6 m-0">
+            Commercial friction points we eliminate
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 border border-[#111315]/15 bg-white rounded-[4px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#111315]/12">
             {service.problemsSolved.map((item, idx) => (
-              <div class="arch-bento space-y-3">
-                <span class="font-mono text-xs text-ember-dot font-medium block">
-                  (0{idx + 1})
+              <div class="p-7 sm:p-8 space-y-3">
+                <span class="font-serif-editorial italic text-[30px] leading-none text-[#D94E1F] block tabular-figures">
+                  0{idx + 1}
                 </span>
-                <h3 class="font-display text-xl text-ink font-semibold tracking-[-0.02em] leading-snug m-0">
+                <h3 class="font-display text-[21px] text-[#111315] font-semibold tracking-[-0.02em] leading-snug m-0">
                   {item.problem}
                 </h3>
-                <p class="font-sans text-ink-secondary text-[14.5px] leading-relaxed m-0">
+                <p class="font-sans text-[#3F434B] text-[16px] leading-[1.65] m-0">
                   {item.solution}
                 </p>
               </div>
@@ -175,25 +175,25 @@ const jumpItems = [
 
   <!-- 2. Transparent Scope, Timeline & Deliverables Split -->
   <section id="deliverables-scope" class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
-    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
         <div class="lg:col-span-7 space-y-6">
-          <span class="arch-eyebrow block">
-            TRANSPARENT SCOPE &amp; TIMELINES
-          </span>
-          <h2 class="arch-heading">
+          <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+            Transparent Scope &amp; Timelines
+          </p>
+          <h2 class="arch-heading m-0">
             What your team receives in writing.
           </h2>
-          <p class="font-sans text-ink-secondary text-[16px] leading-relaxed max-w-[54ch]">
+          <p class="font-sans text-[#3F434B] text-[17.5px] leading-[1.68] max-w-[54ch] m-0">
             Technical architecture upgrades and conversion workflows ship within weeks; competitive regional search and AI citation gains compound over 3 to 6 months. Every deliverable transfers cleanly into your company ownership and connects to a monthly plain-language Trace Report.
           </p>
 
           {service.deliverables && service.deliverables.length > 0 && (
-            <ul class="border-t border-hairline divide-y divide-hairline pt-2">
-              {service.deliverables.map(del => (
-                <li class="py-4 flex items-center gap-3.5 font-sans text-[15px] font-medium text-ink">
-                  <span class="w-1.5 h-1.5 rounded-full bg-ember-dot shrink-0"></span>
+            <ul class="border-t border-[#111315]/14 divide-y divide-[#111315]/12 pt-2 m-0 pl-0 list-none">
+              {service.deliverables.map((del, dIdx) => (
+                <li class="py-4 flex items-baseline gap-3.5 font-sans text-[16.5px] font-medium text-[#111315]">
+                  <span class="font-mono text-[12.5px] text-[#D94E1F] tabular-figures shrink-0">0{dIdx + 1}</span>
                   <span>{del}</span>
                 </li>
               ))}
@@ -202,8 +202,8 @@ const jumpItems = [
         </div>
 
         <div class="lg:col-span-5 space-y-6">
-          <div class="arch-bento !p-3">
-            <div class="parallax-wrap rounded-[14px] overflow-hidden aspect-[4/3] bg-canvas border border-hairline">
+          <div class="rounded-[4px] border border-[#111315]/16 bg-white p-3">
+            <div class="parallax-wrap rounded-[2px] overflow-hidden aspect-[4/3] bg-canvas border border-[#111315]/12">
               <Image 
                 src={generalPhotos.strategyTeam}
                 alt="Senior partner technical scoping and UAE architecture review"
@@ -217,28 +217,28 @@ const jumpItems = [
             </div>
           </div>
 
-          <div class="arch-bento space-y-2">
-            <span class="font-mono text-[13px] uppercase tracking-[0.06em] text-ink font-medium block">
-              UAE &amp; GCC COMMERCIAL CONTEXT
+          <div class="rounded-[4px] border border-[#111315]/15 bg-white p-6 sm:p-7 space-y-2">
+            <span class="font-mono text-[12.5px] uppercase tracking-[0.04em] text-[#111315] font-medium block">
+              UAE &amp; GCC Commercial Context
             </span>
-            <p class="font-sans text-[15px] text-ink-secondary leading-relaxed m-0">
-              Tailored for operating realities in Dubai, Abu Dhabi, Sharjah, and Riyadh &mdash; spanning bilingual buyer journeys, regional payment &amp; ERP requirements, and enterprise procurement clarity.
+            <p class="font-sans text-[16px] text-[#3F434B] leading-[1.65] m-0">
+              Tailored for operating realities in Dubai, Abu Dhabi, Sharjah, and Riyadh, spanning bilingual buyer journeys, regional payment and ERP requirements, and enterprise procurement clarity.
             </p>
           </div>
 
-          <div class="arch-bento !bg-ink !text-surface space-y-2">
-            <span class="font-mono text-[13px] uppercase tracking-[0.06em] text-ember-dot block">
-              DISCLOSED DELIVERY GOVERNANCE
+          <div class="rounded-[4px] bg-[#111315] text-[#FAF8F5] border border-[#111315] p-6 sm:p-7 space-y-2">
+            <span class="font-mono text-[12.5px] uppercase tracking-[0.04em] text-[#FF7A4D] block">
+              Disclosed Delivery Governance
             </span>
-            <p class="font-sans text-[14.5px] text-white/80 leading-relaxed m-0">
-              In-house conversational AI and workflow automation paired openly with named specialist engineering and data infrastructure partners (such as <strong class="text-surface">Algoscale</strong> and <strong class="text-surface">Insighto.ai</strong>) under fixed scope and single-point accountability.
+            <p class="font-sans text-[15.5px] text-white/80 leading-[1.65] m-0">
+              In-house conversational AI and workflow automation paired openly with named specialist engineering and data infrastructure partners (<strong class="text-white">Algoscale</strong> and <strong class="text-white">Insighto.ai</strong>) under fixed scope and single-point accountability.
             </p>
           </div>
 
           {service.technologies && service.technologies.length > 0 && (
-            <div class="arch-bento">
-              <span class="font-mono text-[13px] uppercase tracking-[0.06em] text-ink-muted block mb-3">
-                PRODUCTION TECHNOLOGIES
+            <div class="rounded-[4px] border border-[#111315]/15 bg-white p-6">
+              <span class="font-mono text-[12.5px] uppercase tracking-[0.04em] text-[#5C5E63] block mb-3">
+                Production Technologies
               </span>
               <div class="flex flex-wrap gap-2">
                 {service.technologies.map(tech => (

@@ -1,5 +1,6 @@
 ---
 // DeliverablesPreview.astro - Printed Financial Audit Sheet vs Dark Technical Blueprint + UAE Edge Notes Index
+import EditorialBeforeAfter from '../ui/EditorialBeforeAfter.astro';
 import { caseStudiesData } from '../../lib/cms/mock-data';
 
 const teardowns = Object.values(caseStudiesData);
@@ -22,21 +23,14 @@ const teardowns = Object.values(caseStudiesData);
       </p>
     </div>
 
-    <!-- Architectural Trace Comparison Slider (1.5px #D94E1F Divider) -->
-    <div
-      data-split-curtain
-      data-cursor="DRAG"
-      role="slider"
-      aria-label="Compare Financial Audit Sheet and Technical Telemetry Blueprint (use Left and Right arrow keys or drag)"
-      aria-valuemin="8"
-      aria-valuemax="92"
-      aria-valuenow="52"
-      tabindex="0"
-      class="split-curtain-stage relative min-h-[520px] sm:min-h-[440px] md:h-[420px] w-full select-none overflow-hidden rounded-[4px] border border-[#111315]/16 bg-white touch-pan-y mb-14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F]"
-      style="--split: 52%;"
+    <!-- Reusable Architectural Before/After Split Comparison Slider -->
+    <EditorialBeforeAfter
+      initialSplit={52}
+      ariaLabel="Compare Financial Audit Sheet and Technical Telemetry Blueprint (use Left and Right arrow keys or drag)"
+      extraClass="mb-14"
     >
       <!-- Base Layer: Printed Financial Audit Sheet -->
-      <div class="flex min-h-[520px] sm:min-h-[440px] md:h-full w-full flex-col justify-between gap-6 bg-white p-6 sm:p-10 md:p-12">
+      <div slot="before" class="flex min-h-[520px] sm:min-h-[440px] md:h-full w-full flex-col justify-between gap-6 bg-white p-6 sm:p-10 md:p-12">
         <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#111315]/14 pb-3.5">
           <span class="font-mono text-[12.5px] font-medium text-[#111315] uppercase tracking-[0.04em]">
             Sheet A &middot; Financial Audit Summary
@@ -78,10 +72,7 @@ const teardowns = Object.values(caseStudiesData);
       </div>
 
       <!-- Overlay Layer: Dark Technical Blueprint -->
-      <div
-        class="pointer-events-none absolute inset-0 flex min-h-[520px] sm:min-h-[440px] md:h-full w-full flex-col justify-between gap-5 bg-[#111315] p-6 sm:p-10 md:p-12 text-[#FAF8F5]"
-        style="clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);"
-      >
+      <div slot="after" class="flex min-h-[520px] sm:min-h-[440px] md:h-full w-full flex-col justify-between gap-5 bg-[#111315] p-6 sm:p-10 md:p-12 text-[#FAF8F5]">
         <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/14 pb-3.5">
           <span class="font-mono text-[12.5px] font-medium text-[#FF7A4D] uppercase tracking-[0.04em]">
             Blueprint B &middot; Attribution Telemetry Ledger
@@ -124,19 +115,7 @@ const teardowns = Object.values(caseStudiesData);
           <span>DRAG HAIRLINE &harr;</span>
         </div>
       </div>
-
-      <!-- Razor-Sharp 1.5px #D94E1F Hairline Divider -->
-      <div
-        data-split-handle
-        class="pointer-events-none absolute inset-y-0 z-20 -translate-x-1/2"
-        style="left: var(--split, 52%);"
-      >
-        <div class="h-full w-[1.5px] bg-[#D94E1F]"></div>
-        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[4px] bg-[#D94E1F] px-3 py-1.5 font-mono text-[12px] font-medium tracking-[0.04em] text-white">
-          &harr; DRAG
-        </div>
-      </div>
-    </div>
+    </EditorialBeforeAfter>
 
     <!-- Clean Hairline Index Row for UAE Edge Notes -->
     <div class="border border-[#111315]/14 bg-white rounded-[4px] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#111315]/12">

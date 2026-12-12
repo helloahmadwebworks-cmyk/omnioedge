@@ -16,23 +16,23 @@ const {
 } = Astro.props;
 ---
 
-<section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-hidden">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-    <div class="arch-bento p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+<section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+    <div class="border-y border-[#111315]/16 py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
       <div class="lg:col-span-4 space-y-5">
-        <span class="arch-eyebrow block">
+        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
           {eyebrow}
-        </span>
-        <p class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-ink leading-snug border-l-2 border-ember-dot pl-5 m-0">
+        </p>
+        <p class="font-serif-editorial italic text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[#111315] leading-snug border-l-2 border-[#D94E1F] pl-5 m-0">
           &ldquo;{quote}&rdquo;
         </p>
       </div>
 
       <div class="lg:col-span-8 space-y-5">
-        <h2 class="arch-heading !text-[clamp(1.65rem,3.2vw,2.6rem)]">
+        <h2 class="arch-heading !text-[clamp(1.75rem,3.3vw,2.65rem)] m-0">
           {headline}
         </h2>
-        <p class="font-sans text-ink-secondary text-[16px] leading-relaxed max-w-[60ch] m-0">
+        <p class="font-sans text-[#3F434B] text-[17.5px] leading-[1.68] max-w-[60ch] m-0">
           {bodyText}
         </p>
       </div>

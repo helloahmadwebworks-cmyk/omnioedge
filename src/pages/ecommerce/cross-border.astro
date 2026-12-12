@@ -1,0 +1,111 @@
+---
+// src/pages/ecommerce/cross-border.astro — Page 6: Cross-Border E-Commerce Expansion
+import EcommerceShell from '../../components/ecommerce/EcommerceShell.astro';
+import EcommerceIntakeSection from '../../components/ecommerce/EcommerceIntakeSection.astro';
+import { constructMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
+
+const seo = constructMetadata(
+  {
+    title: 'Cross-Border E-Commerce Expansion | GCC & International Marketplaces | OmnioEdge',
+    description:
+      'Expand into new regional and international markets with structured execution. Multi-market reach, Arabic localisation, currency alignment, and 3PL/fulfilment coordination.',
+  },
+  'ecommerce/cross-border'
+);
+
+const breadcrumbs = [
+  { name: 'E-Commerce', url: '/ecommerce/' },
+  { name: 'Cross-Border E-Commerce', url: '/ecommerce/cross-border/' },
+];
+
+const schemas = [
+  buildServiceSchema({
+    title: 'Cross-Border E-Commerce Expansion',
+    summary:
+      'Structured international and GCC marketplace expansion covering Arabic localisation, multi-currency pricing alignment, duties coordination, and 3PL fulfilment workflows.',
+    slug: 'ecommerce/cross-border',
+    url: 'https://omnioedge.com/ecommerce/cross-border/',
+  }),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const supportPillars = [
+  {
+    num: '01',
+    title: 'Multi-Market Reach',
+    body: 'Expansion across GCC and international marketplaces, supported by market-specific positioning and pricing checks.',
+  },
+  {
+    num: '02',
+    title: 'Localisation & Readiness',
+    body: 'Arabic and regional content adaptation, currency and payment alignment, and market-specific product details.',
+  },
+  {
+    num: '03',
+    title: 'Logistics & Fulfilment Coordination',
+    body: 'Working alongside your freight, customs and HS-code, 3PL, and prep partners so stock reaches target markets cleanly.',
+  },
+];
+---
+
+<EcommerceShell
+  seo={seo}
+  currentPath="/ecommerce/cross-border/"
+  ctaLabel="Plan Cross-Border Expansion"
+  customSchema={schemas}
+>
+  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
+      <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+        CROSS-BORDER E-COMMERCE
+      </span>
+      <h1
+        class="ec-serif font-normal tracking-[-0.025em] text-[#D94E1F] max-w-[19ch] m-0"
+        style="font-size: clamp(2.5rem, 4.7vw, 4.25rem); line-height: 1.07;"
+      >
+        Expand into new regional and international markets with structured execution.
+      </h1>
+      <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[54ch] m-0">
+        We help brands adapt listings, localisation, logistics coordination, and multi-market expansion without uncoordinated guesswork.
+      </p>
+      <div class="pt-2">
+        <a
+          href="#ecommerce-intake"
+          class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+        >
+          Plan Cross-Border Expansion
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="max-w-[700px] space-y-3">
+        <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+          WHAT WE SUPPORT
+        </span>
+        <h2 class="ec-serif text-[clamp(2rem,3.6vw,3rem)] font-normal text-[#102E32] leading-[1.1] m-0">
+          Commercial, bilingual, and operational readiness across regional borders.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-[#102E32]/12">
+        {supportPillars.map((item) => (
+          <article class="p-8 sm:p-10 space-y-3">
+            <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">{item.num}</span>
+            <h3 class="ec-serif text-[26px] font-normal text-[#102E32] m-0">{item.title}</h3>
+            <p class="text-[16px] leading-[1.68] text-[#202B2B] m-0">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <EcommerceIntakeSection
+    headline="Expanding beyond your current market?"
+    buttonText="Discuss Your Expansion Plan"
+    contextTag="Cross-Border E-Commerce Expansion"
+  />
+</EcommerceShell>

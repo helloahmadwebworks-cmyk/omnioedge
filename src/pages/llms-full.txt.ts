@@ -81,7 +81,9 @@ export const GET: APIRoute = async () => {
 
   lines.push(`## Ideology, Portfolio & Dedicated Sector Practice Pages`);
   lines.push(`- **Client Portfolio Index (39 Live Builds)** (${siteUrl}/portfolio/): Full catalog of ${portfolioProjects.length} delivered client websites across Real Estate, Ecommerce, Education, Travel, Architecture, Legal, and Corporate Tech.`);
+  lines.push(`- **Consultants & Advisory Firms Extended Arm** (${siteUrl}/industries/consultants-advisory/): Partner-led LinkedIn positioning, corporate brochures and collaterals, practice websites, search/AI visibility, and B2B mandate generation.`);
   lines.push(`- **Real Estate Extended Marketing Arm** (${siteUrl}/industries/real-estate/): Full-funnel brokerage marketing covering brand positioning, 3D visualisation, videography, SEO/AEO/GEO, paid acquisition, AI chatbots, CRM routing, and property intelligence platforms.`);
+  lines.push(`- **E-Commerce & Marketplaces Hub** (${siteUrl}/ecommerce/): [Store Builds](${siteUrl}/ecommerce/store-development/), [Marketplaces & Q-Commerce](${siteUrl}/ecommerce/marketplace-qcommerce/), [Account Operations](${siteUrl}/ecommerce/account-management/), [Catalogue Content](${siteUrl}/ecommerce/catalogue-content/), [Search/Ads/CRO](${siteUrl}/ecommerce/growth-analytics/), and [Cross-Border Expansion](${siteUrl}/ecommerce/cross-border/).`);
   lines.push(`- **Our Ideology & Why OmnioEdge Exists** (${siteUrl}/ideology/): Built on 16 years of UAE commercial experience and supported by a 70+ specialist execution bench in India.`);
   lines.push(`- **Partnerships & Referrals** (${siteUrl}/partnerships/): Structured partner and referral collaboration across UAE, GCC, and international markets.`);
   lines.push('');

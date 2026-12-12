@@ -1,0 +1,122 @@
+---
+// src/pages/ecommerce/store-development.astro — Page 1: D2C Storefront & E-Commerce Development
+import EcommerceShell from '../../components/ecommerce/EcommerceShell.astro';
+import EcommerceIntakeSection from '../../components/ecommerce/EcommerceIntakeSection.astro';
+import { constructMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
+
+const seo = constructMetadata(
+  {
+    title: 'D2C Storefront & E-Commerce Development | Shopify Plus, Headless & Payments | OmnioEdge',
+    description:
+      'Online stores built to convert browsers into buyers. Shopify Plus, WooCommerce, BigCommerce, Magento, headless stores, UAE BNPL payments, and ERP/3PL integrations.',
+  },
+  'ecommerce/store-development'
+);
+
+const breadcrumbs = [
+  { name: 'E-Commerce', url: '/ecommerce/' },
+  { name: 'D2C Storefront Development', url: '/ecommerce/store-development/' },
+];
+
+const schemas = [
+  buildServiceSchema({
+    title: 'D2C Storefront Development',
+    summary:
+      'Design, build, migrate, and maintain D2C storefronts tailored to your catalogue, payment and delivery workflows, and growth targets.',
+    slug: 'ecommerce/store-development',
+    url: 'https://omnioedge.com/ecommerce/store-development/',
+  }),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const buildBlocks = [
+  {
+    num: '01',
+    title: 'Platforms',
+    body: 'Shopify, Shopify Plus, WooCommerce, BigCommerce, Magento / Adobe Commerce, Wix, Squarespace, Webflow, or custom/headless (React, Next.js, Node.js, Python/Django, Laravel).',
+  },
+  {
+    num: '02',
+    title: 'Shopping Experience',
+    body: 'Custom UI/UX, mobile-first product and collection pages, search and filtering, wishlists, multi-currency and multi-language support, and streamlined checkout.',
+  },
+  {
+    num: '03',
+    title: 'Local & Global Payments',
+    body: 'Tabby, Tamara, Apple Pay, Google Pay, Stripe, PayPal, Checkout.com, Telr, PayTabs, Amazon Payment Services, and Network International.',
+  },
+  {
+    num: '04',
+    title: 'Operations, Cloud & Security',
+    body: 'ERP, CRM, POS, inventory, and courier/3PL integrations; AWS, Azure, Google Cloud, Vercel, or Cloudflare hosting; SSL, speed and Core Web Vitals, backups, and ongoing maintenance.',
+  },
+];
+---
+
+<EcommerceShell
+  seo={seo}
+  currentPath="/ecommerce/store-development/"
+  ctaLabel="Get a Store Build Plan"
+  customSchema={schemas}
+>
+  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
+      <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+        D2C STOREFRONT DEVELOPMENT
+      </span>
+      <h1
+        class="ec-serif font-normal tracking-[-0.025em] text-[#D94E1F] max-w-[18ch] m-0"
+        style="font-size: clamp(2.5rem, 4.8vw, 4.35rem); line-height: 1.07;"
+      >
+        Online stores built to convert browsers into buyers.
+      </h1>
+      <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[56ch] m-0">
+        We design, build, migrate, and maintain D2C storefronts tailored to your catalogue, payment and delivery workflows, and growth targets.
+      </p>
+      <div class="pt-2">
+        <a
+          href="#ecommerce-intake"
+          class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+        >
+          Get a Store Build Plan
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="max-w-[720px] space-y-3">
+        <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+          WHAT WE BUILD &amp; INTEGRATE
+        </span>
+        <h2 class="ec-serif text-[clamp(2rem,3.6vw,3rem)] font-normal text-[#102E32] leading-[1.1] m-0">
+          Storefront architecture from checkout payments to back-office ERP sync.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden">
+        {buildBlocks.map((item, idx) => (
+          <article class={`p-8 sm:p-10 space-y-3 border-[#102E32]/12 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} last:border-b-0`}>
+            <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">
+              {item.num}
+            </span>
+            <h3 class="ec-serif text-[26px] font-normal text-[#102E32] m-0">
+              {item.title}
+            </h3>
+            <p class="text-[16px] leading-[1.68] text-[#202B2B] m-0">
+              {item.body}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <EcommerceIntakeSection
+    headline="Launching a new store or upgrading an existing one?"
+    buttonText="Request a Store Scope & Prototype"
+    contextTag="D2C Storefront Development"
+  />
+</EcommerceShell>

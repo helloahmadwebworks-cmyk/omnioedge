@@ -71,35 +71,35 @@ const displayStages: Stage[] = phases && phases.length > 0
 ---
 
 <section class="py-20 lg:py-24 bg-canvas border-t border-hairline" id="process">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-    <div class="max-w-[780px] mb-14">
-      <span class="arch-eyebrow block mb-4">
-        DELIVERY ARCHITECTURE
-      </span>
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+    <div class="max-w-[780px] mb-12">
+      <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3 m-0">
+        Delivery Architecture
+      </p>
       <h2 class="arch-heading mb-4">
         How we engineer predictable outcomes.
       </h2>
-      <p class="font-sans text-ink-secondary text-[16px] leading-relaxed m-0">
+      <p class="font-sans text-ink-secondary text-[17.5px] leading-relaxed m-0">
         A structured methodology designed to eliminate surprises and connect every technical deliverable directly to verified commercial returns.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {displayStages.map((stage) => (
-        <div class="arch-bento flex flex-col justify-between space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#111315]/15 bg-white rounded-[4px] overflow-hidden">
+      {displayStages.map((stage, idx) => (
+        <div class={`p-7 sm:p-8 flex flex-col justify-between space-y-5 border-[#111315]/12 border-b ${idx % 2 === 1 ? 'md:border-l lg:border-l-0' : ''} ${idx % 3 !== 0 ? 'lg:border-l' : ''}`}>
           <div class="space-y-3">
             <div class="flex items-baseline justify-between">
-              <span class="font-mono text-sm font-medium text-ember-dot">({stage.number})</span>
-              <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-muted">{stage.step}</span>
+              <span class="font-serif-editorial italic text-[32px] leading-none text-[#D94E1F] tabular-figures">{stage.number}</span>
+              <span class="font-mono text-[12px] uppercase tracking-[0.04em] text-[#5C5E63]">{stage.step}</span>
             </div>
-            <h3 class="font-display text-[22px] tracking-[-0.02em] text-ink font-semibold leading-snug m-0">
+            <h3 class="font-display text-[22px] tracking-[-0.02em] text-[#111315] font-semibold leading-snug m-0">
               {stage.title}
             </h3>
-            <p class="font-sans text-ink-secondary text-[15px] leading-relaxed m-0">
+            <p class="font-sans text-[#3F434B] text-[16px] leading-[1.65] m-0">
               {stage.desc}
             </p>
           </div>
-          <div class="pt-3 border-t border-hairline font-mono text-[11px] text-ink uppercase tracking-[0.06em]">
+          <div class="pt-4 border-t border-[#111315]/12 font-mono text-[12.5px] text-[#0D6E5B] font-medium">
             Output: {stage.deliverable}
           </div>
         </div>

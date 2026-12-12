@@ -1,6 +1,7 @@
 ---
 // src/pages/ideology.astro — Our Ideology & Why OmnioEdge Exists
 import MarketingLayout from '../layouts/MarketingLayout.astro';
+import InteractiveHotspotImage, { type HotspotItem } from '../components/ui/InteractiveHotspotImage.astro';
 import { constructMetadata } from '../lib/seo/metadata';
 import { buildFAQSchema } from '../lib/seo/schema';
 import { siteConfig } from '../lib/site-config';
@@ -72,6 +73,49 @@ const beliefs = [
     num: '05',
     title: 'Commit Less, Deliver More',
     body: 'We avoid inflated pitch decks and dramatic promises. Every scope is documented plainly in writing with honest delivery dates, and we let finished work, execution speed, and monthly revenue attribution do the talking.',
+  },
+];
+
+const architectureHotspots: HotspotItem[] = [
+  {
+    id: 'uae-counsel',
+    num: '01',
+    label: 'UAE LEADERSHIP · AJMAN / DUBAI',
+    title: 'Senior Buyer-Side Diagnosis & Counsel',
+    detail: '16 years of UAE commercial, retail, distribution, and ecommerce P&L judgement remains directly involved from your first 14-day Edge Audit through every weekly milestone review.',
+    metric: '100% Direct Founder Access',
+    x: 20,
+    y: 44,
+  },
+  {
+    id: 'omni-spec',
+    num: '02',
+    label: 'GOVERNANCE CONTRACT',
+    title: 'Fixed Written Omni Plan & Client Custody',
+    detail: 'Zero open-ended agency retainers. Exact deliverables, schedules, and acceptance criteria are agreed upfront in writing, while every repo, domain, and ad account stays registered in your name.',
+    metric: 'Zero Vendor Lock-In',
+    x: 46,
+    y: 34,
+  },
+  {
+    id: 'india-bench',
+    num: '03',
+    label: 'NOIDA DELIVERY ENGINE · SECTOR 63',
+    title: '70+ Full-Time Technical & Creative Specialists',
+    detail: 'Execution runs directly through our family-business sister concern managing international web, ERP/CRM, search, and AI software builds without inflated Dubai agency middleman overheads.',
+    metric: '70+ Specialists in India',
+    x: 74,
+    y: 46,
+  },
+  {
+    id: 'trace-ledger',
+    num: '04',
+    label: 'COMMERCIAL ATTRIBUTION',
+    title: 'Monthly Trace Report (Click to Closed Revenue)',
+    detail: 'Plain-English reporting links engineering speed, organic search/GEO visibility, and AI qualification directly to verified pipeline and net dirham contribution.',
+    metric: 'Monthly Audit Cadence',
+    x: 50,
+    y: 74,
   },
 ];
 ---
@@ -235,6 +279,44 @@ const beliefs = [
       <p class="font-sans text-[17px] leading-[1.68] text-[#111315] font-medium border-l-2 border-[#D94E1F] pl-5 max-w-[68ch] m-0">
         The result is direct: senior UAE market judgement paired with full-bench delivery depth, accountable under a single contract and schedule.
       </p>
+
+      <!-- Interactive Operating Architecture Schematic -->
+      <InteractiveHotspotImage
+        eyebrow="OPERATING ARCHITECTURE"
+        title="UAE Commercial Counsel ↔ 70+ Specialist Noida Delivery Model"
+        badge="Inspect nodes 01–04"
+        theme="alabaster"
+        aspectClass="aspect-[16/9] sm:aspect-[21/9] min-h-[250px]"
+        hotspots={architectureHotspots}
+        caption="Select any numbered node (01–04) to zoom and read how accountability stays intact across borders."
+      >
+        <svg slot="visual" viewBox="0 0 1000 420" class="w-full h-full block" aria-hidden="true">
+          <rect width="1000" height="420" fill="#111315" />
+          <path
+            d="M125 0 V420 M250 0 V420 M375 0 V420 M500 0 V420 M625 0 V420 M750 0 V420 M875 0 V420 M0 105 H1000 M0 210 H1000 M0 315 H1000"
+            stroke="rgba(250,248,245,0.06)"
+            stroke-width="1"
+            fill="none"
+          />
+          <!-- Left Node: UAE Counsel -->
+          <rect x="64" y="94" width="272" height="176" fill="#171A1E" stroke="#D94E1F" stroke-width="1.5" />
+          <text x="88" y="132" fill="#FF7A4D" font-size="12.5" font-family="JetBrains Mono, monospace">AJMAN &amp; DUBAI · UAE</text>
+          <text x="88" y="168" fill="#FAF8F5" font-size="22" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">UAE Commercial Strategy</text>
+          <text x="88" y="200" fill="rgba(250,248,245,0.7)" font-size="14" font-family="Plus Jakarta Sans, sans-serif">16 Years Operator Leadership</text>
+          <!-- Center Connecting Bridge -->
+          <line x1="336" y1="182" x2="664" y2="182" stroke="#0D6E5B" stroke-width="2" />
+          <rect x="382" y="102" width="160" height="58" fill="#111315" stroke="rgba(250,248,245,0.28)" />
+          <text x="462" y="136" text-anchor="middle" fill="#FAF8F5" font-size="13" font-family="JetBrains Mono, monospace">FIXED OMNI PLAN</text>
+          <!-- Right Node: India Bench -->
+          <rect x="664" y="94" width="272" height="176" fill="#171A1E" stroke="#34D399" stroke-width="1.5" />
+          <text x="688" y="132" fill="#34D399" font-size="12.5" font-family="JetBrains Mono, monospace">SECTOR 63 NOIDA · INDIA</text>
+          <text x="688" y="168" fill="#FAF8F5" font-size="22" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">70+ Dedicated Specialists</text>
+          <text x="688" y="200" fill="rgba(250,248,245,0.7)" font-size="14" font-family="Plus Jakarta Sans, sans-serif">Design, Web, SEO, ERP &amp; AI</text>
+          <!-- Bottom Feedback Loop -->
+          <rect x="280" y="294" width="440" height="72" fill="#171A1E" stroke="rgba(250,248,245,0.2)" />
+          <text x="500" y="335" text-anchor="middle" fill="#FAF8F5" font-size="14" font-family="JetBrains Mono, monospace">TRACE REPORT · SINGLE CONTRACT · 100% CLIENT IP</text>
+        </svg>
+      </InteractiveHotspotImage>
     </div>
   </section>
 

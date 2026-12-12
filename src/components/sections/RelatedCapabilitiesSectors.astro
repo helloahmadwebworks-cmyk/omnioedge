@@ -49,20 +49,20 @@ const sectorLinks = [
 ];
 ---
 
-<section class="py-16 lg:py-20 bg-canvas border-t border-hairline overflow-x-clip">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-10">
+<section class="py-16 lg:py-22 bg-canvas border-t border-hairline overflow-x-clip">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
 
     <!-- Recommended Flagship Programme + Edge Audit CTA Spotlight -->
     {matchedProgramme && matchedProgramme.slug !== currentSlug && (
-      <div class="rounded-[24px] bg-[#111315] text-[#FAF8F5] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-white/12">
+      <div class="rounded-[4px] bg-[#111315] text-[#FAF8F5] p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-[#111315]">
         <div class="space-y-2 max-w-[68ch]">
-          <span class="font-mono text-[13px] font-semibold text-[#FF7A4D] block">
+          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">
             Next logical step &middot; Flagship programme {matchedProgramme.number}
           </span>
-          <h2 class="font-display text-[22px] sm:text-[26px] font-semibold !text-[#FAF8F5] m-0">
+          <h2 class="font-display text-[22px] sm:text-[27px] font-semibold !text-[#FAF8F5] m-0">
             {matchedProgramme.title}
           </h2>
-          <p class="font-sans text-[15.5px] text-white/80 leading-relaxed m-0">
+          <p class="font-sans text-[16px] text-white/80 leading-relaxed m-0">
             {matchedProgramme.stackSummary}
           </p>
         </div>
@@ -83,17 +83,17 @@ const sectorLinks = [
       </div>
     )}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-2">
       
       <div class="lg:col-span-6 space-y-4">
-        <span class="arch-eyebrow block">
+        <span class="font-mono text-[12.5px] font-medium text-[#5C5E63] uppercase tracking-[0.04em] block">
           Complementary capabilities
         </span>
         <div class="flex flex-wrap gap-2.5">
           {displayCapabilities.map((link) => (
             <a 
               href={link.href}
-              class="inline-flex min-h-[44px] items-center font-sans text-[14px] font-medium px-4 py-2 rounded-full bg-surface border border-hairline text-ink hover:border-ink hover:bg-ink hover:text-surface transition-colors"
+              class="inline-flex min-h-[44px] items-center font-sans text-[14.5px] font-medium px-4 py-2 rounded-[4px] bg-white border border-[#111315]/16 text-[#111315] hover:border-[#111315] hover:bg-[#111315] hover:text-[#FAF8F5] transition-colors"
             >
               {link.label} &rarr;
             </a>
@@ -102,14 +102,14 @@ const sectorLinks = [
       </div>
 
       <div class="lg:col-span-4 space-y-4">
-        <span class="arch-eyebrow block">
+        <span class="font-mono text-[12.5px] font-medium text-[#5C5E63] uppercase tracking-[0.04em] block">
           Core UAE sectors
         </span>
         <div class="flex flex-wrap gap-2.5">
           {sectorLinks.map((link) => (
             <a 
               href={link.href}
-              class="inline-flex min-h-[44px] items-center font-sans text-[14px] font-medium px-4 py-2 rounded-full bg-surface border border-hairline text-ink hover:border-ember-dot hover:text-ember-dot transition-colors"
+              class="inline-flex min-h-[44px] items-center font-sans text-[14.5px] font-medium px-4 py-2 rounded-[4px] bg-white border border-[#111315]/16 text-[#111315] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
             >
               {link.label} &rarr;
             </a>
@@ -118,8 +118,8 @@ const sectorLinks = [
       </div>
 
       <div class="lg:col-span-2 space-y-4">
-        <span class="arch-eyebrow block">
-          TEARDOWNS
+        <span class="font-mono text-[12.5px] font-medium text-[#5C5E63] uppercase tracking-[0.04em] block">
+          Teardowns
         </span>
         <a 
           href="/insights/"

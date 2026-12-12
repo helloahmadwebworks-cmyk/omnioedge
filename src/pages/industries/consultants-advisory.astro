@@ -1,0 +1,1033 @@
+---
+// src/pages/industries/consultants-advisory.astro — Consultants & Advisory Firms Extended Growth Arm Page
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { constructMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbsSchema, buildFAQSchema, buildServiceSchema } from '../../lib/seo/schema';
+import { siteConfig } from '../../lib/site-config';
+
+const seo = constructMetadata(
+  {
+    title: 'Consultants & Advisory Firms Marketing Arm | OmnioEdge',
+    description:
+      'Turn deep domain expertise into a steady pipeline of qualified client mandates. Partner-led LinkedIn branding, positioning, collaterals, portals, search/AI visibility, and mandate pipeline systems.',
+  },
+  'industries/consultants-advisory'
+);
+
+const breadcrumbs = [
+  { name: 'Industries', url: '/industries/' },
+  { name: 'Consultants & Advisory Firms', url: '/industries/consultants-advisory/' },
+];
+
+const advisoryFaqs = [
+  {
+    question: 'How much time does LinkedIn personal branding require from busy partners?',
+    answer:
+      'Roughly 45 to 60 minutes per month. We conduct a structured monthly interview to capture your real client insights, regulatory views, and case lessons, then draft, refine, and schedule posts for your sign-off.',
+  },
+  {
+    question: 'Can you work within strict financial, tax, or legal compliance rules?',
+    answer:
+      'Yes. We never use exaggerated promises, unverified return claims, or aggressive sales language. Every page, post, and outreach message goes through your approval workflow before publication.',
+  },
+  {
+    question: 'Should we invest in LinkedIn outreach, paid ads, or SEO first?',
+    answer:
+      'It depends on your ticket size and urgency. High-ticket B2B advisory often starts with partner LinkedIn positioning, sharp collaterals, and targeted LinkedIn outreach for near-term conversations, paired with search-ready service pages for compounding inbound demand.',
+  },
+  {
+    question: 'Do we need a full website rebuild before running lead generation?',
+    answer:
+      'Not always. If your core site is credible, we can launch focused landing pages, updated partner profiles, and a corporate brochure first while planning a phased website upgrade in parallel.',
+  },
+  {
+    question: 'Why partner with OmnioEdge instead of hiring an in-house marketing executive?',
+    answer:
+      'One junior hire rarely combines brand strategy, executive copywriting, web development, LinkedIn outreach, paid media, and design. OmnioEdge gives you founder-led commercial strategy backed by specialist execution across all disciplines at a predictable structure.',
+  },
+];
+
+const advisorySchemas = [
+  {
+    '@type': 'WebPage',
+    '@id': 'https://omnioedge.com/industries/consultants-advisory/#webpage',
+    url: 'https://omnioedge.com/industries/consultants-advisory/',
+    name: 'Consultants & Advisory Firms Marketing Arm | OmnioEdge',
+    description:
+      'Extended marketing and growth partner for independent consultants, boutique practices, and multi-partner advisory firms across the UAE, GCC, and international markets.',
+    inLanguage: 'en-AE',
+  },
+  buildServiceSchema({
+    title: 'Consultants & Advisory Firms Marketing Arm',
+    summary:
+      'Partner-led LinkedIn personal branding, practice positioning, collaterals, custom practice websites, search and AI discovery, and targeted mandate generation.',
+    slug: 'industries/consultants-advisory',
+    url: 'https://omnioedge.com/industries/consultants-advisory/',
+  }),
+  buildFAQSchema(advisoryFaqs),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const sectorsServed = [
+  {
+    num: '01',
+    title: 'Tax, Accounting, Audit & E-Invoicing Firms',
+    body: 'Corporate tax, VAT compliance, bookkeeping, forensic audit, fractional CFO, and FTA e-invoicing advisory practices.',
+  },
+  {
+    num: '02',
+    title: 'Financial, Banking & Investment Advisory',
+    body: 'Corporate banking setup, credit structuring, wealth management, M&A, and cross-border investment consultants.',
+  },
+  {
+    num: '03',
+    title: 'Management, Strategy & Business Setup Consultants',
+    body: 'Operational governance, market entry, mainland and free zone structuring, PRO, and corporate restructuring advisors.',
+  },
+  {
+    num: '04',
+    title: 'IT, Cybersecurity, Data & Digital Transformation',
+    body: 'Cloud, ERP, AI implementation, compliance, and systems architecture consultancies.',
+  },
+  {
+    num: '05',
+    title: 'HR, Executive Search & Organisational Advisory',
+    body: 'Talent acquisition, leadership coaching, Emiratisation and labour compliance, and culture consultants.',
+  },
+  {
+    num: '06',
+    title: 'Legal, Risk, Governance & Compliance Practices',
+    body: 'Corporate commercial counsel, regulatory risk, ESG, and family-office governance advisors.',
+  },
+  {
+    num: '07',
+    title: 'Health, Wellness, Fitness & Longevity Consultants',
+    body: 'Clinical advisory, corporate wellness, sports performance, nutrition, and executive health practices.',
+  },
+  {
+    num: '08',
+    title: 'Travel, Mobility, Relocation & Lifestyle Advisory',
+    body: 'Corporate travel management, residency and visa advisory, concierge, and bespoke destination planners.',
+  },
+];
+
+const bottlenecks = [
+  {
+    num: '01',
+    title: 'Invisible partner expertise',
+    body: 'Senior partners hold decades of institutional insight, yet their LinkedIn profiles and websites read like generic service menus.',
+  },
+  {
+    num: '02',
+    title: 'Commodity positioning',
+    body: 'Without a clear point of view or sector angle, buyers compare you on fee rather than judgment.',
+  },
+  {
+    num: '03',
+    title: 'Feast-or-famine pipeline',
+    body: 'Relying purely on word of mouth leaves growth to chance, with no predictable way to reach new decision-makers between referrals.',
+  },
+  {
+    num: '04',
+    title: 'Disconnected assets',
+    body: 'Proposals, capability decks, landing pages, and social content tell different stories instead of reinforcing one sharp thesis.',
+  },
+];
+
+const pillars = [
+  {
+    num: 'PILLAR 01',
+    title: 'Executive & LinkedIn Personal Branding',
+    microLine: 'People hire partners, not logos.',
+    items: [
+      {
+        name: 'Founder & Partner LinkedIn Strategy',
+        desc: 'Profile architecture, headline and about positioning, and featured proof assets built around real buyer problems.',
+      },
+      {
+        name: 'Ghostwritten Thought Leadership',
+        desc: 'Weekly posts, regulatory and market breakdowns, and client-case insights written in your authentic voice—never generic AI filler.',
+      },
+      {
+        name: 'LinkedIn Company Page & Social Presence',
+        desc: 'Cohesive firm-wide editorial rhythm across LinkedIn and relevant secondary channels so partners and brand reinforce each other.',
+      },
+    ],
+  },
+  {
+    num: 'PILLAR 02',
+    title: 'Firm Positioning, Identity & Collaterals',
+    microLine: 'Look like the safest decision in the room.',
+    items: [
+      {
+        name: 'Brand Strategy & Positioning',
+        desc: 'Define your practice thesis, ideal client profile, service architecture, and differentiation against larger or cheaper competitors.',
+      },
+      {
+        name: 'Company Branding & Visual System',
+        desc: 'Refined visual identity, typography, and presentation standards suited to corporate, financial, and executive buyers.',
+      },
+      {
+        name: 'Company Marketing Collaterals',
+        desc: 'Corporate brochures, capability statements, pitch decks, service one-pagers, proposal templates, and event handouts.',
+      },
+    ],
+  },
+  {
+    num: 'PILLAR 03',
+    title: 'Website Development, Maintenance & Search/AI Discovery',
+    microLine: 'Be the answer when buyers search—and when AI recommends.',
+    items: [
+      {
+        name: 'Custom Website & Practice Portals',
+        desc: 'Fast, clear, mobile-ready websites built around interactive prototypes first, featuring partner bios, service frameworks, and consultation booking.',
+      },
+      {
+        name: 'Ongoing Website Maintenance & Security',
+        desc: 'Regular updates, speed monitoring, content additions, and technical upkeep so your site stays sharp without internal distraction.',
+      },
+      {
+        name: 'Search, Answer Engine & AI Discovery Structure',
+        desc: 'Deep service pages, regulatory explainers, and structured FAQs so prospective clients find and trust your firm across Google and AI assistants.',
+      },
+    ],
+  },
+  {
+    num: 'PILLAR 04',
+    title: 'Targeted Lead Generation & Pipeline Systems',
+    microLine: 'Conversations with decision-makers, not clicks from tourists.',
+    items: [
+      {
+        name: 'Disciplined LinkedIn Outreach',
+        desc: 'Targeted, non-spammy connection and conversation workflows aimed at founders, CFOs, HR heads, or decision-makers in your target sectors.',
+      },
+      {
+        name: 'Paid Search & LinkedIn Campaigns',
+        desc: 'High-intent Google Search and LinkedIn Lead Gen campaigns built around specific pain points (such as corporate tax deadlines, CFO advisory, or ERP selection).',
+      },
+      {
+        name: 'Landing Pages, CRM & Automated Intake',
+        desc: 'Dedicated consultation pages, calendar booking, CRM pipeline setup, and instant chat triage so every enquiry is logged and followed up promptly.',
+      },
+    ],
+  },
+];
+
+const practiceAreas = [
+  'Tax/Accounting',
+  'Financial/Banking',
+  'Management/Setup',
+  'IT/Cyber',
+  'HR',
+  'Legal',
+  'Health/Wellness',
+  'Travel/Mobility',
+  'Other',
+] as const;
+
+const googleFontsUrl =
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
+---
+
+<BaseLayout seo={seo} customSchema={advisorySchemas}>
+  <link rel="stylesheet" href={googleFontsUrl} />
+
+  <div class="ad-shell bg-[#F4F1E8] text-[#202B2B] min-h-screen flex flex-col justify-between overflow-x-clip">
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-[#102E32]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-5">
+        <div class="flex items-center gap-4 min-w-0">
+          <a
+            href="/"
+            class="ad-serif text-[26px] font-medium tracking-[-0.03em] text-[#102E32] no-underline shrink-0"
+            aria-label="OmnioEdge home"
+          >
+            OmnioEdge
+          </a>
+          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#102E32]/20" aria-hidden="true"></span>
+          <span class="hidden md:inline-block ad-mono text-[12px] text-[#202B2B]/75 truncate">
+            Consultants &amp; Advisory Practice
+          </span>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[14px] font-medium text-[#202B2B] whitespace-nowrap" aria-label="Consultants page sections">
+          <a href="#overview" class="hover:text-[#102E32] transition-colors">Overview</a>
+          <a href="#who-we-serve" class="hover:text-[#102E32] transition-colors">Who We Serve</a>
+          <a href="#services" class="hover:text-[#102E32] transition-colors">Services</a>
+          <a href="#client-work" class="hover:text-[#102E32] transition-colors">Client Work</a>
+          <a href="#process" class="hover:text-[#102E32] transition-colors">Process</a>
+          <a href="#faqs" class="hover:text-[#102E32] transition-colors">FAQs</a>
+          <a href="#start" class="hover:text-[#102E32] transition-colors">Start</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="/industries/real-estate/"
+            class="hidden xl:inline-flex min-h-[42px] items-center px-3 font-medium text-[14px] text-[#102E32] underline underline-offset-4 whitespace-nowrap"
+          >
+            Real Estate
+          </a>
+          <a
+            href="#start"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 sm:px-5 py-2 text-[14px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors whitespace-nowrap shrink-0"
+          >
+            Start with an Edge Audit
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-grow">
+      <!-- 2. Hero Section (Obsidian Teal #102E32 Anchor) -->
+      <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block ad-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+              CONSULTANTS &amp; ADVISORY FIRMS &middot; EXTENDED MARKETING &amp; GROWTH ARM
+            </span>
+
+            <h1
+              class="ad-serif font-normal tracking-[-0.025em] !text-[#F4F1E8] m-0"
+              style="font-size: clamp(2.45rem, 4.7vw, 4.25rem); line-height: 1.07;"
+            >
+              Turn deep domain expertise into a steady pipeline of{' '}
+              <em class="italic text-[#D5F36B]">qualified client mandates.</em>
+            </h1>
+
+            <p class="ad-serif italic text-[23px] sm:text-[26px] leading-[1.35] text-[#D5F36B] m-0">
+              You sell judgment. Buyers judge you before they ever speak to you.
+            </p>
+
+            <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[58ch] m-0">
+              Advisory firms win on trust, authority, and clarity—not loud sales tactics. OmnioEdge partners with independent consultants, boutique practices, and multi-partner advisory firms across the UAE, GCC, and international markets to build partner-led LinkedIn authority, crisp positioning, high-trust websites, sales collaterals, and predictable inbound and outbound lead generation.
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+              <a
+                href="#start"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors text-center"
+              >
+                Book a Practice Edge Audit
+              </a>
+              <a
+                href="#process"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] border border-[#F4F1E8]/45 px-6 py-3.5 text-[15.5px] font-medium text-[#F4F1E8] hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors text-center"
+              >
+                See How We Work With Firms
+              </a>
+            </div>
+          </div>
+
+          <!-- Right-Side Summary Card -->
+          <div class="lg:col-span-5">
+            <aside
+              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-9 space-y-6"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <div class="border-b border-[#729B96]/25 pb-4">
+                <span class="ad-mono text-[12px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
+                  BUILT FOR TRUST-DRIVEN PRACTICES
+                </span>
+              </div>
+
+              <div class="divide-y divide-[#729B96]/20 space-y-5">
+                <div class="pt-1 space-y-1.5">
+                  <h2 class="ad-serif text-[22px] font-normal text-[#D5F36B] m-0">
+                    Partner-led visibility
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.6] text-[#F4F1E8]/85 m-0">
+                    Position founders and senior advisors on LinkedIn and in search without sounding promotional.
+                  </p>
+                </div>
+
+                <div class="pt-5 space-y-1.5">
+                  <h2 class="ad-serif text-[22px] font-normal text-[#D5F36B] m-0">
+                    Institutional-grade presentation
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.6] text-[#F4F1E8]/85 m-0">
+                    Websites, brochures, capability decks, and case studies that match the calibre of your advice.
+                  </p>
+                </div>
+
+                <div class="pt-5 space-y-1.5">
+                  <h2 class="ad-serif text-[22px] font-normal text-[#D5F36B] m-0">
+                    Qualified mandate pipeline
+                  </h2>
+                  <p class="text-[15.5px] leading-[1.6] text-[#F4F1E8]/85 m-0">
+                    Combine organic authority, targeted paid ads, and disciplined LinkedIn outreach into booked discovery calls.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Consulting & Advisory Sectors We Serve (#F4F1E8 Warm Porcelain Canvas) -->
+      <section id="who-we-serve" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+                SECTORS WE SERVE
+              </span>
+              <h2
+                class="ad-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1;"
+              >
+                Structured for specialised practices where credibility decides the shortlist.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+                Different mandates, same commercial rule: buyers shortlist the firm that explains the problem clearest.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden">
+            {sectorsServed.map((sector, idx) => (
+              <article
+                class={`p-7 space-y-3 border-[#102E32]/12 ${idx % 4 !== 0 ? 'lg:border-l' : ''} ${idx % 2 === 1 ? 'md:border-l lg:border-l' : ''} ${idx < 4 ? 'lg:border-b' : ''} ${idx < 6 ? 'md:border-b lg:border-b-0' : ''} ${idx < 4 ? 'lg:border-b' : ''} ${idx < 7 ? 'border-b md:border-b' : ''} last:border-b-0`}
+              >
+                <span class="ad-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">
+                  {sector.num}
+                </span>
+                <h3 class="ad-serif text-[21px] font-normal text-[#102E32] leading-snug m-0">
+                  {sector.title}
+                </h3>
+                <p class="text-[15px] leading-[1.62] text-[#202B2B] m-0">
+                  {sector.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Why Generic Agencies Fail Consulting Firms (#102E32 Obsidian Teal Band) -->
+      <section id="overview" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#729B96]/25">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
+                THE CONSULTING BOTTLENECK
+              </span>
+              <h2
+                class="ad-serif font-normal tracking-[-0.02em] text-[#F4F1E8] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.15rem); line-height: 1.09;"
+              >
+                Your advice is senior. Your digital presence looks junior.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="ad-serif italic text-[22px] leading-[1.45] text-[#D5F36B] m-0">
+                Referrals built your practice. They will not scale it on a schedule.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {bottlenecks.map((item) => (
+              <article
+                class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 space-y-3"
+                style="border: 1px solid rgba(114, 155, 150, 0.3);"
+              >
+                <span class="ad-mono text-[12.5px] text-[#D5F36B] block tabular-figures">
+                  GAP {item.num}
+                </span>
+                <h3 class="ad-serif text-[25px] font-normal text-[#F4F1E8] m-0">
+                  {item.title}
+                </h3>
+                <p class="text-[16px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  {item.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Recommended Services for Consulting & Advisory Firms (#F4F1E8 Warm Porcelain Canvas) -->
+      <section id="services" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26 border-b border-[#102E32]/14">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+                SERVICES
+              </span>
+              <h2
+                class="ad-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.15rem); line-height: 1.09;"
+              >
+                An integrated growth system built around partner authority and qualified enquiries.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+                Engage OmnioEdge as your extended marketing arm—or start with the specific foundation your practice needs first.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-10">
+            {pillars.map((pillar) => (
+              <div class="border-t border-[#102E32]/16 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-4 space-y-2.5">
+                  <span class="ad-mono text-[12.5px] font-semibold text-[#102E32] block">
+                    {pillar.num}
+                  </span>
+                  <h3 class="ad-serif text-[26px] sm:text-[29px] font-normal text-[#102E32] leading-snug m-0">
+                    {pillar.title}
+                  </h3>
+                  <p class="ad-serif italic text-[18.5px] text-[#202B2B]/85 m-0">
+                    {pillar.microLine}
+                  </p>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {pillar.items.map((srv) => (
+                    <div class="rounded-[4px] border border-[#102E32]/16 bg-white p-6 space-y-2.5">
+                      <h4 class="text-[17px] font-semibold text-[#102E32] leading-snug m-0">
+                        {srv.name}
+                      </h4>
+                      <p class="text-[15px] leading-[1.62] text-[#202B2B] m-0">
+                        {srv.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Selected Advisory & Corporate Engagements (#102E32 Obsidian Teal Band) -->
+      <section id="client-work" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#729B96]/25">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
+                CLIENT WORK
+              </span>
+              <h2
+                class="ad-serif font-normal tracking-[-0.02em] text-[#F4F1E8] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1;"
+              >
+                How we position and equip advisory firms.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="text-[17px] leading-[1.68] text-[#F4F1E8]/85 m-0">
+                Institutional credibility, translated into clear commercial architecture.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Engagement 01 -->
+            <article
+              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                  <span class="ad-mono text-[12px] text-[#D5F36B]">ENGAGEMENT 01</span>
+                  <a
+                    href="https://aureviaconsultant.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ad-mono text-[12px] text-[#F4F1E8] underline underline-offset-4 hover:text-[#D5F36B]"
+                  >
+                    aureviaconsultant.com &#8599;
+                  </a>
+                </div>
+                <h3 class="ad-serif text-[24px] font-normal text-[#F4F1E8] leading-snug m-0">
+                  Engagement 01 — Aurevia Consultants LLC
+                </h3>
+                <p class="ad-mono text-[12px] text-[#729B96] m-0">
+                  Tax, Corporate Banking, Investment &amp; Management Advisory &middot; Dubai
+                </p>
+                <p class="text-[14.5px] font-semibold text-[#D5F36B] m-0">
+                  Brand Positioning &middot; Corporate Brochure &middot; Web Content &amp; Architecture
+                </p>
+                <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  Translated three decades of institutional banking and financial advisory experience into a clear four-discipline structure, executive partner profiles, and a 4-panel corporate brochure built for SMEs, family offices, and cross-border corporates.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#729B96]/20">
+                <a
+                  href="https://aureviaconsultant.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#D5F36B] hover:underline underline-offset-4"
+                >
+                  <span>Visit aureviaconsultant.com</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Engagement 02 -->
+            <article
+              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                  <span class="ad-mono text-[12px] text-[#D5F36B]">ENGAGEMENT 02</span>
+                  <span class="ad-mono text-[12px] text-[#F4F1E8]/70">BENCHMARK</span>
+                </div>
+                <h3 class="ad-serif text-[24px] font-normal text-[#F4F1E8] leading-snug m-0">
+                  Engagement 02 — Tax, Audit &amp; Compliance Advisory (taxconnect.ae / haluae.com Benchmark)
+                </h3>
+                <p class="ad-mono text-[12px] text-[#729B96] m-0">
+                  UAE Corporate Tax, VAT, Audit &amp; Fractional CFO Practices
+                </p>
+                <p class="text-[14.5px] font-semibold text-[#D5F36B] m-0">
+                  Search &amp; Explainer Content &middot; Service Architecture &middot; Consultation Funnels
+                </p>
+                <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  Structured clear regulatory guidance, threshold explainers, and service pathways that turn deadline-driven searches into booked advisory consultations.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#729B96]/20">
+                <a
+                  href="/portfolio/"
+                  class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
+                >
+                  <span>Inspect live advisory builds</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Engagement 03 -->
+            <article
+              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+            >
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                  <span class="ad-mono text-[12px] text-[#D5F36B]">ENGAGEMENT 03</span>
+                  <span class="ad-mono text-[12px] text-[#F4F1E8]/70">B2B PRACTICE</span>
+                </div>
+                <h3 class="ad-serif text-[24px] font-normal text-[#F4F1E8] leading-snug m-0">
+                  Engagement 03 — Specialist B2B &amp; Executive Consulting Practice
+                </h3>
+                <p class="ad-mono text-[12px] text-[#729B96] m-0">
+                  Management, HR, IT or Health Advisory
+                </p>
+                <p class="text-[14.5px] font-semibold text-[#D5F36B] m-0">
+                  Partner LinkedIn Positioning &middot; Targeted Outreach &middot; CRM &amp; Booking Flow
+                </p>
+                <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  Aligned partner thought leadership with targeted decision-maker outreach and clean calendar routing to build steady monthly discovery calls.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#729B96]/20">
+                <a
+                  href="#start"
+                  class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
+                >
+                  <span>Discuss your practice scope</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. How We Work With Consulting Practices (#F4F1E8 Warm Porcelain Canvas) -->
+      <section id="process" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+                PROCESS
+              </span>
+              <h2
+                class="ad-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+                style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1;"
+              >
+                One hour of your insight. End-to-end execution by us.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-5">
+              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+                Senior consultants bill by expertise, not marketing admin. Our process protects your calendar.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-y border-[#102E32]/16 divide-y md:divide-y-0 lg:divide-x divide-[#102E32]/14">
+            <article class="py-8 lg:pr-7 space-y-3">
+              <span class="ad-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">01</span>
+              <h3 class="ad-serif text-[23px] font-normal text-[#102E32] m-0">
+                Practice Edge Audit
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                We review your current positioning, partner LinkedIn presence, website, collaterals, and client acquisition gaps, delivering a one-page <strong>Edge Map</strong> and three ranked moves.
+              </p>
+            </article>
+
+            <article class="py-8 md:border-l lg:border-l-0 lg:px-7 border-[#102E32]/14 space-y-3">
+              <span class="ad-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">02</span>
+              <h3 class="ad-serif text-[23px] font-normal text-[#102E32] m-0">
+                Omni Plan &amp; Scope
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                Fixed deliverables, timeline, clear commercial governance, and named contributors agreed in writing before execution starts.
+              </p>
+            </article>
+
+            <article class="py-8 md:border-t lg:border-t-0 lg:px-7 border-[#102E32]/14 space-y-3">
+              <span class="ad-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">03</span>
+              <h3 class="ad-serif text-[23px] font-normal text-[#102E32] m-0">
+                Prototype, Content &amp; System Build
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                We build interactive web prototypes before visual design, interview partners briefly to draft authentic thought leadership and collaterals, and configure CRM, outreach, and ad workflows.
+              </p>
+            </article>
+
+            <article class="py-8 md:border-t md:border-l lg:border-t-0 lg:pl-7 border-[#102E32]/14 space-y-3">
+              <span class="ad-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">04</span>
+              <h3 class="ad-serif text-[23px] font-normal text-[#102E32] m-0">
+                Trace Report &amp; Refinement
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                Plain-language monthly reporting connecting content, search, outreach, and ad spend directly to qualified consultations and mandates.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Frequently Asked Questions (#102E32 Obsidian Teal Band) -->
+      <section id="faqs" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#729B96]/25">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
+            <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
+              FAQS
+            </span>
+            <h2
+              class="ad-serif font-normal tracking-[-0.02em] text-[#F4F1E8] m-0"
+              style="font-size: clamp(2rem, 3.6vw, 2.95rem); line-height: 1.1;"
+            >
+              Straight answers for managing partners and independent consultants.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 border-y border-[#729B96]/30 divide-y divide-[#729B96]/25">
+            {advisoryFaqs.map((faq, idx) => (
+              <article class="py-7 space-y-2.5">
+                <span class="ad-mono text-[12px] text-[#D5F36B] tabular-figures block">
+                  Q{String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 class="ad-serif text-[22px] font-normal text-[#F4F1E8] leading-snug m-0">
+                  {faq.question}
+                </h3>
+                <p class="text-[16px] leading-[1.7] text-[#F4F1E8]/85 m-0">
+                  {faq.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Closing Call to Action & Consultation Intake -->
+      <section id="start" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+              NEXT STEP
+            </span>
+            <h2
+              class="ad-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+              style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.09;"
+            >
+              Your expertise is proven. Make it unmistakable.
+            </h2>
+            <p class="text-[17.5px] leading-[1.68] text-[#202B2B] m-0">
+              Share your firm&apos;s website, practice areas, and whether your priority is partner branding, a new website and collaterals, or qualified lead generation. You will hear directly from the founder within one working day.
+            </p>
+
+            <div class="pt-4 border-t border-[#102E32]/16 space-y-2 text-[14.5px] text-[#202B2B]/85">
+              <div class="font-semibold text-[#102E32]">{siteConfig.legalName}</div>
+              <div>UAE: {siteConfig.uaeAddress}</div>
+              <div>India: {siteConfig.indiaAddress}</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-[4px] bg-[#102E32] text-[#F4F1E8] p-6 sm:p-10">
+              <form id="advisoryIntakeForm" class="space-y-5" novalidate>
+                <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="advName" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                      Name <span class="text-[#D5F36B]">*</span>
+                    </label>
+                    <input
+                      id="advName"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Partner or founder name"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="advFirm" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                      Firm / Practice Name <span class="text-[#D5F36B]">*</span>
+                    </label>
+                    <input
+                      id="advFirm"
+                      name="company"
+                      type="text"
+                      required
+                      placeholder="Advisory LLP / Practice"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="advArea" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                      Practice Area <span class="text-[#D5F36B]">*</span>
+                    </label>
+                    <select
+                      id="advArea"
+                      name="objective"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] text-[16px] focus:border-[#D5F36B]"
+                    >
+                      {practiceAreas.map((area) => (
+                        <option value={`Advisory: ${area}`}>{area}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="advContact" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                      Email or WhatsApp <span class="text-[#D5F36B]">*</span>
+                    </label>
+                    <input
+                      id="advContact"
+                      name="email"
+                      type="text"
+                      required
+                      placeholder="partner@firm.ae or +971 50 000 0000"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="advGoal" class="block text-[14px] font-medium text-[#F4F1E8] mb-2">
+                    Primary Goal
+                  </label>
+                  <textarea
+                    id="advGoal"
+                    name="message"
+                    rows="3"
+                    placeholder="Current website, and whether the priority is partner branding, website and collaterals, or qualified lead generation..."
+                    class="w-full min-h-[104px] px-4 py-3 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B] resize-none"
+                  ></textarea>
+                </div>
+
+                <div
+                  id="advFormError"
+                  class="hidden p-4 rounded-[4px] border border-[#D5F36B] bg-[#0B2225] text-[#D5F36B] text-[15px]"
+                  role="alert"
+                ></div>
+
+                <button
+                  id="advSubmitBtn"
+                  type="submit"
+                  class="w-full min-h-[54px] rounded-[4px] bg-[#D5F36B] text-[#102E32] text-[16px] font-semibold cursor-pointer border-0 hover:bg-[#e0fa85] transition-colors disabled:opacity-60 disabled:cursor-wait"
+                >
+                  Request a Practice Edge Audit
+                </button>
+              </form>
+
+              <div id="advFormSuccess" class="hidden space-y-5 py-4" aria-live="polite">
+                <span class="ad-mono text-[12.5px] font-semibold bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px] inline-block">
+                  REQUEST RECEIVED
+                </span>
+                <h3 class="ad-serif text-[28px] font-normal text-[#F4F1E8] m-0">
+                  Your Practice Edge Audit request has been logged.
+                </h3>
+                <p id="advSuccessMsg" class="text-[16px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+                  Founder Seemant will review your practice positioning and respond personally within one working day.
+                </p>
+                <div class="pt-3 flex flex-wrap gap-4">
+                  <a
+                    href={siteConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#102E32]"
+                  >
+                    Continue on WhatsApp
+                  </a>
+                  <button
+                    id="advResetBtn"
+                    type="button"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#729B96]/45 px-5 py-2.5 text-[14.5px] font-medium text-[#F4F1E8] bg-transparent cursor-pointer"
+                  >
+                    Submit another request
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scoped Obsidian Teal Footer -->
+    <footer class="bg-[#0B2225] text-[#F4F1E8] border-t border-[#729B96]/25 py-12">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#729B96]/25 pb-6">
+          <div class="flex flex-wrap items-center gap-6 text-[14.5px]">
+            <a href="/" class="hover:text-[#D5F36B] transition-colors">Home</a>
+            <a href="/portfolio/" class="hover:text-[#D5F36B] transition-colors">Portfolio</a>
+            <a href="/industries/consultants-advisory/" class="hover:text-[#D5F36B] transition-colors">Consultants &amp; Advisory</a>
+            <a href="/industries/real-estate/" class="hover:text-[#D5F36B] transition-colors">Real Estate</a>
+            <a href="/ecommerce/" class="hover:text-[#D5F36B] transition-colors">E-Commerce</a>
+            <a href="/ideology/" class="hover:text-[#D5F36B] transition-colors">Ideology</a>
+            <a href="/partnerships/" class="hover:text-[#D5F36B] transition-colors">Partnerships</a>
+          </div>
+          <span class="ad-mono text-[13px] text-[#729B96]">
+            {siteConfig.legalName} &middot; Everything considered. One edge.
+          </span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 text-[13.5px] text-[#F4F1E8]/75">
+          <div>UAE: {siteConfig.uaeAddress}</div>
+          <div>India: {siteConfig.indiaAddress}</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <style>
+    .ad-shell {
+      font-family: 'IBM Plex Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .ad-serif {
+      font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+    }
+    .ad-mono {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    .ad-arabic {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      font-size: 1.18em;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      function initAdvisoryForm() {
+        var form = document.getElementById('advisoryIntakeForm');
+        if (!form || form.dataset.advBound === 'true') return;
+        form.dataset.advBound = 'true';
+
+        var errBox = document.getElementById('advFormError');
+        var submitBtn = document.getElementById('advSubmitBtn');
+        var successPanel = document.getElementById('advFormSuccess');
+        var successMsg = document.getElementById('advSuccessMsg');
+        var resetBtn = document.getElementById('advResetBtn');
+
+        var showErr = function (msg) {
+          if (!errBox) return;
+          errBox.textContent = msg;
+          errBox.classList.remove('hidden');
+        };
+        var clearErr = function () {
+          if (!errBox) return;
+          errBox.textContent = '';
+          errBox.classList.add('hidden');
+        };
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            form.reset();
+            clearErr();
+            if (successPanel) successPanel.classList.add('hidden');
+            form.classList.remove('hidden');
+          });
+        }
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          clearErr();
+
+          var fd = new FormData(form);
+          var name = String(fd.get('name') || '').trim();
+          var company = String(fd.get('company') || '').trim();
+          var objective = String(fd.get('objective') || '').trim();
+          var contact = String(fd.get('email') || '').trim();
+          var goal = String(fd.get('message') || '').trim();
+          var honeypot = String(fd.get('honeypot') || '');
+
+          if (!name) return showErr('Please enter your name.');
+          if (!company) return showErr('Please enter your firm or practice name.');
+          if (!contact || contact.length < 5) return showErr('Please enter a valid work email or WhatsApp number.');
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting Request...';
+          }
+
+          try {
+            var res = await fetch('/api/contact/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: name,
+                company: company,
+                objective: objective,
+                email: contact,
+                message: goal || 'Practice Edge Audit inquiry',
+                honeypot: honeypot,
+                formType: 'advisory',
+              }),
+            });
+            var result = await res.json();
+            if (!res.ok) {
+              showErr(result.error || 'Please check your submission details and try again.');
+              return;
+            }
+            if (successMsg && result.message) successMsg.textContent = result.message;
+            form.classList.add('hidden');
+            if (successPanel) successPanel.classList.remove('hidden');
+          } catch (err) {
+            showErr('Unable to submit automatically. Please email seemant@omnioedge.com or message on WhatsApp.');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Request a Practice Edge Audit';
+            }
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', initAdvisoryForm);
+      document.addEventListener('astro:page-load', initAdvisoryForm);
+      initAdvisoryForm();
+    })();
+  </script>
+</BaseLayout>

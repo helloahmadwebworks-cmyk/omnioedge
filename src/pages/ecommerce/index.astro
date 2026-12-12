@@ -1,0 +1,254 @@
+---
+// src/pages/ecommerce/index.astro — Page 0: E-Commerce & Marketplaces Hub (/ecommerce/)
+import EcommerceShell from '../../components/ecommerce/EcommerceShell.astro';
+import EcommerceIntakeSection from '../../components/ecommerce/EcommerceIntakeSection.astro';
+import { constructMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
+
+const seo = constructMetadata(
+  {
+    title: 'E-Commerce & Marketplaces Hub | UAE & GCC Online Growth | OmnioEdge',
+    description:
+      'Build, run, and scale online sales without juggling disconnected vendors. D2C storefronts, Amazon and Noon marketplaces, Q-commerce, catalogue content, CRO, and cross-border expansion.',
+  },
+  'ecommerce'
+);
+
+const breadcrumbs = [{ name: 'E-Commerce & Marketplaces', url: '/ecommerce/' }];
+
+const corePillars = [
+  {
+    num: '01',
+    title: 'D2C Storefront Development',
+    href: '/ecommerce/store-development/',
+    body: 'Shopify, Shopify Plus, WooCommerce, Magento, BigCommerce, or custom/headless builds engineered for mobile checkout, speed, and conversion.',
+  },
+  {
+    num: '02',
+    title: 'Marketplace & Q-Commerce Management',
+    href: '/ecommerce/marketplace-qcommerce/',
+    body: 'End-to-end operations across Amazon, Noon, Carrefour, Sharaf DG, LuLu, Namshi, Mumzworld, Microless, Cartlow, plus Talabat Mart, Careem Now, Deliveroo Hop, and Noon Minutes.',
+  },
+  {
+    num: '03',
+    title: 'Account Management & Operations',
+    href: '/ecommerce/account-management/',
+    body: 'Daily account care, FBA/FBN/DFC stock and order flow, Buy Box and compliance monitoring, marketplace ads, and SLA-backed support.',
+  },
+  {
+    num: '04',
+    title: 'Catalogue & Product Content',
+    href: '/ecommerce/catalogue-content/',
+    body: 'Clean bulk and single listings, attributes, A+/A++ pages, white-background, lifestyle and 3D visuals, and product videos.',
+  },
+  {
+    num: '05',
+    title: 'Search, Ads, CRO & Analytics',
+    href: '/ecommerce/growth-analytics/',
+    body: 'Product search visibility, paid acquisition (Google, Meta, TikTok, Snapchat, marketplace ads), GA4 and tracking, and conversion optimisation.',
+  },
+  {
+    num: '06',
+    title: 'Cross-Border Expansion',
+    href: '/ecommerce/cross-border/',
+    body: 'Regional and global expansion across GCC and international marketplaces, Arabic localisation, duties and logistics coordination, and 3PL/fulfilment workflows.',
+  },
+];
+
+const stages = [
+  {
+    stage: 'STAGE 01',
+    name: 'Launch',
+    desc: 'Platform choice, store setup, catalogue onboarding, and first-channel launch.',
+  },
+  {
+    stage: 'STAGE 02',
+    name: 'Fix & Optimise',
+    desc: 'Listing hygiene, conversion leaks, ad efficiency, stockouts, and margin drag.',
+  },
+  {
+    stage: 'STAGE 03',
+    name: 'Scale',
+    desc: 'New marketplaces, Q-commerce channels, cross-border expansion, and retention automation.',
+  },
+];
+
+const trackedMetrics = [
+  'Conversion rate',
+  'Buy Box & visibility share',
+  'ACoS / TACoS',
+  'Stock-cover days',
+  'Return rate by SKU',
+  'Net order margin',
+];
+
+const hubSchemas = [
+  {
+    '@type': 'CollectionPage',
+    '@id': 'https://omnioedge.com/ecommerce/#collection',
+    url: 'https://omnioedge.com/ecommerce/',
+    name: 'E-Commerce & Marketplaces Hub | OmnioEdge',
+    description:
+      'Complete e-commerce capability architecture across D2C storefront engineering, UAE/GCC marketplaces, Q-commerce, account management, catalogue content, CRO analytics, and cross-border expansion.',
+  },
+  buildServiceSchema({
+    title: 'E-Commerce & Marketplaces Growth Partner',
+    summary:
+      'Build, run, and scale online sales across D2C storefronts, regional marketplaces, Q-commerce, catalogue content, paid growth, and cross-border fulfilment.',
+    slug: 'ecommerce',
+    url: 'https://omnioedge.com/ecommerce/',
+  }),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+---
+
+<EcommerceShell
+  seo={seo}
+  currentPath="/ecommerce/"
+  ctaLabel="Book an E-commerce Audit"
+  customSchema={hubSchemas}
+>
+  <!-- Hero (#102E32 Obsidian Teal Anchor) -->
+  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+      <div class="lg:col-span-8 space-y-6">
+        <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+          E-COMMERCE &amp; MARKETPLACES &middot; OMNIOEDGE
+        </span>
+
+        <h1
+          class="ec-serif font-normal tracking-[-0.025em] text-[#D94E1F] m-0"
+          style="font-size: clamp(2.5rem, 4.9vw, 4.4rem); line-height: 1.07;"
+        >
+          Build, run, and scale online sales without juggling disconnected vendors.
+        </h1>
+
+        <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[60ch] m-0">
+          OmnioEdge helps brands, distributors, and retailers across the UAE, GCC, and international markets launch D2C storefronts, manage marketplaces and Q-commerce, sharpen product content, and turn traffic into measurable revenue.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+          <a
+            href="#ecommerce-intake"
+            class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+          >
+            Book an E-commerce Audit
+          </a>
+          <a
+            href="#ecommerce-pillars"
+            class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] border border-[#F4F1E8]/45 px-6 py-3.5 text-[15.5px] font-medium text-[#F4F1E8] hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors"
+          >
+            Explore Service Pages
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="lg:col-span-4 rounded-[4px] bg-[#0B2225] p-6 sm:p-7 space-y-4"
+        style="border: 1px solid rgba(114, 155, 150, 0.3);"
+      >
+        <span class="ec-mono text-[12px] font-semibold text-[#D5F36B] block">6 SPECIALISED PRACTICES</span>
+        <p class="text-[15px] leading-[1.6] text-[#F4F1E8]/85 m-0">
+          D2C Store Builds &middot; Marketplaces &amp; Q-Commerce &middot; Daily Account Ops &middot; Catalogue &amp; A+ Content &middot; Ads, CRO &amp; Analytics &middot; Cross-Border Expansion.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Pillars (6 Links to Dedicated Service Pages on #F4F1E8 Warm Porcelain) -->
+  <section id="ecommerce-pillars" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26 border-b border-[#102E32]/14">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="max-w-[760px] space-y-3">
+        <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+          CORE PILLARS &middot; DEDICATED CAPABILITIES
+        </span>
+        <h2
+          class="ec-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+          style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1;"
+        >
+          Six connected practices across storefront, shelf, operations, and demand.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden">
+        {corePillars.map((pillar, idx) => (
+          <a
+            href={pillar.href}
+            class={`group p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:bg-[#F4F1E8]/55 transition-colors border-[#102E32]/12 ${idx % 3 !== 0 ? 'lg:border-l' : ''} ${idx % 2 === 1 ? 'md:border-l lg:border-l-0' : ''} ${idx % 3 !== 0 && idx % 2 === 1 ? 'lg:border-l' : ''} ${idx < 3 ? 'lg:border-b' : ''} ${idx < 4 ? 'md:border-b lg:border-b-0' : ''} ${idx < 3 ? 'lg:border-b' : ''} border-b last:border-b-0`}
+          >
+            <div class="space-y-3">
+              <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">
+                {pillar.num}
+              </span>
+              <h3 class="ec-serif text-[25px] font-normal text-[#102E32] leading-snug m-0 group-hover:underline underline-offset-4">
+                {pillar.title}
+              </h3>
+              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                {pillar.body}
+              </p>
+            </div>
+
+            <span class="text-[14.5px] font-semibold text-[#102E32] inline-flex items-center gap-1.5">
+              <span>Inspect service scope</span>
+              <span aria-hidden="true">&rarr;</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- By Stage & Engagement + Key Metrics Tracked -->
+  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 space-y-3">
+          <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+            BY STAGE &amp; ENGAGEMENT
+          </span>
+          <h2 class="ec-serif text-[34px] font-normal text-[#102E32] leading-[1.12] m-0">
+            Structured for where your brand sits today.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 border-y border-[#102E32]/16 divide-y md:divide-y-0 md:divide-x divide-[#102E32]/14">
+          {stages.map((item, idx) => (
+            <div class={`py-7 md:px-6 ${idx === 0 ? 'md:pl-0' : ''} ${idx === 2 ? 'md:pr-0' : ''} space-y-2.5`}>
+              <span class="ec-mono text-[12px] font-semibold text-[#102E32] block">{item.stage}</span>
+              <h3 class="ec-serif text-[24px] font-normal text-[#102E32] m-0">{item.name}</h3>
+              <p class="text-[15.5px] leading-[1.62] text-[#202B2B] m-0">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Key Metrics Panel (Dark Obsidian Teal contrast block so #D5F36B stays on dark only) -->
+      <div class="rounded-[4px] bg-[#102E32] text-[#F4F1E8] p-8 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#729B96]/25 pb-5">
+          <span class="ec-mono text-[12.5px] font-semibold text-[#D5F36B]">KEY METRICS WE TRACK</span>
+          <span class="text-[14.5px] text-[#F4F1E8]/80">Measured cleanly across D2C and regional marketplaces</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          {trackedMetrics.map((metric) => (
+            <div
+              class="rounded-[4px] bg-[#0B2225] p-4"
+              style="border: 1px solid rgba(114, 155, 150, 0.28);"
+            >
+              <span class="text-[15px] font-medium text-[#F4F1E8] leading-snug block">
+                {metric}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom E-Commerce Audit Intake -->
+  <EcommerceIntakeSection
+    headline="Start with a clear view of what is holding back sales."
+    buttonText="Request an E-commerce Growth Audit"
+    contextTag="E-Commerce Hub Audit"
+  />
+</EcommerceShell>

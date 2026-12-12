@@ -15,25 +15,30 @@ const {
 const romanNumerals = ['I', 'II', 'III', 'IV'];
 ---
 
-<section class="bg-canvas py-20 lg:py-28 border-b border-hairline overflow-x-clip" id="programmes">
+<section class="bg-canvas py-28 lg:py-36 border-b border-hairline overflow-x-clip" id="programmes">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
       <div class="max-w-[780px]">
         <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
           {eyebrow}
         </p>
-        <h2 class="arch-heading m-0">
+        <h2 data-reveal-lines class="arch-heading m-0">
           {headline}
         </h2>
       </div>
-      <a href="/portfolio/" class="arch-link shrink-0 self-start lg:self-end">
-        <span>View 39+ live client websites &rarr;</span>
-      </a>
+      <div class="flex flex-wrap items-center gap-6 shrink-0">
+        <a href="/ideology/" class="arch-link">
+          <span>Why OmnioEdge Exists &rarr;</span>
+        </a>
+        <a href="/portfolio/" class="arch-link">
+          <span>View 39+ live client websites &rarr;</span>
+        </a>
+      </div>
     </div>
 
     <!-- Swiss 2x2 Architectural Grid with Crisp Shared 1px Rules (Zero Floating Cards) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 border border-[#111315]/15 bg-white rounded-[4px] overflow-hidden">
+    <div class="grid grid-cols-1 md:grid-cols-2 border border-[#111315]/18 bg-white rounded-none overflow-hidden">
       {flagshipProgrammes.map((prog, idx) => (
         <article
           data-reveal
@@ -41,7 +46,7 @@ const romanNumerals = ['I', 'II', 'III', 'IV'];
         >
           <div>
             <div class="flex items-baseline justify-between gap-4 pb-5 border-b border-[#111315]/12 mb-6">
-              <span class="font-serif-editorial italic font-normal text-4xl leading-none text-[#D94E1F]">
+              <span data-parallax-depth={idx % 2 === 0 ? '4' : '-4'} class="font-serif-editorial italic font-normal text-5xl leading-none text-[#D94E1F]">
                 {romanNumerals[idx] || prog.number}
               </span>
               <span class="font-mono text-[12.5px] font-medium text-[#0D6E5B]">
@@ -75,6 +80,7 @@ const romanNumerals = ['I', 'II', 'III', 'IV'];
             </span>
             <a
               href={`/programmes/${prog.slug}/`}
+              data-magnetic
               aria-label={`Inspect ${prog.title} programme scope`}
               class="btn-roll btn-roll-primary shrink-0 !py-3 !px-5"
             >

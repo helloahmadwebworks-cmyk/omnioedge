@@ -56,18 +56,18 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
 
   <!-- Insights Category Switcher & Editorial Stream -->
   <section class="py-16 lg:py-24 bg-canvas border-t border-hairline" id="teardowns">
-    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-hairline">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-[#111315]/14">
         <div class="flex flex-wrap gap-2" role="tablist" aria-label="Insights categories">
           {insightTabs.map((tab) => (
             <button
               type="button"
               data-insight-tab={tab.id}
               aria-pressed={tab.id === 'all' ? 'true' : 'false'}
-              class={`min-h-[40px] px-4 py-1.5 rounded-full font-sans text-[14px] font-medium border transition-colors cursor-pointer ${
+              class={`min-h-[40px] px-4 py-1.5 rounded-[4px] font-sans text-[14px] font-medium border transition-colors cursor-pointer ${
                 tab.id === 'all'
-                  ? 'bg-[#1C1B18] text-[#F7F4EE] border-[#1C1B18]'
-                  : 'bg-white text-[#45423B] border-hairline hover:border-[#1C1B18]'
+                  ? 'bg-[#111315] text-[#FAF8F5] border-[#111315]'
+                  : 'bg-white text-[#3F434B] border-[#111315]/16 hover:border-[#D94E1F]'
               }`}
             >
               {tab.label}
@@ -75,20 +75,20 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
           ))}
         </div>
 
-        <a href="/subscribe/" class="font-sans text-[14.5px] font-semibold text-[#B84C32] hover:underline underline-offset-4">
+        <a href="/subscribe/" class="arch-link">
           Subscribe to Insights &rarr;
         </a>
       </div>
 
       <!-- Empty / Editorial Honesty Notice for Non-Populated Verified Categories -->
-      <div data-insight-notice class="hidden mb-10 rounded-[18px] bg-white border border-hairline p-8 space-y-2">
-        <span class="font-mono text-[13px] font-medium text-[#2E6454] block" data-insight-notice-tag>Verified Archive Policy</span>
-        <h3 class="font-display text-2xl font-normal text-[#1C1B18] m-0" data-insight-notice-title></h3>
-        <p class="font-sans text-[16px] text-[#45423B] m-0 max-w-[62ch]" data-insight-notice-body></p>
+      <div data-insight-notice class="hidden mb-10 rounded-[4px] bg-white border border-[#111315]/16 p-8 space-y-2">
+        <span class="font-mono text-[13px] font-medium text-[#0D6E5B] block" data-insight-notice-tag>Verified Archive Policy</span>
+        <h3 class="font-display text-2xl font-semibold text-[#111315] m-0" data-insight-notice-title></h3>
+        <p class="font-sans text-[16px] text-[#3F434B] m-0 max-w-[62ch]" data-insight-notice-body></p>
       </div>
 
       <div class="max-w-[780px] mb-10" data-insight-heading-block>
-        <span class="font-mono text-[13px] text-[#2E6454] block mb-3">
+        <span class="font-mono text-[13px] text-[#0D6E5B] block mb-3">
           Flagship UAE &amp; GCC teardowns
         </span>
         <h2 class="arch-heading m-0">
@@ -98,39 +98,38 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-insight-articles-grid>
         {flagshipTeardowns.map((art) => (
-          <article class="arch-bento group flex flex-col justify-between" data-insight-item="articles,blogs,guides">
+          <article class="rounded-[4px] border border-[#111315]/15 bg-white p-7 group flex flex-col justify-between" data-insight-item="articles,blogs,guides">
             <div>
-              <a href={`/perspectives/${art.slug}/`} class="block parallax-wrap rounded-[14px] overflow-hidden aspect-[16/10] bg-canvas border border-hairline mb-5 relative">
+              <a href={`/perspectives/${art.slug}/`} class="block parallax-wrap rounded-[4px] overflow-hidden aspect-[16/10] bg-canvas border border-[#111315]/14 mb-5 relative">
                 <Image 
                   src={resolvePhoto(art.featuredImage)} 
                   alt={art.title}
                   widths={[600, 1000]}
                   sizes="(max-width: 1024px) 100vw, 45vw"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
                   loading="lazy"
                 />
-                <div class="absolute bottom-4 left-4">
-                  <span class="arch-pill-tag bg-surface/95">
-                    {art.essayNo} &bull; {art.category}
-                  </span>
+                <div class="bg-[#111315] text-[#FAF8F5] px-4 py-2 border-t border-[#111315]/14 flex items-center justify-between font-mono text-[12px]">
+                  <span class="text-[#FF7A4D]">{art.essayNo}</span>
+                  <span>{art.category}</span>
                 </div>
               </a>
 
-              <div class="flex items-center justify-between font-mono text-[11px] text-ink-muted mb-3">
+              <div class="flex items-center justify-between font-mono text-[12px] text-[#5C5E63] mb-3">
                 <span>{art.readingTime}</span>
                 <span>{art.publishedAt}</span>
               </div>
 
-              <h3 class="font-display text-xl sm:text-2xl text-ink font-semibold tracking-[-0.02em] leading-snug mb-3 group-hover:text-ember-dot transition-colors">
+              <h3 class="font-display text-xl sm:text-2xl text-[#111315] font-semibold tracking-[-0.02em] leading-snug mb-3 group-hover:text-[#D94E1F] transition-colors">
                 <a href={`/perspectives/${art.slug}/`}>{art.title}</a>
               </h3>
 
-              <p class="font-sans text-ink-secondary text-[15px] leading-relaxed mb-6">
+              <p class="font-sans text-[#3F434B] text-[16px] leading-relaxed mb-6">
                 {art.excerpt}
               </p>
             </div>
 
-            <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+            <div class="pt-4 border-t border-[#111315]/12 flex flex-wrap items-center justify-between gap-3">
               <a 
                 href={`/perspectives/${art.slug}/`}
                 class="arch-link"
@@ -140,7 +139,7 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
               {art.relatedDivisionSlug && (
                 <a 
                   href={`/services/${art.relatedDivisionSlug}/`}
-                  class="font-sans text-xs text-ink-muted hover:text-ink underline"
+                  class="font-sans text-[13.5px] text-[#5C5E63] hover:text-[#111315] underline"
                 >
                   Related: {art.relatedDivisionTitle}
                 </a>
@@ -151,11 +150,11 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12" data-insight-cases-grid>
         {caseStudies.map((cs) => (
-          <article class="arch-bento group flex flex-col justify-between" data-insight-item="case-studies">
+          <article class="rounded-[4px] border border-[#111315]/15 bg-white p-7 group flex flex-col justify-between" data-insight-item="case-studies">
             <div>
-              <span class="font-mono text-[12.5px] text-[#B84C32] block mb-2">Case Study &middot; {cs.timeline}</span>
-              <h3 class="font-display text-xl font-normal text-[#1C1B18] mb-2">{cs.client}</h3>
-              <p class="font-sans text-[15px] text-[#45423B] m-0 mb-5">{cs.heroTitle}</p>
+              <span class="font-mono text-[12.5px] text-[#B53B12] block mb-2">Case Study &middot; {cs.timeline}</span>
+              <h3 class="font-display text-xl font-semibold text-[#111315] mb-2">{cs.client}</h3>
+              <p class="font-sans text-[15.5px] text-[#3F434B] m-0 mb-5">{cs.heroTitle}</p>
             </div>
             <a href={`/case-studies/${cs.slug}/`} class="arch-link">Read Case Study &rarr;</a>
           </article>
@@ -166,7 +165,7 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
 
   <!-- Technical & Architectural Monographs -->
   <section class="py-20 lg:py-24 bg-canvas border-t border-hairline" data-insight-monographs>
-    <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
       <div class="max-w-[760px] mb-12">
         <span class="arch-eyebrow block mb-3">
           TECHNICAL &amp; DESIGN MONOGRAPHS
@@ -230,11 +229,11 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
           buttons.forEach(function (btn) {
             var active = btn.getAttribute('data-insight-tab') === cat;
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            btn.classList.toggle('bg-[#1C1B18]', active);
-            btn.classList.toggle('text-[#F7F4EE]', active);
-            btn.classList.toggle('border-[#1C1B18]', active);
+            btn.classList.toggle('bg-[#111315]', active);
+            btn.classList.toggle('text-[#FAF8F5]', active);
+            btn.classList.toggle('border-[#111315]', active);
             btn.classList.toggle('bg-white', !active);
-            btn.classList.toggle('text-[#45423B]', !active);
+            btn.classList.toggle('text-[#3F434B]', !active);
           });
 
           if (emptyNotes[cat]) {

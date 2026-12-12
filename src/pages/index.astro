@@ -1,10 +1,12 @@
 ---
-// index.astro - Editorial & Architectural Homepage (Preserving 100% of OmnioEdge SEO, Routes, Divisions & Schemas)
+// index.astro - Flagship Architectural Homepage (Pentagram / Work & Co / Locomotive Studio Rebuild)
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import ProblemSection from '../components/sections/ProblemSection.astro';
 import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
 import MethodSection from '../components/sections/MethodSection.astro';
+import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
+import SelectedWorkStrip from '../components/sections/SelectedWorkStrip.astro';
 import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
 import ComparisonMatrix from '../components/sections/ComparisonMatrix.astro';
@@ -28,36 +30,42 @@ const homeSchemas = [
 ---
 
 <MarketingLayout seo={seo} customSchema={homeSchemas}>
-  <!-- 1. Editorial & Architectural Opening + Interactive Practice Ledger -->
+  <!-- 1. Editorial & Architectural Opening + Obsidian Blueprint Switcher -->
   <Hero collage={true} />
 
-  <!-- 2. The Reality (Full-Bleed #111315 Chapter, 4/8 Split) -->
+  <!-- 2. The Problem (Full-Bleed #111315 Chapter, 4/8 Sticky Split + Oversized Numbered Rows) -->
   <ProblemSection />
 
-  <!-- 3. Interactive Capabilities Index Ledger + 4:5 Specimen Stage -->
+  <!-- 3. Work & Co Interactive Typographic Capabilities Index + Cursor Preview -->
   <DivisionsLedger />
 
-  <!-- 4. Structured 4-Step Method -->
+  <!-- 4. Pinned Horizontal Method Cinema Track -->
   <MethodSection />
 
-  <!-- 5. 4 Flagship Programmes (Swiss 2x2 Internal Border Grid) -->
+  <!-- 5. Interactive AED 480,000 Before/After Trace Report Curtain & UAE Edge Notes -->
+  <DeliverablesPreview />
+
+  <!-- 6. Selected Client Platforms Strip (4 Flagship Builds -> /portfolio/) -->
+  <SelectedWorkStrip />
+
+  <!-- 7. Flagship Programmes (Swiss 2x2 Shared-Border Architectural Grid) -->
   <FlagshipProgrammesStrip />
 
-  <!-- 6. 3 Priority UAE Sectors (Tall Lookbook Frames) -->
+  <!-- 8. Priority UAE Sectors (Lookbook Grid + Links to Real Estate & Ideology) -->
   <IndustriesSection />
 
-  <!-- 7. Governance & UAE Scope Comparison Tables -->
+  <!-- 9. Governance & UAE Scope Comparison Tables -->
   <ComparisonMatrix />
 
-  <!-- 8. Interactive UAE Margin & Growth Edge Estimator -->
+  <!-- 10. Interactive UAE Margin & Growth Edge Estimator -->
   <EdgeEstimator />
 
-  <!-- 9. Interactive Seemant Appointment Calendar (Dubai GST) -->
+  <!-- 11. Interactive Seemant Appointment Calendar (Dubai GST) -->
   <BookingCalendar />
 
-  <!-- 10. Executive Contact Intake & GCC Globe -->
+  <!-- 12. Executive Contact Intake & 3D GCC Globe -->
   <ContactSection showPortrait={true} />
 
-  <!-- 11. 2-Column Editorial Governance FAQ Index -->
+  <!-- 13. 2-Column Editorial Governance FAQ Index -->
   <FaqSection />
 </MarketingLayout>

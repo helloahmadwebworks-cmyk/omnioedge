@@ -1,0 +1,222 @@
+---
+// InteractiveHotspotImage.astro — Architectural Lens Zoom/Pan + Numbered Pin Inspector (Keyboard + Touch Accessible)
+export interface HotspotItem {
+  id: string;
+  num: string;
+  label: string;
+  title: string;
+  detail: string;
+  metric?: string;
+  x: number;
+  y: number;
+}
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  badge?: string;
+  hotspots: HotspotItem[];
+  theme?: 'alabaster' | 'obsidian-teal';
+  aspectClass?: string;
+  caption?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  badge,
+  hotspots,
+  theme = 'alabaster',
+  aspectClass = 'aspect-[16/10]',
+  caption = 'Select any pin (01–04) to inspect component architecture.',
+} = Astro.props;
+
+const first = hotspots[0];
+const isTeal = theme === 'obsidian-teal';
+---
+
+<div
+  data-hotspot-stage
+  class={`rounded-[4px] border overflow-hidden ${
+    isTeal
+      ? 'border-[#729B96]/35 bg-[#0B2225] text-[#F4F1E8]'
+      : 'border-[#111315]/16 bg-white text-[#111315]'
+  }`}
+>
+  {(eyebrow || title || badge) && (
+    <div
+      class={`px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
+        isTeal ? 'border-[#729B96]/25 bg-[#102E32]' : 'border-[#111315]/12 bg-[#FAF8F5]'
+      }`}
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        {eyebrow && (
+          <span
+            class={`font-mono text-[12px] font-medium ${
+              isTeal ? 'text-[#D5F36B]' : 'text-[#B53B12]'
+            }`}
+          >
+            {eyebrow}
+          </span>
+        )}
+        {title && (
+          <span class="font-sans text-[14px] font-semibold truncate">
+            {title}
+          </span>
+        )}
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        {badge && (
+          <span
+            class={`font-mono text-[12px] tabular-figures ${
+              isTeal ? 'text-[#F4F1E8]/75' : 'text-[#5C5E63]'
+            }`}
+          >
+            {badge}
+          </span>
+        )}
+        <button
+          type="button"
+          data-hotspot-reset
+          class={`hidden font-mono text-[11.5px] px-2.5 py-1 rounded-[2px] border cursor-pointer transition-colors ${
+            isTeal
+              ? 'border-[#729B96]/40 text-[#D5F36B] hover:border-[#D5F36B] bg-[#0B2225]'
+              : 'border-[#111315]/18 text-[#111315] hover:border-[#D94E1F] bg-white'
+          }`}
+        >
+          Reset view
+        </button>
+      </div>
+    </div>
+  )}
+
+  <!-- Viewport with GSAP Lens Zoom/Pan Canvas -->
+  <div class={`relative w-full ${aspectClass} overflow-hidden select-none ${isTeal ? 'bg-[#08191C]' : 'bg-[#111315]'}`}>
+    <div
+      data-hotspot-canvas
+      class="w-full h-full will-change-transform origin-center"
+      style="transform: translate3d(0,0,0) scale(1);"
+    >
+      <slot name="visual" />
+    </div>
+
+    <!-- Numbered Architectural Pin Controls -->
+    {hotspots.map((spot, idx) => {
+      const isSelected = idx === 0;
+      return (
+        <button
+          type="button"
+          data-hotspot-pin
+          data-spot-id={spot.id}
+          data-spot-num={spot.num}
+          data-spot-label={spot.label}
+          data-spot-title={spot.title}
+          data-spot-detail={spot.detail}
+          data-spot-metric={spot.metric || ''}
+          data-spot-x={spot.x}
+          data-spot-y={spot.y}
+          aria-pressed={isSelected ? 'true' : 'false'}
+          aria-label={`Pin ${spot.num}: ${spot.title}`}
+          style={`left: ${spot.x}%; top: ${spot.y}%;`}
+          class={`-translate-x-1/2 -translate-y-1/2 absolute z-10 min-w-[36px] min-h-[36px] px-2 rounded-[3px] font-mono text-[12px] font-semibold tabular-figures border cursor-pointer transition-colors duration-200 ${
+            isSelected
+              ? isTeal
+                ? 'hotspot-pin-active bg-[#D5F36B] text-[#102E32] border-[#D5F36B]'
+                : 'hotspot-pin-active bg-[#D94E1F] text-white border-[#D94E1F]'
+              : isTeal
+                ? 'bg-[#102E32]/92 text-[#F4F1E8] border-[#729B96]/70 hover:border-[#D5F36B]'
+                : 'bg-[#111315]/92 text-[#FAF8F5] border-white/35 hover:border-[#D94E1F]'
+          }`}
+        >
+          {spot.num}
+        </button>
+      );
+    })}
+  </div>
+
+  <!-- Editorial Detail Drawer -->
+  {first && (
+    <div
+      aria-live="polite"
+      class={`p-5 sm:p-6 border-t space-y-3 ${
+        isTeal ? 'border-[#729B96]/25 bg-[#0B2225]' : 'border-[#111315]/12 bg-white'
+      }`}
+    >
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="flex items-baseline gap-2.5 min-w-0">
+          <span
+            data-hotspot-active-num
+            class={`font-mono text-[12.5px] font-semibold tabular-figures shrink-0 ${
+              isTeal ? 'text-[#D5F36B]' : 'text-[#D94E1F]'
+            }`}
+          >
+            {first.num}
+          </span>
+          <span
+            data-hotspot-active-label
+            class={`font-mono text-[12px] truncate ${
+              isTeal ? 'text-[#729B96]' : 'text-[#5C5E63]'
+            }`}
+          >
+            {first.label}
+          </span>
+        </div>
+
+        <span
+          data-hotspot-active-metric
+          class={`font-mono text-[12.5px] font-medium tabular-figures ${
+            isTeal ? 'text-[#D5F36B]' : 'text-[#0D6E5B]'
+          } ${first.metric ? '' : 'hidden'}`}
+        >
+          {first.metric}
+        </span>
+      </div>
+
+      <h3
+        data-hotspot-active-title
+        class={`font-sans text-[18px] sm:text-[19px] font-semibold tracking-[-0.015em] m-0 leading-snug ${
+          isTeal ? '!text-[#F4F1E8]' : 'text-[#111315]'
+        }`}
+      >
+        {first.title}
+      </h3>
+
+      <p
+        data-hotspot-active-detail
+        class={`font-sans text-[15px] leading-[1.6] m-0 ${
+          isTeal ? 'text-[#F4F1E8]/85' : 'text-[#3F434B]'
+        }`}
+      >
+        {first.detail}
+      </p>
+
+      <div
+        class={`pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono ${
+          isTeal ? 'border-[#729B96]/20 text-[#729B96]' : 'border-[#111315]/10 text-[#5C5E63]'
+        }`}
+      >
+        <span>{caption}</span>
+        <div class="flex items-center gap-1.5" role="group" aria-label="Pin quick selector">
+          {hotspots.map((spot, idx) => (
+            <button
+              type="button"
+              data-hotspot-step={idx}
+              class={`px-2 py-0.5 rounded-[2px] border cursor-pointer transition-colors ${
+                idx === 0
+                  ? isTeal
+                    ? 'border-[#D5F36B] bg-[#D5F36B] text-[#102E32] font-semibold'
+                    : 'border-[#111315] bg-[#111315] text-[#FAF8F5] font-semibold'
+                  : isTeal
+                    ? 'border-[#729B96]/35 text-[#F4F1E8]/80 hover:border-[#D5F36B]'
+                    : 'border-[#111315]/16 text-[#3F434B] hover:border-[#D94E1F]'
+              }`}
+            >
+              {spot.num}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )}
+</div>

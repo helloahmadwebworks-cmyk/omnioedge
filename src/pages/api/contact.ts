@@ -49,10 +49,19 @@ export const POST: APIRoute = async ({ request }) => {
     let emailDispatched = false;
     if (resendApiKey) {
       try {
+        const subjectPrefix =
+          lead.formType === 'real-estate'
+            ? 'Brokerage '
+            : lead.formType === 'advisory'
+              ? 'Advisory Practice '
+              : lead.formType === 'ecommerce'
+                ? 'E-commerce '
+                : '';
+
         const resendPayload: Record<string, any> = {
           from: `OmnioEdge Intake <intake@omnioedge.com>`,
           to: [siteConfig.email],
-          subject: `New ${lead.formType === 'real-estate' ? 'Brokerage ' : ''}Edge Audit Request: ${lead.company || lead.name || contactValue}`,
+          subject: `New ${subjectPrefix}Edge Audit Request: ${lead.company || lead.name || contactValue}`,
           text: leadSummaryText,
         };
         if (hasEmailReplyTo) resendPayload.reply_to = contactValue;

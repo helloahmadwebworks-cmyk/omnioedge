@@ -1,0 +1,134 @@
+---
+// src/pages/ecommerce/marketplace-qcommerce.astro — Page 2: Marketplace & Q-Commerce Management
+import EcommerceShell from '../../components/ecommerce/EcommerceShell.astro';
+import EcommerceIntakeSection from '../../components/ecommerce/EcommerceIntakeSection.astro';
+import { constructMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
+
+const seo = constructMetadata(
+  {
+    title: 'UAE Marketplaces & Q-Commerce Management | Amazon, Noon, Talabat & Careem | OmnioEdge',
+    description:
+      'Put your products in front of high-intent and instant buyers across the UAE and GCC. Marketplace management across Amazon, Noon, Carrefour, LuLu, Talabat Mart, and Careem Now.',
+  },
+  'ecommerce/marketplace-qcommerce'
+);
+
+const breadcrumbs = [
+  { name: 'E-Commerce', url: '/ecommerce/' },
+  { name: 'Marketplaces & Q-Commerce', url: '/ecommerce/marketplace-qcommerce/' },
+];
+
+const schemas = [
+  buildServiceSchema({
+    title: 'Marketplace & Q-Commerce Management',
+    summary:
+      'End-to-end onboarding, listing optimisation, promotional calendars, and channel assortment across UAE and GCC marketplaces and instant Q-commerce apps.',
+    slug: 'ecommerce/marketplace-qcommerce',
+    url: 'https://omnioedge.com/ecommerce/marketplace-qcommerce/',
+  }),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const marketplaceChannels = [
+  {
+    num: '01',
+    title: 'Major Marketplaces',
+    body: 'Amazon UAE and regional stores, Noon (including Noon Minutes and Supermall), Carrefour, Sharaf DG, LuLu Online, Namshi, Mumzworld, Microless, and Cartlow.',
+  },
+  {
+    num: '02',
+    title: 'Q-Commerce Channels',
+    body: 'Talabat Mart, Careem Now, Deliveroo Hop, and Noon Minutes—suited for impulse, replenishment, and fast-moving urban SKUs.',
+  },
+];
+
+const channelScope = [
+  'Account setup, compliance, and brand/category onboarding (subject to eligibility).',
+  'Listing optimisation, keyword alignment, A+/enhanced visuals, and promotional calendar planning.',
+  'Channel-fit assortment and pricing alignment so your catalogue matches buyer behaviour on each platform.',
+];
+---
+
+<EcommerceShell
+  seo={seo}
+  currentPath="/ecommerce/marketplace-qcommerce/"
+  ctaLabel="Audit Your Marketplace Presence"
+  customSchema={schemas}
+>
+  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
+      <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+        MARKETPLACES &amp; Q-COMMERCE
+      </span>
+      <h1
+        class="ec-serif font-normal tracking-[-0.025em] text-[#D94E1F] max-w-[20ch] m-0"
+        style="font-size: clamp(2.5rem, 4.7vw, 4.25rem); line-height: 1.07;"
+      >
+        Put your products in front of high-intent and instant buyers across the UAE and GCC.
+      </h1>
+      <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[56ch] m-0">
+        We help brands and distributors launch, optimise, and scale across major regional marketplaces and fast-delivery Q-commerce platforms.
+      </p>
+      <div class="pt-2">
+        <a
+          href="#ecommerce-intake"
+          class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+        >
+          Audit Your Marketplace Presence
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
+      <div class="space-y-8">
+        <div class="space-y-3">
+          <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+            PLATFORMS WE SUPPORT
+          </span>
+          <h2 class="ec-serif text-[clamp(2rem,3.6vw,3rem)] font-normal text-[#102E32] leading-[1.1] m-0">
+            Regional marketplaces and instant delivery channels under unified oversight.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden">
+          {marketplaceChannels.map((ch, idx) => (
+            <article class={`p-8 sm:p-10 space-y-3 border-[#102E32]/12 ${idx === 1 ? 'md:border-l' : 'border-b md:border-b-0'}`}>
+              <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block">{ch.num}</span>
+              <h3 class="ec-serif text-[26px] font-normal text-[#102E32] m-0">{ch.title}</h3>
+              <p class="text-[16px] leading-[1.68] text-[#202B2B] m-0">{ch.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t border-[#102E32]/16 pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block mb-2">EXECUTION SCOPE</span>
+          <h2 class="ec-serif text-[32px] font-normal text-[#102E32] leading-tight m-0">
+            What We Do Across Channels
+          </h2>
+        </div>
+
+        <div class="lg:col-span-8 border-y border-[#102E32]/16 divide-y divide-[#102E32]/12">
+          {channelScope.map((point, idx) => (
+            <div class="py-5 flex items-baseline gap-4">
+              <span class="ec-mono text-[13px] font-semibold text-[#102E32] shrink-0 tabular-figures">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <p class="text-[16.5px] leading-[1.65] text-[#202B2B] m-0">{point}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EcommerceIntakeSection
+    headline="Not sure which marketplaces or Q-commerce channels fit your SKUs?"
+    buttonText="Book a Channel Fit Review"
+    contextTag="Marketplace & Q-Commerce Review"
+  />
+</EcommerceShell>

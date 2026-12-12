@@ -2,7 +2,7 @@
 // EdgeEstimator.astro - Tactile Studio Instrument for Modeling Vendor Leakage & Recoverable Margin
 ---
 
-<section id="estimator" class="bg-[#FAF8F5] py-20 lg:py-28 border-b border-hairline relative overflow-x-clip">
+<section id="estimator" class="bg-[#FAF8F5] py-28 lg:py-36 border-b border-hairline relative overflow-x-clip">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
@@ -12,7 +12,7 @@
           <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
             07 &middot; Margin Leakage Instrument
           </p>
-          <h2 class="arch-heading m-0">
+          <h2 data-reveal-lines class="arch-heading m-0">
             Estimate what fragmented vendors cost your <em class="font-serif-editorial italic font-normal text-[#D94E1F]">annual margin.</em>
           </h2>
           <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] max-w-[52ch] m-0">
@@ -113,7 +113,7 @@
 
       <!-- Right #111315 Private-Banking Ledger Output Plate -->
       <div class="lg:col-span-6" data-reveal>
-        <div class="bg-[#111315] text-[#FAF8F5] rounded-[6px] border border-[#111315] divide-y divide-white/14 overflow-hidden">
+        <div class="bg-[#111315] text-[#FAF8F5] rounded-[2px] border border-[#111315] divide-y divide-white/14 overflow-hidden">
           <!-- Top Ledger Header -->
           <div class="px-6 py-5 sm:px-9 flex items-baseline justify-between gap-4">
             <span class="font-mono text-[12.5px] font-medium text-[#FF7A4D]">
@@ -124,14 +124,14 @@
             </span>
           </div>
 
-          <!-- Primary Metric -->
-          <div class="px-6 py-8 sm:px-9 sm:py-10 space-y-2">
+          <!-- Primary Metric (Oversized 48px–68px Serif Ledger Figure) -->
+          <div class="px-6 py-9 sm:px-9 sm:py-11 space-y-2.5">
             <p class="font-sans text-[15px] font-medium text-white/65 m-0">
               Estimated Annual Recoverable Margin
             </p>
             <p
               data-est-margin
-              class="font-serif text-[clamp(2.5rem,4.6vw,3.9rem)] leading-[1.03] tracking-[-0.025em] text-[#FAF8F5] font-normal m-0 tabular-figures"
+              class="font-serif italic text-[clamp(3rem,5vw,4.35rem)] leading-[0.98] tracking-[-0.025em] text-[#FAF8F5] font-normal m-0 tabular-figures"
             >
               AED 714,000
             </p>
@@ -139,19 +139,19 @@
 
           <!-- Secondary Divided Columns -->
           <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/14">
-            <div class="px-6 py-6 sm:px-9 space-y-1.5">
+            <div class="px-6 py-7 sm:px-9 space-y-2">
               <p class="font-sans text-[14px] text-white/65 m-0">
                 Estimated Checkout &amp; Media Leakage
               </p>
-              <p data-est-leakage class="font-serif text-[32px] leading-none text-[#FF7A4D] m-0 tabular-figures">
+              <p data-est-leakage class="font-serif italic text-[40px] sm:text-[48px] leading-none text-[#FF7A4D] m-0 tabular-figures">
                 24%
               </p>
             </div>
-            <div class="px-6 py-6 sm:px-9 space-y-1.5">
+            <div class="px-6 py-7 sm:px-9 space-y-2">
               <p class="font-sans text-[14px] text-white/65 m-0">
                 Target Payback Window
               </p>
-              <p data-est-payback class="font-serif text-[32px] leading-none text-[#34D399] m-0 tabular-figures">
+              <p data-est-payback class="font-serif italic text-[40px] sm:text-[48px] leading-none text-[#34D399] m-0 tabular-figures">
                 58 Days
               </p>
             </div>
@@ -166,6 +166,7 @@
             <button
               type="button"
               data-est-send
+              data-magnetic
               data-cursor="PRE-FILL AUDIT"
               class="btn-roll btn-roll-ember w-full justify-center min-h-[52px]"
             >

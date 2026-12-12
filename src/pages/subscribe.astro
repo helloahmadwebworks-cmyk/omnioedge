@@ -28,25 +28,24 @@ const topics = [
   <section class="bg-canvas py-20 lg:py-28 min-h-[75vh]">
     <div class="max-w-[740px] mx-auto px-5 sm:px-8">
       <div class="space-y-4 mb-10">
-        <span class="seaglass-chip">
-          <span class="w-2 h-2 rounded-full bg-[#2E6454]"></span>
-          <span>OmnioEdge Insights &middot; Executive Dispatch</span>
-        </span>
+        <p class="font-mono text-[13px] font-medium text-[#0D6E5B] m-0">
+          OmnioEdge Insights &middot; Executive Dispatch
+        </p>
         <h1 class="arch-heading m-0">
-          Subscribe to <em class="font-serif-editorial italic text-[#B84C32]">Edge Notes.</em>
+          Subscribe to <em class="font-serif-editorial italic font-normal text-[#D94E1F]">Edge Notes.</em>
         </h1>
-        <p class="font-sans text-[18px] leading-[1.68] text-[#45423B] m-0">
+        <p class="font-sans text-[18px] leading-[1.68] text-[#3F434B] m-0">
           Practical UAE and GCC notes on commerce architecture, search and AI visibility, workflow automation, and case teardowns. Sent only when a full analysis is ready.
         </p>
       </div>
 
-      <div class="folio-card rounded-[20px] p-7 sm:p-10">
+      <div class="rounded-[4px] border border-[#111315]/16 bg-white p-7 sm:p-10">
         <form id="subscribeForm" class="space-y-6" novalidate>
           <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
           <div>
-            <label for="subEmail" class="block font-sans text-[14px] font-semibold text-[#1C1B18] mb-2">
-              Work Email <span class="text-[#B84C32]">*</span>
+            <label for="subEmail" class="block font-sans text-[14px] font-semibold text-[#111315] mb-2">
+              Work Email <span class="text-[#D94E1F]">*</span>
             </label>
             <input
               id="subEmail"
@@ -54,13 +53,13 @@ const topics = [
               type="email"
               required
               placeholder="name@company.ae"
-              class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#F7F4EE] border border-hairline text-[#1C1B18] font-sans text-[16px]"
+              class="w-full min-h-[48px] px-4 py-3 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/18 text-[#111315] font-sans text-[16px]"
             />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="subName" class="block font-sans text-[14px] font-semibold text-[#1C1B18] mb-2">
+              <label for="subName" class="block font-sans text-[14px] font-semibold text-[#111315] mb-2">
                 Full Name
               </label>
               <input
@@ -68,11 +67,11 @@ const topics = [
                 name="name"
                 type="text"
                 placeholder="Your name"
-                class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#F7F4EE] border border-hairline text-[#1C1B18] font-sans text-[16px]"
+                class="w-full min-h-[48px] px-4 py-3 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/18 text-[#111315] font-sans text-[16px]"
               />
             </div>
             <div>
-              <label for="subCompany" class="block font-sans text-[14px] font-semibold text-[#1C1B18] mb-2">
+              <label for="subCompany" class="block font-sans text-[14px] font-semibold text-[#111315] mb-2">
                 Company / Advisory Role
               </label>
               <input
@@ -80,26 +79,26 @@ const topics = [
                 name="company"
                 type="text"
                 placeholder="Company or role"
-                class="w-full min-h-[50px] px-4 py-3 rounded-[14px] bg-[#F7F4EE] border border-hairline text-[#1C1B18] font-sans text-[16px]"
+                class="w-full min-h-[48px] px-4 py-3 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/18 text-[#111315] font-sans text-[16px]"
               />
             </div>
           </div>
 
           <div class="space-y-3 pt-1">
-            <span class="block font-sans text-[14px] font-semibold text-[#1C1B18]">
+            <span class="block font-sans text-[14px] font-semibold text-[#111315]">
               Categories to follow
             </span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {topics.map((topic) => (
-                <label class="flex items-center gap-3 rounded-[12px] border border-hairline bg-[#F7F4EE]/75 px-4 py-3 cursor-pointer hover:border-[#1C1B18]/30 transition-colors">
-                  <input type="checkbox" name="interests" value={topic} checked class="h-4 w-4 accent-[#B84C32]" />
-                  <span class="font-sans text-[14.5px] text-[#1C1B18]">{topic}</span>
+                <label class="flex items-center gap-3 rounded-[4px] border border-[#111315]/14 bg-[#FAF8F5] px-4 py-3 cursor-pointer hover:border-[#D94E1F] transition-colors">
+                  <input type="checkbox" name="interests" value={topic} checked class="h-4 w-4 accent-[#D94E1F]" />
+                  <span class="font-sans text-[14.5px] text-[#111315]">{topic}</span>
                 </label>
               ))}
             </div>
           </div>
 
-          <div id="subError" class="hidden rounded-[12px] border border-[#B84C32] bg-[#B84C32]/10 p-4 text-[14.5px] font-medium text-[#963923]" role="alert"></div>
+          <div id="subError" class="hidden rounded-[4px] border border-[#D94E1F] bg-[#D94E1F]/10 p-4 text-[14.5px] font-medium text-[#B53B12]" role="alert"></div>
 
           <button
             id="subSubmitBtn"
@@ -114,11 +113,11 @@ const topics = [
         </form>
 
         <div id="subSuccess" class="hidden space-y-4 py-4" aria-live="polite">
-          <span class="seaglass-chip">Subscription Confirmed</span>
-          <h2 class="font-display text-[28px] font-normal text-[#1C1B18] m-0">
+          <span class="font-mono text-[13px] font-medium text-[#0D6E5B] block">Subscription Confirmed</span>
+          <h2 class="font-display text-[28px] font-semibold text-[#111315] m-0">
             You are subscribed to OmnioEdge Insights.
           </h2>
-          <p class="font-sans text-[16px] text-[#45423B] m-0">
+          <p class="font-sans text-[16.5px] text-[#3F434B] m-0">
             New articles, case studies, announcements, and guides will arrive directly in your inbox as published.
           </p>
         </div>

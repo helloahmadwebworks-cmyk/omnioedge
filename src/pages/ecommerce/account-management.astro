@@ -1,0 +1,116 @@
+---
+// src/pages/ecommerce/account-management.astro — Page 3: E-Commerce Account Management & Operations
+import EcommerceShell from '../../components/ecommerce/EcommerceShell.astro';
+import EcommerceIntakeSection from '../../components/ecommerce/EcommerceIntakeSection.astro';
+import { constructMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
+
+const seo = constructMetadata(
+  {
+    title: 'E-Commerce Account Management & Daily Operations | Amazon, Noon & Store Ops | OmnioEdge',
+    description:
+      'Day-to-day store and marketplace execution without internal bottlenecks. Listings, pricing, FBA/FBN/DFC inventory flow, compliance checks, and SLA-backed support.',
+  },
+  'ecommerce/account-management'
+);
+
+const breadcrumbs = [
+  { name: 'E-Commerce', url: '/ecommerce/' },
+  { name: 'Account Management & Operations', url: '/ecommerce/account-management/' },
+];
+
+const schemas = [
+  buildServiceSchema({
+    title: 'E-Commerce Account Management & Operations',
+    summary:
+      'Daily marketplace and store operations covering Buy Box monitoring, promotional execution, FBA/FBN/DFC inventory coordination, compliance, and SLA-backed reporting.',
+    slug: 'ecommerce/account-management',
+    url: 'https://omnioedge.com/ecommerce/account-management/',
+  }),
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const operations = [
+  {
+    num: '01',
+    title: 'Listings, Pricing & Promos',
+    body: 'Ongoing listing updates, variation hygiene, Buy Box and price monitoring, and seasonal or flash campaign execution.',
+  },
+  {
+    num: '02',
+    title: 'Inventory & Order Flow',
+    body: 'FBA, FBN, DFC, and fulfilment coordination, stock alerts, reorder planning, and order and return tracking.',
+  },
+  {
+    num: '03',
+    title: 'Platform Support & Account Health',
+    body: 'Case resolution, compliance and policy checks, review and rating monitoring, and regular performance reporting.',
+  },
+  {
+    num: '04',
+    title: 'Clear Service Cadence',
+    body: 'Structured response SLAs, routine checks, and rapid handling for urgent listing or stock alerts.',
+  },
+];
+---
+
+<EcommerceShell
+  seo={seo}
+  currentPath="/ecommerce/account-management/"
+  ctaLabel="Discuss Ongoing Account Management"
+  customSchema={schemas}
+>
+  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
+      <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+        ACCOUNT MANAGEMENT &amp; OPERATIONS
+      </span>
+      <h1
+        class="ec-serif font-normal tracking-[-0.025em] text-[#D94E1F] max-w-[19ch] m-0"
+        style="font-size: clamp(2.5rem, 4.7vw, 4.25rem); line-height: 1.07;"
+      >
+        Day-to-day store and marketplace execution—without internal bottlenecks.
+      </h1>
+      <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[54ch] m-0">
+        We run ongoing account operations so your team stays focused on product, supply, and commercial decisions.
+      </p>
+      <div class="pt-2">
+        <a
+          href="#ecommerce-intake"
+          class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+        >
+          Discuss Ongoing Account Management
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="max-w-[700px] space-y-3">
+        <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
+          CORE OPERATIONS
+        </span>
+        <h2 class="ec-serif text-[clamp(2rem,3.6vw,3rem)] font-normal text-[#102E32] leading-[1.1] m-0">
+          Disciplined daily stewardship across pricing, stock, compliance, and support.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden">
+        {operations.map((op, idx) => (
+          <article class={`p-8 sm:p-10 space-y-3 border-[#102E32]/12 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} last:border-b-0`}>
+            <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">{op.num}</span>
+            <h3 class="ec-serif text-[26px] font-normal text-[#102E32] m-0">{op.title}</h3>
+            <p class="text-[16px] leading-[1.68] text-[#202B2B] m-0">{op.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <EcommerceIntakeSection
+    headline="Hand off the daily grind while keeping full visibility."
+    buttonText="Request an Account Health Check"
+    contextTag="Account Management & Operations"
+  />
+</EcommerceShell>
