@@ -1,0 +1,241 @@
+---
+// src/pages/ecosystem.astro — Technology & Platform Stack (Phase 1 Editorial Architecture)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import MobileQuickBar from '../components/global/MobileQuickBar.astro';
+import { constructMetadata } from '../lib/seo/metadata';
+import { buildBreadcrumbsSchema } from '../lib/seo/schema';
+import { siteConfig } from '../lib/site-config';
+
+const seo = constructMetadata(
+  {
+    title: 'Technology & Platform Stack | Platforms We Build On — OmnioEdge',
+    description:
+      'From storefront and ERP to conversational AI and regional marketplaces—explore the production platforms, commerce infrastructure, and growth stacks OmnioEdge engineers on.',
+  },
+  'ecosystem'
+);
+
+const breadcrumbs = [
+  { name: 'Company', url: '/about/' },
+  { name: 'Technology & Platform Stack', url: '/ecosystem/' },
+];
+
+const ecosystemSchemas = [
+  {
+    '@type': 'WebPage',
+    '@id': 'https://omnioedge.com/ecosystem/#webpage',
+    url: 'https://omnioedge.com/ecosystem/',
+    name: 'Technology & Platform Stack | OmnioEdge',
+    description:
+      'Clean production architecture connecting cloud infrastructure, conversational AI, regional commerce, ERP, payments, search, and performance acquisition.',
+    inLanguage: 'en-AE',
+  },
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const stackPillars = [
+  {
+    index: '01',
+    title: 'Cloud, AI & Infrastructure',
+    summary:
+      'Low-latency hosting, edge security, and responsive conversational agents engineered for availability across the UAE, GCC, and international corridors.',
+    items: [
+      {
+        name: 'Insighto.ai',
+        role: 'Conversational AI Chat & Voice Agents',
+        note: 'Inbound enquiry triage, WhatsApp qualification, and voice call scheduling connected directly to your sales calendar.',
+      },
+      {
+        name: 'Cloudflare',
+        role: 'Edge Security & Speed',
+        note: 'Zero-trust edge caching, WAF firewall rules, SSL hardening, and sub-second DNS resolution.',
+      },
+      {
+        name: 'AWS & Microsoft Azure',
+        role: 'Production Cloud Infrastructure',
+        note: 'Isolated compute, automated backups, and regional compliance architecture for custom web apps and portals.',
+      },
+    ],
+  },
+  {
+    index: '02',
+    title: 'Commerce, ERP & Payments',
+    summary:
+      'Connected storefronts, inventory governance, regional marketplaces, and UAE-native checkout options that protect unit economics.',
+    items: [
+      {
+        name: 'Shopify & Shopify Plus',
+        role: 'Storefront Architecture & Checkout',
+        note: 'Clean headless or modular Liquid builds tuned for mobile speed, catalogue clarity, and repeat customer velocity.',
+      },
+      {
+        name: 'Odoo',
+        role: 'ERP, Inventory & Accounting Sync',
+        note: 'Synchronising catalogue stock levels, invoicing, and order workflows between web channels and operations.',
+      },
+      {
+        name: 'Amazon.ae & Noon',
+        role: 'Regional Marketplace Operations',
+        note: 'Contribution-margin discipline, catalogue A+ content, and advertising calibration across GCC marketplaces.',
+      },
+      {
+        name: 'Tabby, Tamara & Stripe',
+        role: 'Regional BNPL & Card Payments',
+        note: 'Native Apple Pay, Mada/cards, and regulated buy-now-pay-later flows integrated cleanly at checkout.',
+      },
+    ],
+  },
+  {
+    index: '03',
+    title: 'Search, Paid Media & Engagement',
+    summary:
+      'Demand capture, measurement hygiene, and direct messaging loops engineered around pipeline and commercial return—not vanity clicks.',
+    items: [
+      {
+        name: 'Google Ads, GA4 & Search Console',
+        role: 'Intent Capture & Telemetry',
+        note: 'Technical crawl governance, structured schema coverage, server-side conversion tracking, and paid search ROI.',
+      },
+      {
+        name: 'Meta',
+        role: 'Full-Funnel Demand Generation',
+        note: 'Server-side Conversions API pairing creative discipline with clean audience attribution.',
+      },
+      {
+        name: 'LinkedIn',
+        role: 'Executive Authority & B2B Acquisition',
+        note: 'Founder positioning and targeted decision-maker outreach across advisory and enterprise mandates.',
+      },
+      {
+        name: 'WhatsApp Business API',
+        role: 'Instant Client Engagement & Retention',
+        note: 'Order confirmation, lead qualification, and lifecycle follow-ups across the preferred GCC channel.',
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout seo={seo} customSchema={ecosystemSchemas}>
+  <Header />
+
+  <main id="main-content" class="bg-[#F4F1E8] text-[#102E32]">
+    <!-- Editorial Hero Section -->
+    <section class="border-b border-[#E4DFD3] bg-[#F4F1E8] pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <div class="max-w-[820px] space-y-6">
+          <div class="inline-flex items-center gap-3">
+            <span class="inline-block h-[1px] w-7 bg-[#B8935A]" aria-hidden="true"></span>
+            <p class="font-mono text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#7D6133] m-0">
+              TECHNOLOGY &amp; PLATFORM STACK
+            </p>
+          </div>
+
+          <h1
+            class="font-serif font-normal tracking-[-0.025em] text-[#102E32] m-0"
+            style="font-size: clamp(2.5rem, 5vw, 4.45rem); line-height: 1.07;"
+          >
+            Platforms &amp; Stacks We Build On
+          </h1>
+
+          <p class="font-sans text-[19px] leading-[1.68] text-[#102E32]/80 max-w-[60ch] m-0">
+            From storefront and ERP to conversational AI and regional marketplaces—every layer connects. We stay strictly platform-agnostic, selecting software around your margins, buyer habits, and operating team rather than licensing commissions.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-5">
+            <a
+              href="/team/"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#102E32] px-6 py-3 font-sans text-[15px] font-semibold text-[#F4F1E8] hover:bg-[#B8935A] hover:text-[#102E32] transition-colors"
+            >
+              Meet the Leadership Principals &rarr;
+            </a>
+            <a
+              href="/#contact"
+              class="inline-flex min-h-[46px] items-center font-sans text-[15.5px] font-semibold text-[#102E32] underline decoration-[#B8935A] underline-offset-[6px] hover:text-[#7D6133] transition-colors"
+            >
+              Start with a One-Page Edge Audit
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 3 Clean Monochrome Stack Pillars — Phase 2 (Algoscale, Power BI, Looker Studio, ETL pipelines) deferred */}
+    <section class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-28 border-b border-[#1B4348]">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
+        {stackPillars.map((pillar) => (
+          <div class="border-t border-[#1B4348] pt-12 first:border-t-0 first:pt-0 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-4 space-y-4">
+              <span class="font-mono text-[13px] font-medium text-[#B8935A] tracking-[0.12em] block">
+                PILLAR {pillar.index}
+              </span>
+              <h2 class="font-serif font-normal text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.12] !text-[#F4F1E8] m-0">
+                {pillar.title}
+              </h2>
+              <p class="font-sans text-[16px] leading-[1.65] text-[#F4F1E8]/75 m-0">
+                {pillar.summary}
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#1B4348] border border-[#1B4348]">
+              {pillar.items.map((item) => (
+                <article class="bg-[#102E32] p-7 sm:p-8 flex flex-col justify-between gap-4 hover:bg-[#14373C] transition-colors">
+                  <div class="space-y-2.5">
+                    <div class="font-mono text-[12px] uppercase tracking-[0.1em] text-[#B8935A]">
+                      {item.role}
+                    </div>
+                    <h3 class="font-serif text-[23px] font-normal !text-[#F4F1E8] m-0">
+                      {item.name}
+                    </h3>
+                    <p class="font-sans text-[15px] leading-[1.65] text-[#F4F1E8]/75 m-0">
+                      {item.note}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bottom Architectural Governance & Audit CTA -->
+    <section id="contact" class="bg-[#F4F1E8] text-[#102E32] py-20 lg:py-24">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="font-mono text-[12.5px] uppercase tracking-[0.14em] text-[#7D6133] block">
+            CLIENT OWNERSHIP GOVERNANCE
+          </span>
+          <h2 class="font-serif font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] text-[#102E32] m-0">
+            Every domain, codebase, and ad account stays registered in your name.
+          </h2>
+          <p class="font-sans text-[17px] leading-[1.68] text-[#102E32]/80 max-w-[56ch] m-0">
+            Before selecting software or starting a build, we audit how your business attracts, converts, and services clients—then document the simplest effective stack in writing.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 lg:text-right flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-4">
+          <a
+            href="/#contact"
+            class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#102E32] px-7 py-3.5 font-sans text-[15.5px] font-semibold text-[#F4F1E8] hover:bg-[#B8935A] hover:text-[#102E32] transition-colors"
+          >
+            Start with a One-Page Edge Audit &rarr;
+          </a>
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-sans text-[14.5px] font-medium text-[#102E32]/75 hover:text-[#102E32] underline decoration-[#E4DFD3] underline-offset-4 transition-colors"
+          >
+            Or message {siteConfig.founder} via WhatsApp ({siteConfig.whatsappDisplay})
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <MobileQuickBar />
+</BaseLayout>

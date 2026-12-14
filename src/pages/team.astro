@@ -1,0 +1,869 @@
+---
+// src/pages/team.astro — OmnioEdge Executive Leadership & Execution Team
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import MobileQuickBar from '../components/global/MobileQuickBar.astro';
+import { constructMetadata } from '../lib/seo/metadata';
+import { buildBreadcrumbsSchema } from '../lib/seo/schema';
+import { siteConfig } from '../lib/site-config';
+
+const seo = constructMetadata(
+  {
+    title: 'Leadership & Team | Strategy & Execution Principals — OmnioEdge',
+    description:
+      'Meet OmnioEdge principals Seemant (Commercial Strategy & Client Growth) and Mohd Ahmad (Digital Growth, Web & Product Execution) serving UAE, GCC, and international businesses.',
+  },
+  'team'
+);
+
+const breadcrumbs = [
+  { name: 'Company', url: '/about/' },
+  { name: 'Leadership & Team', url: '/team/' },
+];
+
+const teamSchemas = [
+  {
+    '@type': 'AboutPage',
+    '@id': 'https://omnioedge.com/team/#webpage',
+    url: 'https://omnioedge.com/team/',
+    name: 'Leadership & Team | OmnioEdge',
+    description:
+      'Commercial strategy led directly by 16+ years of UAE & GCC leadership paired with senior web, search, and product execution.',
+    inLanguage: 'en-AE',
+  },
+  {
+    '@type': 'Person',
+    '@id': 'https://omnioedge.com/team/#mohd-ahmad',
+    name: 'Mohd Ahmad',
+    jobTitle: 'Principal, Digital Growth, Web & Product Execution',
+    description:
+      'Ships conversion-ready websites, custom web applications, technical & local SEO, paid search, and B2B lead systems with 100+ digital builds delivered.',
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Aligarh Muslim University',
+    },
+    worksFor: { '@id': 'https://omnioedge.com/#organization' },
+    url: 'https://omnioedge.com/team/',
+  },
+  buildBreadcrumbsSchema(breadcrumbs),
+];
+
+const seemantTags = [
+  'Commercial Strategy',
+  'UAE',
+  'ROI',
+  'E-Commerce',
+  'Whole-Business Audits',
+];
+
+const seemantDrawerTags = [
+  'Commercial Strategy',
+  'UAE',
+  'ROI',
+  'E-Commerce',
+  'Whole-Business Audits',
+  'Whole-Business Edge Audits',
+  'Go-To-Market & Positioning',
+  'E-Commerce & Marketplaces',
+  'Search, AEO & AI Readiness',
+  'B2B & Advisory Growth',
+];
+
+const seemantPillars = [
+  {
+    num: '01',
+    title: '16+ years in UAE commercial leadership',
+    detail:
+      'Built and scaled categories, distribution, retail rollouts, and e-commerce operations across the UAE and GCC, seeing firsthand where agencies overcharge and underdeliver.',
+  },
+  {
+    num: '02',
+    title: 'Technical & marketing foundation',
+    detail:
+      'Educated at premier technical and management institutes known for shaping global marketing leaders, combining analytical rigour with practical buyer psychology.',
+  },
+  {
+    num: '03',
+    title: 'Consultative candour',
+    detail:
+      'Known for telling clients when a simpler, lower-cost move will outperform an expensive campaign—committing less upfront and delivering more in execution.',
+  },
+  {
+    num: '04',
+    title: 'End-to-end commercial accountability',
+    detail:
+      'Bridges UAE market calibration with dedicated web, search, creative, and e-commerce execution so strategy turns into live commercial results quickly.',
+  },
+];
+
+const ahmadTags = [
+  'Websites & Apps',
+  'Technical & Local SEO',
+  'CRO & Lead Gen',
+  'Paid Search',
+];
+
+const ahmadDrawerTags = [
+  'Websites & Apps',
+  'Technical & Local SEO',
+  'CRO & Lead Gen',
+  'Google & Bing Ads',
+  'Websites & Custom Web Apps',
+  'Conversion Optimization',
+  'B2B Lead Systems',
+];
+
+const ahmadPillars = [
+  {
+    num: '01',
+    title: '100+ websites & digital builds delivered',
+    detail:
+      'Ships clean, minimalist, conversion-engineered websites, landing systems, and custom web applications tailored to commercial goals.',
+  },
+  {
+    num: '02',
+    title: 'Search, paid media & lead capture',
+    detail:
+      'Connects technical and local SEO, Google & Microsoft Ads, and conversion rate optimization (CRO) so businesses capture active buyer intent.',
+  },
+  {
+    num: '03',
+    title: 'Marketing & research foundation',
+    detail:
+      'Holds a Master’s in History and a Diploma in Marketing Management from Aligarh Muslim University, bringing structured buyer research and disciplined positioning to digital execution.',
+  },
+];
+
+const operatingModel = [
+  {
+    num: '01',
+    label: 'Commercial Diagnosis (Seemant)',
+    body: 'Audit margins, positioning, and customer acquisition leaks before spending.',
+  },
+  {
+    num: '02',
+    label: 'Web, Search & Product Build (Mohd Ahmad)',
+    body: 'Ship fast, high-converting websites, custom web apps, SEO, and paid search funnels.',
+  },
+  {
+    num: '03',
+    label: 'Measured Commercial Growth',
+    body: 'Track pipeline, conversion rates, and ROI—scaling only what proves commercial return.',
+  },
+];
+
+const ecosystemPillars = [
+  {
+    num: '01',
+    title: 'Cloud, AI & Infrastructure',
+    items: [
+      'Insighto.ai (Conversational AI Chat & Voice Agents)',
+      'Cloudflare (Edge Security & Speed)',
+      'AWS / Microsoft Azure',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Commerce, ERP & Payments',
+    items: [
+      'Shopify / Shopify Plus',
+      'Odoo (ERP, Inventory & Accounting Sync)',
+      'Amazon & Noon (Regional Marketplaces)',
+      'Tabby / Tamara / Stripe (Regional & Global Payments)',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Search, Paid Media & Engagement',
+    items: [
+      'Google (Ads, GA4 & Search Console)',
+      'Meta',
+      'LinkedIn',
+      'WhatsApp Business API',
+    ],
+  },
+];
+---
+
+<BaseLayout seo={seo} customSchema={teamSchemas}>
+  <Header />
+
+  <main id="main-content" class="bg-[#F4F1E8] text-[#102E32]">
+
+    <!-- SECTION 1: HERO SECTION (Warm Porcelain #F4F1E8) -->
+    <section class="bg-[#F4F1E8] border-b border-[#E4DFD3] pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <div class="max-w-[920px] space-y-7">
+          <div class="inline-flex items-center gap-3">
+            <span class="inline-block h-[1px] w-7 bg-[#B8935A]" aria-hidden="true"></span>
+            <p class="font-mono text-[12.5px] font-medium uppercase tracking-[0.16em] text-[#7D6133] m-0">
+              LEADERSHIP &amp; EXECUTION
+            </p>
+          </div>
+
+          <h1
+            class="font-serif font-normal tracking-[-0.025em] text-[#102E32] m-0"
+            style="font-size: clamp(2.5rem, 5.1vw, 4.55rem); line-height: 1.07;"
+          >
+            Commercial strategy led by seasoned operators. Execution built for speed.
+          </h1>
+
+          <p class="font-sans text-[19px] leading-[1.68] text-[#102E32]/82 max-w-[62ch] m-0">
+            At OmnioEdge, you never get handed off to junior account managers. Commercial diagnosis is led directly from 16+ years of UAE &amp; GCC leadership, paired with lean, modern web, search, and product execution.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LEADERSHIP PRINCIPALS (Asymmetric Hierarchy: 1.25fr Seemant / 1fr Mohd Ahmad) -->
+    <section class="bg-[#F4F1E8] py-20 lg:py-28 border-b border-[#E4DFD3]">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-12 border-b border-[#E4DFD3]">
+          <div class="space-y-2">
+            <span class="font-mono text-[12px] uppercase tracking-[0.14em] text-[#7D6133] block">
+              PRINCIPAL LEADERSHIP
+            </span>
+            <h2 class="font-serif font-normal text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.12] text-[#102E32] m-0">
+              Senior strategy paired directly with technical delivery.
+            </h2>
+          </div>
+          <p class="font-sans text-[14.5px] text-[#102E32]/70 max-w-[40ch] m-0">
+            Select either principal card to inspect commercial background, operating principles, and focus areas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-8 items-stretch">
+
+          <!-- CARD 1: SEEMANT (Flagship / Expanded Depth — 1.25fr) -->
+          <article
+            class="group relative flex flex-col justify-between bg-[#FAF8F2] border border-[#E4DFD3] border-t-[3px] border-t-[#B8935A] hover:border-[#B8935A] transition-colors duration-200 p-8 sm:p-10 lg:p-11"
+          >
+            <div class="space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E4DFD3]">
+                <div>
+                  <span class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#7D6133] block mb-1.5">
+                    01 &middot; FOUNDING PRINCIPAL
+                  </span>
+                  <h3 class="font-serif font-normal text-[clamp(2rem,3vw,2.65rem)] leading-none text-[#102E32] m-0">
+                    Seemant
+                  </h3>
+                  <p class="font-sans text-[15px] font-medium text-[#102E32]/75 mt-2 mb-0">
+                    Principal, Commercial Strategy &amp; Client Growth
+                  </p>
+                </div>
+
+                <div
+                  class="w-12 h-12 rounded-[3px] border border-[#E4DFD3] bg-[#F4F1E8] flex items-center justify-center font-serif text-[20px] text-[#102E32] shrink-0"
+                  aria-hidden="true"
+                >
+                  S
+                </div>
+              </div>
+
+              <p class="font-serif italic text-[22px] sm:text-[24px] leading-[1.35] text-[#102E32] m-0">
+                Turns scattered marketing, web, and marketplace efforts into one clear commercial plan built around revenue and customer acquisition.
+              </p>
+
+              <p class="font-mono text-[12px] tracking-[0.04em] text-[#7D6133] leading-relaxed m-0 pt-1">
+                Commercial Strategy &middot; UAE &amp; GCC Markets &middot; Retail &amp; E-Commerce &middot; Whole-Business Audits
+              </p>
+
+              <p class="font-sans text-[16.5px] leading-[1.7] text-[#102E32]/82 m-0">
+                Sixteen years of hands-on commercial leadership across UAE retail, distribution, and digital commerce—working alongside top agencies and global brands before building a practice dedicated to SMEs and growing enterprises. You get direct, unvarnished counsel on what will actually move your business forward, and honest advice on what you do not need to spend on.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                {seemantTags.map((tag) => (
+                  <span class="inline-flex items-center rounded-[2px] border border-[#E4DFD3] bg-[#F4F1E8] px-3 py-1 font-sans text-[12.5px] font-medium text-[#102E32]">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="pt-8 mt-8 border-t border-[#E4DFD3]">
+              <button
+                type="button"
+                data-bio-open="seemant"
+                aria-controls="drawer-seemant"
+                aria-expanded="false"
+                class="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-between gap-3 rounded-[4px] bg-[#102E32] px-6 py-3 font-sans text-[14.5px] font-semibold text-[#F4F1E8] hover:bg-[#1B4348] border border-[#102E32] hover:border-[#B8935A] cursor-pointer transition-colors"
+              >
+                <span>Read Full Bio &amp; Commercial Background &rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- CARD 2: MOHD AHMAD (Focused & Concise — 1fr) -->
+          <article
+            class="group relative flex flex-col justify-between bg-[#F4F1E8] border border-[#E4DFD3] hover:border-[#B8935A] transition-colors duration-200 p-8 sm:p-10"
+          >
+            <div class="space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E4DFD3]">
+                <div>
+                  <span class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#7D6133] block mb-1.5">
+                    02 &middot; EXECUTION PRINCIPAL
+                  </span>
+                  <h3 class="font-serif font-normal text-[clamp(1.85rem,2.6vw,2.35rem)] leading-none text-[#102E32] m-0">
+                    Mohd Ahmad
+                  </h3>
+                  <p class="font-sans text-[15px] font-medium text-[#102E32]/75 mt-2 mb-0">
+                    Principal, Digital Growth, Web &amp; Product Execution
+                  </p>
+                </div>
+
+                <div
+                  class="w-12 h-12 rounded-[3px] border border-[#E4DFD3] bg-[#FAF8F2] flex items-center justify-center font-serif text-[18px] text-[#102E32] shrink-0"
+                  aria-hidden="true"
+                >
+                  MA
+                </div>
+              </div>
+
+              <p class="font-serif italic text-[20.5px] sm:text-[21.5px] leading-[1.38] text-[#102E32] m-0">
+                Builds conversion-ready websites, search visibility, custom web apps, and acquisition systems that turn visitor traffic into qualified pipeline.
+              </p>
+
+              <p class="font-mono text-[12px] tracking-[0.04em] text-[#7D6133] leading-relaxed m-0">
+                Websites &amp; Web Apps &middot; Technical &amp; Local SEO &middot; Paid Acquisition &middot; Conversion Systems
+              </p>
+
+              <p class="font-sans text-[16px] leading-[1.68] text-[#102E32]/80 m-0">
+                Hands-on execution across websites, custom software applications, technical SEO, paid search, and B2B lead systems—having delivered 100+ digital builds. Translates commercial strategy into fast, high-converting web properties and search funnels without bloated agency timelines.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                {ahmadTags.map((tag) => (
+                  <span class="inline-flex items-center rounded-[2px] border border-[#E4DFD3] bg-[#FAF8F2] px-3 py-1 font-sans text-[12.5px] font-medium text-[#102E32]">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="pt-8 mt-8 border-t border-[#E4DFD3]">
+              <button
+                type="button"
+                data-bio-open="ahmad"
+                aria-controls="drawer-ahmad"
+                aria-expanded="false"
+                class="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-between gap-3 rounded-[4px] bg-transparent px-6 py-3 font-sans text-[14.5px] font-semibold text-[#102E32] border border-[#102E32] hover:bg-[#102E32] hover:text-[#F4F1E8] cursor-pointer transition-colors"
+              >
+                <span>View Execution Focus &rarr;</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW COMMERCIAL STRATEGY & EXECUTION WORK TOGETHER (Dark Obsidian Teal #102E32 Band) -->
+    <section class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-28 border-b border-[#1B4348]">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+        <div class="max-w-[780px] space-y-4">
+          <div class="inline-flex items-center gap-3">
+            <span class="inline-block h-[1px] w-7 bg-[#B8935A]" aria-hidden="true"></span>
+            <p class="font-mono text-[12.5px] uppercase tracking-[0.16em] text-[#B8935A] m-0">
+              THE OMNIOEDGE OPERATING MODEL
+            </p>
+          </div>
+          <h2 class="font-serif font-normal text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.1] !text-[#F4F1E8] m-0">
+            One commercial brain. Zero agency handoff friction.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#1B4348] border border-[#1B4348]">
+          {operatingModel.map((step) => (
+            <div class="bg-[#102E32] p-8 sm:p-10 space-y-4">
+              <div class="flex items-baseline gap-3">
+                <span class="font-mono text-[13px] font-medium text-[#B8935A]">{step.num}</span>
+                <h3 class="font-serif font-normal text-[22px] !text-[#F4F1E8] m-0">
+                  {step.num} &middot; {step.label}
+                </h3>
+              </div>
+              <p class="font-sans text-[16px] leading-[1.68] text-[#F4F1E8]/80 m-0">
+                {step.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* SECTION 4: TECHNOLOGY & PLATFORM ECOSYSTEM (Phase 1 — Algoscale, Power BI, Looker Studio & ETL pipelines withheld in Phase 1) */}
+    <section class="bg-[#FAF8F2] text-[#102E32] py-20 lg:py-28 border-b border-[#E4DFD3]">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#E4DFD3] pb-10">
+          <div class="space-y-3 max-w-[700px]">
+            <div class="inline-flex items-center gap-3">
+              <span class="inline-block h-[1px] w-7 bg-[#B8935A]" aria-hidden="true"></span>
+              <span class="font-mono text-[12px] uppercase tracking-[0.14em] text-[#7D6133]">
+                TECHNOLOGY &amp; PLATFORM ECOSYSTEM
+              </span>
+            </div>
+            <h2 class="font-serif font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] text-[#102E32] m-0">
+              Platforms &amp; Stacks We Build On
+            </h2>
+            <p class="font-sans text-[17.5px] leading-[1.65] text-[#102E32]/80 m-0">
+              From storefront and ERP to conversational AI and regional marketplaces—every layer connects.
+            </p>
+          </div>
+
+          <a
+            href="/ecosystem/"
+            class="inline-flex items-center font-sans text-[14.5px] font-semibold text-[#102E32] underline decoration-[#B8935A] underline-offset-[6px] hover:text-[#7D6133] transition-colors shrink-0"
+          >
+            View Complete Stack Architecture &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#E4DFD3] border border-[#E4DFD3]">
+          {ecosystemPillars.map((pillar) => (
+            <div class="bg-[#F4F1E8] p-8 sm:p-10 space-y-6">
+              <div class="space-y-2 pb-4 border-b border-[#E4DFD3]">
+                <span class="font-mono text-[12px] text-[#7D6133] tracking-[0.12em] block">
+                  PILLAR {pillar.num}
+                </span>
+                <h3 class="font-serif font-normal text-[24px] leading-[1.2] text-[#102E32] m-0">
+                  {pillar.title}
+                </h3>
+              </div>
+
+              <ul class="space-y-3.5 list-none pl-0 m-0">
+                {pillar.items.map((item) => (
+                  <li class="flex items-start gap-3 font-sans text-[15.5px] leading-[1.55] text-[#102E32]/85">
+                    <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[#B8935A] shrink-0" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BOTTOM CTA (Warm Porcelain #F4F1E8) -->
+    <section id="contact" class="bg-[#F4F1E8] text-[#102E32] py-20 lg:py-28">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <div class="border border-[#E4DFD3] bg-[#FAF8F2] p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-3">
+              <span class="inline-block h-[1px] w-7 bg-[#B8935A]" aria-hidden="true"></span>
+              <span class="font-mono text-[12px] uppercase tracking-[0.14em] text-[#7D6133]">
+                FIRST STEP
+              </span>
+            </div>
+            <h2 class="font-serif font-normal text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.09] text-[#102E32] m-0">
+              Start with clarity before committing major spend.
+            </h2>
+            <p class="font-sans text-[17.5px] leading-[1.68] text-[#102E32]/80 max-w-[54ch] m-0">
+              Every engagement opens with a concise Edge Audit—identifying what holds revenue back and exactly what to fix first.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-4">
+            <a
+              href="/#contact"
+              class="inline-flex min-h-[52px] items-center justify-center rounded-[4px] bg-[#102E32] px-7 py-3.5 font-sans text-[15.5px] font-semibold text-[#F4F1E8] border border-[#102E32] hover:bg-[#B8935A] hover:text-[#102E32] hover:border-[#B8935A] transition-colors"
+            >
+              Start with a One-Page Edge Audit &rarr;
+            </a>
+            <a
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-sans text-[14.5px] font-medium text-[#102E32]/75 hover:text-[#102E32] underline decoration-[#B8935A] underline-offset-4 transition-colors"
+            >
+              Direct WhatsApp: {siteConfig.whatsappDisplay}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERACTIVE SLIDE-OVER BIO DRAWER: SEEMANT -->
+  <div
+    id="drawer-seemant"
+    data-bio-drawer="seemant"
+    data-lenis-prevent
+    data-lenis-prevent-wheel
+    data-lenis-prevent-touch
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-seemant-title"
+    hidden
+  >
+    <div
+      data-drawer-backdrop
+      class="fixed inset-0 bg-[#102E32]/65 backdrop-blur-[2px] opacity-0 transition-opacity duration-300"
+    ></div>
+
+    <div
+      data-drawer-panel
+      tabindex="-1"
+      class="relative ml-auto h-[100dvh] w-full max-w-[680px] bg-[#F4F1E8] text-[#102E32] border-l border-[#E4DFD3] shadow-2xl overflow-y-auto overscroll-contain touch-pan-y translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] flex flex-col justify-between"
+    >
+      <div class="p-6 sm:p-10 space-y-8">
+        <!-- Drawer Top Header -->
+        <div class="flex items-start justify-between gap-6 pb-6 border-b border-[#E4DFD3]">
+          <div class="space-y-1.5">
+            <span class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#7D6133] block">
+              PRINCIPAL PROFILE &middot; STRATEGY
+            </span>
+            <h2 id="drawer-seemant-title" class="font-serif font-normal text-[26px] sm:text-[30px] leading-[1.18] text-[#102E32] m-0">
+              Seemant &mdash; Principal, Commercial Strategy &amp; Client Growth
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            data-drawer-close
+            aria-label="Close Seemant bio drawer"
+            class="min-h-[42px] px-4 rounded-[3px] border border-[#E4DFD3] bg-[#FAF8F2] text-[#102E32] hover:border-[#102E32] font-sans text-[13.5px] font-semibold cursor-pointer shrink-0 transition-colors"
+          >
+            Close &times;
+          </button>
+        </div>
+
+        <!-- What You Gain -->
+        <div class="bg-[#FAF8F2] border border-[#E4DFD3] border-l-[3px] border-l-[#B8935A] p-6 space-y-2.5">
+          <h3 class="font-mono text-[12px] uppercase tracking-[0.12em] text-[#7D6133] m-0">
+            What you gain working together
+          </h3>
+          <p class="font-sans text-[16px] leading-[1.68] text-[#102E32]/88 m-0">
+            Clarity before spend. Instead of pushing a pre-set retainer or isolated deliverables, Seemant looks at how your business attracts, converts, and retains customers as one connected system—then identifies the highest-impact moves across positioning, web, search, AI, or marketplaces.
+          </p>
+        </div>
+
+        <!-- Background & Perspective (4 Detailed Pillars) -->
+        <div class="space-y-5">
+          <h3 class="font-mono text-[12px] uppercase tracking-[0.12em] text-[#7D6133] m-0">
+            Background &amp; Perspective
+          </h3>
+          <div class="divide-y divide-[#E4DFD3] border-y border-[#E4DFD3]">
+            {seemantPillars.map((pillar) => (
+              <div class="py-5 space-y-1.5">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-[12px] text-[#7D6133]">{pillar.num}</span>
+                  <h4 class="font-serif font-normal text-[19.5px] text-[#102E32] m-0">
+                    {pillar.title}
+                  </h4>
+                </div>
+                <p class="font-sans text-[15px] leading-[1.65] text-[#102E32]/80 m-0 pl-7">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Areas of Focus -->
+        <div class="space-y-2">
+          <h3 class="font-mono text-[12px] uppercase tracking-[0.12em] text-[#7D6133] m-0">
+            Areas of Focus
+          </h3>
+          <p class="font-sans text-[15.5px] leading-[1.65] text-[#102E32] m-0">
+            Whole-Business Edge Audits &middot; Go-To-Market &amp; Positioning &middot; E-Commerce &amp; Marketplace Growth &middot; Search, AEO &amp; AI Readiness &middot; B2B &amp; Advisory Growth
+          </p>
+        </div>
+
+        <!-- Drawer Tags -->
+        <div class="flex flex-wrap gap-2">
+          {seemantDrawerTags.map((tag) => (
+            <span class="inline-flex items-center rounded-[2px] border border-[#E4DFD3] bg-[#FAF8F2] px-3 py-1 font-sans text-[12.5px] font-medium text-[#102E32]">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Drawer Bottom CTA -->
+      <div class="p-6 sm:p-8 bg-[#FAF8F2] border-t border-[#E4DFD3] flex flex-wrap items-center justify-between gap-4">
+        <a
+          href="/#contact"
+          data-drawer-link-close
+          class="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#102E32] px-6 py-3 font-sans text-[14.5px] font-semibold text-[#F4F1E8] hover:bg-[#B8935A] hover:text-[#102E32] transition-colors"
+        >
+          Start with a one-page Edge Audit &rarr;
+        </a>
+        <span class="font-mono text-[12px] text-[#102E32]/60">Direct founder intake</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SLIDE-OVER BIO DRAWER: MOHD AHMAD -->
+  <div
+    id="drawer-ahmad"
+    data-bio-drawer="ahmad"
+    data-lenis-prevent
+    data-lenis-prevent-wheel
+    data-lenis-prevent-touch
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-ahmad-title"
+    hidden
+  >
+    <div
+      data-drawer-backdrop
+      class="fixed inset-0 bg-[#102E32]/65 backdrop-blur-[2px] opacity-0 transition-opacity duration-300"
+    ></div>
+
+    <div
+      data-drawer-panel
+      tabindex="-1"
+      class="relative ml-auto h-[100dvh] w-full max-w-[680px] bg-[#F4F1E8] text-[#102E32] border-l border-[#E4DFD3] shadow-2xl overflow-y-auto overscroll-contain touch-pan-y translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] flex flex-col justify-between"
+    >
+      <div class="p-6 sm:p-10 space-y-8">
+        <!-- Drawer Top Header -->
+        <div class="flex items-start justify-between gap-6 pb-6 border-b border-[#E4DFD3]">
+          <div class="space-y-1.5">
+            <span class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#7D6133] block">
+              PRINCIPAL PROFILE &middot; EXECUTION
+            </span>
+            <h2 id="drawer-ahmad-title" class="font-serif font-normal text-[26px] sm:text-[30px] leading-[1.18] text-[#102E32] m-0">
+              Mohd Ahmad &mdash; Principal, Digital Growth, Web &amp; Product Execution
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            data-drawer-close
+            aria-label="Close Mohd Ahmad bio drawer"
+            class="min-h-[42px] px-4 rounded-[3px] border border-[#E4DFD3] bg-[#FAF8F2] text-[#102E32] hover:border-[#102E32] font-sans text-[13.5px] font-semibold cursor-pointer shrink-0 transition-colors"
+          >
+            Close &times;
+          </button>
+        </div>
+
+        <!-- What You Gain -->
+        <div class="bg-[#FAF8F2] border border-[#E4DFD3] border-l-[3px] border-l-[#B8935A] p-6 space-y-2.5">
+          <h3 class="font-mono text-[12px] uppercase tracking-[0.12em] text-[#7D6133] m-0">
+            What you gain working together
+          </h3>
+          <p class="font-sans text-[16px] leading-[1.68] text-[#102E32]/88 m-0">
+            Execution built around conversion and customer acquisition. Instead of treating a website, SEO, or paid campaign as an isolated deliverable, Mohd Ahmad builds the connected digital engine—pairing fast, modern web and app architecture with technical search visibility and paid demand capture.
+          </p>
+        </div>
+
+        <!-- Background & Focus (3 Crisp Pillars) -->
+        <div class="space-y-5">
+          <h3 class="font-mono text-[12px] uppercase tracking-[0.12em] text-[#7D6133] m-0">
+            Background &amp; Focus
+          </h3>
+          <div class="divide-y divide-[#E4DFD3] border-y border-[#E4DFD3]">
+            {ahmadPillars.map((pillar) => (
+              <div class="py-5 space-y-1.5">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-[12px] text-[#7D6133]">{pillar.num}</span>
+                  <h4 class="font-serif font-normal text-[19.5px] text-[#102E32] m-0">
+                    {pillar.title}
+                  </h4>
+                </div>
+                <p class="font-sans text-[15px] leading-[1.65] text-[#102E32]/80 m-0 pl-7">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Areas of Focus -->
+        <div class="space-y-2">
+          <h3 class="font-mono text-[12px] uppercase tracking-[0.12em] text-[#7D6133] m-0">
+            Areas of Focus
+          </h3>
+          <p class="font-sans text-[15.5px] leading-[1.65] text-[#102E32] m-0">
+            Websites &amp; Custom Web Apps &middot; Technical, On-Page &amp; Local SEO &middot; Paid Search (Google &amp; Microsoft Ads) &middot; Conversion Rate Optimization &middot; B2B Lead Systems
+          </p>
+        </div>
+
+        <!-- Drawer Tags -->
+        <div class="flex flex-wrap gap-2">
+          {ahmadDrawerTags.map((tag) => (
+            <span class="inline-flex items-center rounded-[2px] border border-[#E4DFD3] bg-[#FAF8F2] px-3 py-1 font-sans text-[12.5px] font-medium text-[#102E32]">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Drawer Bottom CTA -->
+      <div class="p-6 sm:p-8 bg-[#FAF8F2] border-t border-[#E4DFD3] flex flex-wrap items-center justify-between gap-4">
+        <a
+          href="/#contact"
+          data-drawer-link-close
+          class="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#102E32] px-6 py-3 font-sans text-[14.5px] font-semibold text-[#F4F1E8] hover:bg-[#B8935A] hover:text-[#102E32] transition-colors"
+        >
+          Discuss a Web or Growth Build &rarr;
+        </a>
+        <span class="font-mono text-[12px] text-[#102E32]/60">Execution principal intake</span>
+      </div>
+    </div>
+  </div>
+
+  <Footer />
+  <MobileQuickBar />
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    function initTeamDrawers() {
+      const openBtns = Array.from(document.querySelectorAll('[data-bio-open]'));
+      const drawers = Array.from(document.querySelectorAll('[data-bio-drawer]'));
+      if (!drawers.length) return;
+
+      let activeDrawer = null;
+      let lastTrigger = null;
+      let closeTimeoutId = null;
+
+      const closeActive = (restoreFocus = true) => {
+        if (!activeDrawer) return;
+        const drawer = activeDrawer;
+        const backdrop = drawer.querySelector('[data-drawer-backdrop]');
+        const panel = drawer.querySelector('[data-drawer-panel]');
+
+        if (closeTimeoutId) {
+          window.clearTimeout(closeTimeoutId);
+          closeTimeoutId = null;
+        }
+
+        if (backdrop) {
+          backdrop.classList.remove('opacity-100');
+          backdrop.classList.add('opacity-0');
+        }
+        if (panel) {
+          panel.classList.remove('translate-x-0');
+          panel.classList.add('translate-x-full');
+        }
+
+        const key = drawer.dataset.bioDrawer;
+        const trigger = document.querySelector(`[data-bio-open="${key}"]`);
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+
+        closeTimeoutId = window.setTimeout(() => {
+          closeTimeoutId = null;
+          if (activeDrawer === drawer) return;
+          drawer.classList.add('hidden');
+          drawer.setAttribute('hidden', '');
+          if (!activeDrawer) {
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            if (window.__omnioLenis && typeof window.__omnioLenis.start === 'function') {
+              window.__omnioLenis.start();
+            }
+          }
+          if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+          }
+          lastTrigger = null;
+        }, 280);
+
+        activeDrawer = null;
+      };
+
+      const openDrawer = (key, triggerEl) => {
+        const target = document.querySelector(`[data-bio-drawer="${key}"]`);
+        if (!target) return;
+
+        if (closeTimeoutId) {
+          window.clearTimeout(closeTimeoutId);
+          closeTimeoutId = null;
+        }
+
+        if (activeDrawer && activeDrawer !== target) {
+          const prev = activeDrawer;
+          prev.classList.add('hidden');
+          prev.setAttribute('hidden', '');
+          const prevTrig = document.querySelector(`[data-bio-open="${prev.dataset.bioDrawer}"]`);
+          if (prevTrig) prevTrig.setAttribute('aria-expanded', 'false');
+          activeDrawer = null;
+        }
+
+        lastTrigger = triggerEl || document.activeElement;
+        activeDrawer = target;
+
+        if (triggerEl) triggerEl.setAttribute('aria-expanded', 'true');
+        target.removeAttribute('hidden');
+        target.classList.remove('hidden');
+
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        if (window.__omnioLenis && typeof window.__omnioLenis.stop === 'function') {
+          window.__omnioLenis.stop();
+        }
+
+        const backdrop = target.querySelector('[data-drawer-backdrop]');
+        const panel = target.querySelector('[data-drawer-panel]');
+        if (panel) panel.scrollTop = 0;
+
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            if (backdrop) {
+              backdrop.classList.remove('opacity-0');
+              backdrop.classList.add('opacity-100');
+            }
+            if (panel) {
+              panel.classList.remove('translate-x-full');
+              panel.classList.add('translate-x-0');
+              panel.focus();
+            }
+          });
+        });
+      };
+
+      openBtns.forEach((btn) => {
+        if (btn.dataset.bioBound === 'true') return;
+        btn.dataset.bioBound = 'true';
+        btn.addEventListener('click', () => {
+          openDrawer(btn.dataset.bioOpen, btn);
+        });
+      });
+
+      drawers.forEach((drawer) => {
+        if (drawer.dataset.drawerBound === 'true') return;
+        drawer.dataset.drawerBound = 'true';
+
+        const closeBtn = drawer.querySelector('[data-drawer-close]');
+        const backdrop = drawer.querySelector('[data-drawer-backdrop]');
+        const closeLinks = drawer.querySelectorAll('[data-drawer-link-close]');
+
+        if (closeBtn) closeBtn.addEventListener('click', () => closeActive(true));
+        if (backdrop) backdrop.addEventListener('click', () => closeActive(true));
+        closeLinks.forEach((link) => {
+          link.addEventListener('click', () => closeActive(false));
+        });
+      });
+
+      window.__omnioCloseTeamDrawer = closeActive;
+    }
+
+    if (!window.__omnioTeamDrawerGlobalBound) {
+      window.__omnioTeamDrawerGlobalBound = true;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && typeof window.__omnioCloseTeamDrawer === 'function') {
+          window.__omnioCloseTeamDrawer(true);
+        }
+      });
+      document.addEventListener('astro:before-preparation', () => {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        if (window.__omnioLenis && typeof window.__omnioLenis.start === 'function') {
+          window.__omnioLenis.start();
+        }
+        if (typeof window.__omnioCloseTeamDrawer === 'function') {
+          window.__omnioCloseTeamDrawer(false);
+        }
+      });
+      document.addEventListener('astro:page-load', initTeamDrawers);
+    }
+
+    initTeamDrawers();
+  })();
+</script>
