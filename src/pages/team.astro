@@ -1,9 +1,11 @@
 ---
 // src/pages/team.astro — OmnioEdge Executive Leadership & Execution Team
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
 import MobileQuickBar from '../components/global/MobileQuickBar.astro';
+import { generalPhotos } from '../lib/media/photography';
 import { constructMetadata } from '../lib/seo/metadata';
 import { buildBreadcrumbsSchema } from '../lib/seo/schema';
 import { siteConfig } from '../lib/site-config';
@@ -240,7 +242,7 @@ const ecosystemPillars = [
             class="group relative flex flex-col justify-between bg-[#FAF8F2] border border-[#E4DFD3] border-t-[3px] border-t-[#B8935A] hover:border-[#B8935A] transition-colors duration-200 p-8 sm:p-10 lg:p-11"
           >
             <div class="space-y-6">
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E4DFD3]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b border-[#E4DFD3]">
                 <div>
                   <span class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#7D6133] block mb-1.5">
                     01 &middot; FOUNDING PRINCIPAL
@@ -253,11 +255,17 @@ const ecosystemPillars = [
                   </p>
                 </div>
 
-                <div
-                  class="w-12 h-12 rounded-[3px] border border-[#E4DFD3] bg-[#F4F1E8] flex items-center justify-center font-serif text-[20px] text-[#102E32] shrink-0"
-                  aria-hidden="true"
-                >
-                  S
+                <div class="w-24 sm:w-28 aspect-[4/4.4] rounded-[4px] border border-[#E4DFD3] bg-[#F4F1E8] overflow-hidden shrink-0">
+                  <Image
+                    src={generalPhotos.founderPortrait}
+                    alt="Seemant, Principal, Commercial Strategy & Client Growth at OmnioEdge"
+                    widths={[320, 640]}
+                    formats={['avif', 'webp']}
+                    sizes="112px"
+                    class="w-full h-full object-cover object-top"
+                    loading="eager"
+                    decoding="async"
+                  />
                 </div>
               </div>
 
@@ -512,13 +520,27 @@ const ecosystemPillars = [
       <div class="p-6 sm:p-10 space-y-8">
         <!-- Drawer Top Header -->
         <div class="flex items-start justify-between gap-6 pb-6 border-b border-[#E4DFD3]">
-          <div class="space-y-1.5">
-            <span class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#7D6133] block">
-              PRINCIPAL PROFILE &middot; STRATEGY
-            </span>
-            <h2 id="drawer-seemant-title" class="font-serif font-normal text-[26px] sm:text-[30px] leading-[1.18] text-[#102E32] m-0">
-              Seemant &mdash; Principal, Commercial Strategy &amp; Client Growth
-            </h2>
+          <div class="flex items-start gap-4 sm:gap-5">
+            <div class="w-16 sm:w-20 aspect-[4/4.5] rounded-[4px] border border-[#E4DFD3] bg-[#FAF8F2] overflow-hidden shrink-0">
+              <Image
+                src={generalPhotos.founderPortrait}
+                alt="Seemant portrait"
+                widths={[240, 480]}
+                formats={['avif', 'webp']}
+                sizes="80px"
+                class="w-full h-full object-cover object-top"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <span class="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#7D6133] block">
+                PRINCIPAL PROFILE &middot; STRATEGY
+              </span>
+              <h2 id="drawer-seemant-title" class="font-serif font-normal text-[24px] sm:text-[28px] leading-[1.18] text-[#102E32] m-0">
+                Seemant &mdash; Principal, Commercial Strategy &amp; Client Growth
+              </h2>
+            </div>
           </div>
 
           <button
