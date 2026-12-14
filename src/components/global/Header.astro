@@ -5,8 +5,6 @@ import { flagshipProgrammes } from '../../lib/cms/programmes';
 import { siteConfig } from '../../lib/site-config';
 
 const divisions = getFourPillars();
-const pathname = Astro.url?.pathname || '/';
-const isTeamActive = pathname === '/team' || pathname === '/team/' || pathname.startsWith('/team/');
 
 const sectorMenuItems = [
   { label: 'Real Estate Brokerage Arm', desc: 'Brand, 3D, GEO, AI & CRM pipelines', href: '/industries/real-estate/' },
@@ -30,37 +28,37 @@ const insightsMenuItems = [
 ];
 
 const practiceMenuItems = [
-  { label: 'About OmnioEdge', href: '/about/' },
-  { label: 'Leadership & Team', sub: 'Principals leading strategy & execution', href: '/team/', isTeam: true },
   { label: 'Our Ideology & Why We Exist', href: '/ideology/' },
+  { label: 'Leadership & Team', href: '/team/' },
   { label: 'Partnerships & Referrals', href: '/partnerships/' },
   { label: '4-Step Method & Trace Reports', href: '/how-we-work/' },
   { label: 'Subscribe to Edge Notes', href: '/subscribe/' },
+  { label: 'About OmnioEdge', href: '/about/' },
 ];
 ---
 
-<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#F4F1E8]/96 backdrop-blur-md border-b border-[#E4DFD3] text-[#102E32]">
+<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#111315]/10">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-4 xl:gap-8">
 
     <!-- Left: OmnıoEdge. Wordmark -->
-    <a href="/" class="wm shrink-0 !text-[#102E32]" aria-label="OmnioEdge home">
+    <a href="/" class="wm shrink-0" aria-label="OmnioEdge home">
       Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
     </a>
 
     <!-- Centre: 5 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
-    <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[14.5px] font-sans font-medium whitespace-nowrap text-[#102E32]" aria-label="Primary Navigation">
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
       <button
         type="button"
         id="capabilitiesMenuBtn"
-        class="py-2 text-[#102E32]/80 hover:text-[#102E32] transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+        class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
       >
         <span>Services</span>
-        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#E4DFD3] bg-[#FAF8F2] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#102E32] tabular-figures">
+        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#111315] tabular-figures">
           48
         </span>
       </button>
 
-      <a class="py-2 text-[#102E32]/80 hover:text-[#102E32] transition-colors whitespace-nowrap" href="/portfolio/">
+      <a class="py-2 text-ink-secondary hover:text-ink transition-colors whitespace-nowrap" href="/portfolio/">
         Portfolio
       </a>
 
@@ -71,7 +69,7 @@ const practiceMenuItems = [
           data-dropdown-trigger
           aria-expanded="false"
           aria-haspopup="true"
-          class="py-2 text-[#102E32]/80 hover:text-[#102E32] transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
         >
           <span>Sectors</span>
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
@@ -83,16 +81,16 @@ const practiceMenuItems = [
           data-dropdown-panel
           class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-72 z-50"
         >
-          <div class="rounded-[4px] bg-[#FAF8F2] border border-[#E4DFD3] divide-y divide-[#E4DFD3] overflow-hidden shadow-[0_14px_30px_-14px_rgba(16,46,50,0.16)]">
+          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
             {sectorMenuItems.map((item) => (
               <a
                 href={item.href}
-                class="block px-4 py-3 hover:bg-[#F4F1E8] transition-colors group/item"
+                class="block px-4 py-3 hover:bg-[#FAF8F5] transition-colors group/item"
               >
-                <span class="block text-[14px] font-semibold text-[#102E32] group-hover/item:text-[#7D6133] transition-colors">
+                <span class="block text-[14px] font-semibold text-[#111315] group-hover/item:text-[#D94E1F] transition-colors">
                   {item.label}
                 </span>
-                <span class="block text-[12.5px] font-normal text-[#102E32]/65 mt-0.5 whitespace-normal">
+                <span class="block text-[12.5px] font-normal text-[#5C5E63] mt-0.5 whitespace-normal">
                   {item.desc}
                 </span>
               </a>
@@ -108,7 +106,7 @@ const practiceMenuItems = [
           data-dropdown-trigger
           aria-expanded="false"
           aria-haspopup="true"
-          class="py-2 text-[#102E32]/80 hover:text-[#102E32] transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
         >
           <span>Insights</span>
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
@@ -120,12 +118,12 @@ const practiceMenuItems = [
           data-dropdown-panel
           class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-56 z-50"
         >
-          <div class="rounded-[4px] bg-[#FAF8F2] border border-[#E4DFD3] divide-y divide-[#E4DFD3] overflow-hidden shadow-[0_14px_30px_-14px_rgba(16,46,50,0.16)]">
+          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
             {insightsMenuItems.map((item, idx) => (
               <a
                 href={item.href}
-                class={`block px-4 py-2.5 text-[14px] font-sans hover:bg-[#F4F1E8] hover:text-[#7D6133] transition-colors ${
-                  idx === 0 ? 'font-semibold text-[#102E32] bg-[#F4F1E8]/70' : 'font-normal text-[#102E32]/80'
+                class={`block px-4 py-2.5 text-[14px] font-sans hover:bg-[#FAF8F5] hover:text-[#D94E1F] transition-colors ${
+                  idx === 0 ? 'font-semibold text-[#111315] bg-[#FAF8F5]/60' : 'font-normal text-[#3F434B]'
                 }`}
               >
                 {item.label}
@@ -135,18 +133,16 @@ const practiceMenuItems = [
         </div>
       </div>
 
-      <!-- Company / About Submenu Dropdown -->
+      <!-- Practice / Firm Dropdown -->
       <div class="relative group" data-nav-dropdown>
         <button
           type="button"
           data-dropdown-trigger
           aria-expanded="false"
           aria-haspopup="true"
-          class={`py-2 transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] whitespace-nowrap ${
-            isTeamActive ? 'text-[#102E32] font-semibold underline decoration-[#B8935A] underline-offset-[6px]' : 'text-[#102E32]/80 font-medium hover:text-[#102E32]'
-          }`}
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
         >
-          <span>Company</span>
+          <span>Firm</span>
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
             <path d="M4 6l4 4 4-4" />
           </svg>
@@ -154,37 +150,17 @@ const practiceMenuItems = [
 
         <div
           data-dropdown-panel
-          class="hidden group-hover:block group-focus-within:block absolute right-0 top-full pt-2 w-72 z-50"
+          class="hidden group-hover:block group-focus-within:block absolute right-0 top-full pt-2 w-64 z-50"
         >
-          <div class="rounded-[4px] bg-[#FAF8F2] border border-[#E4DFD3] divide-y divide-[#E4DFD3] overflow-hidden shadow-[0_14px_30px_-14px_rgba(16,46,50,0.16)]">
-            {practiceMenuItems.map((item) => {
-              const isActiveItem = item.isTeam && isTeamActive;
-              return (
-                <a
-                  href={item.href}
-                  aria-current={isActiveItem ? 'page' : undefined}
-                  class={`block px-4 py-2.5 text-[14px] font-sans transition-colors border-l-[3px] ${
-                    isActiveItem
-                      ? 'border-l-[#B8935A] bg-[#F4F1E8] font-semibold text-[#102E32]'
-                      : 'border-l-transparent font-medium text-[#102E32]/85 hover:bg-[#F4F1E8] hover:text-[#7D6133]'
-                  }`}
-                >
-                  <span class="flex items-center justify-between gap-2">
-                    <span>{item.label}</span>
-                    {isActiveItem && (
-                      <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] px-1.5 py-0.5 rounded-[2px] bg-[#102E32] text-[#B8935A]">
-                        Active
-                      </span>
-                    )}
-                  </span>
-                  {item.sub && (
-                    <span class="block text-[12px] font-normal text-[#102E32]/65 mt-0.5 whitespace-normal">
-                      {item.sub}
-                    </span>
-                  )}
-                </a>
-              );
-            })}
+          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
+            {practiceMenuItems.map((item) => (
+              <a
+                href={item.href}
+                class="block px-4 py-2.5 text-[14px] font-sans font-medium text-[#3F434B] hover:bg-[#FAF8F5] hover:text-[#D94E1F] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -195,21 +171,24 @@ const practiceMenuItems = [
       <a
         href="/#contact"
         data-cursor="AUDIT →"
-        class="hidden sm:inline-flex items-center justify-center min-h-[42px] py-2.5 px-4 xl:px-5 rounded-[4px] bg-[#102E32] text-[#F4F1E8] hover:bg-[#1B4348] border border-[#102E32] font-sans text-[14px] font-semibold whitespace-nowrap shrink-0 transition-colors"
+        class="hidden sm:inline-flex btn-roll btn-roll-primary !min-h-[42px] !py-2.5 !px-4 xl:!px-5 !text-[14px] whitespace-nowrap shrink-0"
       >
-        Book an Edge Audit
+        <span class="btn-roll-track">
+          <span class="btn-roll-label">Book an Edge Audit</span>
+          <span class="btn-roll-label-dup" aria-hidden="true">Book an Edge Audit</span>
+        </span>
       </a>
 
       <button
         id="archMenuToggle"
         type="button"
-        class="min-h-[42px] px-3.5 sm:px-4 rounded-[4px] border border-[#E4DFD3] bg-[#FAF8F2] text-[#102E32] hover:border-[#102E32] transition-colors inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
+        class="min-h-[42px] px-3.5 sm:px-4 rounded-[4px] border border-[#111315]/20 bg-white text-[#111315] hover:border-[#111315] transition-colors inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
         aria-label="Open Complete Directory"
         aria-expanded="false"
       >
         <span class="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
-          <span class="h-[1.5px] w-full bg-[#102E32] block"></span>
-          <span class="h-[1.5px] w-2.5 bg-[#B8935A] block"></span>
+          <span class="h-[1.5px] w-full bg-current block"></span>
+          <span class="h-[1.5px] w-2.5 bg-[#D94E1F] block"></span>
         </span>
         <span class="font-sans text-[14px] font-semibold">Index</span>
       </button>
@@ -299,11 +278,7 @@ const practiceMenuItems = [
               <span>About OmnioEdge</span><span class="text-[15px]">&rarr;</span>
             </a>
             <a href="/team/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>
-                <span class="block">Leadership &amp; Team</span>
-                <span class="block text-[12px] font-normal text-white/60">Principals leading strategy &amp; execution</span>
-              </span>
-              <span class="text-[15px]">&rarr;</span>
+              <span>Leadership &amp; Team</span><span class="text-[15px]">&rarr;</span>
             </a>
           </nav>
 

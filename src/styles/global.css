@@ -189,12 +189,6 @@ body {
     overflow-wrap: break-word;
     text-wrap: balance;
   }
-
-  p {
-    margin: 0 0 1em;
-    max-width: 65ch;
-    text-wrap: pretty;
-  }
 }
 
 .arch-display {
@@ -234,7 +228,11 @@ body {
   font-family: var(--font-serif);
 }
 
-/* p styled inside @layer base so utilities cleanly override spacing */
+p {
+  margin: 0 0 1em;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
 
 /* ========================================================================= */
 /* OMNIOEDGE WORDMARK                                                        */
@@ -281,9 +279,9 @@ body {
 /* ARCHITECTURAL HEADER                                                      */
 /* ========================================================================= */
 #siteHeader {
-  background-color: rgba(244, 241, 232, 0.96);
-  border-color: #E4DFD3;
-  color: #102E32;
+  background-color: rgba(250, 248, 245, 0.94);
+  border-color: rgba(17, 19, 21, 0.12);
+  color: #111315;
   transition: background-color 0.3s var(--motion-ease-folio), border-color 0.3s var(--motion-ease-folio), color 0.3s var(--motion-ease-folio);
 }
 
