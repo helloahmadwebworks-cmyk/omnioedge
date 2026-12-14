@@ -35,6 +35,9 @@ const practiceMenuItems = [
   { label: 'Subscribe to Edge Notes', href: '/subscribe/' },
   { label: 'About OmnioEdge', href: '/about/' },
 ];
+
+const currentPath = Astro.url?.pathname || '/';
+const isTeamActive = currentPath === '/team' || currentPath === '/team/' || currentPath.startsWith('/team/');
 ---
 
 <header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#111315]/10">
@@ -45,8 +48,8 @@ const practiceMenuItems = [
       Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
     </a>
 
-    <!-- Centre: 5 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
-    <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
+    <!-- Centre: 6 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
       <button
         type="button"
         id="capabilitiesMenuBtn"
@@ -60,6 +63,18 @@ const practiceMenuItems = [
 
       <a class="py-2 text-ink-secondary hover:text-ink transition-colors whitespace-nowrap" href="/portfolio/">
         Portfolio
+      </a>
+
+      <a
+        href="/team/"
+        aria-current={isTeamActive ? 'page' : undefined}
+        class={`py-2 transition-colors whitespace-nowrap ${
+          isTeamActive
+            ? 'text-ink font-semibold underline decoration-[#D94E1F] underline-offset-[6px]'
+            : 'text-ink-secondary hover:text-ink'
+        }`}
+      >
+        Team
       </a>
 
       <!-- Sectors Dropdown -->
