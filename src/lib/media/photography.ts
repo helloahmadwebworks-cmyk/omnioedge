@@ -12,6 +12,9 @@ import retailSpace from '../../assets/editorial/retail-space.jpg';
 import logisticsPort from '../../assets/editorial/logistics-port.jpg';
 import professionalServices from '../../assets/editorial/professional-services.jpg';
 import founderPortrait from '../../assets/editorial/founder-portrait.jpg';
+import mohdAhmadPortrait from '../../assets/editorial/mohd-ahmad.jpg';
+import satwikPortrait from '../../assets/editorial/satwik-bhattacharji.jpg';
+import farhanPortrait from '../../assets/editorial/farhan-ansari.jpg';
 import strategyTeam from '../../assets/editorial/strategy-team.jpg';
 import cloudInfrastructure from '../../assets/editorial/cloud-infrastructure.jpg';
 import clinicalPrecision from '../../assets/editorial/clinical-precision.jpg';
@@ -25,6 +28,9 @@ export const generalPhotos = {
   executiveLeadership: boardroom,
   strategyTeam,
   founderPortrait,
+  mohdAhmadPortrait,
+  satwikPortrait,
+  farhanPortrait,
   webCommerce,
   searchMarketing,
   brandContent,
