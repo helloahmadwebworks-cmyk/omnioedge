@@ -1,5 +1,5 @@
 ---
-// Hero.astro - Full-Bleed "Blueprint-to-Flagship" Split-Curtain Homepage Hero + Inner Editorial Hero
+// Hero.astro - Interactive Row-Synchronized Curtain Comparison Hero ("Disconnected & Reactive" #F4F1E8 vs "Aligned With OmnioEdge" #102E32) + Inner Hero
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { generalPhotos, resolvePhoto } from '../../lib/media/photography';
@@ -28,8 +28,8 @@ const {
   supportingText = 'Most UAE businesses stall because brand, web, search, and software sit with separate vendors. We unify strategy and execution under one accountable team.',
   primaryCtaText = 'Book an Edge Audit',
   primaryCtaLink = '#contact',
-  secondaryCtaText = 'Explore 39+ Live Builds',
-  secondaryCtaLink = '/portfolio/',
+  secondaryCtaText = 'Explore Capabilities',
+  secondaryCtaLink = '/services/',
   image = generalPhotos.dubaiSkyline,
   imageAlt = 'Architectural horizon representing UAE commercial clarity',
   imageEyebrow = 'Advisory Practice',
@@ -38,278 +38,317 @@ const {
 } = Astro.props;
 
 const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(image) : image;
+
+const comparisonRows = [
+  {
+    num: '01',
+    leftTitle: 'Word-of-mouth & sporadic leads',
+    leftDesc: 'Growth depends on luck rather than a repeatable system.',
+    leftTag: 'Random pipeline',
+    rightTag: 'DEMAND SYSTEM',
+    rightTitle: 'Predictable demand across channels',
+    rightDesc: 'Search, AI, targeted campaigns, and outreach working together.',
+  },
+  {
+    num: '02',
+    leftTitle: 'Blurred positioning & low trust',
+    leftDesc: 'Buyers struggle to see why you are distinct or safe to choose.',
+    leftTag: 'Generic look',
+    rightTag: 'EARNED CREDIBILITY',
+    rightTitle: 'Sharp positioning & earned credibility',
+    rightDesc: 'Clear value framing and proof that resonate with serious buyers.',
+  },
+  {
+    num: '03',
+    leftTitle: 'Leaky conversion & slow follow-up',
+    leftDesc: 'Traffic and enquiries slip before turning into real conversations.',
+    leftTag: 'Missed enquiries',
+    rightTag: 'CAPTURE & CRM',
+    rightTitle: 'Disciplined capture & conversion',
+    rightDesc: 'Focused journeys, smart CRM routing, and faster response.',
+  },
+  {
+    num: '04',
+    leftTitle: 'Fragmented vendors & manual work',
+    leftDesc: 'Siloed agencies, disconnected tools, and wasted hours.',
+    leftTag: 'Agency silos',
+    rightTag: 'ONE PARTNER',
+    rightTitle: 'Connected execution & automation',
+    rightDesc: 'One accountable team with practical workflows that save time.',
+  },
+  {
+    num: '05',
+    leftTitle: 'Unclear commercial return',
+    leftDesc: 'Busywork and spend with no clear line to revenue.',
+    leftTag: 'Unattributed spend',
+    rightTag: 'TRACEABLE ROI',
+    rightTitle: 'Traceable commercial outcomes',
+    rightDesc: 'Honest counsel, disciplined spend, and measurable ROI.',
+  },
+];
 ---
 
 {collage ? (
   <section
     id="top"
-    data-hero-split
-    data-cursor="DRAG"
-    class="relative w-full min-h-[86vh] lg:min-h-[90vh] overflow-hidden select-none bg-[#111315] border-b border-[#111315]/14 flex flex-col"
-    style="--split: 50%; touch-action: pan-y;"
+    class="relative w-full bg-[#F4F1E8] text-[#102E32] pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-[#102E32]/12 overflow-x-clip"
   >
-    <!-- =================================================================== -->
-    <!-- BASE LAYER (RIGHT REVEALED): DEEP OBSIDIAN #111315 FLAGSHIP STATE    -->
-    <!-- =================================================================== -->
-    <div class="relative z-10 flex-1 w-full min-h-[86vh] lg:min-h-[90vh] flex flex-col justify-between bg-[#111315] text-[#FAF8F5]">
-      <!-- Subtle Architectural Warmth Along Far-Right Edge -->
-      <div
-        class="pointer-events-none absolute inset-0"
-        style="background: radial-gradient(circle at 95% 50%, rgba(217,78,31,0.16), transparent 45%);"
-        aria-hidden="true"
-      ></div>
+    <div class="max-w-[1180px] mx-auto px-5 sm:px-8 space-y-10">
 
-      <!-- Centered Stage Container (Exact Coordinate Lock with Overlay Layer) -->
-      <div class="relative z-10 flex-1 w-full max-w-[1320px] mx-auto px-5 sm:px-8 py-12 sm:py-16 flex flex-col items-center justify-center">
-        <!-- Centered Architectural Flagship Vector Artwork Behind Headline -->
-        <div class="pointer-events-none absolute inset-0 flex items-center justify-center px-4 sm:px-8 opacity-85" aria-hidden="true">
-          <svg viewBox="0 0 920 520" class="w-full max-w-[920px] h-auto block" fill="none">
-            <!-- Outer Flagship Board Frame -->
-            <rect x="40" y="30" width="840" height="460" rx="4" fill="#14171A" fill-opacity="0.72" stroke="rgba(212,155,75,0.22)" stroke-width="1" />
-            <!-- Precision Grid Lines (Brass & Emerald) -->
-            <path d="M40 120 H880 M40 260 H880 M40 400 H880 M290 30 V490 M580 30 V490" stroke="rgba(13,110,91,0.18)" stroke-width="1" />
+      {/* Centered Editorial Opening Above Curtain Card */}
+      <div class="text-center max-w-[820px] mx-auto space-y-5">
+        <p class="font-mono text-[12px] sm:text-[12.5px] font-medium uppercase tracking-[0.16em] text-[#102E32]/70 m-0 mx-auto">
+          WHOLE-BUSINESS GROWTH PARTNER &middot; UAE &amp; GCC
+        </p>
 
-            <!-- Left Architectural Glass Tower Elevation (Dark Finished Glass + Brass Mullions) -->
-            <rect x="86" y="76" width="184" height="390" fill="#181C21" stroke="rgba(212,155,75,0.45)" stroke-width="1.2" />
-            <path d="M120 76 V54 H236 V76" fill="#1C2127" stroke="#D49B4B" stroke-width="1.2" />
-            <line x1="178" y1="54" x2="178" y2="38" stroke="#D49B4B" stroke-width="1.4" />
-            <path d="M126 96 V466 M178 76 V466 M230 96 V466" stroke="rgba(212,155,75,0.34)" stroke-width="1" />
-            <path d="M86 146 H270 M86 206 H270 M86 266 H270 M86 326 H270 M86 386 H270 M86 436 H270" stroke="rgba(250,248,245,0.12)" stroke-width="1" />
-            <rect x="74" y="466" width="212" height="12" fill="#22272E" stroke="rgba(212,155,75,0.35)" stroke-width="1" />
+        <h1
+          class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+          style="font-size: clamp(2.4rem, 4.9vw, 4.35rem); line-height: 1.07;"
+        >
+          See the whole. Find the edge. <em class="italic font-normal">Build it.</em>
+        </h1>
 
-            <!-- Right Dubai Luxury Commercial Interface + AED 480,000 ROI Curve Card -->
-            <rect x="320" y="72" width="520" height="372" rx="4" fill="#171A1E" stroke="rgba(250,248,245,0.18)" stroke-width="1.2" />
-            <line x1="320" y1="112" x2="840" y2="112" stroke="rgba(212,155,75,0.28)" stroke-width="1" />
-            <circle cx="344" cy="92" r="4" fill="#D94E1F" />
-            <circle cx="360" cy="92" r="4" fill="#D49B4B" />
-            <circle cx="376" cy="92" r="4" fill="#0D6E5B" />
-            <text x="820" y="96" text-anchor="end" fill="#D49B4B" font-size="11" font-family="JetBrains Mono, monospace">OMNIOEDGE &middot; DUBAI FLAGSHIP</text>
+        <p class="font-sans text-[17.5px] sm:text-[18.5px] leading-[1.65] text-[#102E32]/80 max-w-[60ch] mx-auto m-0">
+          Drag the slider to see what changes when strategy, web, search, AI, commerce, and execution work as one connected system.
+        </p>
 
-            <!-- Inner Telemetry Panels -->
-            <rect x="348" y="136" width="216" height="106" rx="2" fill="#111315" stroke="rgba(212,155,75,0.28)" stroke-width="1" />
-            <text x="366" y="164" fill="rgba(250,248,245,0.6)" font-size="10.5" font-family="JetBrains Mono, monospace">RECOVERED MARGIN</text>
-            <text x="366" y="206" fill="#FAF8F5" font-size="25" font-family="Newsreader, serif" font-style="italic">AED 480,000 ROI</text>
-            <text x="366" y="228" fill="#0D6E5B" font-size="10.5" font-family="JetBrains Mono, monospace">+38% CHECKOUT CVR</text>
-
-            <rect x="584" y="136" width="228" height="106" rx="2" fill="#111315" stroke="rgba(13,110,91,0.45)" stroke-width="1" />
-            <text x="602" y="164" fill="rgba(250,248,245,0.6)" font-size="10.5" font-family="JetBrains Mono, monospace">AI &amp; SEARCH INTENT</text>
-            <text x="602" y="206" fill="#D49B4B" font-size="24" font-family="Newsreader, serif" font-style="italic">#1 UAE Visibility</text>
-            <text x="602" y="228" fill="rgba(250,248,245,0.65)" font-size="10.5" font-family="JetBrains Mono, monospace">GOOGLE + CHATGPT GEO</text>
-
-            <!-- ROI Trajectory Curve Box -->
-            <rect x="348" y="264" width="464" height="154" rx="2" fill="#111315" stroke="rgba(250,248,245,0.12)" stroke-width="1" />
-            <path d="M368 392 C432 386, 488 364, 560 340 C630 318, 704 298, 790 282" stroke="#0D6E5B" stroke-width="2.4" />
-            <path d="M368 392 C432 386, 488 364, 560 340 C630 318, 704 298, 790 282 L790 398 L368 398 Z" fill="rgba(13,110,91,0.18)" />
-            <circle cx="790" cy="282" r="4.5" fill="#D49B4B" />
-            <text x="368" y="288" fill="rgba(250,248,245,0.5)" font-size="10" font-family="JetBrains Mono, monospace">CUMULATIVE COMMERCIAL ATTRIBUTION (12 MONTHS)</text>
-          </svg>
-        </div>
-
-        <!-- Soft Center Scrim for Effortless Typography Contrast -->
-        <div
-          class="pointer-events-none absolute inset-0"
-          style="background: radial-gradient(ellipse 68% 54% at 50% 48%, rgba(17,19,21,0.88) 0%, rgba(17,19,21,0.58) 65%, transparent 100%);"
-          aria-hidden="true"
-        ></div>
-
-        <!-- Centered Monumental Headline + Action Row (Identical Coordinates in Base & Overlay) -->
-        <div class="relative z-20 w-full max-w-[960px] mx-auto text-center">
-          <h1
-            class="font-display font-semibold tracking-[-0.03em] !text-[#FAF8F5] m-0"
-            style="font-size: clamp(2.5rem, 6.2vw, 5.75rem); line-height: 1.02; overflow-wrap: break-word; text-wrap: balance;"
+        {/* Mobile Pill Toggle (Disconnected / Aligned) */}
+        <div class="flex md:hidden justify-center pt-1">
+          <div
+            class="inline-flex items-center rounded-full border border-[#102E32]/15 bg-white/80 p-1 gap-1"
+            role="group"
+            aria-label="Toggle Disconnected vs Aligned comparison view"
           >
-            <span class="block">From fragmented noise</span>
-            <span class="block font-serif italic font-normal !text-[#D49B4B]">to commercial edge.</span>
-          </h1>
-
-          <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7">
-            <a
-              href="#contact"
-              data-magnetic
-              class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D94E1F] px-7 py-3.5 font-sans text-[15.5px] font-semibold text-[#FAF8F5] border border-[#D94E1F] hover:bg-[#B53B12] hover:border-[#B53B12] transition-colors whitespace-nowrap"
+            <button
+              type="button"
+              data-curtain-toggle="disconnected"
+              aria-pressed="false"
+              class="rounded-full px-4 py-1.5 font-sans text-[13px] font-semibold text-[#102E32] bg-transparent border-0 cursor-pointer transition-colors"
             >
-              Book an Edge Audit &rarr;
-            </a>
-
-            <a
-              href="/portfolio/"
-              class="inline-flex min-h-[46px] items-center justify-center px-2 font-sans text-[15.5px] font-semibold text-[#FAF8F5] underline decoration-[#FAF8F5]/35 underline-offset-[6px] hover:text-[#D49B4B] hover:decoration-[#D49B4B] transition-colors whitespace-nowrap"
+              Disconnected
+            </button>
+            <button
+              type="button"
+              data-curtain-toggle="aligned"
+              aria-pressed="true"
+              class="rounded-full px-4 py-1.5 font-sans text-[13px] font-semibold bg-[#102E32] text-[#D5F36B] border-0 cursor-pointer transition-colors"
             >
-              Explore 39+ Live Builds &rarr;
-            </a>
+              Aligned
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Metadata Strip (Right-Aligned on Obsidian Base) -->
-      <div class="relative z-20 w-full border-t border-[#FAF8F5]/12">
-        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 min-h-[52px] py-3.5 flex items-center justify-end">
+      {/* Interactive Split Curtain Card (Centered max-w-1180px, rounded-16px) */}
+      <div
+        data-hero-split
+        data-cursor="DRAG"
+        class="relative w-full rounded-[16px] border border-[#102E32]/14 overflow-hidden select-none shadow-[0_24px_60px_-28px_rgba(16,46,50,0.18)] bg-[#F4F1E8]"
+        style="--split: 55%; touch-action: pan-y;"
+      >
+        {/* ================================================================= */}
+        {/* LAYER 1 (LEFT REVEALED): WARM PORCELAIN #F4F1E8 — DISCONNECTED    */}
+        {/* ================================================================= */}
+        <div class="relative z-10 w-full bg-[#F4F1E8] text-[#102E32]">
+          {/* Pill Header Strip */}
+          <div class="px-5 sm:px-8 h-[68px] border-b border-[#102E32]/12 flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#102E32]/16 bg-[#FAF7F0] px-3.5 py-1.5 font-sans text-[13px] font-semibold text-[#102E32]">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-[#102E32]/75 shrink-0">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>Disconnected &amp; Reactive</span>
+            </span>
+
+            <span class="hidden md:inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-[#102E32]/45">
+              Status quo symptom
+            </span>
+          </div>
+
+          {/* 5 Synchronized Rows */}
+          <div class="divide-y divide-[#102E32]/12">
+            {comparisonRows.map((row) => (
+              <div class="px-5 sm:px-8 py-5 min-h-[120px] md:min-h-[104px] flex items-center">
+                <div class="w-full md:grid md:grid-cols-12 md:gap-8 md:items-center">
+                  <div class="md:col-span-6 pr-2 md:pr-6 space-y-1">
+                    <div class="flex items-baseline gap-2.5">
+                      <span class="font-mono text-[11.5px] font-medium text-[#102E32]/45 tabular-figures shrink-0">
+                        {row.num}
+                      </span>
+                      <div class="font-sans text-[15.5px] sm:text-[16px] font-semibold text-[#102E32] leading-snug">
+                        {row.leftTitle}
+                      </div>
+                    </div>
+                    <p class="font-sans text-[14px] italic text-[#102E32]/70 leading-relaxed m-0 pl-6">
+                      {row.leftDesc}
+                    </p>
+                  </div>
+
+                  <div class="hidden md:flex md:col-span-6 justify-end">
+                    <span class="inline-flex items-center rounded-[4px] border border-dashed border-[#102E32]/20 bg-white/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#102E32]/55">
+                      {row.leftTag}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ================================================================= */}
+        {/* LAYER 2 (RIGHT REVEALED via clip-path): OBSIDIAN TEAL #102E32     */}
+        {/* ================================================================= */}
+        <div
+          data-hero-curtain-top
+          aria-hidden="false"
+          class="pointer-events-none absolute inset-0 z-20 w-full h-full bg-[#102E32] text-[#F4F1E8]"
+          style="clip-path: inset(0 0 0 var(--split, 55%)); will-change: clip-path;"
+        >
+          {/* Pill Header Strip (Exact Matched 68px Height) */}
+          <div class="px-5 sm:px-8 h-[68px] border-b border-[#729B96]/35 flex items-center justify-between gap-4">
+            <span class="hidden md:inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-[#729B96]">
+              Connected architecture
+            </span>
+
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#729B96]/45 bg-[#0C2428] px-3.5 py-1.5 font-sans text-[13px] font-semibold text-[#F4F1E8] md:ml-auto">
+              <span class="w-2 h-2 rounded-full bg-[#D5F36B] inline-block shrink-0" aria-hidden="true"></span>
+              <span>Aligned With OmnioEdge</span>
+            </span>
+          </div>
+
+          {/* 5 Synchronized Rows (Identical Heights & Dividers Across Seam) */}
+          <div class="divide-y divide-[#729B96]/35">
+            {comparisonRows.map((row) => (
+              <div class="px-5 sm:px-8 py-5 min-h-[120px] md:min-h-[104px] flex items-center">
+                <div class="w-full md:grid md:grid-cols-12 md:gap-8 md:items-center">
+                  <div class="hidden md:flex md:col-span-6 items-center gap-3">
+                    <span class="inline-flex items-center rounded-[4px] border border-[#729B96]/35 bg-[#0C2428] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#729B96]">
+                      {row.num} &middot; {row.rightTag}
+                    </span>
+                  </div>
+
+                  <div class="md:col-span-6 pl-0 md:pl-4 space-y-1">
+                    <div class="flex items-start gap-2.5">
+                      <span
+                        class="mt-0.5 w-4 h-4 rounded-full bg-[#D5F36B] text-[#102E32] inline-flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 8.5l3.5 3.5 6.5-7" />
+                        </svg>
+                      </span>
+                      <div class="font-sans text-[15.5px] sm:text-[16px] font-semibold text-[#F4F1E8] leading-snug">
+                        {row.rightTitle}
+                      </div>
+                    </div>
+                    <p class="font-sans text-[14px] italic text-[#F4F1E8]/78 leading-relaxed m-0 pl-6">
+                      {row.rightDesc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ================================================================= */}
+        {/* 2px VERTICAL DIVIDER + #D5F36B DIGITAL CITRUS HANDLE (<> DRAG)    */}
+        {/* ================================================================= */}
+        <div
+          data-hero-divider
+          class="pointer-events-none absolute top-0 bottom-0 z-30 -translate-x-1/2"
+          style="left: var(--split, 55%); width: 2px; background: #D5F36B; box-shadow: 0 0 18px rgba(213, 243, 107, 0.45); will-change: left;"
+        >
+          <div class="pointer-events-none absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5">
+            <button
+              type="button"
+              data-hero-handle
+              role="slider"
+              aria-label="Compare Disconnected and Reactive state with Aligned With OmnioEdge"
+              aria-valuemin="4"
+              aria-valuemax="96"
+              aria-valuenow="55"
+              tabindex="0"
+              style="touch-action: none;"
+              class="pointer-events-auto w-11 h-11 rounded-full bg-[#D5F36B] border-2 border-[#102E32] text-[#102E32] shadow-lg cursor-ew-resize inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102E32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D5F36B] hover:scale-105 transition-transform duration-150"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 17l-5-5 5-5" />
+                <path d="M15 7l5 5-5 5" />
+              </svg>
+            </button>
+
+            <span class="rounded-[3px] bg-[#D5F36B] border border-[#102E32]/25 px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-[0.14em] text-[#102E32] leading-none shadow-sm">
+              DRAG
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Action Bar & Phase-1 Trust Strip */}
+      <div class="pt-2 space-y-8 text-center">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7">
           <a
-            href="#capabilities"
-            class="font-mono text-[12px] leading-none uppercase tracking-[0.14em] text-[#FAF8F5]/75 hover:text-[#FAF8F5] transition-colors no-underline whitespace-nowrap"
+            href="#contact"
+            data-magnetic
+            class="inline-flex min-h-[50px] items-center justify-center rounded-[6px] bg-[#102E32] px-7 py-3.5 font-sans text-[15.5px] font-semibold text-[#F4F1E8] border border-[#102E32] hover:bg-[#174046] hover:border-[#D5F36B] transition-colors whitespace-nowrap"
           >
-            SCROLL TO EXPLORE CAPABILITIES &darr;
+            Book an Edge Audit &rarr;
+          </a>
+
+          <a
+            href="/services/"
+            class="inline-flex min-h-[44px] items-center justify-center px-2 font-sans text-[15.5px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-[6px] hover:text-[#102E32]/75 transition-colors whitespace-nowrap"
+          >
+            Explore Capabilities &rarr;
           </a>
         </div>
-      </div>
-    </div>
 
-    <!-- =================================================================== -->
-    <!-- CLIPPED OVERLAY LAYER (LEFT REVEALED): WARM ALABASTER CAD BLUEPRINT -->
-    <!-- =================================================================== -->
-    <div
-      data-hero-overlay
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 z-20 w-full min-h-[86vh] lg:min-h-[90vh] flex flex-col justify-between bg-[#FAF8F5] text-[#111315]"
-      style="clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); will-change: clip-path;"
-    >
-      <!-- Centered Stage Container (Exact Geometric Mirror) -->
-      <div class="relative z-10 flex-1 w-full max-w-[1320px] mx-auto px-5 sm:px-8 py-12 sm:py-16 flex flex-col items-center justify-center">
-        <!-- Centered Architectural CAD Wireframe SVG Behind Headline (Pixel-Matched Coordinates) -->
-        <div class="pointer-events-none absolute inset-0 flex items-center justify-center px-4 sm:px-8">
-          <svg viewBox="0 0 920 520" class="w-full max-w-[920px] h-auto block" fill="none">
-            <!-- Outer Architectural CAD Sheet Border & Construction Grid -->
-            <rect x="40" y="30" width="840" height="460" rx="4" stroke="rgba(17,19,21,0.3)" stroke-width="1" />
-            <path d="M40 120 H880 M40 260 H880 M40 400 H880 M290 30 V490 M580 30 V490" stroke="rgba(17,19,21,0.18)" stroke-width="1" stroke-dasharray="4 4" />
-            <text x="56" y="54" fill="rgba(17,19,21,0.58)" font-size="11" font-family="JetBrains Mono, monospace">25.2048&deg; N &middot; 55.2708&deg; E &middot; CAD REF OE-01</text>
-
-            <!-- Left Architectural Tower CAD Elevation Wireframe -->
-            <rect x="86" y="76" width="184" height="390" stroke="rgba(17,19,21,0.3)" stroke-width="1" />
-            <path d="M120 76 V54 H236 V76" stroke="rgba(17,19,21,0.3)" stroke-width="1" />
-            <line x1="178" y1="54" x2="178" y2="38" stroke="rgba(17,19,21,0.3)" stroke-width="1" />
-            <path d="M126 96 V466 M178 76 V466 M230 96 V466" stroke="rgba(17,19,21,0.18)" stroke-width="1" stroke-dasharray="3 3" />
-            <path d="M86 146 H270 M86 206 H270 M86 266 H270 M86 326 H270 M86 386 H270 M86 436 H270" stroke="rgba(17,19,21,0.18)" stroke-width="1" />
-            <rect x="74" y="466" width="212" height="12" stroke="rgba(17,19,21,0.3)" stroke-width="1" />
-
-            <!-- Right Wireframe Browser Grid + Matching CAD Spline Curve -->
-            <rect x="320" y="72" width="520" height="372" rx="4" stroke="rgba(17,19,21,0.3)" stroke-width="1" />
-            <line x1="320" y1="112" x2="840" y2="112" stroke="rgba(17,19,21,0.22)" stroke-width="1" />
-            <circle cx="344" cy="92" r="4" stroke="rgba(17,19,21,0.35)" stroke-width="1" />
-            <circle cx="360" cy="92" r="4" stroke="rgba(17,19,21,0.35)" stroke-width="1" />
-            <circle cx="376" cy="92" r="4" stroke="rgba(17,19,21,0.35)" stroke-width="1" />
-            <text x="820" y="96" text-anchor="end" fill="rgba(17,19,21,0.55)" font-size="11" font-family="JetBrains Mono, monospace">WIREFRAME SPEC &middot; 12-COL SYSTEM</text>
-
-            <rect x="348" y="136" width="216" height="106" rx="2" stroke="rgba(17,19,21,0.28)" stroke-width="1" />
-            <line x1="348" y1="136" x2="564" y2="242" stroke="rgba(17,19,21,0.14)" stroke-width="1" stroke-dasharray="3 3" />
-            <text x="366" y="164" fill="rgba(17,19,21,0.55)" font-size="10.5" font-family="JetBrains Mono, monospace">MODULE A &middot; DIAGNOSTIC</text>
-
-            <rect x="584" y="136" width="228" height="106" rx="2" stroke="rgba(17,19,21,0.28)" stroke-width="1" />
-            <line x1="584" y1="136" x2="812" y2="242" stroke="rgba(17,19,21,0.14)" stroke-width="1" stroke-dasharray="3 3" />
-            <text x="602" y="164" fill="rgba(17,19,21,0.55)" font-size="10.5" font-family="JetBrains Mono, monospace">MODULE B &middot; ENTITY GRAPH</text>
-
-            <rect x="348" y="264" width="464" height="154" rx="2" stroke="rgba(17,19,21,0.28)" stroke-width="1" />
-            <path d="M368 392 C432 386, 488 364, 560 340 C630 318, 704 298, 790 282" stroke="rgba(17,19,21,0.35)" stroke-width="1.4" stroke-dasharray="5 4" />
-            <circle cx="790" cy="282" r="4" stroke="rgba(17,19,21,0.45)" stroke-width="1.2" />
-            <text x="368" y="288" fill="rgba(17,19,21,0.5)" font-size="10" font-family="JetBrains Mono, monospace">BLUEPRINT TRAJECTORY CURVE &middot; CAD LAYER</text>
-          </svg>
-        </div>
-
-        <!-- Soft Light Veil for Crisp Editorial Contrast Over Wireframe -->
-        <div
-          class="pointer-events-none absolute inset-0"
-          style="background: radial-gradient(ellipse 68% 54% at 50% 48%, rgba(250,248,245,0.92) 0%, rgba(250,248,245,0.68) 65%, transparent 100%);"
-        ></div>
-
-        <!-- Exact Identical Monumental Typography + Light-Canvas Action Row -->
-        <div class="relative z-20 w-full max-w-[960px] mx-auto text-center">
-          <div
-            role="presentation"
-            class="font-display font-semibold tracking-[-0.03em] text-[#111315] m-0"
-            style="font-size: clamp(2.5rem, 6.2vw, 5.75rem); line-height: 1.02; overflow-wrap: break-word; text-wrap: balance;"
-          >
-            <span class="block">From fragmented noise</span>
-            <span class="block font-serif italic font-normal text-[#111315]">to commercial edge.</span>
-          </div>
-
-          <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7">
-            <span class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#111315] px-7 py-3.5 font-sans text-[15.5px] font-semibold text-[#FAF8F5] border border-[#111315] whitespace-nowrap">
-              Book an Edge Audit &rarr;
-            </span>
-
-            <span class="inline-flex min-h-[46px] items-center justify-center px-2 font-sans text-[15.5px] font-semibold text-[#111315] underline decoration-[#111315]/35 underline-offset-[6px] whitespace-nowrap">
-              Explore 39+ Live Builds &rarr;
-            </span>
-          </div>
+        <div class="pt-6 border-t border-[#102E32]/12 font-mono text-[11.5px] sm:text-[12px] tracking-[0.12em] uppercase text-[#102E32]/70">
+          16 YRS UAE OPERATOR LEADERSHIP &middot; FIXED WRITTEN SCOPE &middot; 1 ACCOUNTABLE TEAM
         </div>
       </div>
 
-      <!-- Bottom Metadata Strip (Left-Aligned on Warm Alabaster CAD) -->
-      <div class="relative z-20 w-full border-t border-[#111315]/12">
-        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 min-h-[52px] py-3.5 flex items-center justify-start">
-          <span class="font-mono text-[12px] leading-none uppercase tracking-[0.14em] text-[#111315]/75 truncate">
-            16 YRS UAE OPERATOR LEADERSHIP &middot; 70+ SPECIALIST TEAM &middot; 1 ACCOUNTABLE TEAM
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- =================================================================== -->
-    <!-- RAZOR-SHARP 2px #D94E1F VERTICAL DIVIDER & CIRCULAR HANDLE (<>)     -->
-    <!-- =================================================================== -->
-    <div
-      data-hero-divider
-      class="pointer-events-none absolute top-0 bottom-0 z-30 -translate-x-1/2"
-      style="left: var(--split, 50%); width: 2px; background: #D94E1F; box-shadow: 0 0 24px rgba(217, 78, 31, 0.45); will-change: left;"
-    >
-      <button
-        type="button"
-        data-hero-handle
-        role="slider"
-        aria-label="Compare architectural blueprint with finished commercial platform"
-        aria-valuemin="8"
-        aria-valuemax="92"
-        aria-valuenow="50"
-        tabindex="0"
-        style="touch-action: none;"
-        class="pointer-events-auto absolute top-[48%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[46px] h-[46px] rounded-full bg-[#111315]/90 border-2 border-[#D94E1F] text-[#FAF8F5] shadow-lg cursor-ew-resize inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF8F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D94E1F] hover:scale-105 transition-transform duration-150"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 17l-5-5 5-5" />
-          <path d="M15 7l5 5-5 5" />
-        </svg>
-      </button>
     </div>
   </section>
 ) : (
-  <section class="relative bg-canvas pt-14 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-hairline overflow-x-clip" id="top">
+  <section class="relative bg-[#F4F1E8] pt-14 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-[#102E32]/12 overflow-x-clip" id="top">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
         <div class="lg:col-span-7">
-          <p class="font-sans text-[14px] font-medium text-[#5C5E63] mb-5">
+          <p class="font-sans text-[14px] font-medium text-[#102E32]/70 mb-5">
             {eyebrow}
           </p>
 
-          <h1 data-reveal-lines class="arch-heading mb-5">
+          <h1 data-reveal-lines class="font-serif font-normal tracking-[-0.02em] text-[#102E32] mb-5" style="font-size: clamp(2.25rem, 4.2vw, 3.6rem); line-height: 1.08;">
             <span>{headline}</span>
             {italicHeadline && (
               <>
                 {' '}
-                <em class="font-serif-editorial italic font-normal text-[#D94E1F]">{italicHeadline}</em>
+                <em class="font-serif-editorial italic font-normal text-[#102E32]">{italicHeadline}</em>
               </>
             )}
           </h1>
 
-          <p class="font-sans text-[18px] leading-[1.65] text-[#3F434B] max-w-[54ch] mb-8">
+          <p class="font-sans text-[18px] leading-[1.65] text-[#102E32]/80 max-w-[54ch] mb-8">
             {supportingText}
           </p>
 
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 mb-8">
-            <a href={primaryCtaLink} data-magnetic data-cursor="AUDIT ↗" class="btn-roll btn-roll-primary w-full sm:w-auto">
-              <span class="btn-roll-track">
-                <span class="btn-roll-label">{primaryCtaText} &rarr;</span>
-                <span class="btn-roll-label-dup" aria-hidden="true">{primaryCtaText} &rarr;</span>
-              </span>
+            <a href={primaryCtaLink} data-magnetic data-cursor="AUDIT ↗" class="inline-flex min-h-[48px] items-center justify-center rounded-[6px] bg-[#102E32] px-6 py-3 font-sans text-[15px] font-semibold text-[#F4F1E8] hover:bg-[#174046] transition-colors w-full sm:w-auto">
+              <span>{primaryCtaText} &rarr;</span>
             </a>
             {secondaryCtaText && (
-              <a href={secondaryCtaLink} class="inline-flex min-h-[44px] items-center gap-2 font-sans text-[15.5px] font-semibold text-[#111315] underline decoration-[#111315]/30 underline-offset-[6px] hover:text-[#D94E1F] hover:decoration-[#D94E1F] transition-colors">
+              <a href={secondaryCtaLink} class="inline-flex min-h-[44px] items-center gap-2 font-sans text-[15.5px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-[6px] hover:text-[#102E32]/75 transition-colors">
                 <span>{secondaryCtaText}</span>
                 <span aria-hidden="true">&darr;</span>
               </a>
             )}
           </div>
 
-          <div class="pt-5 border-t border-hairline flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-[#5C5E63]">
+          <div class="pt-5 border-t border-[#102E32]/12 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-[#102E32]/70">
             <span>Founder-Led &middot; UAE &amp; GCC</span>
             <span>Fixed Written Scope</span>
             <span>Client Owns Everything</span>
@@ -317,8 +356,8 @@ const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(im
         </div>
 
         <div class="lg:col-span-5">
-          <div class="rounded-[4px] border border-hairline bg-surface p-3 sm:p-4">
-            <div class="rounded-[2px] overflow-hidden aspect-[4/3] bg-canvas relative">
+          <div class="rounded-[8px] border border-[#102E32]/12 bg-white p-3 sm:p-4">
+            <div class="rounded-[4px] overflow-hidden aspect-[4/3] bg-[#F4F1E8] relative">
               <Image
                 src={resolvedImage}
                 alt={imageAlt}
@@ -331,9 +370,9 @@ const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(im
                 decoding="async"
               />
             </div>
-            <div class="pt-3.5 px-1 flex items-baseline justify-between gap-4 border-t border-hairline mt-3">
-              <span class="font-mono text-[12.5px] text-[#5C5E63]">{imageEyebrow}</span>
-              <span class="text-[14.5px] text-[#111315] font-medium">{imageCaption}</span>
+            <div class="pt-3.5 px-1 flex items-baseline justify-between gap-4 border-t border-[#102E32]/12 mt-3">
+              <span class="font-mono text-[12.5px] text-[#102E32]/65">{imageEyebrow}</span>
+              <span class="text-[14.5px] text-[#102E32] font-medium">{imageCaption}</span>
             </div>
           </div>
         </div>

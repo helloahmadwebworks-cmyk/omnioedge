@@ -16,12 +16,15 @@ export function initOmnioEdgeMotion() {
   const cleanups: Array<() => void> = [];
 
   // =========================================================================
-  // 1. Full-Bleed "Blueprint-to-Flagship" Split-Curtain Hero (RAF Drag + Intro Sweep)
+  // 1. Interactive Curtain Comparison Hero (55% Default + Nudge + Mobile Pill)
   // =========================================================================
   const heroSplit = document.querySelector<HTMLElement>('[data-hero-split]');
   if (heroSplit) {
     const heroHandle = heroSplit.querySelector<HTMLButtonElement>('[data-hero-handle]');
-    let currentHeroSplit = 50;
+    const curtainToggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-curtain-toggle]'));
+    const isNarrowMobile = window.innerWidth < 768;
+    const defaultHeroSplit = isNarrowMobile ? 8 : 55;
+    let currentHeroSplit = defaultHeroSplit;
     let isDraggingHero = false;
     let heroRectLeft = 0;
     let heroRectWidth = 1;
@@ -29,12 +32,26 @@ export function initOmnioEdgeMotion() {
     let pendingHeroClientX = 0;
     let sweepTween: { kill: () => void } | null = null;
 
+    const syncTogglePills = (pct: number) => {
+      const alignedActive = pct <= 50;
+      curtainToggles.forEach((btn) => {
+        const mode = btn.dataset.curtainToggle;
+        const isActive = (mode === 'aligned' && alignedActive) || (mode === 'disconnected' && !alignedActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.classList.toggle('bg-[#102E32]', isActive);
+        btn.classList.toggle('text-[#D5F36B]', isActive);
+        btn.classList.toggle('bg-transparent', !isActive);
+        btn.classList.toggle('text-[#102E32]', !isActive);
+      });
+    };
+
     const applyHeroSplit = (pct: number) => {
-      currentHeroSplit = Math.max(8, Math.min(92, pct));
+      currentHeroSplit = Math.max(4, Math.min(96, pct));
       heroSplit.style.setProperty('--split', `${currentHeroSplit.toFixed(2)}%`);
       if (heroHandle) {
         heroHandle.setAttribute('aria-valuenow', String(Math.round(currentHeroSplit)));
       }
+      syncTogglePills(currentHeroSplit);
     };
 
     const cancelEntranceSweep = () => {
@@ -44,25 +61,75 @@ export function initOmnioEdgeMotion() {
       }
     };
 
-    // Entrance Reveal Sweep: 72% -> 50% over 1.15s (expo.out)
-    if (!reducedMotion) {
-      const sweepState = { split: 72 };
-      applyHeroSplit(72);
+    const animateHeroTo = (targetPct: number, duration = 0.55) => {
+      cancelEntranceSweep();
+      if (reducedMotion) {
+        applyHeroSplit(targetPct);
+        return;
+      }
+      const state = { split: currentHeroSplit };
       void import('gsap').then(({ default: gsapLib }) => {
-        if (!heroSplit.isConnected || isDraggingHero) return;
-        sweepTween = gsapLib.to(sweepState, {
-          split: 50,
-          duration: 1.15,
+        if (!heroSplit.isConnected) return;
+        sweepTween = gsapLib.to(state, {
+          split: targetPct,
+          duration,
           ease: 'expo.out',
-          onUpdate: () => applyHeroSplit(sweepState.split),
+          onUpdate: () => applyHeroSplit(state.split),
           onComplete: () => {
             sweepTween = null;
           },
         });
       });
+    };
+
+    // Subtle 1-time micro-nudge at 55% on desktop (or clean sweep 55% -> 8% on mobile)
+    if (!reducedMotion) {
+      applyHeroSplit(55);
+      void import('gsap').then(({ default: gsapLib }) => {
+        if (!heroSplit.isConnected || isDraggingHero) return;
+        const nudgeState = { split: 55 };
+        const tl = gsapLib.timeline({
+          onComplete: () => {
+            sweepTween = null;
+          },
+        });
+        if (isNarrowMobile) {
+          tl.to(nudgeState, {
+            split: 8,
+            duration: 0.95,
+            delay: 0.2,
+            ease: 'expo.out',
+            onUpdate: () => applyHeroSplit(nudgeState.split),
+          });
+        } else {
+          tl.to(nudgeState, {
+            split: 59,
+            duration: 0.45,
+            delay: 0.3,
+            ease: 'sine.out',
+            onUpdate: () => applyHeroSplit(nudgeState.split),
+          }).to(nudgeState, {
+            split: 55,
+            duration: 0.55,
+            ease: 'sine.inOut',
+            onUpdate: () => applyHeroSplit(nudgeState.split),
+          });
+        }
+        sweepTween = tl;
+      });
     } else {
-      applyHeroSplit(50);
+      applyHeroSplit(defaultHeroSplit);
     }
+
+    const toggleHandlers: Array<{ btn: HTMLButtonElement; fn: () => void }> = [];
+    curtainToggles.forEach((btn) => {
+      const fn = () => {
+        const target = btn.dataset.curtainToggle === 'disconnected' ? 92 : 8;
+        animateHeroTo(target, 0.5);
+      };
+      btn.addEventListener('click', fn);
+      toggleHandlers.push({ btn, fn });
+    });
 
     const flushHeroDrag = () => {
       heroRafId = 0;
@@ -71,7 +138,6 @@ export function initOmnioEdgeMotion() {
     };
 
     const onHeroPointerDown = (e: PointerEvent) => {
-      // Allow links inside the hero action row & bottom metadata bar to navigate cleanly
       const targetEl = e.target as HTMLElement | null;
       if (targetEl?.closest('a, button:not([data-hero-handle])')) return;
 
@@ -118,10 +184,10 @@ export function initOmnioEdgeMotion() {
         applyHeroSplit(currentHeroSplit + 5);
       } else if (e.key === 'Home') {
         e.preventDefault();
-        applyHeroSplit(8);
+        applyHeroSplit(4);
       } else if (e.key === 'End') {
         e.preventDefault();
-        applyHeroSplit(92);
+        applyHeroSplit(96);
       }
     };
 
@@ -134,6 +200,7 @@ export function initOmnioEdgeMotion() {
     cleanups.push(() => {
       cancelEntranceSweep();
       if (heroRafId) cancelAnimationFrame(heroRafId);
+      toggleHandlers.forEach(({ btn, fn }) => btn.removeEventListener('click', fn));
       heroSplit.removeEventListener('pointerdown', onHeroPointerDown);
       heroSplit.removeEventListener('pointermove', onHeroPointerMove);
       heroSplit.removeEventListener('pointerup', onHeroPointerUp);

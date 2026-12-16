@@ -1,71 +1,798 @@
 ---
-// index.astro - Flagship Architectural Homepage (Pentagram / Work & Co / Locomotive Studio Rebuild)
+// src/pages/index.astro — OmnioEdge Homepage (Curtain Comparison Hero + 7 Clean Sections, Seemant Only, Phase 1 Clean)
+import { Image } from 'astro:assets';
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
-import ProblemSection from '../components/sections/ProblemSection.astro';
-import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
-import MethodSection from '../components/sections/MethodSection.astro';
-import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
-import SelectedWorkStrip from '../components/sections/SelectedWorkStrip.astro';
-import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
-import IndustriesSection from '../components/sections/IndustriesSection.astro';
-import ComparisonMatrix from '../components/sections/ComparisonMatrix.astro';
-import EdgeEstimator from '../components/sections/EdgeEstimator.astro';
-import BookingCalendar from '../components/sections/BookingCalendar.astro';
-import ContactSection from '../components/sections/ContactSection.astro';
-import FaqSection from '../components/sections/FaqSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
-import { buildFAQSchema, buildHowToMethodSchema } from '../lib/seo/schema';
-import { homeFaqs } from '../lib/cms/home-faqs';
+import { generalPhotos } from '../lib/media/photography';
+import { siteConfig } from '../lib/site-config';
 
 const seo = constructMetadata({
-  title: 'Websites, Marketing, Brand & AI for UAE Growth | OmnioEdge',
-  description: 'OmnioEdge designs, builds, and scales your commercial engine across websites, ecommerce, SEO, brand, custom software, and AI automation under one UAE partner.',
+  title: 'See the Whole. Find the Edge. Build It. | UAE & GCC Growth Partner — OmnioEdge',
+  description:
+    'Drag to compare fragmented marketing against a unified commercial system. Founder-led strategy, web engineering, search, AI, and commerce under one accountable UAE partner.',
 });
 
 const homeSchemas = [
-  buildHowToMethodSchema(),
-  buildFAQSchema(homeFaqs.map((item) => ({ question: item.q, answer: item.a }))),
+  {
+    '@type': 'WebPage',
+    '@id': `${siteConfig.siteUrl}/#webpage`,
+    url: `${siteConfig.siteUrl}/`,
+    name: 'OmnioEdge — Whole-Business Growth Partner (UAE & GCC)',
+    description:
+      'Whole-business commercial strategy paired with web, search, AI, and ecommerce execution across UAE, GCC, and international markets.',
+    inLanguage: 'en-AE',
+  },
+];
+
+const scenarios = [
+  {
+    num: '01',
+    title: 'Retail & E-Commerce',
+    desc: 'Fixing leaky funnels, low repeat orders, and ad spend that brings clicks instead of margin.',
+    href: '/ecommerce/',
+    cta: 'Explore E-Commerce Hub',
+  },
+  {
+    num: '02',
+    title: 'Distribution & Trading',
+    desc: 'Replacing slow manual quoting, scattered WhatsApp orders, and disconnected back-office workflows.',
+    href: '/industries/logistics/',
+    cta: 'Explore Trading & B2B Portals',
+  },
+  {
+    num: '03',
+    title: 'Advisory & B2B Firms',
+    desc: 'Turning referral-dependent growth into a predictable inbound pipeline through sharp positioning, search, and conversion-built web pages.',
+    href: '/industries/consultants-advisory/',
+    cta: 'Consultants & Advisory',
+    secondaryHref: '/industries/real-estate/',
+    secondaryCta: 'Real Estate Arm',
+  },
+];
+
+const programmes = [
+  {
+    num: '01',
+    title: 'Ecommerce Growth',
+    outcome:
+      'Unite storefront speed, regional BNPL checkout, and marketplaces into profitable repeat sales.',
+    points: [
+      'Shopify Plus & fast mobile storefront upgrades',
+      'Amazon.ae & Noon catalogue and margin discipline',
+      'Meta, Google & WhatsApp lifecycle retention',
+    ],
+    href: '/programmes/ecommerce-growth-programme/',
+  },
+  {
+    num: '02',
+    title: 'B2B Pipeline Engine',
+    outcome:
+      'Replace unpredictable word-of-mouth referrals with consistent qualified enquiries.',
+    points: [
+      'Sharp offer positioning & partner LinkedIn authority',
+      'High-intent search capture & decision-maker outreach',
+      'CRM pipeline routing & fast AI enquiry triage',
+    ],
+    href: '/programmes/b2b-pipeline-outbound-engine/',
+  },
+  {
+    num: '03',
+    title: 'UAE & GCC Market Entry',
+    outcome:
+      'Launch in Dubai, Abu Dhabi, or Saudi Arabia with credible bilingual presence from day one.',
+    points: [
+      'Dual-script English & Arabic brand and profile',
+      'Fast corporate website engineered for buyer trust',
+      'Local UAE/GCC SEO & Google Business setup',
+    ],
+    href: '/programmes/uae-gcc-market-entry-stack/',
+  },
+  {
+    num: '04',
+    title: 'Digital & Web Modernization',
+    outcome:
+      'Replace sluggish legacy pages and manual chat quoting with clean digital buying journeys.',
+    points: [
+      'Modern corporate platform rebuilt for speed & SEO',
+      'Online RFQ flows & self-service B2B customer portals',
+      'Automated WhatsApp lead routing straight to CRM',
+    ],
+    href: '/programmes/legacy-business-digital-transformation/',
+  },
+];
+
+const workingStandards = [
+  {
+    num: '01',
+    title: 'We study the whole business first',
+    desc: 'Before touching code or media spend, we look at how you price, quote, convert, and retain customers as one connected commercial engine.',
+  },
+  {
+    num: '02',
+    title: 'We tell you what we would not buy',
+    desc: 'If a simpler change outperforms an expensive platform rebuild or heavy retainer, we say so straight before you commit budget.',
+  },
+  {
+    num: '03',
+    title: 'Fixed scope in writing',
+    desc: 'Every deliverable, named milestone, and fee is agreed upfront in plain written scope—with full ownership of domains, code, and accounts in your name.',
+  },
+  {
+    num: '04',
+    title: 'You know who does the work',
+    desc: 'Strategy is led directly from the UAE and delivered alongside our dedicated full-time specialist team rather than handed down to unknown juniors.',
+  },
+  {
+    num: '05',
+    title: 'Plain-language reporting',
+    desc: 'Clear monthly updates showing what leads arrived, how enquiries progressed, and what paid back—written without agency buzzwords.',
+  },
+];
+
+const selectedProof = [
+  {
+    num: '01',
+    client: 'ProRealtor',
+    domain: 'prorealtor.me',
+    category: 'Real Estate & Property Advisory',
+    url: 'https://prorealtor.me/',
+    screenshot: '/portfolio-screens/01-prorealtor.webp',
+    before: 'Slow generic listing pages failed to differentiate advisory expertise or capture high-intent buyers.',
+    after: 'Fast UAE/MENA advisory portal structuring listings around clear buyer paths and direct consultations.',
+  },
+  {
+    num: '02',
+    client: 'Libas',
+    domain: 'libas.in',
+    category: 'High-Volume Retail & Fashion',
+    url: 'https://www.libas.in/',
+    screenshot: '/portfolio-screens/10-libas.webp',
+    before: 'Mobile shoppers hit heavy category friction and slow product navigation during peak drops.',
+    after: 'High-velocity D2C storefront streamlined around clean filtering, mobile checkout speed, and retention.',
+  },
+  {
+    num: '03',
+    client: 'Usamont',
+    domain: 'usamont.com',
+    category: 'Specialized Staffing & Services',
+    url: 'https://usamont.com/',
+    screenshot: '/portfolio-screens/15-usamont.webp',
+    before: 'District leaders and clinicians navigated fragmented service pages with manual intake friction.',
+    after: 'Clean B2B positioning separating institutional mandates from specialist recruitment in one fast hub.',
+  },
 ];
 ---
 
 <MarketingLayout seo={seo} customSchema={homeSchemas}>
-  <!-- 1. Editorial & Architectural Opening + Obsidian Blueprint Switcher -->
-  <Hero collage={true} />
+  <div class="bg-[#F4F1E8] text-[#102E32]">
 
-  <!-- 2. The Problem (Full-Bleed #111315 Chapter, 4/8 Sticky Split + Oversized Numbered Rows) -->
-  <ProblemSection />
+    {/* 1. INTERACTIVE CURTAIN COMPARISON HERO */}
+    <Hero collage={true} />
 
-  <!-- 3. Work & Co Interactive Typographic Capabilities Index + Cursor Preview -->
-  <DivisionsLedger />
+    {/* 2. WHO WE HELP (3 Relatable UAE & GCC Scenarios) */}
+    <section
+      id="who-we-help"
+      class="bg-[#FAF8F2] text-[#102E32] py-24 lg:py-32 border-b border-[#102E32]/12 overflow-x-clip"
+    >
+      <span id="reality" class="sr-only">Commercial Growth Realities</span>
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
 
-  <!-- 4. Pinned Horizontal Method Cinema Track -->
-  <MethodSection />
+        <div class="max-w-[780px] space-y-4">
+          <p class="font-mono text-[12px] uppercase tracking-[0.15em] text-[#3E625E] font-medium m-0">
+            WHO WE HELP
+          </p>
+          <h2
+            class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+            style="font-size: clamp(2rem, 3.6vw, 3.15rem); line-height: 1.1;"
+          >
+            Built for businesses where marketing, web, and operations need to pull together.
+          </h2>
+        </div>
 
-  <!-- 5. Interactive AED 480,000 Before/After Trace Report Curtain & UAE Edge Notes -->
-  <DeliverablesPreview />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#102E32]/12 border border-[#102E32]/12 rounded-[8px] overflow-hidden">
+          {scenarios.map((item) => (
+            <article class="bg-[#F4F1E8] p-8 sm:p-10 flex flex-col justify-between gap-8 hover:bg-white transition-colors">
+              <div class="space-y-4">
+                <span class="font-mono text-[12px] text-[#3E625E] font-medium block">
+                  {item.num}
+                </span>
+                <h3 class="font-serif font-normal text-[27px] leading-[1.18] text-[#102E32] m-0">
+                  {item.title}
+                </h3>
+                <p class="font-sans text-[17px] leading-[1.68] text-[#102E32]/82 m-0">
+                  {item.desc}
+                </p>
+              </div>
 
-  <!-- 6. Selected Client Platforms Strip (4 Flagship Builds -> /portfolio/) -->
-  <SelectedWorkStrip />
+              <div class="pt-5 border-t border-[#102E32]/12 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                  href={item.href}
+                  class="font-sans text-[14.5px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-[5px] hover:opacity-75 transition-opacity"
+                >
+                  {item.cta} &rarr;
+                </a>
+                {item.secondaryHref && (
+                  <a
+                    href={item.secondaryHref}
+                    class="font-sans text-[14.5px] font-medium text-[#102E32]/75 hover:text-[#102E32] transition-colors"
+                  >
+                    {item.secondaryCta} &rarr;
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
 
-  <!-- 7. Flagship Programmes (Swiss 2x2 Shared-Border Architectural Grid) -->
-  <FlagshipProgrammesStrip />
+      </div>
+    </section>
 
-  <!-- 8. Priority UAE Sectors (Lookbook Grid + Links to Real Estate & Ideology) -->
-  <IndustriesSection />
+    {/* 3. 4 FLAGSHIP PROGRAMMES (Clean 2x2 Grid — Phase 1 Clean) */}
+    <section
+      id="programmes"
+      class="bg-[#102E32] text-[#F4F1E8] py-24 lg:py-32 border-b border-[#F4F1E8]/14 overflow-x-clip"
+    >
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
 
-  <!-- 9. Governance & UAE Scope Comparison Tables -->
-  <ComparisonMatrix />
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-[780px] space-y-4">
+            <p class="font-mono text-[12px] uppercase tracking-[0.15em] text-[#D5F36B] font-medium m-0">
+              FLAGSHIP PROGRAMMES
+            </p>
+            <h2
+              class="font-serif font-normal tracking-[-0.02em] !text-[#F4F1E8] m-0"
+              style="font-size: clamp(2rem, 3.6vw, 3.15rem); line-height: 1.1;"
+            >
+              Connected systems scoped cleanly around your commercial stage.
+            </h2>
+          </div>
 
-  <!-- 10. Interactive UAE Margin & Growth Edge Estimator -->
-  <EdgeEstimator />
+          <a
+            href="/services/"
+            class="inline-flex items-center font-sans text-[15px] font-semibold text-[#D5F36B] underline decoration-[#729B96] underline-offset-[6px] hover:text-[#F4F1E8] transition-colors shrink-0"
+          >
+            View All Service Capabilities &rarr;
+          </a>
+        </div>
 
-  <!-- 11. Interactive Seemant Appointment Calendar (Dubai GST) -->
-  <BookingCalendar />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#729B96]/30 border border-[#729B96]/30 rounded-[8px] overflow-hidden">
+          {programmes.map((prog) => (
+            <article class="bg-[#102E32] p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 hover:bg-[#13383D] transition-colors">
+              <div class="space-y-5">
+                <div class="flex items-baseline justify-between gap-4 border-b border-[#729B96]/30 pb-4">
+                  <h3 class="font-serif font-normal text-[27px] leading-[1.2] !text-[#F4F1E8] m-0">
+                    {prog.title}
+                  </h3>
+                  <span class="font-mono text-[12.5px] font-medium text-[#D5F36B] shrink-0">
+                    {prog.num}
+                  </span>
+                </div>
 
-  <!-- 12. Executive Contact Intake & 3D GCC Globe -->
-  <ContactSection showPortrait={true} />
+                <p class="font-sans text-[17.5px] leading-[1.65] text-[#F4F1E8]/88 m-0">
+                  {prog.outcome}
+                </p>
 
-  <!-- 13. 2-Column Editorial Governance FAQ Index -->
-  <FaqSection />
+                <ul class="space-y-2.5 list-none pl-0 m-0 pt-1">
+                  {prog.points.map((pt) => (
+                    <li class="flex items-start gap-3 font-sans text-[15.5px] leading-[1.55] text-[#F4F1E8]/78">
+                      <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[#D5F36B] shrink-0" aria-hidden="true"></span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="pt-4 border-t border-[#729B96]/25">
+                <a
+                  href={prog.href}
+                  class="inline-flex items-center font-sans text-[14.5px] font-semibold text-[#D5F36B] hover:text-[#F4F1E8] transition-colors"
+                >
+                  Inspect Programme Scope &rarr;
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    {/* 4. PRINCIPAL SPOTLIGHT — HUMAN TOUCH (SEEMANT ONLY ON HOMEPAGE) */}
+    <section
+      id="leadership"
+      class="bg-[#F4F1E8] text-[#102E32] py-24 lg:py-32 border-b border-[#102E32]/12 overflow-x-clip"
+    >
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="rounded-[8px] overflow-hidden border border-[#102E32]/14 bg-[#FAF8F2] aspect-[4/4.6]">
+            <Image
+              src={generalPhotos.founderPortrait}
+              alt="Seemant — Principal, Commercial Strategy & Client Growth at OmnioEdge"
+              widths={[500, 900]}
+              formats={['avif', 'webp']}
+              sizes="(max-width: 1024px) 100vw, 420px"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="flex items-baseline justify-between pt-2 border-t border-[#102E32]/12">
+            <span class="font-serif text-[22px] text-[#102E32]">Seemant</span>
+            <span class="font-mono text-[11.5px] uppercase tracking-[0.08em] text-[#3E625E]">UAE &middot; Commercial Strategy</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-7">
+          <p class="font-mono text-[12px] uppercase tracking-[0.16em] text-[#3E625E] font-medium m-0">
+            PRINCIPAL SPOTLIGHT
+          </p>
+
+          <h2
+            class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+            style="font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.1;"
+          >
+            Seemant &mdash; <span class="italic font-normal text-[#102E32]/80">Principal, Commercial Strategy &amp; Client Growth</span>
+          </h2>
+
+          <blockquote class="border-l-[3px] border-[#729B96] pl-6 sm:pl-8 font-serif italic text-[22px] sm:text-[26px] leading-[1.42] text-[#102E32] m-0 max-w-[46ch]">
+            &ldquo;Clarity before spend. Instead of pushing a pre-set retainer or isolated deliverables, we look at how your business attracts, converts, and retains customers as one connected system—and tell you honestly what you do not need to spend on.&rdquo;
+          </blockquote>
+
+          <p class="font-sans text-[18px] leading-[1.7] text-[#102E32]/82 max-w-[60ch] m-0">
+            16+ years of hands-on commercial leadership across UAE retail, distribution, and digital commerce—working alongside top agencies and global brands before building a practice dedicated to SMEs and growing enterprises.
+          </p>
+
+          <div class="pt-2">
+            <a
+              href="/team/"
+              class="inline-flex min-h-[48px] items-center gap-2 rounded-[6px] bg-[#102E32] px-6 py-3 font-sans text-[15px] font-semibold text-[#F4F1E8] border border-[#102E32] hover:bg-[#174046] hover:border-[#D5F36B] transition-colors"
+            >
+              <span>Read Full Bio &amp; Meet the Team (/team)</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    {/* 5. OUR 5 WORKING STANDARDS */}
+    <section
+      id="standards"
+      class="bg-[#FAF8F2] text-[#102E32] py-24 lg:py-32 border-b border-[#102E32]/12 overflow-x-clip"
+    >
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+
+        <div class="max-w-[780px] space-y-4">
+          <p class="font-mono text-[12px] uppercase tracking-[0.16em] text-[#3E625E] font-medium m-0">
+            OUR 5 WORKING STANDARDS
+          </p>
+          <h2
+            class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+            style="font-size: clamp(2rem, 3.6vw, 3.15rem); line-height: 1.1;"
+          >
+            Straight expectations from day one to delivery.
+          </h2>
+        </div>
+
+        <div class="border-y border-[#102E32]/12 divide-y divide-[#102E32]/12">
+          {workingStandards.map((item) => (
+            <div class="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-baseline">
+              <div class="lg:col-span-5 flex items-baseline gap-4">
+                <span class="font-mono text-[13px] font-medium text-[#3E625E] shrink-0">
+                  {item.num}
+                </span>
+                <h3 class="font-serif font-normal text-[25px] sm:text-[27px] leading-[1.2] text-[#102E32] m-0">
+                  {item.title}
+                </h3>
+              </div>
+              <p class="lg:col-span-7 font-sans text-[17px] leading-[1.68] text-[#102E32]/80 m-0 max-w-[60ch]">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    {/* 6. SELECTED PROOF (3 Concise Case Teardowns) */}
+    <section
+      id="selected-proof"
+      class="bg-[#102E32] text-[#F4F1E8] py-24 lg:py-32 border-b border-[#F4F1E8]/14 overflow-x-clip"
+    >
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#729B96]/30">
+          <div class="max-w-[780px] space-y-4">
+            <p class="font-mono text-[12px] uppercase tracking-[0.16em] text-[#D5F36B] font-medium m-0">
+              SELECTED PROOF
+            </p>
+            <h2
+              class="font-serif font-normal tracking-[-0.02em] !text-[#F4F1E8] m-0"
+              style="font-size: clamp(2rem, 3.6vw, 3.15rem); line-height: 1.1;"
+            >
+              Before-and-after clarity across live digital builds.
+            </h2>
+          </div>
+
+          <a
+            href="/portfolio/"
+            class="inline-flex min-h-[48px] items-center justify-center rounded-[6px] bg-[#D5F36B] px-6 py-3 font-sans text-[14.5px] font-semibold text-[#102E32] hover:bg-[#F4F1E8] transition-colors shrink-0 self-start lg:self-end"
+          >
+            Explore All 39 Live Builds &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {selectedProof.map((item) => (
+            <article class="bg-[#0C2428] border border-[#729B96]/30 rounded-[8px] overflow-hidden flex flex-col justify-between group hover:border-[#D5F36B] transition-colors">
+              <div>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block aspect-[16/10] bg-[#14373D] border-b border-[#729B96]/25 overflow-hidden"
+                >
+                  <img
+                    src={item.screenshot}
+                    alt={`${item.client} (${item.domain}) production website`}
+                    width="720"
+                    height="450"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
+                  />
+                </a>
+
+                <div class="p-7 sm:p-8 space-y-5">
+                  <div>
+                    <div class="font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#729B96] mb-1.5">
+                      {item.num} &middot; {item.category}
+                    </div>
+                    <h3 class="font-serif font-normal text-[25px] leading-[1.2] !text-[#F4F1E8] m-0">
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-[#D5F36B] transition-colors">
+                        {item.client}
+                      </a>
+                    </h3>
+                  </div>
+
+                  <div class="space-y-3.5 pt-3 border-t border-[#729B96]/25 text-[15px] leading-[1.6]">
+                    <div>
+                      <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#F4F1E8]/55 block mb-0.5">Before</span>
+                      <p class="text-[#F4F1E8]/75 m-0">{item.before}</p>
+                    </div>
+                    <div>
+                      <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#D5F36B] block mb-0.5">After</span>
+                      <p class="text-[#F4F1E8] m-0">{item.after}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-7 sm:px-8 py-4 border-t border-[#729B96]/25 bg-[#102E32]/60 flex items-center justify-between text-[14px] font-medium">
+                <span class="font-mono text-[12.5px] text-[#729B96]">{item.domain}</span>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[#D5F36B] hover:text-[#F4F1E8] transition-colors"
+                >
+                  Visit Live Site &#8599;
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    {/* 7. PERSONAL CLOSING CTA (SEEMANT ONLY) */}
+    <section
+      id="contact"
+      class="bg-[#F4F1E8] text-[#102E32] py-24 lg:py-32 overflow-x-clip"
+    >
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <div class="lg:col-span-6 space-y-7">
+          <p class="font-mono text-[12px] uppercase tracking-[0.16em] text-[#3E625E] font-medium m-0">
+            DIRECT INQUIRY
+          </p>
+
+          <h2
+            class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+            style="font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.09;"
+          >
+            Not sure where the biggest leak in your business is?
+          </h2>
+
+          <p class="font-sans text-[18.5px] leading-[1.7] text-[#102E32]/82 max-w-[50ch] m-0">
+            Share your website and your main commercial bottleneck. {siteConfig.founder} reviews every inquiry personally and replies within one working day.
+          </p>
+
+          <div class="pt-6 border-t border-[#102E32]/12 space-y-2.5 text-[15px] text-[#102E32]/80">
+            <div class="font-semibold text-[#102E32]">{siteConfig.legalName}</div>
+            <div>UAE: {siteConfig.uaeAddress}</div>
+            <div>India: {siteConfig.indiaAddress}</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5 pt-2">
+            <a
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-[6px] border border-[#102E32] px-5 py-2.5 font-sans text-[14.5px] font-semibold text-[#102E32] hover:bg-[#102E32] hover:text-[#F4F1E8] transition-colors"
+            >
+              WhatsApp Direct ({siteConfig.whatsappDisplay}) &rarr;
+            </a>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              class="font-sans text-[15.5px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-[5px] hover:opacity-75 transition-opacity"
+            >
+              {siteConfig.email}
+            </a>
+          </div>
+        </div>
+
+        {/* Clean Interactive Intake Form Wired to /api/contact/ */}
+        <div class="lg:col-span-6 bg-[#FAF8F2] border border-[#102E32]/14 rounded-[8px] p-7 sm:p-10">
+          <div class="border-b border-[#102E32]/12 pb-4 mb-6 flex items-baseline justify-between gap-4">
+            <span class="font-serif text-[22px] text-[#102E32]">
+              Start with a 14-Day Edge Audit
+            </span>
+            <span class="font-mono text-[12px] text-[#3E625E] whitespace-nowrap">
+              1 working day reply
+            </span>
+          </div>
+
+          <form id="edgeAuditForm" class="space-y-5" novalidate>
+            <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
+
+            <div>
+              <label for="contactName" class="block font-sans text-[14px] font-semibold text-[#102E32] mb-2">
+                Your Name <span class="text-[#102E32]/60">*</span>
+              </label>
+              <input
+                type="text"
+                id="contactName"
+                name="name"
+                required
+                placeholder="e.g. Tariq Al Mansoori"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8] border border-[#102E32]/16 text-[#102E32] placeholder-[#102E32]/45 font-sans text-[16px] focus:border-[#102E32] focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactEmail" class="block font-sans text-[14px] font-semibold text-[#102E32] mb-2">
+                  Work Email <span class="text-[#102E32]/60">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  required
+                  placeholder="tariq@company.ae"
+                  class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8] border border-[#102E32]/16 text-[#102E32] placeholder-[#102E32]/45 font-sans text-[16px] focus:border-[#102E32] focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="contactCompany" class="block font-sans text-[14px] font-semibold text-[#102E32] mb-2">
+                  Company &amp; Website
+                </label>
+                <input
+                  type="text"
+                  id="contactCompany"
+                  name="company"
+                  placeholder="Company LLC · company.ae"
+                  class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8] border border-[#102E32]/16 text-[#102E32] placeholder-[#102E32]/45 font-sans text-[16px] focus:border-[#102E32] focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contactChallenge" class="block font-sans text-[14px] font-semibold text-[#102E32] mb-2">
+                Main Commercial Bottleneck
+              </label>
+              <textarea
+                id="contactChallenge"
+                name="message"
+                rows="3"
+                placeholder="e.g. Site traffic is inconsistent, paid ads bring low-intent clicks, or manual sales quotes take too long..."
+                class="w-full min-h-[112px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8] border border-[#102E32]/16 text-[#102E32] placeholder-[#102E32]/45 font-sans text-[16px] focus:border-[#102E32] focus:outline-none transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="contactPref" class="block font-sans text-[14px] font-semibold text-[#102E32] mb-2">
+                Preferred Contact Method
+              </label>
+              <select
+                id="contactPref"
+                name="objective"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8] border border-[#102E32]/16 text-[#102E32] font-sans text-[16px] focus:border-[#102E32] focus:outline-none transition-colors"
+              >
+                <option value="Email">Preferred contact: Work Email</option>
+                <option value="WhatsApp">Preferred contact: WhatsApp (UAE &amp; GCC)</option>
+                <option value="Call">Preferred contact: Direct Call</option>
+              </select>
+            </div>
+
+            <div id="formErrorBox" class="hidden p-4 rounded-[4px] bg-[#102E32]/10 border border-[#102E32] text-[#102E32] text-[15px] font-sans" role="alert"></div>
+
+            <div class="pt-2">
+              <button
+                id="edgeAuditSubmitBtn"
+                type="submit"
+                class="w-full min-h-[52px] inline-flex items-center justify-center rounded-[6px] bg-[#102E32] px-6 py-3.5 font-sans text-[15.5px] font-semibold text-[#F4F1E8] border border-[#102E32] hover:bg-[#174046] hover:border-[#D5F36B] cursor-pointer disabled:opacity-60 disabled:cursor-wait transition-colors"
+              >
+                <span id="edgeAuditBtnLabel">Start with a 14-Day Edge Audit &rarr;</span>
+              </button>
+            </div>
+
+            <p class="text-center font-sans text-[13.5px] text-[#102E32]/65 pt-1 m-0">
+              Reviewed personally by {siteConfig.founder} &middot; <a href="/privacy-policy/" class="underline hover:text-[#102E32]">UAE PDPL</a>
+            </p>
+          </form>
+
+          {/* Confirmation Panel */}
+          <div id="formSuccessPanel" class="hidden bg-[#F4F1E8] border border-[#102E32]/14 rounded-[4px] p-7 space-y-5" aria-live="polite">
+            <span class="font-mono text-[12px] font-medium text-[#102E32] block border-b border-[#102E32]/12 pb-2.5">
+              STATUS &middot; AUDIT REQUEST RECEIVED
+            </span>
+
+            <div class="space-y-2">
+              <h3 class="font-serif font-normal text-[24px] text-[#102E32] leading-snug m-0">
+                Thank you. Your Edge Audit is queued.
+              </h3>
+              <p id="formSuccessMessage" class="font-sans text-[#102E32]/80 text-[16.5px] leading-relaxed m-0">
+                Your inquiry has been received. {siteConfig.founder} will review your website and reply within one working day.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-[#102E32]/12 space-y-3">
+              <a
+                id="whatsappContinueBtn"
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full min-h-[48px] inline-flex items-center justify-center rounded-[6px] bg-[#102E32] px-6 py-3 font-sans text-[15px] font-semibold text-[#F4F1E8] hover:bg-[#174046] transition-colors"
+              >
+                Continue on WhatsApp &rarr;
+              </a>
+              <button
+                id="resetFormBtn"
+                type="button"
+                class="w-full min-h-[44px] font-sans text-[14px] font-semibold text-[#102E32]/65 hover:text-[#102E32] transition-colors cursor-pointer bg-transparent border-0"
+              >
+                Submit another enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
 </MarketingLayout>
+
+<script is:inline>
+  (function () {
+    function initContactAuditForm() {
+      const form = document.getElementById('edgeAuditForm');
+      const submitBtn = document.getElementById('edgeAuditSubmitBtn');
+      const btnLabel = document.getElementById('edgeAuditBtnLabel');
+      const errorBox = document.getElementById('formErrorBox');
+      const successPanel = document.getElementById('formSuccessPanel');
+      const successMsgEl = document.getElementById('formSuccessMessage');
+      const whatsappBtn = document.getElementById('whatsappContinueBtn');
+      const resetBtn = document.getElementById('resetFormBtn');
+
+      if (!form || form.dataset.formBound === 'true') return;
+      form.dataset.formBound = 'true';
+
+      const showError = (msg) => {
+        if (!errorBox) return;
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      };
+
+      const clearError = () => {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      };
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearError();
+
+        const formData = new FormData(form);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const company = String(formData.get('company') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+        const objective = String(formData.get('objective') || 'Email').trim();
+        const honeypot = String(formData.get('honeypot') || '');
+
+        if (!name) {
+          showError('Please enter your name.');
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('Please enter a valid business email address.');
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (btnLabel) btnLabel.textContent = 'Sending request...';
+
+        try {
+          const res = await fetch('/api/contact/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name,
+              email,
+              company,
+              message,
+              objective,
+              honeypot,
+              formType: 'audit',
+            }),
+          });
+
+          const result = await res.json();
+
+          if (!res.ok) {
+            showError(result.error || 'Please check your submission details and try again.');
+            if (submitBtn) submitBtn.disabled = false;
+            if (btnLabel) btnLabel.textContent = 'Start with a 14-Day Edge Audit \u2192';
+            return;
+          }
+
+          if (successMsgEl && result.message) {
+            successMsgEl.textContent = result.message;
+          }
+
+          if (whatsappBtn) {
+            const waText = company
+              ? `Hi Seemant, I just requested a 14-Day Edge Audit for ${company}.`
+              : `Hi Seemant, I just requested a 14-Day Edge Audit on OmnioEdge.`;
+            whatsappBtn.setAttribute('href', `https://wa.me/971551556206?text=${encodeURIComponent(waText)}`);
+          }
+
+          form.classList.add('hidden');
+          if (successPanel) successPanel.classList.remove('hidden');
+        } catch (err) {
+          showError('Network error sending request. Please message on WhatsApp or email seemant@omnioedge.com directly.');
+          if (submitBtn) submitBtn.disabled = false;
+          if (btnLabel) btnLabel.textContent = 'Start with a 14-Day Edge Audit \u2192';
+        }
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          clearError();
+          if (submitBtn) submitBtn.disabled = false;
+          if (btnLabel) btnLabel.textContent = 'Start with a 14-Day Edge Audit \u2192';
+          if (successPanel) successPanel.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
+    }
+
+    if (!window.__omnioContactFormPageBound) {
+      window.__omnioContactFormPageBound = true;
+      document.addEventListener('astro:page-load', initContactAuditForm);
+    }
+
+    initContactAuditForm();
+  })();
+</script>
