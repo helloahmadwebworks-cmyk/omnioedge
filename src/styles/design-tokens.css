@@ -1,35 +1,38 @@
 /* =========================================================================
- * OmnioEdge Design Tokens — Editorial & Architectural Studio System
- * Warm Alabaster (#FAF8F5), Deep Obsidian (#111315), Deep Ember (#D94E1F),
- * Emerald Outcome (#0D6E5B), Plus Jakarta Sans + Newsreader + JetBrains Mono
+ * OmnioEdge Design Tokens — Option A Rich Editorial & Architectural System
+ * Rich Linen (#F5EFE4), Warm Parchment (#EFE6D8), Midnight Ink (#0B1215),
+ * Deep Jewel Emerald (#0A4A3E), Vermilion Ember (#E04515), Champagne Brass (#C99A45)
  * ========================================================================= */
 :root {
   /* Core Surfaces & Architectural Paper Hierarchy */
-  --color-canvas: #FAF8F5;
-  --color-parchment: #F3EFE8;
+  --color-canvas: #F5EFE4;
+  --color-parchment: #EFE6D8;
   --color-surface: #FFFFFF;
   --color-vellum: #FFFFFF;
-  --color-obsidian: #111315;
-  --color-obsidian-surface: #171A1E;
+  --color-obsidian: #0B1215;
+  --color-obsidian-surface: #121B1F;
+  --color-jewel-emerald: #0A4A3E;
 
   /* Ink & Architectural Hairline Rules */
-  --color-ink: #111315;
-  --color-ink-secondary: #3F434B;
-  --color-ink-muted: #5C5E63;
-  --color-hairline: rgba(17, 19, 21, 0.12);
-  --color-hairline-dark: rgba(250, 248, 245, 0.14);
+  --color-ink: #0B1215;
+  --color-ink-secondary: #171C1E;
+  --color-ink-muted: #4A5255;
+  --color-hairline: rgba(11, 18, 21, 0.16);
+  --color-hairline-dark: rgba(245, 239, 228, 0.16);
 
-  /* Semantic Accents */
-  --color-terracotta: #D94E1F;
-  --color-terracotta-deep: #B53B12;
+  /* Semantic & Metal Accents */
+  --color-terracotta: #E04515;
+  --color-terracotta-deep: #C4380E;
   --color-terracotta-bright: #FF7A4D;
-  --color-seaglass: #0D6E5B;
-  --color-seaglass-tint: rgba(13, 110, 91, 0.08);
+  --color-seaglass: #0A4A3E;
+  --color-seaglass-tint: rgba(10, 74, 62, 0.08);
   --color-seaglass-bright: #34D399;
-  --color-ember-dot: #D94E1F;
-  --color-ember-ink: #B53B12;
-  --color-emerald-studio: #0D6E5B;
-  --color-status-green: #0D6E5B;
+  --color-ember-dot: #E04515;
+  --color-ember-ink: #C4380E;
+  --color-emerald-studio: #0A4A3E;
+  --color-status-green: #0A4A3E;
+  --color-brass: #C99A45;
+  --color-antique-bronze: #8E671F;
 
   /* Typography Families */
   --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;

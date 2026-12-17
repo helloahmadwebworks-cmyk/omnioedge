@@ -33,40 +33,40 @@ const steps = [
 ---
 
 <section
-  class="bg-[#FAF8F5] text-[#111315] border-b border-hairline overflow-x-clip relative"
+  class="bg-[#0A4A3E] text-[#F5EFE4] border-b border-[#F5EFE4]/16 overflow-x-clip relative"
   id="method"
   data-method-cinema
 >
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-20 lg:py-16 lg:min-h-[82vh] flex flex-col justify-between">
 
-    <!-- Top Cinema Control Bar & Ember Ruler -->
+    <!-- Top Cinema Control Bar & Vermilion Ember Ruler -->
     <div class="space-y-6 pb-8 lg:pb-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="max-w-[740px]">
-          <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3 m-0">
+          <p class="font-mono text-[13px] font-medium text-[#C99A45] mb-3 m-0">
             03 &middot; Method &middot; Four-Stage Execution
           </p>
-          <h2 data-reveal-lines class="arch-heading m-0">
-            One structured <em class="font-serif-editorial italic font-normal text-[#D94E1F]">four-step</em> method from audit to attribution.
+          <h2 data-reveal-lines class="arch-heading !text-[#F5EFE4] m-0">
+            One structured <em class="font-serif-editorial italic font-normal text-[#C99A45]">four-step</em> method from audit to attribution.
           </h2>
         </div>
 
         <div class="flex items-baseline gap-4 font-mono text-[14px] shrink-0">
-          <span class="text-[#5C5E63] hidden sm:inline">SCROLL SEQUENCE</span>
+          <span class="text-[#F5EFE4]/70 hidden sm:inline">SCROLL SEQUENCE</span>
           <span
             data-method-counter
-            class="text-[18px] font-semibold text-[#111315] tabular-figures"
+            class="text-[18px] font-semibold text-[#C99A45] tabular-figures"
           >
             01 / 04
           </span>
         </div>
       </div>
 
-      <!-- Live #D94E1F Deep Ember Ruler Progress Track -->
-      <div class="relative h-[2px] w-full bg-[#111315]/14 overflow-hidden" aria-hidden="true">
+      <!-- Live #E04515 Vermilion Ember Ruler Progress Track -->
+      <div class="relative h-[2px] w-full bg-[#F5EFE4]/18 overflow-hidden" aria-hidden="true">
         <div
           data-method-progress
-          class="h-full w-full bg-[#D94E1F] origin-left scale-x-[0.25] will-change-transform"
+          class="h-full w-full bg-[#E04515] origin-left scale-x-[0.25] will-change-transform"
         ></div>
       </div>
     </div>
@@ -75,42 +75,42 @@ const steps = [
     <div class="overflow-hidden lg:my-auto" data-method-viewport>
       <div
         data-method-track
-        class="grid grid-cols-1 gap-8 lg:flex lg:flex-nowrap lg:gap-0 lg:w-[220%] xl:w-[190%] border-y border-[#111315]/16"
+        class="grid grid-cols-1 gap-8 lg:flex lg:flex-nowrap lg:gap-0 lg:w-[220%] xl:w-[190%] border-y border-[#F5EFE4]/18"
       >
         {steps.map((step, idx) => (
           <article
             data-method-panel={idx}
-            class={`py-10 sm:py-12 lg:px-10 first:lg:pl-2 lg:w-1/4 shrink-0 flex flex-col justify-between gap-10 border-b lg:border-b-0 border-[#111315]/14 ${
-              idx > 0 ? 'lg:border-l lg:border-[#111315]/14' : ''
+            class={`py-10 sm:py-12 lg:px-10 first:lg:pl-2 lg:w-1/4 shrink-0 flex flex-col justify-between gap-10 border-b lg:border-b-0 border-[#F5EFE4]/16 ${
+              idx > 0 ? 'lg:border-l lg:border-[#F5EFE4]/16' : ''
             } last:border-b-0`}
           >
             <div class="space-y-6">
               <div class="flex items-baseline justify-between gap-4">
                 <span
                   data-parallax-depth={idx % 2 === 0 ? '4' : '-4'}
-                  class="font-serif-editorial italic font-normal text-[56px] sm:text-[64px] leading-[0.88] text-[#D94E1F] tabular-figures"
+                  class="font-serif-editorial italic font-normal text-[56px] sm:text-[64px] leading-[0.88] text-[#C99A45] tabular-figures"
                 >
                   {step.num}
                 </span>
-                <span class="font-mono text-[11.5px] tracking-[0.04em] text-[#5C5E63]">
+                <span class="font-mono text-[11.5px] tracking-[0.04em] text-[#F5EFE4]/70">
                   {step.spec}
                 </span>
               </div>
 
-              <h3 class="font-display text-[30px] sm:text-[34px] font-medium tracking-[-0.025em] leading-[1.08] text-[#111315] m-0">
+              <h3 class="font-display text-[30px] sm:text-[34px] font-medium tracking-[-0.025em] leading-[1.08] !text-[#F5EFE4] m-0">
                 {step.name}
               </h3>
 
-              <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] max-w-[42ch] m-0">
+              <p class="font-sans text-[17.5px] leading-[1.68] text-[#F5EFE4]/84 max-w-[42ch] m-0">
                 {step.detail}
               </p>
             </div>
 
-            <div class="pt-5 border-t border-[#111315]/12 flex items-baseline justify-between gap-4">
-              <span class="font-mono text-[13px] font-medium text-[#0D6E5B]">
+            <div class="pt-5 border-t border-[#F5EFE4]/16 flex items-baseline justify-between gap-4">
+              <span class="font-mono text-[13px] font-medium text-[#C99A45]">
                 {step.deliverable}
               </span>
-              <span class="font-mono text-[12px] text-[#5C5E63] tabular-figures">
+              <span class="font-mono text-[12px] text-[#F5EFE4]/65 tabular-figures">
                 Step {step.num}
               </span>
             </div>
@@ -120,7 +120,7 @@ const steps = [
     </div>
 
     <!-- Subtle Bottom Anchor Guidance -->
-    <div class="pt-6 hidden lg:flex items-center justify-between font-mono text-[12px] text-[#5C5E63]">
+    <div class="pt-6 hidden lg:flex items-center justify-between font-mono text-[12px] text-[#F5EFE4]/75">
       <span>ALGOSCALE &amp; INSIGHTO.AI DISCLOSED TECHNICAL PARTNERS</span>
       <span>SCROLL TO ADVANCE STAGES &darr;</span>
     </div>

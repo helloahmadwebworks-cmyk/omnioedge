@@ -16,7 +16,7 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
     label: '01 · Web, Commerce & Cloud',
     stat: 'Fast & Built to Convert',
     sub: 'Custom Websites · Stores · Cloud & WordPress Hosting',
-    accent: '#34D399',
+    accent: '#C99A45',
   },
   'digital-marketing-seo': {
     label: '02 · Search & AI Visibility',
@@ -28,18 +28,18 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
     label: '03 · Brand, Content & Design',
     stat: 'Creative & Visual Authority',
     sub: 'Brand Systems · Social Content · Graphic Designing',
-    accent: '#FAF8F5',
+    accent: '#F5EFE4',
   },
   'mobile-apps-software': {
     label: '04 · Software & Automation',
     stat: '24/7 AI Chatbots & CRM',
     sub: 'AI Chatbots · Voice Qualification · Workflow Automation',
-    accent: '#34D399',
+    accent: '#C99A45',
   },
 };
 ---
 
-<section class="bg-[#FAF8F5] py-28 lg:py-40 border-b border-hairline overflow-x-clip relative" id="capabilities">
+<section class="bg-[#F5EFE4] py-28 lg:py-40 border-b border-[#0B1215]/16 overflow-x-clip relative" id="capabilities">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <!-- Left-Aligned Editorial Header -->
@@ -69,7 +69,7 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
           <article
             data-cap-row={idx}
             data-preview-index={idx}
-            class={`cap-row relative transition-colors duration-200 ${isFirst ? 'is-open bg-white/55' : 'hover:bg-white/40'}`}
+            class={`cap-row relative transition-colors duration-200 ${isFirst ? 'is-open bg-[#EFE6D8]' : 'hover:bg-[#EFE6D8]/55'}`}
           >
             <button
               type="button"
@@ -78,16 +78,16 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
               class="w-full py-8 sm:py-10 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-baseline text-left bg-transparent border-0 cursor-pointer group"
             >
               <div class="lg:col-span-2 flex items-baseline gap-3">
-                <span class="font-mono text-[13.5px] font-medium text-[#B53B12] tabular-figures">
+                <span class="font-mono text-[13.5px] font-medium text-[#B5320C] tabular-figures">
                   {div.number}
                 </span>
-                <span class="font-mono text-[12px] text-[#5C5E63] tabular-figures">
+                <span class="font-mono text-[12px] text-[#4A5255] tabular-figures">
                   / {div.services.length} Services
                 </span>
               </div>
 
               <div class="lg:col-span-6">
-                <h3 class="font-display text-[28px] sm:text-[38px] font-medium tracking-[-0.028em] leading-[1.08] text-[#111315] group-hover:text-[#D94E1F] transition-colors m-0">
+                <h3 class="font-display text-[28px] sm:text-[38px] font-medium tracking-[-0.028em] leading-[1.08] text-[#0B1215] group-hover:text-[#E04515] transition-colors m-0">
                   {div.title}
                 </h3>
               </div>
@@ -163,9 +163,9 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
     id="capabilitiesCursorPreview"
     data-cursor-preview
     aria-hidden="true"
-    class="hidden lg:block cursor-float-preview rounded-[4px] bg-[#111315] text-[#FAF8F5] border border-white/18 overflow-hidden"
+    class="hidden lg:block cursor-float-preview rounded-[4px] bg-[#0B1215] text-[#F5EFE4] border border-[#C99A45]/35 overflow-hidden"
   >
-    <div class="relative aspect-[16/11] bg-[#111315]" data-cursor-preview-screen>
+    <div class="relative aspect-[16/11] bg-[#0B1215]" data-cursor-preview-screen>
       {divisions.map((div, idx) => {
         const meta = previewMeta[div.slug] || previewMeta['web-design-development'];
         return (
@@ -173,23 +173,23 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
             data-cursor-slide={idx}
             class={`absolute inset-0 p-5 flex flex-col justify-between transition-opacity duration-200 ${idx === 0 ? 'opacity-100' : 'opacity-0'}`}
           >
-            <div class="flex items-center justify-between border-b border-white/14 pb-2.5 font-mono text-[11.5px] text-white/70">
+            <div class="flex items-center justify-between border-b border-white/14 pb-2.5 font-mono text-[11.5px] text-[#F5EFE4]/75">
               <span>{meta.label}</span>
-              <span class="text-[#FF7A4D]">OMNIOEDGE</span>
+              <span class="text-[#E04515]">OMNIOEDGE</span>
             </div>
 
             <div class="my-auto space-y-1.5">
               <div class="font-serif italic text-[28px] leading-[1.05]" style={`color: ${meta.accent};`}>
                 {meta.stat}
               </div>
-              <div class="font-sans text-[13.5px] text-white/80">
+              <div class="font-sans text-[13.5px] text-[#F5EFE4]/84">
                 {meta.sub}
               </div>
             </div>
 
-            <div class="border-t border-white/12 pt-2.5 flex items-center justify-between font-mono text-[11px] text-white/55">
+            <div class="border-t border-white/12 pt-2.5 flex items-center justify-between font-mono text-[11px] text-[#F5EFE4]/60">
               <span>FIXED WRITTEN SCOPE</span>
-              <span class="text-white">INSPECT &rarr;</span>
+              <span class="text-[#C99A45]">INSPECT &rarr;</span>
             </div>
           </div>
         );
@@ -199,8 +199,11 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
 </section>
 
 <style>
+  .cap-row.is-open {
+    border-left: 3px solid #E04515;
+  }
   .cap-row.is-open .cap-plus {
     transform: rotate(45deg);
-    color: #D94E1F;
+    color: #E04515;
   }
 </style>

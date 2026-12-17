@@ -38,10 +38,10 @@ export function initOmnioEdgeMotion() {
         const mode = btn.dataset.curtainToggle;
         const isActive = (mode === 'aligned' && alignedActive) || (mode === 'disconnected' && !alignedActive);
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        btn.classList.toggle('bg-[#102E32]', isActive);
-        btn.classList.toggle('text-[#D5F36B]', isActive);
+        btn.classList.toggle('bg-[#0B1215]', isActive);
+        btn.classList.toggle('text-[#C99A45]', isActive);
         btn.classList.toggle('bg-transparent', !isActive);
-        btn.classList.toggle('text-[#102E32]', !isActive);
+        btn.classList.toggle('text-[#0B1215]', !isActive);
       });
     };
 
@@ -498,7 +498,7 @@ export function initOmnioEdgeMotion() {
         if (!trig || !panel) return;
 
         row.classList.toggle('is-open', open);
-        row.classList.toggle('bg-white/55', open);
+        row.classList.toggle('bg-[#EFE6D8]', open);
         trig.setAttribute('aria-expanded', open ? 'true' : 'false');
 
         if (reducedMotion || !gsapLib) {

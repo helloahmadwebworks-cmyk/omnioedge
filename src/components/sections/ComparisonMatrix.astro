@@ -73,51 +73,51 @@ const scopeRows = [
 ];
 ---
 
-<section class="py-20 lg:py-26 bg-canvas border-b border-hairline overflow-x-clip" id="comparison">
+<section class="py-20 lg:py-26 bg-[#EFE6D8] border-b border-[#0B1215]/16 overflow-x-clip" id="comparison">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
 
     <div>
       <div class="max-w-[780px] mb-10">
-        <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
+        <p class="font-mono text-[13px] font-medium text-[#B5320C] mb-3">
           {eyebrow}
         </p>
         <h2 class="arch-heading mb-4">
           {title}
         </h2>
-        <p class="font-sans text-[#3F434B] text-[17.5px] leading-[1.65] m-0">
+        <p class="font-sans text-[#171C1E] text-[17.5px] leading-[1.65] m-0">
           How OmnioEdge differs from traditional UAE agencies and independent contractors on commercial governance.
         </p>
       </div>
 
       <!-- Semantic HTML Comparison Table (Zero Outer Box Chrome) -->
-      <div class="overflow-x-auto border-y border-[#111315]/20">
+      <div class="overflow-x-auto border-y border-[#0B1215]/20">
         <table class="w-full min-w-[780px] text-left border-collapse">
           <caption class="sr-only">
             Comparison of Traditional UAE Agencies, Freelancers, and OmnioEdge Whole-Business Model across commercial accountability criteria.
           </caption>
           <thead>
-            <tr class="border-b border-[#111315] font-mono text-[12.5px]">
-              <th scope="col" class="py-4 pr-4 font-medium text-[#5C5E63] w-[19%]">Criterion</th>
-              <th scope="col" class="py-4 px-4 font-medium text-[#5C5E63] w-[24%]">Traditional UAE Agency</th>
-              <th scope="col" class="py-4 px-4 font-medium text-[#5C5E63] w-[22%]">Freelancers</th>
-              <th scope="col" class="py-4 pl-6 font-semibold text-[#111315] w-[35%] border-l border-[#D94E1F]">
+            <tr class="border-b border-[#0B1215] font-mono text-[12.5px]">
+              <th scope="col" class="py-4 pr-4 font-medium text-[#4A5255] w-[19%]">Criterion</th>
+              <th scope="col" class="py-4 px-4 font-medium text-[#4A5255] w-[24%]">Traditional UAE Agency</th>
+              <th scope="col" class="py-4 px-4 font-medium text-[#4A5255] w-[22%]">Freelancers</th>
+              <th scope="col" class="py-4 pl-6 font-semibold text-[#F5EFE4] bg-[#0B1215] w-[35%] border-l border-[#E04515]">
                 OmnioEdge Whole-Business Partner
               </th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#111315]/12">
+          <tbody class="divide-y divide-[#0B1215]/14">
             {criteria.map((row) => (
               <tr class="align-top">
-                <th scope="row" class="py-5 pr-4 font-display text-[17px] tracking-[-0.02em] text-[#111315] font-semibold leading-snug">
+                <th scope="row" class="py-5 pr-4 font-display text-[17px] tracking-[-0.02em] text-[#0B1215] font-semibold leading-snug">
                   {row.criterion}
                 </th>
-                <td class="py-5 px-4 font-sans text-[15px] text-[#3F434B] leading-relaxed">
+                <td class="py-5 px-4 font-sans text-[15px] text-[#171C1E]/80 leading-relaxed">
                   {row.agency}
                 </td>
-                <td class="py-5 px-4 font-sans text-[15px] text-[#3F434B] leading-relaxed">
+                <td class="py-5 px-4 font-sans text-[15px] text-[#171C1E]/80 leading-relaxed">
                   {row.freelancer}
                 </td>
-                <td class="py-5 pl-6 font-sans text-[15.5px] text-[#111315] font-medium leading-relaxed border-l border-[#D94E1F] bg-white/60">
+                <td class="py-5 pl-6 pr-4 font-sans text-[15.5px] text-[#0B1215] font-medium leading-relaxed border-l-2 border-[#E04515] bg-[#F5EFE4]">
                   {row.omnioedge}
                 </td>
               </tr>

@@ -11,7 +11,7 @@ interface Props {
 const { showPortrait = true } = Astro.props;
 ---
 
-<section class="bg-canvas py-28 lg:py-36 border-b border-hairline overflow-x-clip" id="contact">
+<section class="bg-[#0B1215] text-[#F5EFE4] py-28 lg:py-36 border-b border-white/12 overflow-x-clip" id="contact">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -19,22 +19,22 @@ const { showPortrait = true } = Astro.props;
       <!-- Left 6 Cols: Founder Dossier & Offices -->
       <div class="lg:col-span-6 space-y-8">
         <div>
-          <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
+          <p class="font-mono text-[13px] font-medium text-[#C99A45] mb-3">
             09 &middot; Direct Intake &amp; Offices
           </p>
-          <h2 data-reveal-lines class="arch-heading mb-4">
+          <h2 data-reveal-lines class="arch-heading !text-[#F5EFE4] mb-4">
             Everything considered.<br />
-            <em class="font-serif-editorial italic font-normal text-[#D94E1F]">One edge.</em>
+            <em class="font-serif-editorial italic font-normal text-[#C99A45]">One edge.</em>
           </h2>
-          <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] max-w-[48ch] m-0">
+          <p class="font-sans text-[17.5px] leading-[1.68] text-[#F5EFE4]/84 max-w-[48ch] m-0">
             Tell us what isn’t moving right now. Share your site and main bottleneck, and {siteConfig.founder} will read it personally and reply within 1&nbsp;working day.
           </p>
         </div>
 
         {showPortrait && (
-          <div class="border-y border-[#111315]/14 py-7 flex flex-col sm:flex-row gap-6 items-start">
-            <div class="relative w-full max-w-[240px] sm:w-40 aspect-[4/4.5] rounded-[4px] overflow-hidden bg-[#102E32] border border-[#111315]/14 shrink-0 flex items-center justify-center">
-              <span class="font-serif italic text-[52px] text-[#F4F1E8]/35 select-none" aria-hidden="true">S</span>
+          <div class="border-y border-white/16 py-7 flex flex-col sm:flex-row gap-6 items-start">
+            <div class="relative w-full max-w-[240px] sm:w-40 aspect-[4/4.5] rounded-[4px] overflow-hidden bg-[#0A4A3E] border border-[#C99A45]/40 shrink-0 flex items-center justify-center">
+              <span class="font-serif italic text-[52px] text-[#C99A45]/50 select-none" aria-hidden="true">S</span>
               <Image
                 src={generalPhotos.founderPortrait}
                 alt={`${siteConfig.founder}, Founder & Lead Commercial Operator at OmnioEdge`}
@@ -49,21 +49,21 @@ const { showPortrait = true } = Astro.props;
 
             <div class="space-y-3 flex-grow">
               <div>
-                <span class="font-mono text-[12.5px] text-[#5C5E63] block">Founder &amp; Operator &middot; 16&nbsp;Yrs UAE Experience</span>
-                <span class="font-display text-[24px] font-semibold text-[#111315] block mt-0.5">{siteConfig.founder}</span>
+                <span class="font-mono text-[12.5px] text-[#C99A45] block">Founder &amp; Operator &middot; 16&nbsp;Yrs UAE Experience</span>
+                <span class="font-display text-[24px] font-semibold text-[#F5EFE4] block mt-0.5">{siteConfig.founder}</span>
               </div>
 
-              <div class="border-l-2 border-[#D94E1F] pl-4 space-y-1.5">
-                <p class="font-serif-editorial italic text-[17.5px] text-[#111315] leading-snug m-0">
+              <div class="border-l-2 border-[#E04515] pl-4 space-y-1.5">
+                <p class="font-serif-editorial italic text-[17.5px] text-[#F5EFE4] leading-snug m-0">
                   “I read every enquiry myself. If a smaller fix, a cleaner Shopify setup, or simply spending less will get you there faster, I will tell you straight on day one.”
                 </p>
-                <span class="font-mono text-[12px] text-[#5C5E63] block">
+                <span class="font-mono text-[12px] text-[#F5EFE4]/65 block">
                   &mdash; {siteConfig.founder}, Founder, OmnioEdge &middot; UAE &amp; GCC
                 </span>
               </div>
 
-              <div class="pt-3 border-t border-[#111315]/12 text-[13.5px] text-[#5C5E63] space-y-1">
-                <div class="text-[#111315] font-semibold">{siteConfig.legalName}</div>
+              <div class="pt-3 border-t border-white/14 text-[13.5px] text-[#F5EFE4]/75 space-y-1">
+                <div class="text-[#F5EFE4] font-semibold">{siteConfig.legalName}</div>
                 <div>UAE: {siteConfig.uaeAddress}</div>
                 <div>India: {siteConfig.indiaAddress}</div>
               </div>
@@ -72,18 +72,18 @@ const { showPortrait = true } = Astro.props;
         )}
 
         <!-- Minimalist GCC Operations Globe Plate -->
-        <div class="rounded-[6px] bg-[#111315] text-[#FAF8F5] border border-[#111315] p-6 flex flex-col sm:flex-row items-center gap-6 overflow-hidden">
+        <div class="rounded-[6px] bg-[#121B1F] text-[#F5EFE4] border border-[#C99A45]/30 p-6 flex flex-col sm:flex-row items-center gap-6 overflow-hidden">
           <div class="relative w-full max-w-[260px] sm:w-40 aspect-square mx-auto sm:mx-0 shrink-0" data-cursor="DRAG GLOBE">
             <canvas data-gcc-globe class="w-full h-full block" aria-label="Interactive 3D globe centered on Dubai, UAE and GCC markets"></canvas>
           </div>
           <div class="space-y-2 flex-grow">
-            <span class="font-mono text-[13px] font-medium text-[#FF7A4D] tabular-figures block">
+            <span class="font-mono text-[13px] font-medium text-[#C99A45] tabular-figures block">
               25.2048&deg; N, 55.2708&deg; E
             </span>
-            <div class="font-display text-[21px] font-semibold text-[#FAF8F5]">
+            <div class="font-display text-[21px] font-semibold text-[#F5EFE4]">
               UAE &amp; GCC Operating Hubs
             </div>
-            <p class="font-sans text-[15px] text-white/75 leading-relaxed m-0">
+            <p class="font-sans text-[15px] text-[#F5EFE4]/80 leading-relaxed m-0">
               Direct consultation and commercial execution across Ajman, Dubai, Abu Dhabi, Riyadh, Doha, Muscat, and Noida.
             </p>
           </div>
@@ -94,27 +94,27 @@ const { showPortrait = true } = Astro.props;
             href={siteConfig.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-roll btn-roll-secondary !py-3 !px-5 !text-[15px]"
+            class="btn-roll btn-roll-ghost-dark !py-3 !px-5 !text-[15px]"
           >
             <span class="btn-roll-track">
               <span class="btn-roll-label">WhatsApp Direct ({siteConfig.whatsappDisplay}) &rarr;</span>
               <span class="btn-roll-label-dup" aria-hidden="true">WhatsApp Direct ({siteConfig.whatsappDisplay}) &rarr;</span>
             </span>
           </a>
-          <a href={`mailto:${siteConfig.email}`} class="arch-link">
+          <a href={`mailto:${siteConfig.email}`} class="font-sans text-[15.5px] font-semibold text-[#C99A45] underline underline-offset-4 hover:text-[#E04515] transition-colors">
             {siteConfig.email}
           </a>
         </div>
       </div>
 
-      <!-- Right 6 Cols: Sharp Architectural Edge Audit Form -->
-      <div class="lg:col-span-6 bg-white border border-[#111315]/16 rounded-[4px] p-7 sm:p-10">
-        <div class="border-b border-[#111315]/12 pb-4 mb-6 flex items-baseline justify-between">
-          <span class="font-display text-[17px] font-semibold text-[#111315]">
+      <!-- Right 6 Cols: Sharp Rich Linen #F5EFE4 Edge Audit Form -->
+      <div class="lg:col-span-6 bg-[#F5EFE4] text-[#0B1215] border border-[#C99A45]/35 rounded-[4px] p-7 sm:p-10">
+        <div class="border-b border-[#0B1215]/16 pb-4 mb-6 flex items-baseline justify-between">
+          <span class="font-display text-[17px] font-semibold text-[#0B1215]">
             Request your Edge Audit
           </span>
-          <span class="font-mono text-[12.5px] font-medium text-[#0D6E5B] tabular-figures">
-            1 working day reply
+          <span class="font-mono text-[12.5px] font-medium text-[#0A4A3E] tabular-figures">
+            1&nbsp;working day reply
           </span>
         </div>
 
@@ -132,7 +132,7 @@ const { showPortrait = true } = Astro.props;
               name="name"
               required
               placeholder="e.g. Tariq Al Mansoori"
-              class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/16 text-[#111315] placeholder-[#5C5E63] font-sans text-[16px] focus:border-[#111315] transition-colors"
+              class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-white border border-[#0B1215]/18 text-[#0B1215] placeholder-[#4A5255] font-sans text-[16px] focus:border-[#0B1215] transition-colors"
             />
           </div>
 
@@ -147,7 +147,7 @@ const { showPortrait = true } = Astro.props;
                 name="email"
                 required
                 placeholder="tariq@company.ae"
-                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/16 text-[#111315] placeholder-[#5C5E63] font-sans text-[16px] focus:border-[#111315] transition-colors"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-white border border-[#0B1215]/18 text-[#0B1215] placeholder-[#4A5255] font-sans text-[16px] focus:border-[#0B1215] transition-colors"
               />
             </div>
 
@@ -160,7 +160,7 @@ const { showPortrait = true } = Astro.props;
                 id="contactCompany"
                 name="company"
                 placeholder="Company LLC · company.ae"
-                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/16 text-[#111315] placeholder-[#5C5E63] font-sans text-[16px] focus:border-[#111315] transition-colors"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-white border border-[#0B1215]/18 text-[#0B1215] placeholder-[#4A5255] font-sans text-[16px] focus:border-[#0B1215] transition-colors"
               />
             </div>
           </div>
@@ -174,7 +174,7 @@ const { showPortrait = true } = Astro.props;
               name="message"
               rows="3"
               placeholder="e.g. Store checkout feels slow on mobile, ad spend isn’t showing up in closed leads, or WhatsApp replies take too long..."
-              class="w-full min-h-[112px] px-4 py-2.5 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/16 text-[#111315] placeholder-[#5C5E63] font-sans text-[16px] focus:border-[#111315] transition-colors resize-none"
+              class="w-full min-h-[112px] px-4 py-2.5 rounded-[4px] bg-white border border-[#0B1215]/18 text-[#0B1215] placeholder-[#4A5255] font-sans text-[16px] focus:border-[#0B1215] transition-colors resize-none"
             ></textarea>
           </div>
 
@@ -201,7 +201,7 @@ const { showPortrait = true } = Astro.props;
               type="submit"
               data-magnetic
               data-cursor="SUBMIT"
-              class="btn-roll btn-roll-primary w-full justify-center disabled:opacity-60 disabled:cursor-wait"
+              class="btn-roll btn-roll-ember w-full justify-center disabled:opacity-60 disabled:cursor-wait"
             >
               <span class="btn-roll-track">
                 <span id="edgeAuditBtnLabel" class="btn-roll-label">Request an Edge Audit &rarr;</span>

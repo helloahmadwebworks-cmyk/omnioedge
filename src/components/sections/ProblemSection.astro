@@ -25,36 +25,36 @@ const issues = [
 ];
 ---
 
-<section class="w-full bg-[#111315] text-[#FAF8F5] py-28 lg:py-40 border-b border-white/14 overflow-x-clip" id="reality">
+<section class="w-full bg-[#0B1215] text-[#F5EFE4] py-28 lg:py-40 border-b border-[#F5EFE4]/16 overflow-x-clip" id="reality">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
 
       <!-- Left 4 Cols: Sticky Editorial Thesis -->
       <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-        <p class="font-mono text-[13px] font-medium text-[#FF7A4D] m-0">
+        <p class="font-mono text-[13px] font-medium text-[#E04515] m-0">
           01 &middot; The Reality
         </p>
         <h2
           data-reveal-lines
-          class="font-serif italic font-normal tracking-[-0.02em] leading-[1.06] !text-[#FAF8F5] m-0"
+          class="font-serif italic font-normal tracking-[-0.02em] leading-[1.06] !text-[#F5EFE4] m-0"
           style="font-size: clamp(2.15rem, 3.8vw, 3.35rem);"
         >
           Why disconnected agencies quietly tax your margin.
         </h2>
-        <p class="font-sans text-[18px] leading-[1.68] text-[#FAF8F5]/75 m-0">
-          Replacing uncoordinated vendor retainers with a single senior commercial architecture restores engineering speed and dirham attribution.
+        <p class="font-sans text-[18px] leading-[1.68] text-[#F5EFE4]/84 m-0">
+          Replacing uncoordinated vendor retainers with a single senior commercial team restores engineering speed and dirham attribution.
         </p>
       </div>
 
-      <!-- Right 8 Cols: 3 Oversized Numbered Rows (No Boxes, Crisp 1px Dividers) -->
+      <!-- Right 8 Cols: 3 Oversized Numbered Rows (Champagne Brass #C99A45 Numerals, Crisp 1px Dividers) -->
       <div class="lg:col-span-8">
-        <div data-draw-line class="h-[1px] w-full bg-white/16" aria-hidden="true"></div>
+        <div data-draw-line class="h-[1px] w-full bg-[#F5EFE4]/18" aria-hidden="true"></div>
         {issues.map((issue, idx) => (
-          <article class="py-12 sm:py-14 border-b border-white/14 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
+          <article class="py-12 sm:py-14 border-b border-[#F5EFE4]/16 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start group hover:border-b-[#E04515]/60 transition-colors">
             <div class="md:col-span-3">
               <span
                 data-parallax-depth={idx % 2 === 0 ? '8' : '-8'}
-                class="font-serif italic font-normal text-[64px] sm:text-[76px] leading-[0.85] text-[#D94E1F] block tabular-figures"
+                class="font-serif italic font-normal text-[64px] sm:text-[76px] leading-[0.85] text-[#C99A45] block tabular-figures"
               >
                 {issue.num}
               </span>
@@ -63,19 +63,19 @@ const issues = [
             <div class="md:col-span-9 space-y-5">
               <h3
                 data-reveal-lines
-                class="font-display text-[32px] sm:text-[40px] font-medium tracking-[-0.025em] leading-[1.08] !text-[#FAF8F5] m-0"
+                class="font-display text-[32px] sm:text-[40px] font-medium tracking-[-0.025em] leading-[1.08] !text-[#F5EFE4] m-0"
               >
                 {issue.title}
               </h3>
 
-              <p class="font-sans text-[18px] leading-[1.68] text-[#FAF8F5]/80 max-w-[54ch] m-0">
+              <p class="font-sans text-[18px] leading-[1.68] text-[#F5EFE4]/84 max-w-[54ch] m-0">
                 {issue.body}
               </p>
 
               <div class="pt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14.5px] font-sans">
-                <span class="text-[#FAF8F5]/45 line-through">{issue.splitLeft}</span>
-                <span class="text-[#FAF8F5]/35" aria-hidden="true">&rarr;</span>
-                <span class="font-semibold text-[#34D399]">{issue.splitRight}</span>
+                <span class="text-[#F5EFE4]/45 line-through">{issue.splitLeft}</span>
+                <span class="text-[#E04515]" aria-hidden="true">&rarr;</span>
+                <span class="font-semibold text-[#C99A45]">{issue.splitRight}</span>
               </div>
             </div>
           </article>

@@ -39,12 +39,12 @@ const currentPath = Astro.url?.pathname || '/';
 const isTeamActive = currentPath === '/team' || currentPath === '/team/' || currentPath.startsWith('/team/');
 ---
 
-<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#111315]/10">
+<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#F5EFE4]/95 backdrop-blur-md border-b border-[#0B1215]/14">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-4 xl:gap-8">
 
-    <!-- Left: OmnıoEdge. Wordmark -->
+    <!-- Left: OmnioEdge. Wordmark (Standard ASCII i for clean search/copy-paste) -->
     <a href="/" class="wm shrink-0" aria-label="OmnioEdge home">
-      Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
+      Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#E04515]">.</span>
     </a>
 
     <!-- Centre: 6 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
@@ -55,7 +55,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
         class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
       >
         <span>Services</span>
-        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#111315] tabular-figures">
+        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#0B1215]/18 bg-[#EFE6D8] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#0B1215] tabular-figures">
           16
         </span>
       </button>
@@ -185,7 +185,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       <a
         href="/#contact"
         data-cursor="AUDIT →"
-        class="hidden sm:inline-flex btn-roll btn-roll-primary !min-h-[42px] !py-2.5 !px-4 xl:!px-5 !text-[14px] whitespace-nowrap shrink-0"
+        class="hidden sm:inline-flex btn-roll btn-roll-ember !min-h-[42px] !py-2.5 !px-4 xl:!px-5 !text-[14px] whitespace-nowrap shrink-0"
       >
         <span class="btn-roll-track">
           <span class="btn-roll-label">Book an Edge Audit</span>
@@ -217,7 +217,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
   data-lenis-prevent
   data-lenis-prevent-wheel
   data-lenis-prevent-touch
-  class="fixed inset-0 z-50 h-[100dvh] w-full bg-[#111315] text-[#FAF8F5] hidden overflow-y-auto overscroll-contain touch-pan-y"
+  class="fixed inset-0 z-50 h-[100dvh] w-full bg-[#0B1215] text-[#F5EFE4] hidden overflow-y-auto overscroll-contain touch-pan-y"
   role="dialog"
   aria-modal="true"
   aria-label="OmnioEdge Complete Services Directory"
@@ -228,8 +228,8 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     <!-- Drawer Header -->
     <div class="flex items-center justify-between border-b border-white/14 pb-5 mb-8">
       <div class="flex items-center gap-6">
-        <a href="/" class="wm !text-[#FAF8F5] drawer-close-link" aria-label="OmnioEdge home">
-          Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
+        <a href="/" class="wm !text-[#F5EFE4] drawer-close-link" aria-label="OmnioEdge home">
+          Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#E04515]">.</span>
         </a>
         <span class="hidden sm:inline-block font-mono text-[13px] text-white/60 tabular-figures">
           4 Divisions &middot; 16 Core Services

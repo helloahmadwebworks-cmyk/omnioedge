@@ -4,28 +4,28 @@ import { BOOKING_TIME_SLOTS, BOOKING_FORMATS } from '../../lib/validation/forms'
 import { siteConfig } from '../../lib/site-config';
 ---
 
-<section id="book" class="bg-[#FAF8F5] py-28 lg:py-36 border-b border-hairline overflow-x-clip">
+<section id="book" class="bg-[#EFE6D8] py-28 lg:py-36 border-b border-[#0B1215]/16 overflow-x-clip">
   <div id="booking" class="sr-only" aria-hidden="true"></div>
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
       <div class="max-w-[780px] space-y-3">
-        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+        <p class="font-mono text-[13px] font-medium text-[#B5320C] m-0">
           08 &middot; Direct Consultation Calendar &middot; Dubai Time (GST)
         </p>
         <h2 data-reveal-lines class="arch-heading m-0">
-          Book 20–30 minutes with <em class="font-serif-editorial italic font-normal text-[#D94E1F]">{siteConfig.founder}.</em>
+          Book 20–30 minutes with <em class="font-serif-editorial italic font-normal text-[#E04515]">{siteConfig.founder}.</em>
         </h2>
       </div>
-      <p class="font-sans text-[17.5px] leading-[1.65] text-[#3F434B] max-w-[46ch] m-0">
+      <p class="font-sans text-[17.5px] leading-[1.65] text-[#171C1E] max-w-[46ch] m-0">
         No sales deck, just a straight look at your site and priorities in Dubai Time (GST). You’ll receive a calendar invite and Google Meet link right away.
       </p>
     </div>
 
-    <!-- Sharp Architectural #111315 Scheduler Plate -->
+    <!-- Sharp Architectural #0B1215 Midnight Ink Scheduler Plate -->
     <div
       data-booking-calendar
-      class="rounded-[2px] bg-[#111315] text-[#FAF8F5] border border-[#111315] overflow-hidden"
+      class="rounded-[2px] bg-[#0B1215] text-[#F5EFE4] border border-[#0B1215] overflow-hidden"
     >
       <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/14 items-start">
 
@@ -89,8 +89,8 @@ import { siteConfig } from '../../lib/site-config';
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class={`min-h-[44px] px-3 py-2 rounded-[4px] font-mono text-[13px] font-medium border transition-colors cursor-pointer tabular-figures ${
                     idx === 0
-                      ? 'bg-[#D94E1F] text-white border-[#D94E1F]'
-                      : 'bg-[#171A1E] text-[#FAF8F5] border-white/14 hover:border-[#FF7A4D]'
+                      ? 'bg-[#E04515] text-white border-[#E04515]'
+                      : 'bg-[#121B1F] text-[#F5EFE4] border-white/14 hover:border-[#C99A45]'
                   }`}
                 >
                   {slot}
@@ -125,7 +125,7 @@ import { siteConfig } from '../../lib/site-config';
         </div>
 
         <!-- Right Column: Client Booking Inputs & Confirmation State -->
-        <div class="lg:col-span-6 p-6 sm:p-9 lg:p-10 bg-[#171A1E]">
+        <div class="lg:col-span-6 p-6 sm:p-9 lg:p-10 bg-[#121B1F]">
 
           <form data-cal-form class="space-y-5" novalidate>
             <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
@@ -404,11 +404,11 @@ import { siteConfig } from '../../lib/site-config';
             );
           } else if (isSelected) {
             cells.push(
-              `<button type="button" data-cal-day="${iso}" aria-pressed="true" class="min-h-[42px] rounded-[4px] font-mono text-[13.5px] font-semibold bg-[#D94E1F] text-white border border-[#D94E1F] cursor-pointer transition-colors">${day}</button>`
+              `<button type="button" data-cal-day="${iso}" aria-pressed="true" class="min-h-[42px] rounded-[4px] font-mono text-[13.5px] font-semibold bg-[#E04515] text-white border border-[#E04515] cursor-pointer transition-colors">${day}</button>`
             );
           } else {
             cells.push(
-              `<button type="button" data-cal-day="${iso}" aria-pressed="false" class="min-h-[42px] rounded-[4px] font-mono text-[13.5px] font-medium bg-[#171A1E] text-[#FAF8F5] border border-white/12 hover:border-[#FF7A4D] cursor-pointer transition-colors">${day}</button>`
+              `<button type="button" data-cal-day="${iso}" aria-pressed="false" class="min-h-[42px] rounded-[4px] font-mono text-[13.5px] font-medium bg-[#121B1F] text-[#F5EFE4] border border-white/14 hover:border-[#C99A45] cursor-pointer transition-colors">${day}</button>`
             );
           }
         }
