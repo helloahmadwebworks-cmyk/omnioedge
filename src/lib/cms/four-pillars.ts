@@ -1,31 +1,42 @@
-// Single Source of Truth consolidating all capabilities cleanly into 4 Core Brand Divisions
 import type { ImageMetadata } from 'astro';
 import { serviceDivisionsData } from './services-registry';
 import { getDivisionPhoto } from '../media/photography';
 import type { ServiceSummary } from '../../types/content';
 
+export interface FourPillarServiceItem extends ServiceSummary {
+  divisionSlug: string;
+  href: string;
+}
+
 export interface FourPillarDivision {
   number: string;
   id: string;
+  slug: string;
+  shortTitle: string;
   title: string;
   overviewHref: string;
   lead: string;
   image: ImageMetadata;
   imageAlt: string;
-  services: Array<ServiceSummary & { divisionSlug: string }>;
+  services: FourPillarServiceItem[];
 }
 
-function mapServices(divisionSlugs: string[]): Array<ServiceSummary & { divisionSlug: string }> {
-  const list: Array<ServiceSummary & { divisionSlug: string }> = [];
-  for (const dSlug of divisionSlugs) {
-    const div = serviceDivisionsData[dSlug];
-    if (div) {
-      for (const srv of div.services) {
-        list.push({ ...srv, divisionSlug: dSlug });
-      }
-    }
-  }
-  return list;
+function pickService(
+  divisionSlug: string,
+  serviceSlug: string,
+  overrides?: { name?: string; shortDesc?: string; customHref?: string; isPopular?: boolean }
+): FourPillarServiceItem {
+  const div = serviceDivisionsData[divisionSlug];
+  const found = div?.services.find((s) => s.slug === serviceSlug);
+
+  return {
+    slug: serviceSlug,
+    divisionSlug,
+    name: overrides?.name || found?.name || serviceSlug,
+    shortDesc: overrides?.shortDesc || found?.shortDesc || '',
+    isPopular: overrides?.isPopular ?? found?.isPopular,
+    href: overrides?.customHref || `/services/${divisionSlug}/${serviceSlug}/`,
+  };
 }
 
 export function getFourPillars(): FourPillarDivision[] {
@@ -33,42 +44,105 @@ export function getFourPillars(): FourPillarDivision[] {
     {
       number: '01',
       id: 'web-commerce',
-      title: 'Web & Commerce',
+      slug: 'web-design-development',
+      shortTitle: 'Websites · Stores · Cloud Hosting',
+      title: 'Web, E-Commerce & Cloud Hosting',
       overviewHref: '/services/web-design-development/',
-      lead: 'Corporate flagships, high-converting Shopify Plus storefronts, B2B distributor portals, regional BNPL checkouts, and UAE PDPL-compliant edge hosting.',
+      lead: 'Bilingual corporate sites, Shopify/WooCommerce stores built for UAE checkout conversion, bespoke sector portals, cloud hosting only, and Managed WordPress.',
       image: getDivisionPhoto('web-design-development').image,
       imageAlt: getDivisionPhoto('web-design-development').alt,
-      services: mapServices(['web-design-development', 'ecommerce-development', 'hosting-cloud-care']),
+      services: [
+        pickService('web-design-development', 'custom-website-development', {
+          name: 'Custom Websites & High-Conversion Landing Pages',
+        }),
+        pickService('ecommerce-development', 'shopify-plus-development', {
+          name: 'D2C & B2B E-Commerce Stores',
+        }),
+        pickService('web-design-development', 'enterprise-web-portals', {
+          name: 'Custom Portals & Sector Platforms',
+        }),
+        pickService('hosting-cloud-care', 'managed-cloud-edge-hosting', {
+          name: 'Managed Cloud Hosting & Managed WordPress',
+        }),
+      ],
     },
     {
       number: '02',
       id: 'search-marketing',
-      title: 'Search & Marketing',
+      slug: 'digital-marketing-seo',
+      shortTitle: 'SEO, GEO, AEO, SXO, AIO · Ads · Marketplaces',
+      title: 'Search, AI Visibility & Growth',
       overviewHref: '/services/digital-marketing-seo/',
-      lead: 'Technical SEO consulting, AI search optimisation (GEO/AEO), bilingual Arabic/English campaigns, Google/Meta/TikTok ads, ABM outbound, and retention.',
+      lead: 'Unified SEO, GEO, AEO, SXO & AIO visibility alongside targeted Google/Meta acquisition, Amazon & Noon marketplace growth, and WhatsApp/email retention.',
       image: getDivisionPhoto('digital-marketing-seo').image,
       imageAlt: getDivisionPhoto('digital-marketing-seo').alt,
-      services: mapServices(['digital-marketing-seo']),
+      services: [
+        pickService('digital-marketing-seo', 'technical-seo-audit', {
+          name: 'SEO, GEO, AEO, SXO & AIO (Search & AI Visibility)',
+        }),
+        pickService('digital-marketing-seo', 'google-ads-ppc', {
+          name: 'Paid Search & Social Advertising',
+        }),
+        pickService('ecommerce-development', 'marketplace-qcommerce', {
+          name: 'Marketplace & Q-Commerce Growth',
+          shortDesc: 'End-to-end catalogue, listing, and account growth across Amazon, Noon, Talabat, Carrefour, and UAE Q-commerce.',
+          customHref: '/ecommerce/marketplace-qcommerce/',
+          isPopular: true,
+        }),
+        pickService('digital-marketing-seo', 'whatsapp-email-lifecycle-marketing', {
+          name: 'Lifecycle & Retention Marketing',
+        }),
+      ],
     },
     {
       number: '03',
       id: 'brand-content',
-      title: 'Brand & Content',
+      slug: 'ui-ux-branding',
+      shortTitle: 'Brand · Creative Content · Graphic Design',
+      title: 'Brand, Creative Content & Graphic Design',
       overviewHref: '/services/ui-ux-branding/',
-      lead: 'Corporate brand positioning, dual-script Arabic/English identity, boardroom profiles, trade show collateral, founder LinkedIn, and commercial video.',
+      lead: 'Brand strategy and UI/UX systems paired with creative-level content production, social media management, dedicated Graphic Designing, video, and sales collateral.',
       image: getDivisionPhoto('ui-ux-branding').image,
       imageAlt: getDivisionPhoto('ui-ux-branding').alt,
-      services: mapServices(['ui-ux-branding']),
+      services: [
+        pickService('ui-ux-branding', 'brand-identity-design', {
+          name: 'Brand Strategy, Identity & UI/UX Design',
+        }),
+        pickService('ui-ux-branding', 'creative-content-social-media', {
+          name: 'Social Media & Creative Content Creation',
+        }),
+        pickService('ui-ux-branding', 'graphic-design-visual-production', {
+          name: 'Graphic Designing, Video & 3D Visuals',
+        }),
+        pickService('ui-ux-branding', 'corporate-profiles-pitch-decks', {
+          name: 'Corporate Profiles, Pitch Decks & Collateral',
+        }),
+      ],
     },
     {
       number: '04',
-      id: 'data-technology',
-      title: 'Data & Technology',
+      id: 'software-automation',
+      slug: 'mobile-apps-software',
+      shortTitle: 'AI Chatbots · CRM & ERP · Custom Software',
+      title: 'Software Development & Automation',
       overviewHref: '/services/mobile-apps-software/',
-      lead: 'Power BI dashboards, in-house WhatsApp & Voice AI agents, Odoo/Zoho/HubSpot CRM, ERP & Noon/Amazon sync, and custom ETL data pipelines.',
+      lead: 'Knowledge-grounded AI chatbots and voice qualification agents alongside custom web/mobile software, Odoo/Zoho/HubSpot CRM automation, and live attribution reporting.',
       image: getDivisionPhoto('mobile-apps-software').image,
       imageAlt: getDivisionPhoto('mobile-apps-software').alt,
-      services: mapServices(['mobile-apps-software']),
+      services: [
+        pickService('mobile-apps-software', 'whatsapp-ai-sales-support-agents', {
+          name: 'AI Chatbots & Voice Qualification Agents',
+        }),
+        pickService('mobile-apps-software', 'crm-implementation-odoo-zoho-hubspot', {
+          name: 'CRM, ERP & Workflow Automation',
+        }),
+        pickService('mobile-apps-software', 'power-bi-looker-executive-dashboards', {
+          name: 'Executive Analytics & Attribution Dashboards',
+        }),
+        pickService('mobile-apps-software', 'custom-saas-software', {
+          name: 'Custom Web & Mobile Software Development',
+        }),
+      ],
     },
   ];
 }

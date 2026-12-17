@@ -36,7 +36,13 @@ const googleFontsHref = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono
   <link rel="canonical" href={canonicalUrl} />
   <link rel="alternate" hreflang="en-AE" href={canonicalUrl} />
   <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
-  {seo.noindex && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="alternate" type="text/plain" title="OmnioEdge LLMs Summary" href={`${baseSite}/llms.txt`} />
+  <link rel="alternate" type="text/plain" title="OmnioEdge Full Knowledge Reference" href={`${baseSite}/llms-full.txt`} />
+  {seo.noindex ? (
+    <meta name="robots" content="noindex, nofollow" />
+  ) : (
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  )}
   
   <!-- Open Graph -->
   <meta property="og:locale" content="en_AE" />

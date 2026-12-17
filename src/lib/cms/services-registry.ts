@@ -1,5 +1,5 @@
 import type { ServiceDivisionData, ServiceData } from '../../types/content';
-import { expandedDetailedServices, additionalDivisionServices } from './capabilities-expansion';
+import { expandedDetailedServices } from './capabilities-expansion';
 
 export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
   'ui-ux-branding': {
@@ -35,10 +35,10 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     ],
     ctaText: 'Start a Design & Branding Project',
     services: [
-      { slug: 'ui-ux-design', name: 'UI/UX Design & Product Interfaces', shortDesc: 'Intuitive user research, wireframing, and responsive UI design tuned for conversion.', isPopular: true },
-      { slug: 'brand-identity-design', name: 'Brand Strategy & Identity Design', shortDesc: 'Bespoke logos, color systems, and comprehensive brand guidelines that establish prestige.', isPopular: true },
-      { slug: 'product-design', name: 'Digital Product Design & Systems', shortDesc: 'End-to-end web app interfaces, interaction patterns, and scalable design token libraries.' },
-      { slug: 'wireframing-prototyping', name: 'Wireframing & Interactive Prototyping', shortDesc: 'Clickable high-fidelity Figma prototypes for user validation and executive alignment.' },
+      { slug: 'brand-identity-design', name: 'Brand Strategy, Identity & UI/UX Design', shortDesc: 'Positioning, visual identity, Figma prototypes, and bilingual brand systems built for buyer trust.', isPopular: true },
+      { slug: 'creative-content-social-media', name: 'Social Media & Creative Content Creation', shortDesc: 'Creative-level brand storytelling, social media strategy, LinkedIn authority, and bilingual editorial campaigns.', isPopular: true },
+      { slug: 'graphic-design-visual-production', name: 'Graphic Designing, Video & 3D Visuals', shortDesc: 'Graphic design systems, commercial ad visuals, studio product photography, 3D renders, and video reels.' },
+      { slug: 'corporate-profiles-pitch-decks', name: 'Corporate Profiles, Pitch Decks & Collateral', shortDesc: 'High-trust company profiles, brochures, tender capability decks, and sales enablement collateral.' },
     ],
     seo: {
       title: 'Brand Strategy Agency Dubai & Positioning UAE | OmnioEdge',
@@ -79,11 +79,8 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     ],
     ctaText: 'Discuss Your Corporate Web Project',
     services: [
-      { slug: 'custom-website-development', name: 'Custom Corporate Website Development', shortDesc: 'Bespoke corporate digital flagships engineered for speed, authority, and lead capture.', isPopular: true },
-      { slug: 'enterprise-web-portals', name: 'Enterprise Web Portals & Platforms', shortDesc: 'Scalable corporate portals with custom authentication, role permissions, and ERP sync.', isPopular: true },
-      { slug: 'headless-cms-development', name: 'Headless CMS Architecture', shortDesc: 'Decoupled content architecture on Storyblok, WordPress, or Webflow with visual editing.' },
-      { slug: 'website-redesign', name: 'Website Redesign & Modernisation', shortDesc: 'Replacing legacy, slow websites with high-converting commercial digital flagships.' },
-      { slug: 'landing-page-systems', name: 'High-Conversion Landing Page Systems', shortDesc: 'Modular, fast-loading landing pages designed to maximize paid campaign ROI.' },
+      { slug: 'custom-website-development', name: 'Custom Websites & Landing Page Systems', shortDesc: 'Fast, bilingual English/Arabic corporate sites and campaign pages built from interactive prototypes.', isPopular: true },
+      { slug: 'enterprise-web-portals', name: 'Custom Portals & Sector Platforms', shortDesc: 'Bespoke property discovery maps, market intelligence tools, booking engines, and B2B client portals.', isPopular: true },
     ],
     seo: {
       title: 'Web Design Agency & Website Development Dubai | OmnioEdge',
@@ -124,10 +121,7 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     ],
     ctaText: 'Plan Your E-Commerce Store',
     services: [
-      { slug: 'shopify-plus-development', name: 'Shopify & Shopify Plus Engineering', shortDesc: 'Custom theme builds, checkout extensions, and scalable Shopify architecture.', isPopular: true },
-      { slug: 'headless-ecommerce', name: 'Headless E-Commerce Stacks', shortDesc: 'Decoupled storefronts with sub-second page transitions and custom checkout flows.', isPopular: true },
-      { slug: 'woocommerce-development', name: 'Custom WooCommerce Development', shortDesc: 'Tailored WordPress e-commerce solutions with custom extensions and B2B pricing.' },
-      { slug: 'ecommerce-conversion-cro', name: 'E-Commerce Conversion Optimisation (CRO)', shortDesc: 'Data-driven funnel audits, checkout friction reduction, and A/B test engineering.' },
+      { slug: 'shopify-plus-development', name: 'D2C & B2B E-Commerce Stores', shortDesc: 'Shopify, WooCommerce, and headless storefronts engineered for UAE/GCC payments (Tabby, Tamara) and conversion.', isPopular: true },
     ],
     seo: {
       title: 'Ecommerce Development Company Dubai & Stores | OmnioEdge',
@@ -138,11 +132,11 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
   'mobile-apps-software': {
     number: '04',
     slug: 'mobile-apps-software',
-    title: 'Mobile Applications & Software',
-    shortTitle: 'Apps & Software',
-    tagline: 'Custom Software, Mobile Apps & Enterprise Automation',
-    description: 'Combining custom web application development in the UAE, ecommerce app development in Dubai, in-house AI chatbots, Power BI dashboards, and business process automation into reliable enterprise systems.',
-    marketContext: 'Off-the-shelf software rarely matches proprietary trading and distribution workflows. Whether acting as a Power BI consultant in Dubai or an AI chatbot development company in the UAE, we build systems that eliminate manual drag.',
+    title: 'Software Development & Automation',
+    shortTitle: 'Software & Automation',
+    tagline: 'AI Chatbots, Custom Software & Workflow Automation',
+    description: 'End-to-end software development and automation in the UAE—building knowledge-grounded AI chatbots and voice agents, CRM/ERP workflow integrations, executive reporting dashboards, and custom web and mobile applications.',
+    marketContext: 'Off-the-shelf software rarely matches proprietary trading and distribution workflows. We engineer custom software, conversational AI chatbots, and automated workflows that eliminate manual bottlenecks.',
     keyDeliverables: [
       'iOS & Android Applications (React Native / Flutter)',
       'Custom SaaS & Web Application Development',
@@ -166,16 +160,16 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
         answer: 'Yes. We architect secure REST and GraphQL API gateways that integrate with Salesforce, HubSpot, SAP, Microsoft Dynamics, or proprietary internal databases.'
       }
     ],
-    ctaText: 'Discuss Your Software Project',
+    ctaText: 'Discuss Software & AI Automation',
     services: [
-      { slug: 'ios-android-development', name: 'iOS & Android App Development', shortDesc: 'High-performance mobile applications with fluid native animations and offline sync.', isPopular: true },
-      { slug: 'custom-saas-software', name: 'Custom SaaS & Web Software', shortDesc: 'Cloud-native software architectures with subscription billing and multi-tenant security.', isPopular: true },
-      { slug: 'customer-business-portals', name: 'Client & B2B Partner Portals', shortDesc: 'Secure authenticated dashboards for customer self-service and automated B2B orders.' },
-      { slug: 'workflow-api-automation', name: 'API Architecture & Workflow Automation', shortDesc: 'Custom middleware connecting disparate enterprise software into automated pipelines.' },
+      { slug: 'whatsapp-ai-sales-support-agents', name: 'AI Chatbots & Voice Qualification Agents', shortDesc: 'Knowledge-grounded web and WhatsApp AI assistants answering questions and booking calls 24/7.', isPopular: true },
+      { slug: 'crm-implementation-odoo-zoho-hubspot', name: 'CRM, ERP & Workflow Automation', shortDesc: 'Connecting forms, AI chat, Odoo/Zoho/HubSpot CRMs, and operations so zero leads slip.', isPopular: true },
+      { slug: 'power-bi-looker-executive-dashboards', name: 'Executive Analytics & Attribution Dashboards', shortDesc: 'Plain-language Power BI, Looker Studio, and GA4 reporting connecting spend to real revenue.' },
+      { slug: 'custom-saas-software', name: 'Custom Web & Mobile Software Development', shortDesc: 'Tailored iOS, Android, and custom web software built when off-the-shelf tools hold operations back.' },
     ],
     seo: {
-      title: 'AI Chatbots, Power BI & App Development Dubai | OmnioEdge',
-      description: 'In-house AI chatbot development company in the UAE, Power BI consultant in Dubai, and bespoke business process automation for UAE companies.'
+      title: 'Software Development, AI Chatbots & Automation UAE | OmnioEdge',
+      description: 'Software development and automation in the UAE: AI chatbots, voice qualification agents, CRM/ERP workflow sync, analytics dashboards, and custom web/mobile apps.'
     }
   },
 
@@ -212,57 +206,54 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     ],
     ctaText: 'Request an SEO & Growth Strategy',
     services: [
-      { slug: 'technical-seo-audit', name: 'Enterprise Technical SEO & Audits', shortDesc: 'Deep code-level crawls, crawl budget optimization, and Core Web Vitals remediation.', isPopular: true },
-      { slug: 'local-international-seo', name: 'Local & Regional Search Authority', shortDesc: 'Dominating high-value regional search queries across UAE, GCC, and international markets.', isPopular: true },
-      { slug: 'google-ads-ppc', name: 'Google Ads & Paid Search Management', shortDesc: 'High-intent PPC campaigns designed to capture immediate in-market buyer demand.' },
-      { slug: 'geo-ai-search-optimization', name: 'Generative Engine Optimization (GEO)', shortDesc: 'Positioning your brand as the cited authority across ChatGPT, Perplexity, and AI search.' },
+      { slug: 'technical-seo-audit', name: 'SEO, GEO, AEO, SXO & AIO (Search & AI Visibility)', shortDesc: 'Technical, local, and bilingual optimization across Google, answer engines, AI search, and user experience.', isPopular: true },
+      { slug: 'google-ads-ppc', name: 'Paid Search & Social Advertising', shortDesc: 'Targeted Google, Meta, LinkedIn, and YouTube campaigns tied to qualified pipeline and sales.', isPopular: true },
+      { slug: 'whatsapp-email-lifecycle-marketing', name: 'Lifecycle & Retention Marketing', shortDesc: 'Structured WhatsApp Business and email journeys converting enquiries into repeat buyers.' },
     ],
     seo: {
-      title: 'SEO Agency in Dubai & Search Marketing UAE | OmnioEdge',
-      description: 'Commercial SEO agency in Dubai and search engine marketing partner unifying technical SEO, paid acquisition, and plain-language Trace Reports.'
+      title: 'SEO, GEO, AEO, SXO & AIO Agency Dubai | Search & AI Growth — OmnioEdge',
+      description: 'Search and AI visibility agency in Dubai delivering SEO, GEO, AEO, SXO, AIO, and ROI-tracked paid acquisition for UAE & GCC growth.'
     }
   },
 
   'hosting-cloud-care': {
     number: '06',
     slug: 'hosting-cloud-care',
-    title: 'Hosting, Cloud & Digital Care',
-    shortTitle: 'Cloud & Digital Care',
-    tagline: 'Enterprise Edge Hosting, Security & 24/7 Monitoring',
-    description: 'We provide managed cloud infrastructure, proactive security hardening, automated backups, and 24/7 technical care. Ensuring your digital platforms remain blazing-fast, secure, and always accessible.',
-    marketContext: 'Unmonitored digital assets suffer from silent downtime, plugin vulnerabilities, and slow server response times. We provide continuous technical governance backed by enterprise SLA guarantees.',
+    title: 'Managed Cloud & WordPress Hosting',
+    shortTitle: 'Cloud Hosting',
+    tagline: 'Cloud-Only Hosting, Managed WordPress & 24/7 Care',
+    description: 'Cloud-only managed hosting for bespoke platforms and WordPress websites—combining Cloudflare Edge CDN speed, AWS/cloud containers, WAF security hardening, UAE PDPL alignment, and 24/7 monitoring.',
+    marketContext: 'Shared cPanel hosting bottlenecks websites and leaves WordPress sites vulnerable. We run exclusively on modern isolated cloud and edge hosting architectures.',
     keyDeliverables: [
-      'Managed Cloud & Edge CDN Hosting (Cloudflare & AWS)',
-      'Automated Daily Off-Site Backups & Disaster Recovery',
-      'Proactive Security Hardening, Firewalls & SSL Monitoring',
-      '24/7 Real-Time Uptime & Core Web Vitals Tracking',
-      'Dedicated Technical SLA & Priority Response Support',
+      'Cloud Hosting Only (Cloudflare Edge CDN & AWS/Cloud Containers)',
+      'Managed WordPress Cloud Hosting & Staging Workflows',
+      'WAF Firewall, Malware Shield & SSL Hardening',
+      'Automated Daily Off-Site Backups & UAE PDPL Governance',
+      '24/7 Real-Time Uptime & Core Web Vitals Monitoring',
     ],
-    technologies: ['Cloudflare Enterprise', 'AWS', 'Fastly', 'Uptime Kuma', 'Datadog', 'Automated CI/CD'],
-    relatedIndustries: ['FinTech', 'E-Commerce Brands', 'Government & Semi-Gov', 'Logistics'],
+    technologies: ['Cloudflare Enterprise', 'AWS Cloud', 'Managed WordPress Cloud', 'Fastly Edge', 'Automated Backups', 'WAF Security'],
+    relatedIndustries: ['FinTech', 'E-Commerce Brands', 'Real Estate', 'Advisory Firms'],
     faqs: [
       {
-        question: 'What is included in your Digital Care retainers?',
-        answer: 'Every plan includes continuous 24/7 uptime monitoring, automated off-site backups, security patches, regular CMS updates, performance benchmarking, and dedicated monthly developer hours for feature updates.'
+        question: 'Do you only provide cloud hosting, and do you manage WordPress websites?',
+        answer: 'Yes—we deploy exclusively on modern cloud hosting (Cloudflare Edge, AWS, and isolated cloud containers) rather than legacy shared hosting, including full Managed WordPress Hosting with security patching, staging, and caching.'
       },
       {
         question: 'How do you handle emergency website outages or security incidents?',
-        answer: 'Our infrastructure is backed by automated failover systems and real-time alerts. Critical incidents trigger instant partner notification with guaranteed response within our enterprise SLA window.'
+        answer: 'Our cloud infrastructure includes automated failover and 60-second synthetic monitoring alerting engineers directly within SLA response windows.'
       },
       {
-        question: 'Can you migrate our hosting to Cloudflare or AWS without downtime?',
-        answer: 'Yes. We mirror the production environment, verify SSL certificates and DNS propagation, and perform seamless cutover with zero downtime for your active users.'
+        question: 'Can you migrate our existing WordPress or web platform to cloud hosting without downtime?',
+        answer: 'Yes. We mirror your live environment in isolated cloud staging, test SSL and database parity, and execute zero-downtime DNS cutover.'
       }
     ],
-    ctaText: 'Secure Your Digital Platforms',
+    ctaText: 'Secure Your Cloud Hosting',
     services: [
-      { slug: 'managed-cloud-edge-hosting', name: 'Managed Cloud & Edge CDN Hosting', shortDesc: 'Ultra-low latency global hosting on Cloudflare Edge and AWS with 99.99% uptime.', isPopular: true },
-      { slug: 'website-security-hardening', name: 'Security Audits & Vulnerability Hardening', shortDesc: 'WAF firewall configuration, SSL hardening, DDoS protection, and continuous malware scans.', isPopular: true },
-      { slug: 'continuous-digital-care', name: '24/7 Monitoring & SLA Digital Care', shortDesc: 'Proactive maintenance, CMS updates, daily backups, and dedicated priority support.' },
+      { slug: 'managed-cloud-edge-hosting', name: 'Managed Cloud Hosting & Managed WordPress', shortDesc: 'Cloud-only hosting on Cloudflare Edge & AWS, Managed WordPress, SSL/WAF security, backups & 24/7 care.', isPopular: true },
     ],
     seo: {
-      title: 'Managed Cloud Hosting & 24/7 Digital Care | OMNIOEDGE',
-      description: 'Enterprise Cloudflare edge hosting, web security hardening, disaster recovery backups, and 24/7 technical care.'
+      title: 'Managed Cloud Hosting & Managed WordPress Hosting UAE | OmnioEdge',
+      description: 'Cloud-only managed hosting and Managed WordPress Hosting on Cloudflare Edge and AWS with WAF security, UAE PDPL alignment, daily backups, and 24/7 care.'
     }
   }
 };
@@ -772,7 +763,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     slug: 'ios-android-development',
     parentCategory: 'mobile-apps-software',
     title: 'iOS & Android App Development',
-    category: 'Mobile Applications & Software',
+    category: 'Software Development & Automation',
     eyebrow: 'PRACTICE 04 / MOBILE APPS',
     summary: 'Native iOS, Android, and ecommerce app development in Dubai built on React Native and Flutter. Fluid micro-animations, offline data sync, and biometric checkout.',
     valueProposition: 'Mobile apps establish direct presence on your buyers’ devices. We deliver custom ecommerce app development in Dubai and operational field apps with native 60fps performance.',
@@ -810,7 +801,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     slug: 'custom-saas-software',
     parentCategory: 'mobile-apps-software',
     title: 'Custom SaaS & Enterprise Software Development',
-    category: 'Mobile Applications & Software',
+    category: 'Software Development & Automation',
     eyebrow: 'PRACTICE 04 / SAAS ENGINEERING',
     summary: 'We deliver custom web application development in the UAE and cloud-native SaaS engineering from first principles: multi-tenant database security, billing automation, and resilient APIs.',
     valueProposition: 'Building proprietary software creates immense enterprise equity. We build scalable, modern software architectures that you own 100% with zero licensing dependencies.',
@@ -846,7 +837,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     slug: 'customer-business-portals',
     parentCategory: 'mobile-apps-software',
     title: 'Customer & Business B2B Portals',
-    category: 'Mobile Applications & Software',
+    category: 'Software Development & Automation',
     eyebrow: 'PRACTICE 04 / B2B PORTALS',
     summary: 'Custom B2B customer portals combined with senior Power BI consultant governance in Dubai—unifying real-time inventory, invoice settlement, and commercial telemetry.',
     valueProposition: 'Client satisfaction drops when customers have to wait for manual emails. Self-service portals empower customers to manage accounts 24/7 while freeing up internal staff.',
@@ -881,7 +872,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     slug: 'workflow-api-automation',
     parentCategory: 'mobile-apps-software',
     title: 'API Architecture & Workflow Automation',
-    category: 'Mobile Applications & Software',
+    category: 'Software Development & Automation',
     eyebrow: 'PRACTICE 04 / AUTOMATION',
     summary: 'Eliminate manual clerical work through bespoke business process automation in Dubai and in-house AI chatbot development across the UAE—connecting CRM, ERP, and WhatsApp in real time.',
     valueProposition: 'Data trapped in isolated silos creates clerical errors and operational drag. We build secure API middleware that keeps your CRM, ERP, and web applications in perfect real-time sync.',
@@ -919,38 +910,44 @@ export const detailedServicesData: Record<string, ServiceData> = {
   'technical-seo-audit': {
     slug: 'technical-seo-audit',
     parentCategory: 'digital-marketing-seo',
-    title: 'Enterprise Technical SEO & Audits',
+    title: 'SEO, GEO, AEO, SXO & AIO Optimization',
     category: 'Digital Marketing & SEO',
-    eyebrow: 'PRACTICE 05 / TECHNICAL SEO',
-    summary: 'Providing hands-on SEO consulting in Dubai led by an experienced SEO expert in Dubai. We execute deep code-level audits, crawl budget remediation, Core Web Vitals fixes, and semantic schema.',
-    valueProposition: 'Search engines cannot rank what their crawlers cannot parse. We eliminate technical roadblocks, ensuring Google, Bing, and AI search engines index and prioritize your highest-value pages.',
-    targetAudience: ['Enterprise Web Managers', 'Marketing Directors', 'Companies Seeing Organic Traffic Plateaus'],
+    eyebrow: 'PRACTICE 02 / SEARCH & AI VISIBILITY',
+    summary: 'Complete search optimization covering Technical & Local SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Search Experience Optimization (SXO), and AI Optimization (AIO) for UAE & GCC visibility.',
+    valueProposition: 'Modern buyers discover vendors across Google search, Map Packs, featured answers, and AI engines like ChatGPT, Perplexity, Gemini, and Claude. We engineer every technical, semantic, and UX layer so humans convert and machines cite your brand accurately.',
+    targetAudience: ['UAE & GCC Growth Businesses', 'E-Commerce & B2B Decision Websites', 'Founders Moving Beyond Paid-Only Dependency'],
     problemsSolved: [
-      { problem: 'Failing Google Core Web Vitals Benchmarks', solution: 'We optimize critical rendering paths, eliminate layout shift (CLS), and achieve sub-second LCP scores.' },
-      { problem: 'Orphaned & Index-Blocked High-Value Pages', solution: 'We fix robots.txt directives, canonical tag conflicts, and internal link architecture to ensure complete indexing.' },
-      { problem: 'Weak Search Engine Rich Snippet Presence', solution: 'We inject comprehensive JSON-LD semantic schema markup (Organization, Service, FAQ, Breadcrumbs) into every page.' }
+      { problem: 'Invisible in AI Search & Answer Engines (GEO / AEO)', solution: 'We structure entity-first copy, FAQ blocks, clean JSON-LD @graph schemas, and llms.txt documentation so AI platforms retrieve and recommend your business reliably.' },
+      { problem: 'Crawl Blocks, Slow Rendering & Weak SXO', solution: 'We resolve canonical conflicts, Core Web Vitals bottlenecks, index bloat, and conversion friction so organic visitors turn into commercial enquiries.' },
+      { problem: 'Fragmented Bilingual & Multi-Market Targeting (AIO)', solution: 'We configure hreflang taxonomy, regional Arabic/English intent architecture, and agentic crawler governance (Googlebot, OAI-SearchBot, PerplexityBot).' }
     ],
-    deliverables: ['Deep Code-Level Technical SEO Audit Report', 'Prioritized Engineering Fix Backlog', 'Core Web Vitals Remediation Implementation', 'XML Sitemap & Canonical Hierarchy Cleanup', 'Comprehensive JSON-LD Schema Architecture'],
-    technologies: ['Google Search Console', 'Ahrefs', 'Screaming Frog', 'Lighthouse', 'Schema.org'],
+    deliverables: [
+      'Full SEO, GEO, AEO, SXO & AIO Technical Audit',
+      'Core Web Vitals & Search Experience (SXO) Engineering',
+      'JSON-LD @graph Entity Schema & Rich Answer Markup',
+      'llms.txt, llms-full.txt & AI Crawler Governance (AIO)',
+      'Bilingual English/Arabic Regional Search & Map Pack Optimization'
+    ],
+    technologies: ['Google Search Console', 'Schema.org @graph', 'llms.txt / AIO', 'Lighthouse', 'Ahrefs', 'Screaming Frog'],
     process: [
-      { phase: 'STAGE 01', title: 'Discover', desc: 'Conducting full crawls of all indexed and orphaned URLs to map errors, redirects, and bloat.', output: 'Technical Audit Crawl Report' },
-      { phase: 'STAGE 02', title: 'Define', desc: 'Ranking issues by search impact and grouping fixes into high-priority sprint tickets.', output: 'Prioritized SEO Backlog' },
-      { phase: 'STAGE 03', title: 'Design', desc: 'Designing optimized internal linking structures and semantic entity hierarchies.', output: 'Information Architecture Plan' },
-      { phase: 'STAGE 04', title: 'Develop', desc: 'Directly implementing code fixes, Core Web Vitals optimizations, and JSON-LD schemas.', output: 'Codebase Remediation' },
-      { phase: 'STAGE 05', title: 'Launch', desc: 'Validating fixes in Search Console, resubmitting sitemaps, and requesting re-indexing.', output: 'Google Crawl Verification' },
-      { phase: 'STAGE 06', title: 'Optimise', desc: 'Continuous weekly crawl monitoring to catch indexing regressions and track ranking jumps.', output: 'Monthly Technical SEO Report' },
+      { phase: 'STAGE 01', title: 'Discover', desc: 'Auditing Google indexation, SXO friction points, Core Web Vitals, and current brand citations across ChatGPT, Perplexity, and Gemini.', output: 'SEO + GEO + SXO Diagnostic' },
+      { phase: 'STAGE 02', title: 'Define', desc: 'Mapping commercial buyer queries, answer-engine prompts, and canonical URL hierarchy without keyword cannibalization.', output: 'Entity & Search Blueprint' },
+      { phase: 'STAGE 03', title: 'Design', desc: 'Structuring high-clarity answer blocks, semantic internal links, and conversion-focused page layouts (SXO).', output: 'Page & Answer Architecture' },
+      { phase: 'STAGE 04', title: 'Develop', desc: 'Implementing production code fixes, schema @graph entities, clean canonicals, and machine-readable llms.txt endpoints.', output: 'Production Optimization Build' },
+      { phase: 'STAGE 05', title: 'Launch', desc: 'Validating Search Console sitemaps, agentic crawl permissions, and live structured-data parsing.', output: 'Search & AI Index Verification' },
+      { phase: 'STAGE 06', title: 'Optimise', desc: 'Tracking organic commercial pipeline, answer-engine citations, and continuous search experience gains.', output: 'Monthly Visibility Ledger' },
     ],
     faqs: [
-      { question: 'How is your Technical SEO service different from standard SEO agencies?', answer: 'Traditional agencies hand you a 60-page PDF report that your developers never have time to implement. We are full-stack software engineers — we diagnose the issues and directly write the production code to fix them.' },
-      { question: 'Will fixing technical SEO issues help our rankings immediately?', answer: 'Once Google recrawls the clean architecture (typically 2 to 4 weeks), search engines recognize the improved speed, indexation, and content hierarchy, resulting in compounding ranking gains.' }
+      { question: 'What is the difference between SEO, GEO, AEO, SXO, and AIO?', answer: 'SEO builds foundational Google rankings and technical health; AEO structures concise answers for voice and featured snippets; GEO increases citations inside generative AI engines like ChatGPT and Perplexity; SXO improves on-page speed and conversion once visitors land; AIO configures Schema.org entities and llms.txt so AI systems understand and route traffic accurately.' },
+      { question: 'Do you implement these optimizations in code or just send recommendations?', answer: 'We engineer and deploy the codebase fixes directly—covering canonical tags, robots governance, JSON-LD @graph markup, llms.txt files, and Core Web Vitals performance.' }
     ],
-    relatedServices: ['local-international-seo', 'geo-ai-search-optimization', 'custom-website-development'],
-    relatedIndustries: ['Real Estate', 'Healthcare', 'Corporate Services', 'FinTech'],
-    ctaTitle: 'Eliminate technical roadblocks holding back your organic traffic.',
-    ctaButtonText: 'Request an Enterprise SEO Audit',
+    relatedServices: ['custom-website-development', 'google-ads-ppc', 'creative-content-social-media'],
+    relatedIndustries: ['Real Estate', 'Consultants & Advisory', 'E-Commerce Brands', 'Healthcare'],
+    ctaTitle: 'Rank across Google Search, AI Answers, and generative engines together.',
+    ctaButtonText: 'Request an SEO, GEO & SXO Audit',
     seo: {
-      title: 'SEO Consulting Dubai & Technical SEO Expert | OmnioEdge',
-      description: 'Code-level SEO consulting in Dubai led by an experienced SEO expert resolving crawl blocks, Core Web Vitals, and semantic schema bottlenecks.'
+      title: 'SEO, GEO, AEO, SXO & AIO Services Dubai | OmnioEdge',
+      description: 'Unified SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Search Experience (SXO), and AI Optimization (AIO) for UAE & GCC growth.'
     }
   },
 
@@ -1068,36 +1065,44 @@ export const detailedServicesData: Record<string, ServiceData> = {
   'managed-cloud-edge-hosting': {
     slug: 'managed-cloud-edge-hosting',
     parentCategory: 'hosting-cloud-care',
-    title: 'Managed Cloud & Edge CDN Hosting',
+    title: 'Managed Cloud Hosting & Managed WordPress',
     category: 'Hosting, Cloud & Digital Care',
-    eyebrow: 'PRACTICE 06 / CLOUD HOSTING',
-    summary: 'Enterprise-grade edge hosting and content delivery on Cloudflare and AWS. Sub-100ms global latency, automatic SSL, enterprise DDoS protection, and 99.99% guaranteed uptime.',
-    valueProposition: 'Slow shared hosting servers cause slow page loads, database bottlenecks, and frequent outages. We deploy your site across hundreds of edge locations worldwide for instant global delivery.',
-    targetAudience: ['High-Traffic Websites', 'Global Enterprise Brands', 'E-Commerce Stores with Flash Sales'],
+    eyebrow: 'PRACTICE 01 / CLOUD & WORDPRESS HOSTING',
+    summary: 'Cloud hosting only—never oversold shared cPanel servers—paired with dedicated Managed WordPress hosting, Cloudflare Edge CDN, automated staging, WAF security hardening, UAE PDPL alignment, and 24/7 monitoring.',
+    valueProposition: 'Oversold shared servers cause unpredictable TTFB lag, plugin conflicts, and costly downtime during ad campaigns. We host corporate flagships and high-traffic WordPress builds strictly on isolated cloud infrastructure backed by edge caching.',
+    targetAudience: ['WordPress Corporate & Editorial Sites', 'High-Traffic Campaign Landers', 'UAE Brands Requiring Isolated Cloud Reliability'],
     problemsSolved: [
-      { problem: 'Website Slowdowns During Traffic Spikes', solution: 'We cache static assets and HTML at the network edge, handling millions of concurrent hits with zero lag.' },
-      { problem: 'Frequent Server Downtime and Outages', solution: 'We configure distributed multi-region failover that keeps your platform operational even during server failures.' }
+      { problem: 'Slow Shared Hosting & Database Bottlenecks', solution: 'We run cloud hosting only—deploying isolated AWS, Vercel, and Cloudflare Edge nodes alongside tuned Managed WordPress PHP/Redis stacks.' },
+      { problem: 'Broken WordPress Updates & Security Vulnerabilities', solution: 'We test all WordPress core, theme, and plugin updates in staging first, guarded by Cloudflare WAF and daily off-site backups.' },
+      { problem: 'Silent Downtime & Missing SSL/PDPL Controls', solution: 'Continuous 60-second synthetic uptime checks, strict TLS 1.3 security headers, and clean UAE PDPL data-handling hygiene.' }
     ],
-    deliverables: ['Cloudflare Enterprise / AWS Cloud Setup', 'Custom Edge Caching Rules & Header Optimization', 'Automated Global SSL & TLS 1.3 Encryption', 'Enterprise DDoS Mitigation & Bot Protection', '24/7 Global Uptime Monitoring Dashboard'],
-    technologies: ['Cloudflare Edge', 'AWS CloudFront', 'Route53', 'Terraform', 'Datadog'],
+    deliverables: [
+      'Isolated Cloud Hosting Architecture (Zero Shared cPanel)',
+      'Managed WordPress Containers, Redis Cache & Staging Workflow',
+      'Cloudflare Edge CDN & Managed WAF Firewall Protection',
+      'Daily Automated Off-Site Backups & Safe Update Patching',
+      '24/7 Synthetic Uptime Monitoring & Incident SLA'
+    ],
+    technologies: ['Cloudflare Edge', 'AWS Cloud', 'Managed WordPress', 'Redis Object Cache', 'WAF & TLS 1.3', 'Datadog'],
     process: [
-      { phase: 'STAGE 01', title: 'Discover', desc: 'Auditing current hosting infrastructure, traffic spikes, server response times, and vulnerabilities.', output: 'Infrastructure Health Audit' },
-      { phase: 'STAGE 02', title: 'Define', desc: 'Designing distributed edge caching policies, DNS routing, and security layers.', output: 'Cloud Architecture Spec' },
-      { phase: 'STAGE 03', title: 'Design', desc: 'Configuring custom caching rules, image optimization pipelines, and security firewalls.', output: 'Edge Configuration Blueprint' },
-      { phase: 'STAGE 04', title: 'Develop', desc: 'Deploying staging environments, testing SSL handshakes, and verifying cache hit ratios.', output: 'Staging Cloud Environment' },
-      { phase: 'STAGE 05', title: 'Launch', desc: 'Performing seamless DNS migration with zero server downtime for live visitors.', output: 'Production Cloud Cutover' },
-      { phase: 'STAGE 06', title: 'Optimise', desc: 'Continuous monitoring of edge response times, cache efficiency, and security logs.', output: 'Monthly Cloud Performance SLA' },
+      { phase: 'STAGE 01', title: 'Discover', desc: 'Auditing current server TTFB, WordPress plugin overhead, traffic spikes, and security exposure.', output: 'Hosting & Speed Audit' },
+      { phase: 'STAGE 02', title: 'Define', desc: 'Sizing isolated cloud compute, Edge CDN rules, and WordPress staging pipelines.', output: 'Cloud Hosting Spec' },
+      { phase: 'STAGE 03', title: 'Design', desc: 'Configuring WAF security rules, bot filtering, and strict Content Security headers.', output: 'Security & Edge Blueprint' },
+      { phase: 'STAGE 04', title: 'Develop', desc: 'Provisioning isolated cloud/WordPress environments and migrating files and databases cleanly.', output: 'Verified Staging Cutover' },
+      { phase: 'STAGE 05', title: 'Launch', desc: 'Zero-downtime DNS migration with live SSL verification and Core Web Vitals checks.', output: 'Production Cloud Go-Live' },
+      { phase: 'STAGE 06', title: 'Optimise', desc: 'Continuous weekly patching, backup verification, and uptime telemetry.', output: 'Monthly Infrastructure SLA' },
     ],
     faqs: [
-      { question: 'What is edge hosting and how does it improve website speed?', answer: 'Edge hosting stores and serves your website from hundreds of data centers around the world closest to the user. A visitor in London, Dubai, or New York loads the site from their local city node in milliseconds.' }
+      { question: 'Why do you offer cloud hosting only instead of shared hosting?', answer: 'Shared hosting packs hundreds of unrelated websites onto a single server, creating slow database contention and cross-site security risks. Dedicated cloud hosting isolates your compute and accelerates UAE/GCC delivery via global edge caching.' },
+      { question: 'Does your Managed WordPress hosting include plugin updates and backups?', answer: 'Yes. We manage daily off-site backups, run core and plugin updates on an isolated staging copy before pushing live, and monitor uptime continuously.' }
     ],
-    relatedServices: ['website-security-hardening', 'continuous-digital-care', 'custom-website-development'],
-    relatedIndustries: ['FinTech', 'E-Commerce Brands', 'Real Estate', 'Logistics'],
-    ctaTitle: 'Upgrade your digital platforms to enterprise edge infrastructure.',
-    ctaButtonText: 'Discuss Managed Cloud Hosting',
+    relatedServices: ['custom-website-development', 'technical-seo-audit', 'shopify-plus-development'],
+    relatedIndustries: ['Corporate Services', 'E-Commerce Brands', 'Real Estate', 'Consultants & Advisory'],
+    ctaTitle: 'Move onto fast, isolated cloud & Managed WordPress infrastructure.',
+    ctaButtonText: 'Migrate to Managed Cloud Hosting',
     seo: {
-      title: 'Managed Cloud & Edge CDN Hosting (Cloudflare & AWS) | OMNIOEDGE',
-      description: 'Ultra-low latency managed edge hosting on Cloudflare and AWS with enterprise DDoS protection and 99.99% uptime.'
+      title: 'Managed Cloud Hosting & Managed WordPress UAE | OmnioEdge',
+      description: 'Dedicated cloud hosting only (no shared servers) and Managed WordPress hosting with Cloudflare Edge CDN, staging workflows, WAF security, and 24/7 monitoring.'
     }
   },
 
@@ -1173,13 +1178,92 @@ export const detailedServicesData: Record<string, ServiceData> = {
       title: '24/7 Website Maintenance & SLA Digital Care | OMNIOEDGE',
       description: 'Proactive 24/7 uptime monitoring, automated backups, security patching, and dedicated developer SLA support.'
     }
+  },
+
+  'creative-content-social-media': {
+    slug: 'creative-content-social-media',
+    parentCategory: 'ui-ux-branding',
+    title: 'Social Media & Creative Content Creation',
+    category: 'UI/UX Design & Branding',
+    eyebrow: 'PRACTICE 03 / CREATIVE CONTENT & SOCIAL MEDIA',
+    summary: 'Creative-level content production, editorial storytelling, founder LinkedIn positioning, and disciplined social media strategy designed to turn attention into buyer trust across UAE and GCC markets.',
+    valueProposition: 'Generic calendar filler gets scrolled past. We pair commercial positioning with creative-level content creation and AI-assisted campaign formats so your brand communicates authority consistently across social, search, and sales channels.',
+    targetAudience: ['B2B Advisory & Consulting Partners', 'Consumer & Retail Brands in UAE/GCC', 'Founders Building Credible Market Authority'],
+    problemsSolved: [
+      { problem: 'Inconsistent, Generic Social Posting With Zero Pipeline', solution: 'We build editorial pillars rooted in real buyer questions, case breakdowns, and product education rather than empty template quotes.' },
+      { problem: 'Disconnect Between Brand Voice and Paid Campaigns', solution: 'Creative concepts, ad copy, landing pages, and social feeds share one cohesive narrative and tone.' }
+    ],
+    deliverables: [
+      'Creative Content Strategy & Editorial Pillar System',
+      'Founder & Partner LinkedIn Authority Positioning',
+      'Social Media Campaign Calendars & Copywriting',
+      'Short-Form Video & AI-Assisted Ad Concept Scripts',
+      'Bilingual English / Arabic Audience Messaging Frameworks'
+    ],
+    technologies: ['Editorial Content Systems', 'LinkedIn & Meta Business Suite', 'AI Creative Workflows', 'Figma'],
+    process: [
+      { phase: 'STAGE 01', title: 'Discover', desc: 'Auditing existing brand voice, competitor social output, and high-trust buyer questions.', output: 'Voice & Audience Audit' },
+      { phase: 'STAGE 02', title: 'Define', desc: 'Locking core editorial themes, tone rules, and channel priorities across LinkedIn, Instagram, and YouTube.', output: 'Creative Direction Brief' },
+      { phase: 'STAGE 03', title: 'Design', desc: 'Establishing repeatable social formats, visual templates, and hook structures.', output: 'Content System Playbook' },
+      { phase: 'STAGE 04', title: 'Develop', desc: 'Producing monthly creative campaigns, executive posts, product stories, and campaign scripts.', output: 'Monthly Creative Slate' },
+      { phase: 'STAGE 05', title: 'Launch', desc: 'Publishing across priority social channels and aligning organically with paid acquisition.', output: 'Channel Execution' },
+      { phase: 'STAGE 06', title: 'Optimise', desc: 'Refining topics and creative hooks based on qualified conversations and save/share velocity.', output: 'Monthly Content Review' },
+    ],
+    faqs: [
+      { question: 'Why does social media sit alongside creative content and brand instead of disconnected ad buying?', answer: 'Social media earns trust through original thinking, design consistency, and story clarity. Putting creative content, design, and social strategy under one roof eliminates off-brand campaigns and generic agency templates.' }
+    ],
+    relatedServices: ['graphic-design-visual-production', 'brand-identity-design', 'google-ads-ppc'],
+    relatedIndustries: ['Consultants & Advisory', 'Real Estate', 'E-Commerce Brands', 'Hospitality'],
+    ctaTitle: 'Build a distinctive creative voice and social presence that buyers remember.',
+    ctaButtonText: 'Plan Your Creative Content Strategy',
+    seo: {
+      title: 'Creative Content Creation & Social Media Strategy UAE | OmnioEdge',
+      description: 'Creative-level content production, founder LinkedIn positioning, and social media strategy built for commercial credibility in UAE and GCC markets.'
+    }
+  },
+
+  'graphic-design-visual-production': {
+    slug: 'graphic-design-visual-production',
+    parentCategory: 'ui-ux-branding',
+    title: 'Graphic Designing, Video & 3D Visuals',
+    category: 'UI/UX Design & Branding',
+    eyebrow: 'PRACTICE 03 / GRAPHIC DESIGN & VISUAL PRODUCTION',
+    summary: 'Dedicated Graphic Designing, commercial campaign visuals, studio product photography direction, 3D architectural and product renders, and crisp video editing crafted under senior creative direction.',
+    valueProposition: 'First impressions happen visually in under three seconds. Whether launching a product on Amazon/Noon, running Meta campaigns, or presenting property developments, sharp graphic design and studio visuals command immediate authority.',
+    targetAudience: ['E-Commerce & Marketplace Sellers', 'Real Estate Developers & Brokerages', 'Corporate Marketing & Brand Teams'],
+    problemsSolved: [
+      { problem: 'Low-Trust Visuals Dragging Down Ad & Storefront Conversion', solution: 'We replace generic stock collages with bespoke Graphic Designing, clean typography, and product-first visual hierarchy.' },
+      { problem: 'Separate Vendors for Graphics, Reels & 3D Renders', solution: 'Our in-house design and post-production specialists deliver print, digital, motion, and 3D assets in one visual language.' }
+    ],
+    deliverables: [
+      'Campaign Graphic Designing & Performance Ad Creatives',
+      'E-Commerce Storefront & Amazon A+ / Marketplace Visuals',
+      'Commercial Video Editing, Reels & Motion Graphics',
+      '3D Product & Architectural Render Production',
+      'Print-Ready Packaging, Brochures & Brand Art Direction'
+    ],
+    technologies: ['Adobe Illustrator', 'Photoshop', 'After Effects', 'Premiere Pro', 'Blender / 3D VFX', 'Figma'],
+    process: [
+      { phase: 'STAGE 01', title: 'Discover', desc: 'Reviewing existing brand guidelines, ad formats, and visual benchmarks across your category.', output: 'Visual Direction Audit' },
+      { phase: 'STAGE 02', title: 'Define', desc: 'Specifying aspect ratios, composition grids, motion standards, and print/web deliverables.', output: 'Production Asset Spec' },
+      { phase: 'STAGE 03', title: 'Design', desc: 'Developing key art boards, typography lockups, and storyboards for campaign approval.', output: 'Key Art Concepts' },
+      { phase: 'STAGE 04', title: 'Develop', desc: 'Executing high-resolution graphic design suites, motion edits, and 3D/product visuals.', output: 'Master Asset Suite' },
+      { phase: 'STAGE 05', title: 'Launch', desc: 'Exporting web-optimized WebP/AVIF, social reels, and print-ready files across every channel.', output: 'Channel-Ready Exports' },
+      { phase: 'STAGE 06', title: 'Optimise', desc: 'Refreshing high-performing ad creatives and launching seasonal visual variants.', output: 'Ongoing Design Sprints' },
+    ],
+    faqs: [
+      { question: 'Do you handle standalone Graphic Designing as well as video editing and 3D visuals?', answer: 'Yes. Every visual asset—from static campaign graphics, packaging, and marketplace infographics to motion reels and 3D architectural visuals—is produced by our design and animation team under unified art direction.' }
+    ],
+    relatedServices: ['creative-content-social-media', 'brand-identity-design', 'corporate-profiles-pitch-decks'],
+    relatedIndustries: ['E-Commerce Brands', 'Real Estate', 'Retail & Consumer Goods', 'Consultants & Advisory'],
+    ctaTitle: 'Elevate every visual touchpoint across web, social, and marketplace channels.',
+    ctaButtonText: 'Start a Graphic Design Brief',
+    seo: {
+      title: 'Graphic Designing, Commercial Video & 3D Visuals Dubai | OmnioEdge',
+      description: 'Dedicated Graphic Designing, marketplace visual content, motion editing, and 3D visualization for ambitious UAE and GCC brands.'
+    }
   }
 };
 
-// Merge all expanded UAE/GCC capabilities into both the detailed registry and division summaries
+// Keep expanded capabilities resolvable on their direct URLs while keeping curated 16-service navigation clean
 Object.assign(detailedServicesData, expandedDetailedServices);
-for (const divSlug of Object.keys(additionalDivisionServices)) {
-  if (serviceDivisionsData[divSlug]) {
-    serviceDivisionsData[divSlug].services.push(...additionalDivisionServices[divSlug]);
-  }
-}

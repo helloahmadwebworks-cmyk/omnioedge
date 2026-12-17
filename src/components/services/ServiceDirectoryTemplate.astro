@@ -1,23 +1,25 @@
 ---
-// ServiceDirectoryTemplate.astro - Full Visual Editorial Directory Across All Practices
+// ServiceDirectoryTemplate.astro - Full Visual Editorial Directory Across Core Practices
 import { Image } from 'astro:assets';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Hero from '../sections/Hero.astro';
 import QuickAnswerBox from '../sections/QuickAnswerBox.astro';
 import ComparisonMatrix from '../sections/ComparisonMatrix.astro';
-import FlagshipProgrammesStrip from '../sections/FlagshipProgrammesStrip.astro';
+import EcommerceHubSection from '../sections/EcommerceHubSection.astro';
 import RelatedCapabilitiesSectors from '../sections/RelatedCapabilitiesSectors.astro';
 import ContactSection from '../sections/ContactSection.astro';
-import { getDivisionPhoto, generalPhotos } from '../../lib/media/photography';
+import { getFourPillars } from '../../lib/cms/four-pillars';
+import { generalPhotos } from '../../lib/media/photography';
 import type { ServiceDivisionData, SEOData } from '../../types/content';
 
 interface Props {
-  divisions: ServiceDivisionData[];
+  divisions?: ServiceDivisionData[];
   seo: SEOData;
   breadcrumbs: Array<{ name: string; url: string }>;
 }
 
-const { divisions, seo, breadcrumbs } = Astro.props;
+const { seo, breadcrumbs } = Astro.props;
+const pillars = getFourPillars();
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
@@ -39,8 +41,8 @@ const { divisions, seo, breadcrumbs } = Astro.props;
   />
 
   <QuickAnswerBox
-    eyebrow="OMNIOEDGE SERVICES · UAE QUICK ANSWER"
-    answer="OmnioEdge delivers 48+ specialised digital services across four connected divisions: Web & Commerce, Search & Marketing, Brand & Content, and Data, Software & AI. Instead of fragmented vendor retainers, businesses start with a 14-day Edge Audit and move into fixed-scope written delivery under full client ownership."
+    eyebrow="OMNIOEDGE SERVICES · 4 DIVISIONS · 16 CORE SERVICES"
+    answer="OmnioEdge delivers 16 streamlined core services across four connected divisions: Web, E-Commerce & Cloud Hosting (cloud hosting only + Managed WordPress), Search & AI Visibility (SEO, GEO, AEO, SXO & AIO), Brand, Creative Content & Graphic Designing, and Software Development & Automation (including AI chatbots and CRM integration). Every engagement begins with a 14-day Edge Audit under fixed written scope."
     timeline="14-Day Edge Audit · 4–12w Execution"
     pricing="Fixed Written Scope & Milestones"
   />
@@ -48,18 +50,17 @@ const { divisions, seo, breadcrumbs } = Astro.props;
   <!-- Swiss Architectural Division Deck -->
   <section class="py-20 lg:py-24 bg-canvas border-t border-hairline overflow-x-clip" id="divisions-list">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
-      {divisions.map((division, idx) => {
-        const photo = getDivisionPhoto(division.slug);
+      {pillars.map((division, idx) => {
         const isReversed = idx % 2 === 1;
         return (
           <article class="rounded-[4px] border border-[#111315]/15 bg-white p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             <!-- Visual Photography Block -->
             <div class={`lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}`}>
-              <a href={`/services/${division.slug}/`} class="block group parallax-wrap rounded-[4px] overflow-hidden aspect-[4/5] relative bg-canvas border border-[#111315]/14">
+              <a href={division.overviewHref} class="block group parallax-wrap rounded-[4px] overflow-hidden aspect-[4/5] relative bg-canvas border border-[#111315]/14">
                 <Image 
-                  src={photo.image} 
-                  alt={photo.alt}
+                  src={division.image} 
+                  alt={division.imageAlt}
                   widths={[600, 1000]}
                   formats={['avif', 'webp']}
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -69,10 +70,10 @@ const { divisions, seo, breadcrumbs } = Astro.props;
                 />
                 <div class="bg-[#111315] text-[#FAF8F5] px-5 py-4 border-t border-[#111315]/14">
                   <span class="font-mono text-[12px] uppercase tracking-[0.04em] text-[#FF7A4D] block mb-1">
-                    Division {division.number} &middot; {division.shortTitle}
+                    Division {division.number} &middot; {division.services.length} Core Services
                   </span>
                   <span class="font-serif-editorial italic text-[19px] text-[#FAF8F5] block leading-snug">
-                    &ldquo;{division.tagline}&rdquo;
+                    &ldquo;{division.shortTitle}&rdquo;
                   </span>
                 </div>
               </a>
@@ -87,20 +88,20 @@ const { divisions, seo, breadcrumbs } = Astro.props;
               </div>
 
               <h2 class="arch-heading !text-3xl sm:!text-4xl mb-4">
-                <a href={`/services/${division.slug}/`} class="hover:text-[#D94E1F] transition-colors">
+                <a href={division.overviewHref} class="hover:text-[#D94E1F] transition-colors">
                   {division.title}
                 </a>
               </h2>
 
               <p class="font-sans text-[#3F434B] text-[17.5px] leading-[1.68] mb-7 max-w-[56ch]">
-                {division.description}
+                {division.lead}
               </p>
 
-              <!-- Architectural Capability Links -->
+              <!-- Architectural Capability Links (4 Core Services per Division) -->
               <div class="flex flex-wrap gap-2 mb-8">
                 {division.services.map((srv) => (
                   <a 
-                    href={`/services/${division.slug}/${srv.slug}/`}
+                    href={srv.href}
                     class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#111315]/14 bg-[#FAF8F5] px-3.5 py-2 text-[14px] font-sans font-medium text-[#111315] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
                   >
                     <span>{srv.name}</span>
@@ -110,14 +111,14 @@ const { divisions, seo, breadcrumbs } = Astro.props;
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-hairline">
-                <a href={`/services/${division.slug}/`} class="btn-roll btn-roll-primary">
+                <a href={division.overviewHref} class="btn-roll btn-roll-primary">
                   <span class="btn-roll-track">
-                    <span class="btn-roll-label">Explore {division.shortTitle} &rarr;</span>
-                    <span class="btn-roll-label-dup" aria-hidden="true">Explore {division.shortTitle} &rarr;</span>
+                    <span class="btn-roll-label">Explore Division {division.number} &rarr;</span>
+                    <span class="btn-roll-label-dup" aria-hidden="true">Explore Division {division.number} &rarr;</span>
                   </span>
                 </a>
                 <span class="font-mono text-[13px] text-ink-muted">
-                  Sectors: {division.relatedIndustries.slice(0, 3).join(', ')}
+                  UAE · GCC · International Delivery
                 </span>
               </div>
             </div>
@@ -130,7 +131,7 @@ const { divisions, seo, breadcrumbs } = Astro.props;
 
   <ComparisonMatrix />
 
-  <FlagshipProgrammesStrip />
+  <EcommerceHubSection />
 
   <RelatedCapabilitiesSectors />
 

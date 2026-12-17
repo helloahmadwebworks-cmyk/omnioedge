@@ -1,37 +1,61 @@
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /team-lead/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /team-lead/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
 
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /team-lead/
+Disallow: /programmes/
+
+# AI / LLM Machine-Readable Endpoints (AIO & GEO)
+# https://omnioedge.com/llms.txt
+# https://omnioedge.com/llms-full.txt
 
 Sitemap: https://omnioedge.com/sitemap-index.xml

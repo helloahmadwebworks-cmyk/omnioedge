@@ -5,35 +5,35 @@ import { getFourPillars } from '../../lib/cms/four-pillars';
 const divisions = getFourPillars();
 
 const stackMap: Record<string, string[]> = {
-  'web-design-development': ['Shopify Plus', 'Astro & Next.js', 'Tabby / Tamara', 'Odoo / Zoho Inventory'],
-  'digital-marketing-seo': ['Technical SEO', 'GEO / AI Search', 'Bilingual EN / AR', 'CRM Ad Attribution'],
-  'ui-ux-branding': ['Brand Positioning', 'Design Systems', 'Editorial Copy', '3D & Studio Film'],
-  'mobile-apps-software': ['WhatsApp AI Intake', 'Power BI Ledgers', 'Custom Portals', 'Algoscale & Insighto.ai'],
+  'web-design-development': ['Custom Websites', 'Shopify & WooCommerce', 'Cloud Hosting Only', 'Managed WordPress'],
+  'digital-marketing-seo': ['SEO, GEO, AEO, SXO & AIO', 'Paid Search & Social', 'Amazon & Noon Hub', 'WhatsApp Retention'],
+  'ui-ux-branding': ['Brand Strategy & UI/UX', 'Creative Content & Social', 'Graphic Designing & 3D', 'Pitch Decks & Collateral'],
+  'mobile-apps-software': ['AI Chatbots & Voice AI', 'Odoo / Zoho / HubSpot CRM', 'Analytics Dashboards', 'Custom Web Software'],
 };
 
 const previewMeta: Record<string, { label: string; stat: string; sub: string; accent: string }> = {
   'web-design-development': {
-    label: '01 · Web & Commerce',
-    stat: '+38% Checkout CVR',
-    sub: 'Shopify Plus · Tabby/Tamara · Sub-0.8s LCP',
+    label: '01 · Web, Commerce & Cloud',
+    stat: 'Fast & Built to Convert',
+    sub: 'Custom Websites · Stores · Cloud & WordPress Hosting',
     accent: '#34D399',
   },
   'digital-marketing-seo': {
-    label: '02 · Search, SEO & GEO',
-    stat: 'Google + ChatGPT Citations',
-    sub: 'UAE & GCC High-Intent Search Capture',
-    accent: '#FF7A4D',
+    label: '02 · Search & AI Visibility',
+    stat: 'SEO, GEO, AEO, SXO & AIO',
+    sub: 'Google Search · AI Citations · Marketplace Growth',
+    accent: '#34D399',
   },
   'ui-ux-branding': {
-    label: '03 · Brand & Production',
-    stat: 'Bilingual EN / AR Systems',
-    sub: 'Identity · Figma Prototypes · Studio Film',
+    label: '03 · Brand, Content & Design',
+    stat: 'Creative & Visual Authority',
+    sub: 'Brand Systems · Social Content · Graphic Designing',
     accent: '#FAF8F5',
   },
   'mobile-apps-software': {
-    label: '04 · Data, Software & AI',
-    stat: '< 45s Lead Triage SLA',
-    sub: 'WhatsApp AI · Power BI · Algoscale & Insighto.ai',
+    label: '04 · Software & Automation',
+    stat: '24/7 AI Chatbots & CRM',
+    sub: 'AI Chatbots · Voice Qualification · Workflow Automation',
     accent: '#34D399',
   },
 };
@@ -55,7 +55,7 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
       </div>
 
       <a href="/services/" class="arch-link shrink-0 self-start lg:self-end">
-        <span>Browse all 48+ capabilities &rarr;</span>
+        <span>Browse all 16 core capabilities &rarr;</span>
       </a>
     </div>
 
@@ -131,10 +131,10 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
                     Core Deliverables
                   </div>
                   <ul class="space-y-2 list-none p-0 m-0">
-                    {div.services.slice(0, 5).map((srv) => (
+                    {div.services.slice(0, 4).map((srv) => (
                       <li>
                         <a
-                          href={`/services/${srv.divisionSlug}/${srv.slug}/`}
+                          href={srv.href}
                           class="inline-flex items-center justify-between w-full py-1.5 font-sans text-[15px] font-medium text-[#111315] border-b border-[#111315]/10 hover:text-[#D94E1F] hover:border-[#D94E1F] transition-colors"
                         >
                           <span>{srv.name}</span>

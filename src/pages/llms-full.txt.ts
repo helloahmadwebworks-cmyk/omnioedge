@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { getFourPillars } from '../lib/cms/four-pillars';
-import { flagshipProgrammes } from '../lib/cms/programmes';
 import { serviceDivisionsData } from '../lib/cms/services-registry';
 import { industriesData, locationsData, articlesData } from '../lib/cms/mock-data';
 import { portfolioProjects } from '../data/portfolio';
@@ -15,7 +14,7 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [
     `# ${siteConfig.legalName} — Complete Commercial, Service & Technical Reference`,
     '',
-    `> OmnioEdge studies how a business earns and grows before recommending a move, uniting web engineering, ecommerce, SEO/GEO, brand, custom software, and applied AI under one accountable UAE growth partner.`,
+    `> OmnioEdge studies how a business earns and grows before recommending a move, uniting web engineering, ecommerce & marketplaces, cloud-only & Managed WordPress hosting, SEO/GEO/AEO/SXO/AIO, creative content & graphic design, and software development with AI chatbots across UAE and GCC markets.`,
     '',
     `## Entity & Governance Facts`,
     `- **Legal Entity:** ${siteConfig.legalName} (${siteConfig.jurisdiction})`,
@@ -31,11 +30,11 @@ export const GET: APIRoute = async () => {
     '',
     `## Indicative Scope & Timeline Matrix`,
     `- **14-Day Whole-Business Edge Audit:** Diagnostic blueprint & 3 ranked commercial moves — 14 Days`,
-    `- **Custom Websites & Ecommerce Platforms (UAE & GCC):** Fixed written scope & milestone delivery — 4 to 10 Weeks`,
-    `- **Technical SEO, GEO (AI Search) & Paid Acquisition:** Fixed milestone roadmap — Paid pipeline in 14–21 days; SEO/GEO compounding in 60–120 days`,
-    `- **B2B Portals, ERP Sync (Odoo/Zoho/SAP) & AI Agents:** Fixed written specification — 4 to 12 Weeks`,
+    `- **Websites, Stores & Cloud / WordPress Hosting (UAE & GCC):** Fixed written scope & milestone delivery — 4 to 10 Weeks`,
+    `- **SEO, GEO, AEO, SXO, AIO & Paid Growth:** Fixed milestone roadmap — Paid pipeline in 14–21 days; SEO/GEO/SXO compounding in 60–120 days`,
+    `- **Software Development, AI Chatbots & CRM Automation:** Fixed written specification — 4 to 12 Weeks`,
     '',
-    `## 4 Core Studio Pillars`,
+    `## 4 Streamlined Core Divisions · 16 Core Services`,
   ];
 
   for (const p of pillars) {
@@ -44,7 +43,7 @@ export const GET: APIRoute = async () => {
     lines.push(`- **Summary:** ${p.lead}`);
     lines.push(`- **Capabilities:**`);
     for (const s of p.services) {
-      lines.push(`  - [${s.name}](${siteUrl}/services/${s.divisionSlug}/${s.slug}/): ${s.shortDesc}`);
+      lines.push(`  - [${s.name}](${siteUrl}${s.href}): ${s.shortDesc}`);
     }
     lines.push('');
   }
@@ -55,15 +54,6 @@ export const GET: APIRoute = async () => {
     lines.push(`- **Market Context:** ${div.marketContext}`);
     lines.push(`- **Technologies:** ${div.technologies.join(', ')}`);
     lines.push(`- **Deliverables:** ${div.keyDeliverables.join(' | ')}`);
-    lines.push('');
-  }
-
-  lines.push(`## 4 Flagship Cross-Discipline Programmes`);
-  for (const prog of flagshipProgrammes) {
-    lines.push(`### ${prog.number}. ${prog.title} (${siteUrl}/programmes/${prog.slug}/)`);
-    lines.push(`- **Stack Summary:** ${prog.stackSummary}`);
-    lines.push(`- **Target Outcome:** ${prog.outcome}`);
-    lines.push(`- **Deliverables:** ${(prog.serviceData.deliverables || []).join(' | ')}`);
     lines.push('');
   }
 
@@ -80,7 +70,7 @@ export const GET: APIRoute = async () => {
   lines.push('');
 
   lines.push(`## Ideology, Portfolio & Dedicated Sector Practice Pages`);
-  lines.push(`- **Leadership & Team** (${siteUrl}/team/): Principal leadership pairing 16+ years of UAE commercial strategy (Seemant) with web, SEO, and product execution (Mohd Ahmad).`);
+  lines.push(`- **Leadership & Team** (${siteUrl}/team/): Principal leadership pairing 16+ years of UAE commercial strategy (Seemant Prakash) with web, SEO/GEO, digital marketing, and creative execution (Mohd Ahmad, Satwik Bhattacharji, Farhan Ansari).`);
   lines.push(`- **Technology & Platform Stack** (${siteUrl}/ecosystem/): Connected cloud, AI, commerce, ERP, payments, search, and engagement platforms built on.`);
   lines.push(`- **Client Portfolio Index (39 Live Builds)** (${siteUrl}/portfolio/): Full catalog of ${portfolioProjects.length} delivered client websites across Real Estate, Ecommerce, Education, Travel, Architecture, Legal, and Corporate Tech.`);
   lines.push(`- **Consultants & Advisory Firms Extended Arm** (${siteUrl}/industries/consultants-advisory/): Partner-led LinkedIn positioning, corporate brochures and collaterals, practice websites, search/AI visibility, and B2B mandate generation.`);

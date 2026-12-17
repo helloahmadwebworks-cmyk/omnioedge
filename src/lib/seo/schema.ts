@@ -25,9 +25,26 @@ export function buildOrganizationSchema() {
       url: `${ids.base}/images/editorial-fallback.jpg`,
     },
     description:
-      'Whole-business growth partner in Dubai and the UAE unifying brand strategy, modern web engineering, search, and applied AI under one accountable partner.',
+      'Whole-business growth partner in Dubai and the UAE uniting custom websites, e-commerce, Managed Cloud & WordPress hosting, SEO/GEO/AEO/SXO/AIO, creative content, graphic design, and software automation with AI chatbots.',
     foundingDate: '2018',
     founder: { '@id': ids.founder },
+    knowsAbout: [
+      'Website Design & Development',
+      'E-Commerce & Marketplace Growth',
+      'Managed Cloud Hosting',
+      'Managed WordPress Hosting',
+      'Search Engine Optimization (SEO)',
+      'Generative Engine Optimization (GEO)',
+      'Answer Engine Optimization (AEO)',
+      'Search Experience Optimization (SXO)',
+      'AI Optimization (AIO)',
+      'Creative Content Creation',
+      'Social Media Strategy',
+      'Graphic Designing',
+      'Software Development & Automation',
+      'AI Chatbots & Voice Qualification Agents',
+      'CRM & ERP Workflow Automation',
+    ],
     address: [
       {
         '@type': 'PostalAddress',
@@ -80,7 +97,7 @@ export function buildProfessionalServiceSchema() {
     url: `${ids.base}/`,
     image: `${ids.base}/images/editorial-fallback.jpg`,
     description:
-      'Whole-business growth partner in Dubai and the UAE uniting commercial strategy, corporate web design, ecommerce, technical SEO, GEO, and applied AI.',
+      'Whole-business growth partner in Dubai and the UAE uniting custom web engineering, e-commerce & marketplaces, cloud-only & Managed WordPress hosting, SEO/GEO/AEO/SXO/AIO, creative content, graphic design, and software automation.',
     founder: { '@id': ids.founder },
     parentOrganization: { '@id': ids.organization },
     address: {

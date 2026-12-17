@@ -1,7 +1,6 @@
 ---
 // Header.astro - Quiet Architectural Navigation Bar + Unified Dropdowns + 4-Division Index Drawer
 import { getFourPillars } from '../../lib/cms/four-pillars';
-import { flagshipProgrammes } from '../../lib/cms/programmes';
 import { siteConfig } from '../../lib/site-config';
 
 const divisions = getFourPillars();
@@ -57,7 +56,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       >
         <span>Services</span>
         <span class="inline-flex items-center justify-center rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#111315] tabular-figures">
-          48
+          16
         </span>
       </button>
 
@@ -233,7 +232,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           Omn<span class="d">ı<b></b></span>o<i>Edge</i><span class="text-[#D94E1F]">.</span>
         </a>
         <span class="hidden sm:inline-block font-mono text-[13px] text-white/60 tabular-figures">
-          4 Divisions &middot; 48 Capabilities
+          4 Divisions &middot; 16 Core Services
         </span>
       </div>
 
@@ -250,55 +249,59 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     <!-- Navigation + 4 Core Divisions -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 flex-grow items-start">
 
-      <div class="lg:col-span-4 space-y-8">
-        <div>
-          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block mb-4">
-            Navigation
+      <div class="lg:col-span-4 space-y-7">
+        <!-- Group 1: Dedicated Arms & Hubs -->
+        <div class="rounded-[4px] border border-white/14 bg-[#171A1E] p-5 sm:p-6">
+          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block mb-3">
+            Dedicated Arms &amp; Hubs
           </span>
           <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/#reality" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Why OmnioEdge</span><span class="text-[15px]">&rarr;</span>
-            </a>
-            <a href="/portfolio/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Portfolio (39 Live Builds)</span><span class="text-[15px]">&rarr;</span>
-            </a>
-            <a href="/industries/real-estate/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/industries/real-estate/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Real Estate Marketing Arm</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/industries/consultants-advisory/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/industries/consultants-advisory/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Consultants &amp; Advisory Arm</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/ecommerce/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/ecommerce/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>E-Commerce &amp; Marketplaces Hub</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/ideology/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Our Ideology &amp; Why We Exist</span><span class="text-[15px]">&rarr;</span>
-            </a>
-            <a href="/how-we-work/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>4-Step Method</span><span class="text-[15px]">&rarr;</span>
-            </a>
-            <a href="/services/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>All 48+ Services</span><span class="text-[15px]">&rarr;</span>
-            </a>
-            <a href="/insights/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Insights Hub</span><span class="text-[15px]">&rarr;</span>
-            </a>
-            <a href="/partnerships/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/partnerships/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Partnerships &amp; Referrals</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/subscribe/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+          </nav>
+        </div>
+
+        <!-- Group 2: Proof & Thinking -->
+        <div>
+          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block mb-3">
+            Proof &amp; Thinking
+          </span>
+          <nav class="divide-y divide-white/12 border-t border-b border-white/12">
+            <a href="/portfolio/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Portfolio &amp; Case Studies</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/services/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>All 16 Core Services</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/insights/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Insights &amp; Guides</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/ideology/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Our Ideology &amp; 4-Step Method</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/team/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              <span>Leadership &amp; Team</span><span class="text-[15px]">&rarr;</span>
+            </a>
+            <a href="/subscribe/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>Subscribe to Edge Notes</span><span class="text-[15px]">&rarr;</span>
             </a>
-            <a href="/about/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/about/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               <span>About OmnioEdge</span><span class="text-[15px]">&rarr;</span>
-            </a>
-            <a href="/team/" class="drawer-close-link min-h-[46px] flex items-center justify-between py-2.5 text-[16.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Leadership &amp; Team</span><span class="text-[15px]">&rarr;</span>
             </a>
           </nav>
 
           <!-- Insights Categories -->
-          <div class="mt-6">
+          <div class="mt-5">
             <span class="font-mono text-[12.5px] text-white/55 block mb-2.5">Insights Categories</span>
             <div class="flex flex-wrap gap-2">
               {insightsMenuItems.slice(1).map((item) => (
@@ -312,36 +315,18 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
             </div>
           </div>
         </div>
-
-        <div class="rounded-[4px] border border-white/14 bg-[#171A1E] p-6 space-y-4">
-          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">
-            4 Flagship Programmes
-          </span>
-          <ul class="space-y-4 divide-y divide-white/12 m-0 pl-0 list-none">
-            {flagshipProgrammes.map((prog) => (
-              <li class="pt-4 first:pt-0">
-                <a href={`/programmes/${prog.slug}/`} class="drawer-close-link group block">
-                  <span class="font-display text-[17px] font-semibold text-[#FAF8F5] group-hover:text-[#FF7A4D] transition-colors block">
-                    {prog.number}. {prog.title}
-                  </span>
-                  <span class="font-sans text-[14px] text-white/70 block mt-1">{prog.tagline}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       <div class="lg:col-span-8">
         <span class="font-mono text-[13px] font-medium text-white/60 block mb-4">
-          Complete Capabilities Directory
+          Capabilities &middot; 4 Divisions &middot; 16 Core Services
         </span>
         <div class="grid grid-cols-1 md:grid-cols-2 border border-white/14 bg-[#171A1E] rounded-[4px] overflow-hidden">
           {divisions.map((div, idx) => (
             <div class={`p-6 space-y-4 border-white/12 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} last:border-b-0`}>
               <div class="flex items-center justify-between">
                 <span class="font-mono text-[13px] font-medium text-[#FF7A4D]">
-                  {div.number} &middot; {div.services.length} Services
+                  {div.number} &middot; {div.services.length} Core Services
                 </span>
                 <a href={div.overviewHref} class="drawer-close-link font-sans text-[13.5px] font-medium text-white/75 hover:text-white">
                   View Division &rarr;
@@ -356,7 +341,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
                 {div.services.map((srv) => (
                   <li>
                     <a
-                      href={`/services/${srv.divisionSlug}/${srv.slug}/`}
+                      href={srv.href}
                       class="drawer-close-link text-[14.5px] text-white/80 hover:text-white hover:underline underline-offset-4 flex items-baseline justify-between gap-1.5 py-1"
                     >
                       <span>{srv.name}</span>

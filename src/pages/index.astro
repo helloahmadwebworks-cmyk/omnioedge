@@ -5,9 +5,9 @@ import Hero from '../components/sections/Hero.astro';
 import ProblemSection from '../components/sections/ProblemSection.astro';
 import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
 import MethodSection from '../components/sections/MethodSection.astro';
+import EcommerceHubSection from '../components/sections/EcommerceHubSection.astro';
 import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
 import SelectedWorkStrip from '../components/sections/SelectedWorkStrip.astro';
-import FlagshipProgrammesStrip from '../components/sections/FlagshipProgrammesStrip.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
 import ComparisonMatrix from '../components/sections/ComparisonMatrix.astro';
 import EdgeEstimator from '../components/sections/EdgeEstimator.astro';
@@ -19,8 +19,8 @@ import { buildFAQSchema, buildHowToMethodSchema } from '../lib/seo/schema';
 import { homeFaqs } from '../lib/cms/home-faqs';
 
 const seo = constructMetadata({
-  title: 'Websites, Marketing, Brand & AI for UAE Growth | OmnioEdge',
-  description: 'OmnioEdge designs, builds, and scales your commercial engine across websites, ecommerce, SEO, brand, custom software, and AI automation under one UAE partner.',
+  title: 'Websites, E-Commerce, SEO/GEO/SXO, Creative & Software Automation | OmnioEdge UAE',
+  description: 'OmnioEdge builds custom websites, Shopify & marketplace growth, Managed Cloud & WordPress hosting, SEO/GEO/AEO/SXO/AIO, creative content & graphic design, and software automation with AI chatbots across the UAE & GCC.',
 });
 
 const homeSchemas = [
@@ -39,17 +39,17 @@ const homeSchemas = [
   <!-- 3. Work & Co Interactive Typographic Capabilities Index + Cursor Preview -->
   <DivisionsLedger />
 
-  <!-- 4. Pinned Horizontal Method Cinema Track -->
+  <!-- 4. E-Commerce & Marketplaces Hub -->
+  <EcommerceHubSection />
+
+  <!-- 5. Pinned Horizontal Method Cinema Track -->
   <MethodSection />
 
-  <!-- 5. Interactive AED 480,000 Before/After Trace Report Curtain & UAE Edge Notes -->
+  <!-- 6. Interactive AED 480,000 Before/After Trace Report Curtain & UAE Edge Notes -->
   <DeliverablesPreview />
 
-  <!-- 6. Selected Client Platforms Strip (4 Flagship Builds -> /portfolio/) -->
+  <!-- 7. Selected Client Platforms Strip (ProRealtor, Libas, Usamont, WorldTrips -> /portfolio/) -->
   <SelectedWorkStrip />
-
-  <!-- 7. Flagship Programmes (Swiss 2x2 Shared-Border Architectural Grid) -->
-  <FlagshipProgrammesStrip />
 
   <!-- 8. Priority UAE Sectors (Lookbook Grid + Links to Real Estate & Ideology) -->
   <IndustriesSection />

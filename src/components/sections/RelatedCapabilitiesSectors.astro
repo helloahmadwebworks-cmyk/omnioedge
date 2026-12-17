@@ -1,22 +1,20 @@
 ---
-// RelatedCapabilitiesSectors.astro - Contextual SXO Next-Step Module across Services, Programmes, Sectors & Edge Audit
-import { flagshipProgrammes } from '../../lib/cms/programmes';
-
+// RelatedCapabilitiesSectors.astro - Contextual SXO Next-Step Module across Core Services, Hubs & Edge Audit
 interface Props {
   currentDivisionSlug?: string;
   currentSlug?: string;
   programmeSlug?: string;
 }
 
-const { currentDivisionSlug = '', currentSlug = '', programmeSlug = '' } = Astro.props;
+const { currentDivisionSlug = '', currentSlug = '' } = Astro.props;
 
 const allCapabilityLinks = [
   { label: 'Web Design & Development Dubai', href: '/services/web-design-development/', division: 'web-design-development' },
-  { label: 'Shopify Plus & Ecommerce UAE', href: '/services/ecommerce-development/shopify-plus-development/', division: 'ecommerce-development' },
-  { label: 'SEO, GEO & AI Search Dubai', href: '/services/digital-marketing-seo/', division: 'digital-marketing-seo' },
-  { label: 'Brand Strategy & Positioning UAE', href: '/services/ui-ux-branding/', division: 'ui-ux-branding' },
-  { label: 'AI Chatbots, Power BI & Automation', href: '/services/mobile-apps-software/', division: 'mobile-apps-software' },
-  { label: 'Managed Hosting & UAE PDPL Care', href: '/services/hosting-cloud-care/managed-hosting-uae-pdpl-compliance/', division: 'hosting-cloud-care' },
+  { label: 'E-Commerce & Marketplaces Hub', href: '/ecommerce/', division: 'ecommerce-development' },
+  { label: 'SEO, GEO, AEO, SXO & AIO Dubai', href: '/services/digital-marketing-seo/technical-seo-audit/', division: 'digital-marketing-seo' },
+  { label: 'Brand, Content & Graphic Design', href: '/services/ui-ux-branding/', division: 'ui-ux-branding' },
+  { label: 'Software Development & Automation', href: '/services/mobile-apps-software/', division: 'mobile-apps-software' },
+  { label: 'Managed Cloud & WordPress Hosting', href: '/services/hosting-cloud-care/managed-cloud-edge-hosting/', division: 'hosting-cloud-care' },
 ];
 
 // Pick 4 complementary services avoiding current page URL/slug
@@ -28,19 +26,21 @@ const displayCapabilities = capabilityLinks.length >= 4
   ? capabilityLinks
   : allCapabilityLinks.filter((item) => !currentSlug || !item.href.includes(currentSlug)).slice(0, 4);
 
-// Resolve matching Flagship Programme
-let matchedProgramme = flagshipProgrammes.find((p) => p.slug === programmeSlug);
-if (!matchedProgramme) {
-  if (currentDivisionSlug.includes('ecommerce') || currentSlug.includes('shop') || currentSlug.includes('retail')) {
-    matchedProgramme = flagshipProgrammes[0];
-  } else if (currentDivisionSlug.includes('seo') || currentDivisionSlug.includes('marketing') || currentSlug.includes('legal')) {
-    matchedProgramme = flagshipProgrammes[1];
-  } else if (currentDivisionSlug.includes('brand') || currentDivisionSlug.includes('ui-ux')) {
-    matchedProgramme = flagshipProgrammes[2];
-  } else {
-    matchedProgramme = flagshipProgrammes[3];
-  }
-}
+const isEcommerceContext =
+  currentDivisionSlug.includes('ecommerce') ||
+  currentSlug.includes('shop') ||
+  currentSlug.includes('retail');
+
+const spotlightTitle = isEcommerceContext
+  ? 'Explore the Dedicated E-Commerce & Marketplaces Hub'
+  : 'Start With a 14-Day Whole-Business Edge Audit';
+
+const spotlightCopy = isEcommerceContext
+  ? 'Unite D2C Shopify storefronts, Amazon & Noon marketplace management, A+ visuals, and attribution analytics under one team.'
+  : 'Replace disconnected agencies with one fixed-scope commercial roadmap uniting custom web, SEO/GEO/SXO, creative content, and software automation.';
+
+const spotlightHref = isEcommerceContext ? '/ecommerce/' : '/how-we-work/';
+const spotlightLabel = isEcommerceContext ? 'Explore E-Commerce Hub →' : 'See How We Work →';
 
 const sectorLinks = [
   { label: 'Retail & Ecommerce', href: '/industries/retail/' },
@@ -52,36 +52,34 @@ const sectorLinks = [
 <section class="py-16 lg:py-22 bg-canvas border-t border-hairline overflow-x-clip">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
 
-    <!-- Recommended Flagship Programme + Edge Audit CTA Spotlight -->
-    {matchedProgramme && matchedProgramme.slug !== currentSlug && (
-      <div class="rounded-[4px] bg-[#111315] text-[#FAF8F5] p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-[#111315]">
-        <div class="space-y-2 max-w-[68ch]">
-          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">
-            Next logical step &middot; Flagship programme {matchedProgramme.number}
-          </span>
-          <h2 class="font-display text-[22px] sm:text-[27px] font-semibold !text-[#FAF8F5] m-0">
-            {matchedProgramme.title}
-          </h2>
-          <p class="font-sans text-[16px] text-white/80 leading-relaxed m-0">
-            {matchedProgramme.stackSummary}
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-          <a href={`/programmes/${matchedProgramme.slug}/`} class="btn-roll btn-roll-ember justify-center">
-            <span class="btn-roll-track">
-              <span class="btn-roll-label">Inspect Programme &rarr;</span>
-              <span class="btn-roll-label-dup" aria-hidden="true">Inspect Programme &rarr;</span>
-            </span>
-          </a>
-          <a href="#contact" class="btn-roll btn-roll-ghost-dark justify-center">
-            <span class="btn-roll-track">
-              <span class="btn-roll-label">Start Edge Audit</span>
-              <span class="btn-roll-label-dup" aria-hidden="true">Start Edge Audit</span>
-            </span>
-          </a>
-        </div>
+    <!-- Next Logical Step + Edge Audit CTA Spotlight -->
+    <div class="rounded-[4px] bg-[#111315] text-[#FAF8F5] p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-[#111315]">
+      <div class="space-y-2 max-w-[68ch]">
+        <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">
+          Next logical step &middot; Single accountable team
+        </span>
+        <h2 class="font-display text-[22px] sm:text-[27px] font-semibold !text-[#FAF8F5] m-0">
+          {spotlightTitle}
+        </h2>
+        <p class="font-sans text-[16px] text-white/80 leading-relaxed m-0">
+          {spotlightCopy}
+        </p>
       </div>
-    )}
+      <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+        <a href={spotlightHref} class="btn-roll btn-roll-ember justify-center">
+          <span class="btn-roll-track">
+            <span class="btn-roll-label">{spotlightLabel}</span>
+            <span class="btn-roll-label-dup" aria-hidden="true">{spotlightLabel}</span>
+          </span>
+        </a>
+        <a href="#contact" class="btn-roll btn-roll-ghost-dark justify-center">
+          <span class="btn-roll-track">
+            <span class="btn-roll-label">Start Edge Audit</span>
+            <span class="btn-roll-label-dup" aria-hidden="true">Start Edge Audit</span>
+          </span>
+        </a>
+      </div>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-2">
       

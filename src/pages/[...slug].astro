@@ -16,6 +16,8 @@ import ServiceDetailTemplate from '../components/services/ServiceDetailTemplate.
 import { cmsClient } from '../lib/cms/client';
 import { buildServiceSchema, buildFAQSchema } from '../lib/seo/schema';
 import { constructMetadata } from '../lib/seo/metadata';
+import { resolveDynamicRouteSeoPolicy } from '../lib/seo/service-canonicals';
+import { siteConfig } from '../lib/site-config';
 import { getIndustryPhoto, generalPhotos } from '../lib/media/photography';
 
 export async function getStaticPaths() {
@@ -33,7 +35,15 @@ if (type === 'article') {
   return Astro.redirect(`/perspectives/${data.slug}/`);
 }
 
-const seo = constructMetadata(data.seo || {}, slug);
+const routePolicy = resolveDynamicRouteSeoPolicy(type, slug, data || {}, siteConfig.siteUrl);
+const seo = constructMetadata(
+  {
+    ...(data.seo || {}),
+    ...(routePolicy.noindex ? { noindex: true } : {}),
+    ...(routePolicy.canonicalOverride ? { canonical: routePolicy.canonicalOverride } : {}),
+  },
+  slug
+);
 
 const pathParts = slug.split('/');
 const breadcrumbs = pathParts.map((part: string, idx: number) => {

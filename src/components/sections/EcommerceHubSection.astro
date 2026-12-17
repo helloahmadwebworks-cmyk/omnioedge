@@ -1,0 +1,117 @@
+---
+// EcommerceHubSection.astro - Dedicated E-Commerce & Marketplaces Hub Showcase on Homepage
+const ecommercePillars = [
+  {
+    num: '01',
+    title: 'D2C Storefront Development',
+    href: '/ecommerce/store-development/',
+    body: 'Shopify, Shopify Plus, WooCommerce, Magento, BigCommerce, or custom storefronts built for UAE checkout speed and conversion.',
+  },
+  {
+    num: '02',
+    title: 'Marketplace & Q-Commerce Growth',
+    href: '/ecommerce/marketplace-qcommerce/',
+    body: 'End-to-end growth across Amazon, Noon, Carrefour, Namshi, Mumzworld, Talabat Mart, Careem Now, Deliveroo Hop, and Noon Minutes.',
+  },
+  {
+    num: '03',
+    title: 'Account Management & Operations',
+    href: '/ecommerce/account-management/',
+    body: 'Daily account care, FBA/FBN/DFC inventory flow, Buy Box & compliance monitoring, and SLA-backed SLA operations.',
+  },
+  {
+    num: '04',
+    title: 'Catalogue, A+ & Creative Visuals',
+    href: '/ecommerce/catalogue-content/',
+    body: 'Bulk and single listings, attribute mapping, A+/A++ pages, graphic design, white-background & lifestyle 3D visuals, and reels.',
+  },
+  {
+    num: '05',
+    title: 'SEO, GEO, Paid Ads & Analytics',
+    href: '/ecommerce/growth-analytics/',
+    body: 'Marketplace search optimization, Google/Meta/TikTok/Snapchat acquisition, CRO engineering, and GA4 margin reporting.',
+  },
+  {
+    num: '06',
+    title: 'Cross-Border GCC Expansion',
+    href: '/ecommerce/cross-border/',
+    body: 'Regional scale across UAE, KSA, and international marketplaces with Arabic localisation, duties, and 3PL workflows.',
+  },
+];
+---
+
+<section class="bg-[#F4F1E8] py-24 lg:py-32 border-b border-[#111315]/14 overflow-x-clip" id="ecommerce-hub">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+
+    <!-- Editorial Header Spread -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-12 lg:pb-16 items-end">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="font-mono text-[13px] font-medium text-[#B53B12] uppercase tracking-[0.06em] block">
+          E-Commerce &amp; Marketplaces Hub &middot; UAE &amp; GCC
+        </span>
+        <h2 class="font-display text-[34px] sm:text-[46px] lg:text-[54px] font-semibold leading-[1.06] tracking-[-0.028em] text-[#111315] m-0">
+          Build, run, and scale <em class="font-serif italic font-normal text-[#D94E1F]">online sales</em> without juggling disconnected vendors.
+        </h2>
+      </div>
+
+      <div class="lg:col-span-5 space-y-6 lg:pb-1">
+        <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] m-0 max-w-[48ch]">
+          We help UAE and GCC brands launch high-converting D2C stores, manage daily marketplace and Q-commerce operations, sharpen creative catalogue visuals, and connect ad spend directly to margin.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/ecommerce/" class="btn-roll btn-roll-ember">
+            <span class="btn-roll-track">
+              <span class="btn-roll-label">Explore E-Commerce Hub &rarr;</span>
+              <span class="btn-roll-label-dup" aria-hidden="true">Explore E-Commerce Hub &rarr;</span>
+            </span>
+          </a>
+          <a href="/ecommerce/marketplace-qcommerce/" class="arch-link">
+            <span>Marketplace &amp; Q-Commerce &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Swiss Architectural 3x2 Shared Hairline Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#111315]/16 bg-[#FAF8F5] rounded-[4px] overflow-hidden">
+      {ecommercePillars.map((pillar, idx) => (
+        <a
+          href={pillar.href}
+          class={`group p-7 sm:p-9 flex flex-col justify-between gap-6 border-[#111315]/14 transition-colors duration-200 hover:bg-white ${
+            idx % 2 === 1 ? 'md:border-l' : ''
+          } ${
+            idx % 3 === 0 ? 'lg:border-l-0' : 'lg:border-l'
+          } ${
+            idx < 5 ? 'border-b' : ''
+          } ${
+            idx < 4 ? 'md:border-b' : 'md:border-b-0'
+          } ${
+            idx < 3 ? 'lg:border-b' : 'lg:border-b-0'
+          }`}
+        >
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[13px] font-medium text-[#D94E1F]">
+                {pillar.num}
+              </span>
+              <span class="font-mono text-[12px] text-[#5C5E63] group-hover:text-[#D94E1F] transition-colors">
+                Explore &rarr;
+              </span>
+            </div>
+            <h3 class="font-display text-[22px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#111315] group-hover:text-[#D94E1F] transition-colors m-0">
+              {pillar.title}
+            </h3>
+            <p class="font-sans text-[15.5px] leading-[1.65] text-[#4A4E57] m-0">
+              {pillar.body}
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#111315]/10 flex items-center justify-between text-[13.5px] font-sans font-medium text-[#111315] group-hover:text-[#D94E1F] transition-colors">
+            <span>View Service Practice</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+  </div>
+</section>

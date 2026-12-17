@@ -9,8 +9,12 @@ export const homeFaqs: HomeFaqItem[] = [
     a: 'Every build in the UAE or India follows our written Omni Plan specifying exact architectural scope, integrations, Arabic/English localisation requirements, and milestone delivery dates upfront with zero open-ended retainers.',
   },
   {
-    q: 'How long does it take to see measurable impact from SEO, GEO, and paid campaigns?',
-    a: 'Paid search and social campaigns typically generate qualified leads within 14 to 21 days once landing flows and CRM tracking are connected. Technical SEO and Generative Engine Optimisation (GEO) compound over 60 to 120 days.',
+    q: 'How long does it take to see measurable impact from SEO, GEO, AEO, SXO & AIO?',
+    a: 'Paid search and social campaigns typically generate qualified leads within 14 to 21 days once landing flows and CRM tracking are connected. Search optimization across SEO, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), SXO, and AI Optimization (AIO) compounds over 60 to 120 days across Google and AI assistants.',
+  },
+  {
+    q: 'Do you provide Managed WordPress Hosting or shared hosting, and what happens to existing URLs?',
+    a: 'We operate cloud hosting only (AWS & Cloudflare Edge) plus Managed WordPress hosting with staging workflows, WAF security, and daily off-site backups—never oversold shared cPanel servers.',
   },
   {
     q: 'Why do you recommend starting with an Edge Audit before a full build?',
