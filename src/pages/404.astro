@@ -1,40 +1,47 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
-import Container from '../components/ui/Container.astro';
-import Button from '../components/ui/Button.astro';
 import { constructMetadata } from '../lib/seo/metadata';
 
 const seo = constructMetadata({
-  title: '404 — Page Not Found | OMNIOEDGE',
-  description: 'The requested page could not be found. Return to the OmnioEdge homepage or explore our services.',
+  title: '404 — Page Not Found | OmnioEdge',
+  description: 'This page moved or does not exist. Explore our work, real estate arm, services, or request an Edge Audit.',
   noindex: true,
 });
 ---
 
 <MarketingLayout seo={seo}>
-  <section class="py-32 lg:py-44 bg-canvas text-center">
-    <div class="max-w-[680px] mx-auto px-5">
-      <span class="arch-eyebrow block mb-4">
-        [ 404 &bull; PAGE NOT FOUND ]
-      </span>
-      <h1 class="arch-display mb-6">
-        Page Not Found.
-      </h1>
-      <p class="text-ink-secondary text-base lg:text-lg max-w-md mx-auto mb-10 leading-relaxed">
-        The page you are looking for doesn't exist, has been relocated, or the URL may be mistyped.
+  <section class="py-28 lg:py-40 bg-canvas text-center border-b border-hairline">
+    <div class="max-w-[700px] mx-auto px-5">
+      <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-4 m-0">
+        404 &middot; PAGE NOT FOUND
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-4">
+      <h1 class="arch-display mb-5">
+        This page moved or <em class="font-serif-editorial italic font-normal text-[#D94E1F]">doesn’t exist.</em>
+      </h1>
+      <p class="text-ink-secondary text-[17.5px] max-w-[46ch] mx-auto mb-10 leading-[1.68]">
+        We consolidated a few older links recently. Here is where most visitors head next.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3.5">
         <a href="/" class="btn-roll btn-roll-primary">
           <span class="btn-roll-track">
             <span class="btn-roll-label">Return to Homepage &rarr;</span>
             <span class="btn-roll-label-dup" aria-hidden="true">Return to Homepage &rarr;</span>
           </span>
         </a>
-        <a href="/services/" class="btn-roll btn-roll-secondary">
+        <a href="/portfolio/" class="btn-roll btn-roll-secondary">
           <span class="btn-roll-track">
-            <span class="btn-roll-label">Browse All Services</span>
-            <span class="btn-roll-label-dup" aria-hidden="true">Browse All Services</span>
+            <span class="btn-roll-label">Portfolio (39 Builds)</span>
+            <span class="btn-roll-label-dup" aria-hidden="true">Portfolio (39 Builds)</span>
           </span>
+        </a>
+        <a href="/industries/real-estate/" class="btn-roll btn-roll-secondary">
+          <span class="btn-roll-track">
+            <span class="btn-roll-label">Real Estate Arm</span>
+            <span class="btn-roll-label-dup" aria-hidden="true">Real Estate Arm</span>
+          </span>
+        </a>
+        <a href="/#contact" class="arch-link px-3 py-2">
+          <span>Start an Edge Audit &rarr;</span>
         </a>
       </div>
     </div>

@@ -62,11 +62,21 @@ const schemas = [
   buildFAQSchema(combinedFaqs),
 ];
 
+const isHostingDivision = division.slug === 'hosting-cloud-care';
+const isBrandDivision = division.slug === 'ui-ux-branding';
+const isSoftwareDivision = division.slug === 'mobile-apps-software';
+
 const divisionQuickAnswer = isWebOrCommerce
-  ? `OmnioEdge's ${division.title} practice builds conversion-first corporate sites, Shopify Plus storefronts, and distributor portals for UAE & GCC companies. We begin with a 14-day Edge Audit, then execute under a fixed written scope in 4–10 weeks with full source code ownership.`
+  ? `OmnioEdge’s ${division.title} practice builds fast corporate websites, Shopify and WooCommerce stores, and B2B portals engineered for UAE buyers. Projects move from a short Edge Audit to a fixed written launch plan in 4–10 weeks.`
   : isSearchDivision
-  ? `OmnioEdge's ${division.title} unit combines technical SEO, Generative Engine Optimisation (GEO), bilingual Arabic/English content, and ROI-tracked paid acquisition for UAE firms. Paid campaigns deliver qualified enquiries within 14–21 days while organic search and AI citations compound over 3–6 months under fixed written governance.`
-  : `OmnioEdge delivers ${division.title} across the UAE, GCC, and India as part of a connected growth system. Engagement begins with a 14-day Edge Audit followed by fixed-scope written deliverables and full client ownership of all technology, brand assets, and data.`;
+  ? `OmnioEdge’s ${division.title} team connects technical SEO, Answer & Generative Engine Optimisation (AEO & GEO), Search Experience (SXO), AIO, and paid acquisition for UAE companies. Paid campaigns go live in 14–21 days while organic and AI search compound over 3–6 months.`
+  : isHostingDivision
+  ? `OmnioEdge runs cloud hosting only (AWS and Cloudflare Edge—no oversold shared servers) paired with Managed WordPress hosting, staging workflows, WAF security, and continuous monitoring.`
+  : isBrandDivision
+  ? `OmnioEdge’s ${division.title} studio unites positioning, graphic designing, social media content, and pitch collateral around commercial credibility rather than decorative agency templates.`
+  : isSoftwareDivision
+  ? `OmnioEdge’s Software Development & Automation practice pairs custom web/mobile builds with knowledge-grounded AI chatbots, voice qualification agents, Odoo/Zoho CRM automation, and live attribution dashboards.`
+  : `OmnioEdge delivers ${division.title} across the UAE, GCC, and India from an initial 14-day Edge Audit through fixed-scope delivery and full client ownership.`;
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={schemas}>

@@ -359,7 +359,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     valueProposition: 'Product adoption fails when interfaces are cluttered and workflows are confusing. We turn complex data structures into streamlined, actionable user interfaces.',
     targetAudience: ['SaaS Founders', 'Chief Technology Officers', 'Enterprise Product Teams'],
     problemsSolved: [
-      { problem: 'High User Churn During Product Onboarding', solution: 'We design frictionless onboarding pathways and in-app empty states that guide users to immediate value.' },
+      { problem: 'High User Churn During Product Onboarding', solution: 'We design clear onboarding pathways and practical empty states that help new users reach value quickly.' },
       { problem: 'Fragmented UI Inconsistencies', solution: 'We build rigorous component libraries that ensure consistency across hundreds of views and edge states.' }
     ],
     deliverables: ['Multi-State Component Libraries', 'User Onboarding Flow Architecture', 'Complex Table & Data Visualization UI', 'Micro-Interaction Choreography'],
@@ -581,7 +581,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     valueProposition: 'Sending expensive paid ad traffic to generic homepages wastes media budget. We build focused, message-matched landing page funnels that convert visitors into qualified appointments.',
     targetAudience: ['Performance Marketers', 'Demand Generation Leaders', 'B2B Growth Teams'],
     problemsSolved: [
-      { problem: 'Low Conversion on Paid Campaign Traffic', solution: 'We design dedicated landing pages with zero distracting navigation and clear, frictionless enquiry paths.' },
+      { problem: 'Low Conversion on Paid Campaign Traffic', solution: 'We build dedicated landing pages with zero distracting navigation and direct enquiry paths.' },
       { problem: 'Slow Campaign Velocity', solution: 'We build modular landing page systems where your team can duplicate and launch new variants in minutes.' }
     ],
     deliverables: ['Modular Section Component Library', 'Dynamic Headline & Message-Matching Logic', 'Integrated Form Verification & Webhook Routing', 'Heatmap & Event Tracking Integration', 'A/B Testing Architecture'],
@@ -635,7 +635,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
       { phase: 'STAGE 06', title: 'Optimise', desc: 'Continuous checkout A/B testing, speed monitoring, and seasonal campaign support.', output: 'Monthly E-Commerce Care' },
     ],
     faqs: [
-      { question: 'Why should an enterprise store choose Shopify Plus over standard Shopify?', answer: 'Shopify Plus unlocks dedicated checkout customization (Checkout Extensibility), up to 10 expansion stores for international regions, wholesale B2B portals, and higher API rate limits.' },
+      { question: 'Why should an enterprise store choose Shopify Plus over standard Shopify?', answer: 'Shopify Plus opens dedicated checkout customisation (Checkout Extensibility), up to 10 expansion stores for international regions, wholesale B2B portals, and higher API rate limits.' },
       { question: 'Can you migrate our products and customer history from Magento or WooCommerce?', answer: 'Yes. We run complete historical migrations transferring orders, customers, product variants, and metadata without data loss.' }
     ],
     relatedServices: ['headless-ecommerce', 'ecommerce-conversion-cro', 'ui-ux-design'],
@@ -856,7 +856,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
       { phase: 'STAGE 06', title: 'Optimise', desc: 'Monitoring portal adoption metrics and refining self-service features.', output: 'Quarterly Review' },
     ],
     faqs: [
-      { question: 'Can clients pay outstanding invoices directly through the portal?', answer: 'Yes. We integrate Stripe, checkout gateways, and automated receipt generation for seamless account settlement.' }
+      { question: 'Can clients pay outstanding invoices directly through the portal?', answer: 'Yes. We integrate Stripe, checkout gateways, and automated receipt generation for straightforward account settlement.' }
     ],
     relatedServices: ['enterprise-web-portals', 'custom-saas-software', 'custom-website-development'],
     relatedIndustries: ['Financial Services', 'Legal & Advisory', 'Distribution & Logistics'],
@@ -1256,7 +1256,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ],
     relatedServices: ['creative-content-social-media', 'brand-identity-design', 'corporate-profiles-pitch-decks'],
     relatedIndustries: ['E-Commerce Brands', 'Real Estate', 'Retail & Consumer Goods', 'Consultants & Advisory'],
-    ctaTitle: 'Elevate every visual touchpoint across web, social, and marketplace channels.',
+    ctaTitle: 'Sharpen every visual touchpoint across web, social, and marketplace channels.',
     ctaButtonText: 'Start a Graphic Design Brief',
     seo: {
       title: 'Graphic Designing, Commercial Video & 3D Visuals Dubai | OmnioEdge',

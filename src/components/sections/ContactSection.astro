@@ -27,20 +27,21 @@ const { showPortrait = true } = Astro.props;
             <em class="font-serif-editorial italic font-normal text-[#D94E1F]">One edge.</em>
           </h2>
           <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] max-w-[48ch] m-0">
-            Share your website and the primary commercial constraint you want solved next. {siteConfig.founder} responds personally within one working day.
+            Tell us what isn’t moving right now. Share your site and main bottleneck, and {siteConfig.founder} will read it personally and reply within 1&nbsp;working day.
           </p>
         </div>
 
         {showPortrait && (
           <div class="border-y border-[#111315]/14 py-7 flex flex-col sm:flex-row gap-6 items-start">
-            <div class="w-full max-w-[240px] sm:w-40 aspect-[4/4.5] rounded-[4px] overflow-hidden bg-[#F3EFE8] border border-[#111315]/14 shrink-0">
+            <div class="relative w-full max-w-[240px] sm:w-40 aspect-[4/4.5] rounded-[4px] overflow-hidden bg-[#102E32] border border-[#111315]/14 shrink-0 flex items-center justify-center">
+              <span class="font-serif italic text-[52px] text-[#F4F1E8]/35 select-none" aria-hidden="true">S</span>
               <Image
                 src={generalPhotos.founderPortrait}
                 alt={`${siteConfig.founder}, Founder & Lead Commercial Operator at OmnioEdge`}
                 widths={[500, 900]}
                 formats={['avif', 'webp']}
                 sizes="(max-width: 640px) 240px, 160px"
-                class="w-full h-full object-cover object-top"
+                class="absolute inset-0 w-full h-full object-cover object-top"
                 loading="lazy"
                 decoding="async"
               />
@@ -48,13 +49,18 @@ const { showPortrait = true } = Astro.props;
 
             <div class="space-y-3 flex-grow">
               <div>
-                <span class="font-mono text-[12.5px] text-[#5C5E63] block">Founder &amp; Operator &middot; 16 Years Operating Experience</span>
+                <span class="font-mono text-[12.5px] text-[#5C5E63] block">Founder &amp; Operator &middot; 16&nbsp;Yrs UAE Experience</span>
                 <span class="font-display text-[24px] font-semibold text-[#111315] block mt-0.5">{siteConfig.founder}</span>
               </div>
 
-              <p class="font-serif-editorial italic text-[18px] text-[#111315] leading-snug border-l-2 border-[#D94E1F] pl-4 m-0">
-                "We only build what your business operations actually need next, never templates or junior handoffs."
-              </p>
+              <div class="border-l-2 border-[#D94E1F] pl-4 space-y-1.5">
+                <p class="font-serif-editorial italic text-[17.5px] text-[#111315] leading-snug m-0">
+                  “I read every enquiry myself. If a smaller fix, a cleaner Shopify setup, or simply spending less will get you there faster, I will tell you straight on day one.”
+                </p>
+                <span class="font-mono text-[12px] text-[#5C5E63] block">
+                  &mdash; {siteConfig.founder}, Founder, OmnioEdge &middot; UAE &amp; GCC
+                </span>
+              </div>
 
               <div class="pt-3 border-t border-[#111315]/12 text-[13.5px] text-[#5C5E63] space-y-1">
                 <div class="text-[#111315] font-semibold">{siteConfig.legalName}</div>
@@ -167,7 +173,7 @@ const { showPortrait = true } = Astro.props;
               id="contactChallenge"
               name="message"
               rows="3"
-              placeholder="e.g. Need a faster ecommerce site, stronger UAE search visibility, and automated CRM lead follow-up..."
+              placeholder="e.g. Store checkout feels slow on mobile, ad spend isn’t showing up in closed leads, or WhatsApp replies take too long..."
               class="w-full min-h-[112px] px-4 py-2.5 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/16 text-[#111315] placeholder-[#5C5E63] font-sans text-[16px] focus:border-[#111315] transition-colors resize-none"
             ></textarea>
           </div>
@@ -218,10 +224,10 @@ const { showPortrait = true } = Astro.props;
 
           <div class="space-y-2">
             <h3 class="font-display text-[24px] font-semibold text-[#111315] leading-snug m-0">
-              Thank you. Your Edge Audit is queued.
+              Got it. We’ll review this shortly.
             </h3>
             <p id="formSuccessMessage" class="font-sans text-[#3F434B] text-[16.5px] leading-relaxed m-0">
-              Your Edge Audit request has been received. {siteConfig.founder} will review your website and reply within one working day.
+              Your note is with {siteConfig.founder}. Expect a straight reply within 1&nbsp;working day. If it’s easier to talk over WhatsApp today, click below.
             </p>
           </div>
 
@@ -295,11 +301,11 @@ const { showPortrait = true } = Astro.props;
         const honeypot = String(formData.get('honeypot') || '');
 
         if (!name) {
-          showError('Please enter your name.');
+          showError('Mind sharing your name so we know who to address?');
           return;
         }
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          showError('Please enter a valid business email address.');
+          showError('Mind adding a valid work email so we can reply?');
           return;
         }
 

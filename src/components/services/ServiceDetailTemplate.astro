@@ -40,19 +40,23 @@ if (slugLower.includes('brand') || slugLower.includes('ui-ux') || slugLower.incl
 const isWebOrCommerceService = slugLower.includes('website') || slugLower.includes('web-') || slugLower.includes('ecommerce') || slugLower.includes('shopify');
 const isSearchService = slugLower.includes('seo') || slugLower.includes('geo') || slugLower.includes('lead');
 
+const isHostingOrCloudService = service.parentCategory === 'hosting-cloud-care';
+const isBrandOrCreativeService = service.parentCategory === 'ui-ux-branding';
+const isSoftwareOrAiService = service.parentCategory === 'mobile-apps-software';
+
 const costIntentFaq = isWebOrCommerceService
   ? {
       question: 'How is website architecture scoped in the UAE at OmnioEdge?',
-      answer: 'Every website build is scoped in writing after our initial Edge Audit rather than billed through vague hourly retainers. Your Omni Plan specifies exact architectural deliverables, integration specs, and milestone timelines upfront.'
+      answer: 'Every website or store build is scoped in writing after our initial Edge Audit rather than billed through vague hourly retainers. Your Omni Plan specifies exact pages, integrations, and milestone dates upfront.'
     }
   : isSearchService
   ? {
-      question: 'How do you structure SEO consulting versus generic SEO packages in the UAE?',
-      answer: 'We reject rigid monthly packages that sell arbitrary link counts. Technical remediation, commercial content priorities, and regional search authority are scoped in writing and measured plainly in our monthly Trace Report.'
+      question: 'How do you structure SEO, GEO & SXO consulting versus generic retainers?',
+      answer: 'We avoid rigid monthly link quotas. Technical fixes, bilingual search priorities, AI citation structure, and commercial content are written upfront and measured plainly in our monthly Trace Report.'
     }
   : {
       question: `How is ${service.title} scoped and structured?`,
-      answer: 'We start with an Edge Audit to verify that this work resolves your primary operational constraint. Once confirmed, we deliver a fixed written scope and milestone plan—never open-ended hourly billing.'
+      answer: 'We start with an Edge Audit to confirm that this work solves a genuine bottleneck in your business. Once agreed, we issue a fixed written scope and timeline—never open-ended billing.'
     };
 
 const uaeBuyerFaqs = [
@@ -78,10 +82,26 @@ const combinedSchemas = [
 ];
 
 const quickAnswerText = isWebOrCommerceService
-  ? `OmnioEdge delivers ${service.title.toLowerCase()} for UAE and GCC businesses as a complete commercial system—integrating UI/UX, conversion checkout (Tabby, Tamara, Apple Pay), technical SEO, and CRM tracking under a single accountable partner. Projects launch in 4–10 weeks under fixed written scope with full client ownership.`
+  ? `${service.title} built for UAE and GCC conversion: connecting mobile checkout speed (Tabby, Tamara, Apple Pay), clean SEO structure, and CRM tracking under one team. Builds typically launch in 4–10 weeks under fixed written scope.`
   : isSearchService
-  ? `OmnioEdge's ${service.title.toLowerCase()} connects technical crawl engineering, Generative Engine Optimisation (GEO), bilingual Arabic/English intent, and revenue tracking for UAE companies. Paid acquisition pipelines activate within 14–21 days while organic search and AI citation authority compound over 3–6 months under fixed-scope governance.`
-  : `OmnioEdge delivers ${service.title.toLowerCase()} across Ajman, Dubai, Abu Dhabi, Sharjah, and Noida following an initial 14-day Edge Audit. Every engagement operates under a fixed written scope with direct founder accountability, clean attribution reporting, and full client ownership of all code, accounts, and intellectual property.`;
+  ? `${service.title} uniting technical Google health, Generative Engine Optimisation (GEO), bilingual Arabic and English buyer intent, and landing conversion (SXO). Paid campaigns bring enquiries within 14–21 days while organic search and AI citations compound over 3–6 months.`
+  : isHostingOrCloudService
+  ? `${service.title} running strictly on isolated cloud infrastructure (never oversold shared cPanel servers). Includes Managed WordPress staging, WAF protection, UAE PDPL alignment, and daily backups so campaigns never go down under load.`
+  : isBrandOrCreativeService
+  ? `${service.title} built around commercial positioning rather than decoration—aligning graphic design, social media content, photography direction, and pitch collateral so UAE buyers immediately trust your business.`
+  : isSoftwareOrAiService
+  ? `${service.title} connecting custom web/mobile software, knowledge-grounded AI chatbots, and Odoo/Zoho CRM automation so enquiries receive fast replies and leadership sees real attribution.`
+  : `Delivered across Ajman, Dubai, Abu Dhabi, Sharjah, and Noida under a fixed written scope with direct founder accountability and full client custody of code and accounts.`;
+
+const vendorTrapCopy = isHostingOrCloudService
+  ? 'Cheap shared cPanel servers stall during paid campaigns, break WordPress updates, and leave customer data exposed. Moving onto isolated cloud infrastructure with tested staging prevents silent downtime.'
+  : isSoftwareOrAiService
+  ? 'Disconnected forms and manual spreadsheets leave WhatsApp leads waiting six hours for a reply. Integrating AI qualification directly into Odoo, Zoho, or HubSpot keeps pipeline moving.'
+  : isBrandOrCreativeService
+  ? 'Isolated designers who never look at your sales funnel ship decorative assets that look disconnected from your website and ad landing pages.'
+  : isSearchService
+  ? 'Buying SEO or ads from separate agencies breaks attribution: traffic lands on slow pages, AI search misses your brand, and reports celebrate clicks rather than closed enquiries.'
+  : 'Buying a website or store from an isolated vendor stalls when conversion copy, UAE payment gateways, search visibility, and CRM handoff stay disconnected.';
 
 const jumpItems = [
   { label: 'Quick Answer', href: '#quick-answer' },
@@ -136,7 +156,7 @@ const jumpItems = [
 
         <div class="lg:col-span-7 space-y-6">
           <p class="font-sans text-[#3F434B] text-[17.5px] leading-[1.68] m-0">
-            Buying {service.title.toLowerCase()} from an isolated vendor fails when landing page conversion, commercial positioning, and CRM attribution remain broken. Traffic arrives without closing, or code launches without commercial alignment. OmnioEdge solves the connected whole across Dubai, Abu Dhabi, Sharjah, and Riyadh.
+            {vendorTrapCopy}
           </p>
           {service.valueProposition && (
             <p class="font-serif-editorial italic text-2xl sm:text-[26px] font-normal tracking-[-0.015em] text-[#111315] leading-snug border-l-2 border-[#D94E1F] pl-5 m-0">

@@ -611,7 +611,7 @@ export const industriesData: Record<string, IndustryData> = {
     slug: 'insurance',
     name: 'Insurance & Risk Underwriting',
     eyebrow: 'SECTOR 15 / INSURANCE',
-    heroTitle: 'Algorithmic Risk Underwriting & Frictionless Claims',
+    heroTitle: 'Algorithmic Risk Underwriting & Direct Claims',
     summary: 'Automating policy quotation, actuarial risk assessment, and photographic claims processing on modern cloud architectures.',
     marketReality: 'Insurtech challengers are winning market share through sub-60 second quote experiences.',
     challenges: [{ title: 'Legacy Underwriting Delays', desc: 'Underwriters bogged down in paper questionnaires and slow approval gates.' }],
@@ -730,7 +730,7 @@ export const locationsData: Record<string, LocationData> = {
     eyebrow: 'STRATEGIC CAPITAL',
     heroTitle: 'Commercial Velocity & Brand Distinction in the Global Financial Hub',
     summary: 'Directing creative technology transformation for FTSE-listed corporations, high-growth fintechs, and cultural institutions across the UK and Europe.',
-    marketContext: 'Bridging financial rigor with cutting-edge front-end design systems in Mayfair and the City.',
+    marketContext: 'Bridging financial rigor with modern front-end design systems in Mayfair and the City.',
     keyPractices: ['Fintech Platform Engineering', 'Editorial Brand Design', 'B2B Pipeline Architecture'],
     contactEmail: 'london@omnioedge.com',
     seo: {
@@ -1033,11 +1033,11 @@ export const articlesData: Record<string, ArticleData> = {
     content: `
       In an era where generative AI and component libraries reduce the cost of creating a standard interface to near zero, generic cleanliness is no longer a moat.
       
-      For the past decade, enterprise digital design converged toward homogenized, frictionless sameness. Design systems prioritized risk mitigation over cultural distinction. The result has been a web populated by indistinguishable blue-button SaaS portals and sterile marketing sites.
+      For the past decade, enterprise digital design converged toward homogenized, indistinguishable sameness. Design systems prioritized risk mitigation over cultural distinction. The result has been a web populated by cookie-cutter blue-button SaaS portals and sterile marketing sites.
       
       When every competitor purchases identical design templates and deploys identical analytics scripts, commercial differentiation migrates upward to tactile craft, typographic intention, and algorithmic speed. High-growth organizations are rediscovering that an editorial aesthetic signals institutional permanence and sovereign authority in a way commodity components never can.
       
-      At OmnioEdge, we build digital infrastructure as permanent architecture rather than disposable software. This shift lowers long-term maintenance costs and elevates brand equity into an enduring compounding asset.
+      At OmnioEdge, we build digital infrastructure as permanent architecture rather than disposable software. This shift lowers long-term maintenance costs and compounds brand equity over time.
     `,
     seo: {
       title: 'The Post-Commodity Web: Craft vs Standardization | OMNIOEDGE',
@@ -1159,7 +1159,7 @@ export const articlesData: Record<string, ArticleData> = {
     category: 'Design Systems',
     excerpt: 'Why the tension between physical materials—stone, paper, titanium—and digital screens creates unforgettable brand experiences.',
     content: `
-      When software interfaces mirror the mathematical proportions of physical architecture, users intuitively perceive quality and permanence. We explore how Swiss graphic modernism and material restraint elevate digital screens into museum-grade art.
+      When software interfaces mirror the proportions of physical architecture, users naturally perceive quality and permanence. We explore how Swiss graphic modernism and material restraint turn digital screens into durable craft.
     `,
     seo: {
       title: 'Tactile Digital Modernism in Interface Design | OMNIOEDGE',

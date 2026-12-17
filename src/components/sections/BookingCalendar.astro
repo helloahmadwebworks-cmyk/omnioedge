@@ -14,11 +14,11 @@ import { siteConfig } from '../../lib/site-config';
           08 &middot; Direct Consultation Calendar &middot; Dubai Time (GST)
         </p>
         <h2 data-reveal-lines class="arch-heading m-0">
-          Schedule a 30-minute conversation with <em class="font-serif-editorial italic font-normal text-[#D94E1F]">{siteConfig.founder}.</em>
+          Book 20–30 minutes with <em class="font-serif-editorial italic font-normal text-[#D94E1F]">{siteConfig.founder}.</em>
         </h2>
       </div>
       <p class="font-sans text-[17.5px] leading-[1.65] text-[#3F434B] max-w-[46ch] m-0">
-        Select a date and Dubai time slot (UTC+4). A downloadable .ics calendar file and Google Calendar link are issued upon confirmation.
+        No sales deck, just a straight look at your site and priorities in Dubai Time (GST). You’ll receive a calendar invite and Google Meet link right away.
       </p>
     </div>
 
@@ -45,7 +45,7 @@ import { siteConfig } from '../../lib/site-config';
               </button>
 
               <h3 data-cal-month-label class="font-display text-[19px] sm:text-[21px] font-semibold !text-[#FAF8F5] m-0 text-center">
-                Loading Month...
+                Checking Dubai weekdays...
               </h3>
 
               <button
@@ -223,10 +223,10 @@ import { siteConfig } from '../../lib/site-config';
 
             <div class="space-y-2">
               <h3 class="font-display text-[25px] font-semibold !text-[#FAF8F5] leading-snug m-0">
-                You're booked with {siteConfig.founder}.
+                You’re booked with {siteConfig.founder}.
               </h3>
               <p data-cal-confirm-text class="font-sans text-[16px] text-white/80 leading-relaxed m-0">
-                Your 30-minute consultation request has been confirmed and an .ics calendar invite is ready.
+                Your slot is held and your .ics invite is ready below. Feel free to send over your website or anything worth reviewing beforehand on WhatsApp.
               </p>
             </div>
 
@@ -507,9 +507,9 @@ import { siteConfig } from '../../lib/site-config';
           const topic = String(fd.get('topic') || '').trim();
           const honeypot = String(fd.get('honeypot') || '');
 
-          if (name.length < 2) return showError('Please enter your full name.');
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid work email address.');
-          if (phone.length < 6) return showError('Please enter your phone or WhatsApp number.');
+          if (name.length < 2) return showError('Mind sharing your name so we know who we are speaking with?');
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Mind adding a valid work email so the calendar invite reaches you?');
+          if (phone.length < 6) return showError('Please share a phone or WhatsApp number in case timings shift.');
 
           if (submitBtn) submitBtn.disabled = true;
           if (submitLabel) submitLabel.textContent = 'Reserving Slot...';
