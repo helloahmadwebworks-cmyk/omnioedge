@@ -14,9 +14,9 @@ const counts = getPortfolioCategoryCounts();
 
 const seo = constructMetadata(
   {
-    title: 'Client Portfolio | 39 Live Web Platforms, Storefronts & Digital Systems | OmnioEdge',
+    title: 'Client Portfolio | 39 Live Websites & Systems — OmnioEdge',
     description:
-      'Explore 39 live websites, ecommerce storefronts, real estate portals, and digital systems engineered by OmnioEdge across the UAE, GCC, India, and international markets.',
+      'Explore 39 live websites, ecommerce storefronts, real estate portals, and digital systems built by OmnioEdge across UAE, GCC, India, and global markets.',
   },
   'portfolio'
 );
@@ -208,6 +208,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                         src={project.screenshot}
                         alt={`${project.name} (${project.domain}) full homepage preview`}
                         width="900"
+                        height="1400"
                         loading={idx < 6 ? 'eager' : 'lazy'}
                         decoding="async"
                         class="w-full h-auto block select-none"
@@ -227,6 +228,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                               <img
                                 src={`https://www.google.com/s2/favicons?domain=${favDomain}&sz=64`}
                                 alt=""
+                                aria-hidden="true"
                                 width="24"
                                 height="24"
                                 loading="lazy"
@@ -281,6 +283,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                     <img
                       src={`https://www.google.com/s2/favicons?domain=${favDomain}&sz=64`}
                       alt=""
+                      aria-hidden="true"
                       width="28"
                       height="28"
                       loading="lazy"

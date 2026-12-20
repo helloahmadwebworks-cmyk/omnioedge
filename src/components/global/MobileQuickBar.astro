@@ -56,15 +56,33 @@ import { siteConfig } from '../../lib/site-config';
         }
       };
 
-      const onScroll = () => {
-        const heroEl = document.getElementById('top');
-        const heroHeight = heroEl ? heroEl.offsetHeight : 520;
-        isHeroPast = window.scrollY > Math.max(360, heroHeight * 0.72);
-        updateVisibility();
-      };
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      let heroObserver = null;
+      let scrollHandler = null;
+      const heroEl = document.getElementById('top');
+      if ('IntersectionObserver' in window && heroEl) {
+        heroObserver = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          isHeroPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          updateVisibility();
+        }, { threshold: 0.2 });
+        heroObserver.observe(heroEl);
+      } else {
+        let rafPending = false;
+        scrollHandler = () => {
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(() => {
+            rafPending = false;
+            const past = window.scrollY > 420;
+            if (past !== isHeroPast) {
+              isHeroPast = past;
+              updateVisibility();
+            }
+          });
+        };
+        window.addEventListener('scroll', scrollHandler, { passive: true });
+      }
 
       let observer = null;
       const targets = [document.getElementById('contact'), document.querySelector('footer')].filter(Boolean);
@@ -86,7 +104,8 @@ import { siteConfig } from '../../lib/site-config';
       }
 
       window.__omnioMobileQuickCleanup = () => {
-        window.removeEventListener('scroll', onScroll);
+        if (heroObserver) heroObserver.disconnect();
+        if (scrollHandler) window.removeEventListener('scroll', scrollHandler);
         if (observer) observer.disconnect();
       };
     }

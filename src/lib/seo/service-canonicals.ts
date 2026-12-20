@@ -14,10 +14,11 @@ export const CORE_SERVICE_CANONICAL_PATHS = new Set<string>([
   'services/web-design-development/enterprise-web-portals',
   'services/hosting-cloud-care/managed-cloud-edge-hosting',
 
-  // Division 02: Search, AI Visibility & Growth (3 in /services + /ecommerce/marketplace-qcommerce)
+  // Division 02: Search, AI Visibility & Growth (4 in /services + /ecommerce/marketplace-qcommerce)
   'services/digital-marketing-seo/technical-seo-audit',
   'services/digital-marketing-seo/google-ads-ppc',
   'services/digital-marketing-seo/whatsapp-email-lifecycle-marketing',
+  'services/digital-marketing-seo/whatsapp-marketing',
 
   // Division 03: Brand, Creative Content & Graphic Design (4)
   'services/ui-ux-branding/brand-identity-design',

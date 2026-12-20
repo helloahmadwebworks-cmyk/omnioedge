@@ -1,0 +1,455 @@
+---
+// WhatsAppMarketingTemplate.astro — Dedicated Service Page for WhatsApp Marketing & Automation
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import ContactSection from '../sections/ContactSection.astro';
+import { buildFAQSchema } from '../../lib/seo/schema';
+import type { ServiceData, SEOData } from '../../types/content';
+
+interface Props {
+  service: ServiceData;
+  seo: SEOData;
+  breadcrumbs: Array<{ name: string; url: string }>;
+  customSchema?: Record<string, any>;
+}
+
+const { service, seo, breadcrumbs, customSchema } = Astro.props;
+
+const scopePillars = [
+  {
+    number: '01',
+    title: 'Official Setup & Verification',
+    items: [
+      {
+        label: 'Meta Business & WhatsApp API Onboarding',
+        detail:
+          'End-to-end setup of your official WhatsApp Business API account, phone number migration, green-tick verification support (subject to Meta eligibility), and multi-agent team inbox configuration.',
+      },
+      {
+        label: 'Platform Selection & Configuration',
+        detail:
+          'Neutral setup on the right platform for your volume and budget—no lock-in to unnecessary enterprise licences.',
+      },
+    ],
+  },
+  {
+    number: '02',
+    title: 'Template Strategy & Approvals',
+    items: [
+      {
+        label: 'Message Template Creation',
+        detail:
+          'Copywriting and formatting for Marketing, Utility, and Authentication templates in English and Arabic—structured around clarity, compliance, and high reply rates.',
+      },
+      {
+        label: 'Meta Approval Management',
+        detail:
+          'Submission, category alignment, and quick revision of rejected templates so campaigns and automated alerts launch without delays.',
+      },
+    ],
+  },
+  {
+    number: '03',
+    title: 'Opt-In Capture & Audience Segmentation',
+    items: [
+      {
+        label: 'Compliant Opt-In Flows',
+        detail:
+          'Click-to-WhatsApp ads (Meta/Instagram), website widgets, QR codes, and checkout opt-ins built around clear customer consent.',
+      },
+      {
+        label: 'Smart Tagging & Segmentation',
+        detail:
+          'Organising contacts by lead source, purchase history, service interest, or lifecycle stage so broadcasts hit the right audience—never spam blasts.',
+      },
+    ],
+  },
+  {
+    number: '04',
+    title: 'Promotions, Reminders & Lifecycle Automation',
+    items: [
+      {
+        label: 'Targeted Promotional Campaigns',
+        detail:
+          'Seasonal offers, new launches, flash deals, and VIP drops sent to opted-in segments with clear calls to action.',
+      },
+      {
+        label: 'Transactional & Reminder Flows',
+        detail:
+          'Automated booking confirmations, payment/renewal reminders, order updates, delivery tracking, and abandoned-cart recovery.',
+      },
+      {
+        label: 'AI & Rule-Based Chat Journeys',
+        detail:
+          'Instant FAQ handling, lead qualification, brochure/catalogue sharing, and calendar booking—with clean handoff to human agents when needed.',
+      },
+    ],
+  },
+  {
+    number: '05',
+    title: 'CRM, Store & Ad Integrations',
+    items: [
+      {
+        label: 'Connected Pipelines',
+        detail:
+          'Linking WhatsApp directly to your CRM (Odoo, Zoho, HubSpot, Salesforce), e-commerce store (Shopify, WooCommerce), and ad platforms so every conversation is logged and traceable.',
+      },
+    ],
+  },
+  {
+    number: '06',
+    title: 'Analytics, Compliance & Ongoing Management',
+    items: [
+      {
+        label: 'Quality & Delivery Monitoring',
+        detail:
+          'Tracking delivery rates, read rates, reply velocity, opt-out rates, and Meta phone-number quality rating to protect your sending tier.',
+      },
+      {
+        label: 'Plain-Language ROI Reporting',
+        detail:
+          'Monthly visibility on cost per conversation, booked calls, recovered carts, and attributed revenue.',
+      },
+    ],
+  },
+];
+
+const commercialBenefits = [
+  {
+    title: 'Faster Response, Fewer Lost Leads',
+    desc: 'Automated triage and structured routing answer enquiries in seconds instead of hours.',
+  },
+  {
+    title: 'Higher Engagement Than Traditional Channels',
+    desc: 'Reach UAE and GCC customers on the app they already check throughout the day, in English or Arabic.',
+  },
+  {
+    title: 'Lower Manual Follow-Up Load',
+    desc: 'Reminders, order updates, and repeat prompts run automatically without tying up your sales or support team.',
+  },
+  {
+    title: 'Protected Brand Reputation',
+    desc: 'Official API setup, approved templates, and clean opt-out handling keep your number compliant and avoid sudden bans from unofficial tools.',
+  },
+  {
+    title: 'Traceable Revenue',
+    desc: 'Connect Click-to-WhatsApp ads, broadcast replies, and abandoned-cart nudges directly to closed orders and bookings.',
+  },
+];
+
+const platforms = [
+  {
+    name: 'Wati',
+    desc: 'Widely adopted across the UAE for team inboxes, broadcasts, no-code chat flows, and quick SME onboarding.',
+  },
+  {
+    name: 'Interakt',
+    desc: 'Strong fit for e-commerce and D2C brands using Shopify/WooCommerce for abandoned-cart recovery, catalogue sharing, and order updates.',
+  },
+  {
+    name: 'AiSensy & Respond.io',
+    desc: 'Flexible options for high-volume campaigns, multi-channel messaging, and deeper workflow automation.',
+  },
+  {
+    name: 'Zoko & Gupshup',
+    desc: 'Suited for commerce-heavy or enterprise use cases needing custom API workflows.',
+  },
+  {
+    name: 'Insighto.ai & Custom Meta Cloud API',
+    desc: 'For businesses wanting direct API control, AI voice/chat agents, or tight integration with Odoo, Zoho, or custom software.',
+  },
+];
+
+const faqs = service.faqs && service.faqs.length > 0
+  ? service.faqs
+  : [
+      {
+        question: 'Do we need the WhatsApp Business API, or is the free app enough?',
+        answer:
+          'If you have one person handling a few manual chats a day, the free app works. Once you need multiple team members on one number, approved promotional broadcasts, automated reminders, CRM sync, or AI qualification, the official WhatsApp Business API is required.',
+      },
+      {
+        question: 'How do Meta template approvals and costs work?',
+        answer:
+          'Every outbound promotional, utility, or authentication message outside the 24-hour customer service window requires a pre-approved Meta template. We draft, localise (English/Arabic), and manage approvals for you. Meta charges per-conversation/message fees based on category and recipient country—billed transparently with no hidden markup.',
+      },
+      {
+        question: 'Can you connect WhatsApp to our existing CRM or Shopify store?',
+        answer:
+          'Yes. We integrate WhatsApp with Shopify, WooCommerce, Odoo, Zoho, HubSpot, and custom webhooks so leads, order statuses, and chat history stay in one place.',
+      },
+    ];
+
+const combinedSchemas = [
+  ...(customSchema ? [customSchema] : []),
+  buildFAQSchema(faqs),
+];
+---
+
+<MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={combinedSchemas}>
+  <!-- 1. Hero Section (Obsidian Teal #102E32 Anchor) -->
+  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-white/12 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+      <div class="max-w-[920px] space-y-6">
+        <div class="inline-flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#D5F36B]" aria-hidden="true"></span>
+          <span class="font-mono text-[12.5px] uppercase tracking-[0.06em] text-[#729B96] font-medium">
+            WHATSAPP MARKETING &amp; AUTOMATION &middot; UAE &amp; GCC
+          </span>
+        </div>
+
+        <h1
+          class="font-serif font-normal tracking-[-0.02em] text-[#F4F1E8] m-0"
+          style="font-size: clamp(2.35rem, 4.8vw, 4.25rem); line-height: 1.06;"
+        >
+          Turn WhatsApp from an unmanaged inbox into a{' '}
+          <em class="italic text-[#D5F36B]">structured revenue and retention channel.</em>
+        </h1>
+
+        <p class="font-sans text-[18px] sm:text-[19px] leading-[1.65] text-[#F4F1E8]/85 max-w-[64ch] m-0">
+          In the UAE and GCC, buyers reply on WhatsApp long before they open an email. OmnioEdge sets up, integrates, and manages your entire WhatsApp Business ecosystem—from official Meta API verification and template approvals to automated reminders, targeted broadcasts, and CRM-connected conversations.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center gap-2.5 rounded-[3px] bg-[#D5F36B] text-[#102E32] px-6 py-3.5 font-sans text-[15px] font-semibold hover:bg-[#F4F1E8] transition-colors"
+          >
+            <span>Start with a WhatsApp Audit</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#whatsapp-scope"
+            class="inline-flex items-center justify-center gap-2.5 rounded-[3px] border border-white/25 bg-transparent text-[#F4F1E8] px-6 py-3.5 font-sans text-[15px] font-medium hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors"
+          >
+            <span>See How We Build It</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Capabilities Strip -->
+      <div class="mt-14 pt-8 border-t border-white/14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-1">
+          <span class="font-mono text-[11.5px] uppercase tracking-[0.05em] text-[#729B96] block">Official API</span>
+          <p class="font-sans text-[15px] text-[#F4F1E8]/90 m-0">Meta Business verification &amp; multi-agent team inbox</p>
+        </div>
+        <div class="space-y-1">
+          <span class="font-mono text-[11.5px] uppercase tracking-[0.05em] text-[#729B96] block">Bilingual Templates</span>
+          <p class="font-sans text-[15px] text-[#F4F1E8]/90 m-0">English &amp; Arabic Marketing, Utility &amp; Auth approvals</p>
+        </div>
+        <div class="space-y-1">
+          <span class="font-mono text-[11.5px] uppercase tracking-[0.05em] text-[#729B96] block">CRM &amp; Store Sync</span>
+          <p class="font-sans text-[15px] text-[#F4F1E8]/90 m-0">Odoo, Zoho, HubSpot, Salesforce, Shopify &amp; WooCommerce</p>
+        </div>
+        <div class="space-y-1">
+          <span class="font-mono text-[11.5px] uppercase tracking-[0.05em] text-[#729B96] block">Platform-Agnostic</span>
+          <p class="font-sans text-[15px] text-[#F4F1E8]/90 m-0">Wati, Interakt, AiSensy, Respond.io, Zoko &amp; Cloud API</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. What We Provide — End-to-End Scope (Warm Porcelain #F4F1E8 Canvas) -->
+  <section id="whatsapp-scope" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-28 border-b border-[#102E32]/16 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#102E32]/16">
+        <div class="max-w-[760px] space-y-3">
+          <span class="font-mono text-[12.5px] uppercase tracking-[0.06em] text-[#729B96] font-semibold block">
+            WHAT WE PROVIDE &middot; END-TO-END SCOPE
+          </span>
+          <h2
+            class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+            style="font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.08;"
+          >
+            Six connected layers from onboarding to <em class="italic text-[#102E32]/75">attributed revenue.</em>
+          </h2>
+        </div>
+        <p class="font-sans text-[16.5px] leading-[1.65] text-[#202B2B]/80 max-w-[44ch] m-0">
+          Structured under fixed written scope so your number stays compliant, your messages get read, and every conversation maps back to your pipeline.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {scopePillars.map((pillar) => (
+          <article class="bg-[#FFFFFF] border border-[#102E32]/16 rounded-[4px] p-6 sm:p-7 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#102E32]/12">
+                <span class="font-serif italic text-[28px] leading-none text-[#729B96] tabular-figures">
+                  {pillar.number}
+                </span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#102E32]/60">
+                  Scope Layer
+                </span>
+              </div>
+
+              <h3 class="font-serif text-[23px] font-normal leading-[1.22] text-[#102E32] m-0">
+                {pillar.title}
+              </h3>
+
+              <ul class="space-y-3.5 list-none pl-0 m-0">
+                {pillar.items.map((item) => (
+                  <li class="space-y-1">
+                    <div class="font-sans text-[14.5px] font-semibold text-[#102E32] flex items-start gap-2">
+                      <span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#729B96] shrink-0" aria-hidden="true"></span>
+                      <span>{item.label}</span>
+                    </div>
+                    <p class="font-sans text-[14.5px] leading-[1.6] text-[#202B2B]/80 pl-3.5 m-0">
+                      {item.detail}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Commercial Benefits (Obsidian Teal #102E32 Band) -->
+  <section class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-26 border-b border-white/12 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="max-w-[760px] space-y-3">
+        <span class="font-mono text-[12.5px] uppercase tracking-[0.06em] text-[#729B96] font-medium block">
+          COMMERCIAL BENEFITS
+        </span>
+        <h2
+          class="font-serif font-normal tracking-[-0.02em] text-[#F4F1E8] m-0"
+          style="font-size: clamp(2rem, 3.5vw, 3.1rem); line-height: 1.08;"
+        >
+          Why structured WhatsApp outperforms <em class="italic text-[#D5F36B]">ad-hoc team chats.</em>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {commercialBenefits.map((benefit, idx) => (
+          <div class="rounded-[4px] border border-white/14 bg-[#FFFFFF]/[0.04] p-6 sm:p-7 space-y-3">
+            <span class="font-mono text-[12px] text-[#D5F36B] block tabular-figures">
+              0{idx + 1}
+            </span>
+            <h3 class="font-serif text-[22px] font-normal leading-[1.25] text-[#F4F1E8] m-0">
+              {benefit.title}
+            </h3>
+            <p class="font-sans text-[15px] leading-[1.65] text-[#F4F1E8]/80 m-0">
+              {benefit.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Platforms & Ecosystems We Work With (Warm Porcelain #F4F1E8 Canvas) -->
+  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26 border-b border-[#102E32]/16 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8 border-b border-[#102E32]/16">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="font-mono text-[12.5px] uppercase tracking-[0.06em] text-[#729B96] font-semibold block">
+            PLATFORMS &amp; ECOSYSTEMS WE WORK WITH
+          </span>
+          <h2
+            class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+            style="font-size: clamp(1.95rem, 3.4vw, 3rem); line-height: 1.08;"
+          >
+            Platform-agnostic setup matched to your <em class="italic text-[#102E32]/75">volume and stack.</em>
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="font-sans text-[16px] leading-[1.65] text-[#202B2B]/80 m-0">
+            We are platform-agnostic and configure the WhatsApp Business API stack that fits your team size, CRM, and message volume.
+          </p>
+        </div>
+      </div>
+
+      <div class="divide-y divide-[#102E32]/14 border border-[#102E32]/16 bg-[#FFFFFF] rounded-[4px]">
+        {platforms.map((plat, idx) => (
+          <div class="p-6 sm:px-8 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+            <div class="md:col-span-1 font-mono text-[12.5px] text-[#729B96] font-semibold tabular-figures">
+              0{idx + 1}
+            </div>
+            <div class="md:col-span-4">
+              <h3 class="font-serif text-[22px] font-normal text-[#102E32] m-0">
+                {plat.name}
+              </h3>
+            </div>
+            <div class="md:col-span-7">
+              <p class="font-sans text-[15.5px] leading-[1.65] text-[#202B2B]/85 m-0">
+                {plat.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Frequently Asked Questions (Obsidian Teal #102E32 Band) -->
+  <section id="faq" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-26 border-b border-white/12 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+      <div class="max-w-[760px] space-y-3">
+        <span class="font-mono text-[12.5px] uppercase tracking-[0.06em] text-[#729B96] font-medium block">
+          FREQUENTLY ASKED QUESTIONS
+        </span>
+        <h2
+          class="font-serif font-normal tracking-[-0.02em] text-[#F4F1E8] m-0"
+          style="font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.08;"
+        >
+          Clear answers on API setup, <em class="italic text-[#D5F36B]">Meta rules &amp; CRM sync.</em>
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/14 border-y border-white/14">
+        {faqs.map((faq, idx) => (
+          <div class="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-start">
+            <div class="lg:col-span-5 flex items-baseline gap-3">
+              <span class="font-mono text-[12.5px] text-[#D5F36B] shrink-0 tabular-figures">
+                0{idx + 1}
+              </span>
+              <h3 class="font-serif text-[22px] sm:text-[24px] font-normal leading-[1.28] text-[#F4F1E8] m-0">
+                {faq.question}
+              </h3>
+            </div>
+            <div class="lg:col-span-7">
+              <p class="font-sans text-[16px] leading-[1.7] text-[#F4F1E8]/85 m-0">
+                {faq.answer}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Closing Call to Action (Warm Porcelain #F4F1E8 Canvas / Obsidian Teal #102E32 Card) -->
+  <section class="bg-[#F4F1E8] text-[#102E32] py-20 lg:py-24 border-b border-[#102E32]/16 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+      <div class="bg-[#102E32] text-[#F4F1E8] rounded-[4px] p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-[66ch] space-y-4">
+          <span class="font-mono text-[12px] uppercase tracking-[0.06em] text-[#729B96] font-semibold block">
+            NEXT STEP
+          </span>
+          <h2
+            class="font-serif font-normal tracking-[-0.02em] text-[#F4F1E8] m-0"
+            style="font-size: clamp(1.9rem, 3.2vw, 2.85rem); line-height: 1.12;"
+          >
+            Build a WhatsApp channel that actually converts—<em class="italic text-[#D5F36B]">and stays compliant.</em>
+          </h2>
+          <p class="font-sans text-[16.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
+            Share whether you are starting fresh on the WhatsApp Business API or looking to fix low replies, manual follow-ups, or unapproved broadcasts. You will hear directly from us within one working day.
+          </p>
+        </div>
+
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center gap-2.5 shrink-0 rounded-[3px] bg-[#D5F36B] text-[#102E32] px-6 py-4 font-sans text-[15px] font-semibold hover:bg-[#F4F1E8] transition-colors"
+        >
+          <span>Request a WhatsApp Setup &amp; Growth Plan</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Executive Contact Intake -->
+  <ContactSection />
+</MarketingLayout>

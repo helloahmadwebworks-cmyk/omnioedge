@@ -10,6 +10,7 @@ import QuickAnswerBox from '../sections/QuickAnswerBox.astro';
 import StickyJumpNav from '../sections/StickyJumpNav.astro';
 import FAQ from '../sections/FAQ.astro';
 import ContactSection from '../sections/ContactSection.astro';
+import WhatsAppMarketingTemplate from './WhatsAppMarketingTemplate.astro';
 import { getDivisionPhoto, generalPhotos } from '../../lib/media/photography';
 import { buildFAQSchema } from '../../lib/seo/schema';
 import type { ServiceData, SEOData } from '../../types/content';
@@ -112,6 +113,9 @@ const jumpItems = [
 ];
 ---
 
+{service.slug === 'whatsapp-marketing' ? (
+  <WhatsAppMarketingTemplate service={service} seo={seo} breadcrumbs={breadcrumbs} customSchema={customSchema} />
+) : (
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={combinedSchemas}>
   <!-- Full-Width Visual Editorial Hero -->
   <Hero
@@ -287,3 +291,4 @@ const jumpItems = [
 
   <ContactSection />
 </MarketingLayout>
+)}

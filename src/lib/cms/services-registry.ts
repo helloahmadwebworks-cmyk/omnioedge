@@ -209,6 +209,7 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
       { slug: 'technical-seo-audit', name: 'SEO, GEO, AEO, SXO & AIO (Search & AI Visibility)', shortDesc: 'Technical, local, and bilingual optimization across Google, answer engines, AI search, and user experience.', isPopular: true },
       { slug: 'google-ads-ppc', name: 'Paid Search & Social Advertising', shortDesc: 'Targeted Google, Meta, LinkedIn, and YouTube campaigns tied to qualified pipeline and sales.', isPopular: true },
       { slug: 'whatsapp-email-lifecycle-marketing', name: 'Lifecycle & Retention Marketing', shortDesc: 'Structured WhatsApp Business and email journeys converting enquiries into repeat buyers.' },
+      { slug: 'whatsapp-marketing', name: 'WhatsApp Marketing & Automation', shortDesc: 'Official Meta API onboarding, bilingual template approvals, automated reminders, targeted broadcasts, and CRM-connected conversations.', isPopular: true },
     ],
     seo: {
       title: 'SEO, GEO, AEO, SXO & AIO Agency Dubai | Search & AI Growth — OmnioEdge',
@@ -1056,6 +1057,47 @@ export const detailedServicesData: Record<string, ServiceData> = {
     seo: {
       title: 'AI Search Optimisation Dubai & GEO Agency UAE | OmnioEdge',
       description: 'Generative Engine Optimisation (GEO) in the UAE and AI search optimisation in Dubai to earn trusted citations across ChatGPT and AI Overviews.'
+    }
+  },
+
+  'whatsapp-marketing': {
+    slug: 'whatsapp-marketing',
+    parentCategory: 'digital-marketing-seo',
+    title: 'WhatsApp Marketing & Automation',
+    category: 'Digital Marketing & SEO',
+    eyebrow: 'WHATSAPP MARKETING & AUTOMATION',
+    summary: 'In the UAE and GCC, buyers reply on WhatsApp long before they open an email. OmnioEdge sets up, integrates, and manages your entire WhatsApp Business ecosystem—from official Meta API verification and template approvals to automated reminders, targeted broadcasts, and CRM-connected conversations.',
+    valueProposition: 'Turn WhatsApp from an unmanaged inbox into a structured revenue and retention channel.',
+    deliverables: [
+      'Meta Business & WhatsApp API Onboarding',
+      'Bilingual English & Arabic Template Strategy & Approvals',
+      'Compliant Opt-In Capture & Smart Audience Segmentation',
+      'Promotions, Reminders & Lifecycle Automation Flows',
+      'CRM, E-Commerce & Ad Platform Integrations',
+      'Quality Monitoring & Plain-Language ROI Reporting'
+    ],
+    technologies: ['Meta Cloud API', 'Wati', 'Interakt', 'AiSensy', 'Respond.io', 'Zoko', 'Gupshup', 'Insighto.ai'],
+    faqs: [
+      {
+        question: 'Do we need the WhatsApp Business API, or is the free app enough?',
+        answer: 'If you have one person handling a few manual chats a day, the free app works. Once you need multiple team members on one number, approved promotional broadcasts, automated reminders, CRM sync, or AI qualification, the official WhatsApp Business API is required.'
+      },
+      {
+        question: 'How do Meta template approvals and costs work?',
+        answer: 'Every outbound promotional, utility, or authentication message outside the 24-hour customer service window requires a pre-approved Meta template. We draft, localise (English/Arabic), and manage approvals for you. Meta charges per-conversation/message fees based on category and recipient country—billed transparently with no hidden markup.'
+      },
+      {
+        question: 'Can you connect WhatsApp to our existing CRM or Shopify store?',
+        answer: 'Yes. We integrate WhatsApp with Shopify, WooCommerce, Odoo, Zoho, HubSpot, and custom webhooks so leads, order statuses, and chat history stay in one place.'
+      }
+    ],
+    relatedServices: ['whatsapp-email-lifecycle-marketing', 'google-ads-ppc', 'technical-seo-audit'],
+    relatedIndustries: ['E-Commerce & Retail', 'Real Estate', 'Healthcare', 'Hospitality'],
+    ctaTitle: 'Build a WhatsApp channel that actually converts—and stays compliant.',
+    ctaButtonText: 'Request a WhatsApp Setup & Growth Plan',
+    seo: {
+      title: 'WhatsApp Marketing & Business API UAE & GCC | OmnioEdge',
+      description: 'Official WhatsApp Business API setup, bilingual Meta template approvals, automated reminders, broadcasts, and CRM-connected flows across the UAE and GCC.'
     }
   },
 

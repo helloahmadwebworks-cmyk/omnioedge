@@ -1,0 +1,853 @@
+---
+// src/pages/case-studies.astro — Verified Case Studies Index (Top 20 Deduplicated Engagements + Slide-Over Detail Drawer)
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import { constructMetadata } from '../lib/seo/metadata';
+import caseStudiesRaw from '../data/caseStudies.json';
+
+interface CaseStudyRecord {
+  id: string;
+  title: string;
+  client: string;
+  industry: string;
+  location: string;
+  timeframe: string | null;
+  headlineMetric: string;
+  secondaryMetrics: string[];
+  summary: string;
+  challenge: string;
+  strategy: string;
+  results: string[];
+  tags: string[];
+  featured: boolean;
+  logo: string | null;
+  logoWidth: number | null;
+  logoHeight: number | null;
+}
+
+const caseStudies = caseStudiesRaw as CaseStudyRecord[];
+
+// Compute dynamic industry filter tabs with exact counts
+const industryCountMap = new Map<string, number>();
+for (const item of caseStudies) {
+  industryCountMap.set(item.industry, (industryCountMap.get(item.industry) || 0) + 1);
+}
+const industryTabs = Array.from(industryCountMap.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([name, count]) => ({ name, count }));
+
+const featuredCount = caseStudies.filter((c) => c.featured).length;
+
+const seo = constructMetadata(
+  {
+    title: 'Verified Case Studies | Growth & SEO Results — OmnioEdge',
+    description: `Explore ${caseStudies.length} deduplicated client case studies with verified Google Analytics, Search Console, revenue, and paid acquisition outcomes across global markets.`,
+  },
+  'case-studies'
+);
+
+const breadcrumbs = [{ name: 'Case Studies', url: '/case-studies/' }];
+
+const caseStudiesSchemas = [
+  {
+    '@type': 'CollectionPage',
+    '@id': 'https://omnioedge.com/case-studies/#collection',
+    name: 'OmnioEdge Verified Client Case Studies',
+    url: 'https://omnioedge.com/case-studies/',
+    description:
+      'Audited archive of 20 unique client engagements across E-Commerce, Real Estate & Architecture, Healthcare & Wellness, Industrial, Logistics, Fintech, Staffing, and Travel.',
+    mainEntity: { '@id': 'https://omnioedge.com/case-studies/#itemlist' },
+  },
+  {
+    '@type': 'ItemList',
+    '@id': 'https://omnioedge.com/case-studies/#itemlist',
+    name: 'OmnioEdge Top 20 Verified Case Studies',
+    numberOfItems: caseStudies.length,
+    itemListElement: caseStudies.map((cs, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: `${cs.client} — ${cs.headlineMetric}`,
+      description: cs.summary,
+    })),
+  },
+];
+---
+
+<MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={caseStudiesSchemas}>
+  <!-- Hero Header: Warm Porcelain #F4F1E8 + Obsidian Teal #102E32 + Newsreader -->
+  <section class="bg-[#F4F1E8] text-[#102E32] pt-14 pb-12 sm:pt-18 sm:pb-14 border-b border-[#102E32]/16 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-[#729B96]" aria-hidden="true"></span>
+            <span class="font-mono text-[12.5px] uppercase tracking-[0.06em] font-medium text-[#102E32]/80">
+              Verified Client Archive &middot; {caseStudies.length} Deduplicated Case Studies
+            </span>
+          </div>
+
+          <h1
+            class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+            style="font-size: clamp(2.4rem, 4.8vw, 4.25rem); line-height: 1.05;"
+          >
+            Audited growth across search, commerce &amp; <em class="italic text-[#102E32]/75">demand pipelines.</em>
+          </h1>
+
+          <p class="max-w-[62ch] font-sans text-[17.5px] leading-[1.65] text-[#102E32]/80 m-0">
+            Every case study below is extracted from primary Google Analytics, Search Console, SEMrush, and ad-platform records. Zero extrapolated numbers, zero duplicate accounts. Select any engagement to inspect the full challenge, execution, and verified metrics.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 lg:text-right border-t lg:border-t-0 pt-5 lg:pt-0 border-[#102E32]/14">
+          <div class="inline-flex flex-col lg:items-end gap-1.5 bg-[#102E32] text-[#F4F1E8] px-5 py-4 rounded-[4px] w-full lg:w-auto">
+            <span class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#729B96]">
+              Archive Ledger
+            </span>
+            <div class="font-serif italic text-[32px] leading-none text-[#D5F36B] tabular-figures">
+              {caseStudies.length} Unique Clients
+            </div>
+            <span class="font-sans text-[13.5px] text-[#F4F1E8]/80">
+              {featuredCount} Featured &middot; {industryTabs.length} Industry Groups
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Bar + Search + Grid -->
+  <section class="bg-[#F4F1E8] text-[#102E32] py-12 sm:py-16 min-h-[60vh]">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
+
+      <!-- Sticky Filter & Search Toolbar -->
+      <div class="bg-[#FFFFFF] border border-[#102E32]/16 rounded-[4px] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Industry Filter Tabs (horizontally scrollable on small phones, wraps cleanly on larger screens) -->
+          <div
+            role="tablist"
+            aria-label="Filter case studies by industry"
+            class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 lg:flex-wrap min-w-0 w-full lg:flex-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-industry-tab="All"
+              class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[13.5px] font-semibold transition-colors cursor-pointer bg-[#102E32] text-[#F4F1E8] border border-[#102E32]"
+            >
+              <span>All Industries</span>
+              <span class="cs-tab-count font-mono text-[11.5px] px-1.5 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#102E32] tabular-figures">
+                {caseStudies.length}
+              </span>
+            </button>
+
+            {industryTabs.map((tab) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-industry-tab={tab.name}
+                class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[13.5px] font-medium transition-colors cursor-pointer bg-[#F4F1E8] text-[#102E32] border border-[#102E32]/18 hover:border-[#102E32]"
+              >
+                <span>{tab.name}</span>
+                <span class="cs-tab-count font-mono text-[11.5px] px-1.5 py-0.5 rounded-[2px] bg-[#102E32]/10 text-[#102E32] tabular-figures">
+                  {tab.count}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <!-- Search + Reset -->
+          <div class="flex items-center gap-2.5 shrink-0 w-full lg:w-auto">
+            <div class="relative flex-1 lg:w-[270px]">
+              <label for="caseStudySearch" class="sr-only">Search case studies</label>
+              <input
+                id="caseStudySearch"
+                type="search"
+                placeholder="Search client, market, or metric..."
+                class="w-full rounded-[3px] border border-[#102E32]/22 bg-[#F4F1E8]/60 px-3.5 py-2 font-sans text-[14px] text-[#102E32] placeholder:text-[#102E32]/50 focus:outline-none focus:border-[#102E32] focus:bg-white"
+              />
+            </div>
+            <button
+              type="button"
+              id="resetCaseStudyFilters"
+              class="hidden shrink-0 rounded-[3px] border border-[#102E32]/24 bg-[#F4F1E8] px-3 py-2 font-mono text-[12px] uppercase tracking-[0.04em] text-[#102E32] hover:bg-[#D5F36B] transition-colors cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Result Status -->
+        <div class="flex items-center justify-between gap-4 pt-3 border-t border-[#102E32]/10 text-[13px] font-mono text-[#102E32]/70">
+          <span id="caseStudyCountLabel">
+            Showing {caseStudies.length} of {caseStudies.length} verified case studies
+          </span>
+          <span class="hidden sm:inline text-[#729B96]">
+            Click any card to open full breakdown
+          </span>
+        </div>
+      </div>
+
+      <!-- Case Studies Grid -->
+      <div id="caseStudiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {caseStudies.map((cs, idx) => (
+          <article
+            data-case-card
+            data-id={cs.id}
+            data-industry={cs.industry}
+            data-search={`${cs.client} ${cs.title} ${cs.industry} ${cs.location} ${cs.headlineMetric} ${cs.summary} ${cs.tags.join(' ')}`.toLowerCase()}
+            class="group flex flex-col justify-between bg-[#FFFFFF] border border-[#102E32]/16 rounded-[4px] p-6 transition-colors hover:border-[#102E32]"
+          >
+            <div class="space-y-4">
+              <!-- Card Header Meta -->
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#102E32]/12">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#729B96] shrink-0" aria-hidden="true"></span>
+                  <span class="font-mono text-[11.5px] uppercase tracking-[0.04em] text-[#102E32]/75 truncate">
+                    {cs.industry}
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  {cs.featured && (
+                    <span class="font-mono text-[10.5px] uppercase tracking-[0.05em] font-semibold px-2 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#102E32]">
+                      Featured
+                    </span>
+                  )}
+                  <span class="font-mono text-[11.5px] text-[#102E32]/75 tabular-figures">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Official Client Logo (36px-42px, local asset, wordmark fallback) -->
+              <div class="h-[42px] flex items-center">
+                {cs.logo ? (
+                  <img
+                    src={cs.logo}
+                    alt={`${cs.client} official logo`}
+                    width={cs.logoWidth ?? 160}
+                    height={cs.logoHeight ?? 38}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-[38px] w-auto max-w-[160px] object-contain object-left rounded-[2px]"
+                    onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                  />
+                ) : null}
+                <span class={`font-serif text-[17px] font-medium tracking-[-0.01em] text-[#102E32] truncate ${cs.logo ? 'hidden' : ''}`}>
+                  {cs.client.replace(/\s*\([^)]*\)\s*$/, '')}
+                </span>
+              </div>
+
+              <!-- Obsidian Teal Metric Banner -->
+              <div class="bg-[#102E32] text-[#F4F1E8] rounded-[3px] p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#729B96]">
+                    {cs.location}
+                  </span>
+                  {cs.timeframe && (
+                    <span class="font-mono text-[10.5px] text-[#F4F1E8]/70">
+                      {cs.timeframe}
+                    </span>
+                  )}
+                </div>
+                <div class="font-serif text-[21px] leading-[1.2] text-[#D5F36B]">
+                  {cs.headlineMetric}
+                </div>
+              </div>
+
+              <!-- Client & Title -->
+              <div class="space-y-2">
+                <h2 class="font-serif text-[23px] font-normal leading-[1.2] text-[#102E32] m-0">
+                  <button
+                    type="button"
+                    data-open-study={cs.id}
+                    class="text-left cursor-pointer bg-transparent border-0 p-0 font-serif text-[23px] font-normal leading-[1.2] text-[#102E32] hover:underline decoration-[#729B96] underline-offset-4"
+                  >
+                    {cs.client}
+                  </button>
+                </h2>
+                <p class="font-sans text-[14.5px] font-medium leading-[1.45] text-[#102E32]/85 m-0">
+                  {cs.title}
+                </p>
+                <p class="font-sans text-[14px] leading-[1.6] text-[#102E32]/72 m-0">
+                  {cs.summary}
+                </p>
+              </div>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {cs.tags.slice(0, 3).map((tag) => (
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded-[2px] bg-[#F4F1E8] text-[#102E32]/80 border border-[#102E32]/12">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <!-- Open Drawer Action -->
+            <div class="pt-5 mt-5 border-t border-[#102E32]/12">
+              <button
+                type="button"
+                data-open-study={cs.id}
+                class="w-full inline-flex items-center justify-between font-sans text-[14px] font-semibold text-[#102E32] bg-transparent border-0 p-0 cursor-pointer"
+              >
+                <span>Open Case Breakdown</span>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-[2px] bg-[#F4F1E8] group-hover:bg-[#D5F36B] transition-colors" aria-hidden="true">
+                  &rarr;
+                </span>
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Empty State -->
+      <div
+        id="caseStudiesEmptyState"
+        class="hidden bg-[#FFFFFF] border border-[#102E32]/18 rounded-[4px] p-10 text-center space-y-4"
+      >
+        <p class="font-serif text-[26px] text-[#102E32] m-0">
+          No matching case studies found.
+        </p>
+        <p class="font-sans text-[15px] text-[#102E32]/75 m-0">
+          Try clearing your search term or switching back to all industries.
+        </p>
+        <button
+          type="button"
+          id="emptyResetBtn"
+          class="inline-flex items-center gap-2 rounded-[3px] bg-[#102E32] text-[#F4F1E8] px-4 py-2.5 font-sans text-[14px] font-semibold hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors cursor-pointer border border-[#102E32]"
+        >
+          Show All {caseStudies.length} Case Studies
+        </button>
+      </div>
+
+      <!-- Bottom Callout to Consult with Seemant -->
+      <div class="mt-10 bg-[#102E32] text-[#F4F1E8] rounded-[4px] p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-[62ch] space-y-2">
+          <span class="font-mono text-[12px] uppercase tracking-[0.06em] text-[#729B96] block">
+            Fixed Written Scope &middot; Commercial Attribution
+          </span>
+          <h2 class="font-serif text-[28px] sm:text-[34px] font-normal leading-[1.15] text-[#F4F1E8] m-0">
+            Want this level of <em class="italic text-[#D5F36B]">verifiable rigor</em> on your pipeline?
+          </h2>
+          <p class="font-sans text-[15.5px] text-[#F4F1E8]/80 m-0">
+            Book a 20–30 minute diagnostic directly with founder Seemant (Dubai Time · GST) to review your site, search footprint, and conversion economics.
+          </p>
+        </div>
+        <a
+          href="/#book"
+          class="inline-flex items-center justify-center gap-2.5 shrink-0 rounded-[3px] bg-[#D5F36B] text-[#102E32] px-6 py-3.5 font-sans text-[14.5px] font-semibold hover:bg-[#F4F1E8] transition-colors"
+        >
+          <span>Book Diagnostic with Seemant</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div
+    id="caseStudyDrawerRoot"
+    class="fixed inset-0 z-[120] hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerClientTitle"
+  >
+    <!-- Backdrop -->
+    <div
+      id="drawerBackdrop"
+      class="fixed inset-0 bg-[#102E32]/65 opacity-0 transition-opacity duration-300"
+    ></div>
+
+    <!-- Drawer Panel -->
+    <aside
+      id="drawerPanel"
+      data-lenis-prevent
+      class="fixed top-0 right-0 h-full w-full max-w-[680px] bg-[#F4F1E8] text-[#102E32] border-l border-[#102E32]/20 shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)]"
+    >
+      <!-- Drawer Top Bar -->
+      <div class="shrink-0 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 bg-[#FFFFFF] border-b border-[#102E32]/14">
+        <div class="flex flex-wrap items-center gap-3.5 min-w-0">
+          <div id="drawerLogoWrap" class="h-[52px] flex items-center shrink-0">
+            <img
+              id="drawerLogoImg"
+              src=""
+              alt=""
+              aria-hidden="true"
+              width="180"
+              height="46"
+              class="hidden h-[46px] w-auto max-w-[200px] object-contain object-left rounded-[2px]"
+            />
+            <span id="drawerLogoFallback" class="hidden font-serif text-[18px] font-medium text-[#102E32]"></span>
+          </div>
+          <span class="hidden sm:inline text-[#102E32]/20" aria-hidden="true">|</span>
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span id="drawerIndustry" class="font-mono text-[11.5px] uppercase tracking-[0.05em] text-[#102E32] font-semibold"></span>
+            <span class="text-[#729B96]" aria-hidden="true">&middot;</span>
+            <span id="drawerLocation" class="font-mono text-[11.5px] text-[#102E32]/75"></span>
+            <span id="drawerTimeframeWrap" class="hidden items-center gap-2">
+              <span class="text-[#729B96]" aria-hidden="true">&middot;</span>
+              <span id="drawerTimeframe" class="font-mono text-[11.5px] text-[#102E32]/70"></span>
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="drawerCloseBtn"
+          aria-label="Close case study drawer"
+          class="shrink-0 w-11 h-11 rounded-[3px] border border-[#102E32]/20 bg-[#F4F1E8] text-[#102E32] hover:bg-[#D5F36B] inline-flex items-center justify-center font-sans text-[22px] leading-none cursor-pointer transition-colors"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Scrollable Drawer Body -->
+      <div id="drawerScrollBody" data-lenis-prevent class="flex-1 overflow-y-auto px-5 sm:px-8 py-6 sm:py-8 space-y-7">
+        <!-- Client & Title -->
+        <div class="space-y-2.5">
+          <div id="drawerFeaturedBadge" class="hidden">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-[0.05em] font-semibold px-2.5 py-1 rounded-[2px] bg-[#D5F36B] text-[#102E32]">
+              Featured Case Study
+            </span>
+          </div>
+          <h2 id="drawerClientTitle" class="font-serif text-[30px] sm:text-[36px] font-normal leading-[1.12] text-[#102E32] m-0"></h2>
+          <p id="drawerHeadlineTitle" class="font-sans text-[16px] font-medium leading-[1.5] text-[#102E32]/85 m-0"></p>
+        </div>
+
+        <!-- Headline Metric Hero Block -->
+        <div class="bg-[#102E32] text-[#F4F1E8] rounded-[4px] p-5 sm:p-6 space-y-3">
+          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#729B96] block">
+            Headline Verified Outcome
+          </span>
+          <div id="drawerHeadlineMetric" class="font-serif text-[28px] sm:text-[34px] leading-[1.15] text-[#D5F36B]"></div>
+          <p id="drawerSummary" class="font-sans text-[14.5px] leading-[1.6] text-[#F4F1E8]/85 m-0 pt-2 border-t border-white/14"></p>
+        </div>
+
+        <!-- Secondary Proof Strip -->
+        <div class="space-y-2.5">
+          <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#102E32]/70 m-0">
+            Secondary Verified Metrics
+          </h3>
+          <div id="drawerSecondaryMetrics" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Challenge & Strategy -->
+        <div class="grid grid-cols-1 gap-5">
+          <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-2">
+            <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#729B96] font-semibold m-0">
+              01 &middot; The Challenge
+            </h3>
+            <p id="drawerChallenge" class="font-sans text-[15px] leading-[1.65] text-[#102E32]/85 m-0"></p>
+          </div>
+
+          <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-2">
+            <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#729B96] font-semibold m-0">
+              02 &middot; Strategy &amp; Execution
+            </h3>
+            <p id="drawerStrategy" class="font-sans text-[15px] leading-[1.65] text-[#102E32]/85 m-0"></p>
+          </div>
+        </div>
+
+        <!-- Verified Results List -->
+        <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-3">
+          <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#102E32] font-semibold m-0">
+            03 &middot; Verified Results &amp; Audit Notes
+          </h3>
+          <ul id="drawerResultsList" class="space-y-2.5 list-none pl-0 m-0"></ul>
+        </div>
+
+        <!-- Tags -->
+        <div class="space-y-2">
+          <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#102E32]/70 m-0">
+            Scope Tags
+          </h3>
+          <div id="drawerTags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Prev / Next Navigation -->
+      <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-8 py-4 bg-[#FFFFFF] border-t border-[#102E32]/14">
+        <button
+          type="button"
+          id="drawerPrevBtn"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] border border-[#102E32]/22 bg-[#F4F1E8] text-[#102E32] font-sans text-[13.5px] font-semibold hover:bg-[#D5F36B] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Previous</span>
+        </button>
+
+        <span id="drawerPositionLabel" class="font-mono text-[12px] text-[#102E32]/70 tabular-figures"></span>
+
+        <button
+          type="button"
+          id="drawerNextBtn"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] border border-[#102E32] bg-[#102E32] text-[#F4F1E8] font-sans text-[13.5px] font-semibold hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <span>Next</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Embedded JSON Data for Client Filtering & Slide-Over Drawer -->
+  <script id="caseStudiesPayload" type="application/json" set:html={JSON.stringify(caseStudies)}></script>
+
+  <script is:inline>
+    (function () {
+      function initCaseStudiesExplorer() {
+        var payloadEl = document.getElementById('caseStudiesPayload');
+        var gridEl = document.getElementById('caseStudiesGrid');
+        if (!payloadEl || !gridEl || gridEl.dataset.bound === 'true') return;
+        gridEl.dataset.bound = 'true';
+
+        var allStudies = [];
+        try {
+          allStudies = JSON.parse(payloadEl.textContent || '[]');
+        } catch (e) {
+          return;
+        }
+        var studyMap = {};
+        allStudies.forEach(function (s) {
+          studyMap[s.id] = s;
+        });
+
+        var cards = Array.from(document.querySelectorAll('[data-case-card]'));
+        var tabs = Array.from(document.querySelectorAll('[data-industry-tab]'));
+        var searchInput = document.getElementById('caseStudySearch');
+        var resetBtn = document.getElementById('resetCaseStudyFilters');
+        var emptyResetBtn = document.getElementById('emptyResetBtn');
+        var emptyState = document.getElementById('caseStudiesEmptyState');
+        var countLabel = document.getElementById('caseStudyCountLabel');
+
+        var drawerRoot = document.getElementById('caseStudyDrawerRoot');
+        var drawerBackdrop = document.getElementById('drawerBackdrop');
+        var drawerPanel = document.getElementById('drawerPanel');
+        var drawerCloseBtn = document.getElementById('drawerCloseBtn');
+        var drawerPrevBtn = document.getElementById('drawerPrevBtn');
+        var drawerNextBtn = document.getElementById('drawerNextBtn');
+        var drawerScrollBody = document.getElementById('drawerScrollBody');
+
+        var activeIndustry = 'All';
+        var searchQuery = '';
+        var currentStudyId = null;
+        var lastFocusedEl = null;
+
+        function getVisibleIds() {
+          return cards
+            .filter(function (c) {
+              return !c.classList.contains('hidden');
+            })
+            .map(function (c) {
+              return c.getAttribute('data-id');
+            });
+        }
+
+        function updateFilterUI() {
+          var q = searchQuery.trim().toLowerCase();
+          var visibleCount = 0;
+
+          cards.forEach(function (card) {
+            var ind = card.getAttribute('data-industry') || '';
+            var hay = card.getAttribute('data-search') || '';
+            var matchInd = activeIndustry === 'All' || ind === activeIndustry;
+            var matchQuery = !q || hay.indexOf(q) !== -1;
+            var show = matchInd && matchQuery;
+            card.classList.toggle('hidden', !show);
+            if (show) visibleCount += 1;
+          });
+
+          tabs.forEach(function (tab) {
+            var tabInd = tab.getAttribute('data-industry-tab');
+            var isActive = tabInd === activeIndustry;
+            tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            tab.classList.toggle('bg-[#102E32]', isActive);
+            tab.classList.toggle('text-[#F4F1E8]', isActive);
+            tab.classList.toggle('border-[#102E32]', isActive);
+            tab.classList.toggle('font-semibold', isActive);
+            tab.classList.toggle('bg-[#F4F1E8]', !isActive);
+            tab.classList.toggle('text-[#102E32]', !isActive);
+            tab.classList.toggle('border-[#102E32]/18', !isActive);
+            tab.classList.toggle('font-medium', !isActive);
+
+            var badge = tab.querySelector('.cs-tab-count');
+            if (badge) {
+              badge.classList.toggle('bg-[#D5F36B]', isActive);
+              badge.classList.toggle('bg-[#102E32]/10', !isActive);
+            }
+          });
+
+          var isFiltered = activeIndustry !== 'All' || q.length > 0;
+          if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
+          if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+          gridEl.classList.toggle('hidden', visibleCount === 0);
+
+          if (countLabel) {
+            countLabel.textContent =
+              'Showing ' +
+              visibleCount +
+              ' of ' +
+              allStudies.length +
+              ' verified case studies' +
+              (activeIndustry !== 'All' ? ' · ' + activeIndustry : '');
+          }
+        }
+
+        function renderDrawerContent(study) {
+          if (!study) return;
+
+          var logoImg = document.getElementById('drawerLogoImg');
+          var logoFallback = document.getElementById('drawerLogoFallback');
+          var cleanBrand = (study.client || '').replace(/\s*\([^)]*\)\s*$/, '');
+          if (logoImg && logoFallback) {
+            if (study.logo) {
+              logoImg.onerror = function () {
+                logoImg.classList.add('hidden');
+                logoImg.setAttribute('aria-hidden', 'true');
+                logoFallback.textContent = cleanBrand;
+                logoFallback.classList.remove('hidden');
+              };
+              logoImg.src = study.logo;
+              logoImg.alt = study.client + ' official logo';
+              logoImg.removeAttribute('aria-hidden');
+              if (study.logoWidth && study.logoHeight) {
+                logoImg.setAttribute('width', String(study.logoWidth));
+                logoImg.setAttribute('height', String(study.logoHeight));
+              }
+              logoImg.classList.remove('hidden');
+              logoFallback.classList.add('hidden');
+            } else {
+              logoImg.removeAttribute('src');
+              logoImg.alt = '';
+              logoImg.setAttribute('aria-hidden', 'true');
+              logoImg.classList.add('hidden');
+              logoFallback.textContent = cleanBrand;
+              logoFallback.classList.remove('hidden');
+            }
+          }
+
+          document.getElementById('drawerIndustry').textContent = study.industry;
+          document.getElementById('drawerLocation').textContent = study.location;
+
+          var tfWrap = document.getElementById('drawerTimeframeWrap');
+          var tfEl = document.getElementById('drawerTimeframe');
+          if (study.timeframe) {
+            tfEl.textContent = study.timeframe;
+            tfWrap.classList.remove('hidden');
+            tfWrap.classList.add('inline-flex');
+          } else {
+            tfEl.textContent = '';
+            tfWrap.classList.add('hidden');
+            tfWrap.classList.remove('inline-flex');
+          }
+
+          var featBadge = document.getElementById('drawerFeaturedBadge');
+          featBadge.classList.toggle('hidden', !study.featured);
+
+          document.getElementById('drawerClientTitle').textContent = study.client;
+          document.getElementById('drawerHeadlineTitle').textContent = study.title;
+          document.getElementById('drawerHeadlineMetric').textContent = study.headlineMetric;
+          document.getElementById('drawerSummary').textContent = study.summary;
+          document.getElementById('drawerChallenge').textContent = study.challenge;
+          document.getElementById('drawerStrategy').textContent = study.strategy;
+
+          var secContainer = document.getElementById('drawerSecondaryMetrics');
+          secContainer.innerHTML = '';
+          (study.secondaryMetrics || []).forEach(function (metric) {
+            var box = document.createElement('div');
+            box.className = 'bg-[#FFFFFF] border border-[#102E32]/14 rounded-[3px] px-3.5 py-2.5 font-mono text-[12.5px] text-[#102E32] font-medium';
+            box.textContent = metric;
+            secContainer.appendChild(box);
+          });
+
+          var resList = document.getElementById('drawerResultsList');
+          resList.innerHTML = '';
+          (study.results || []).forEach(function (line) {
+            var li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5 font-sans text-[14.5px] leading-[1.6] text-[#102E32]/85';
+            var dot = document.createElement('span');
+            dot.className = 'mt-2 w-1.5 h-1.5 rounded-full bg-[#729B96] shrink-0';
+            dot.setAttribute('aria-hidden', 'true');
+            var txt = document.createElement('span');
+            txt.textContent = line;
+            li.appendChild(dot);
+            li.appendChild(txt);
+            resList.appendChild(li);
+          });
+
+          var tagsEl = document.getElementById('drawerTags');
+          tagsEl.innerHTML = '';
+          (study.tags || []).forEach(function (tag) {
+            var span = document.createElement('span');
+            span.className = 'font-mono text-[11.5px] px-2.5 py-1 rounded-[2px] bg-[#FFFFFF] text-[#102E32] border border-[#102E32]/16';
+            span.textContent = tag;
+            tagsEl.appendChild(span);
+          });
+
+          // Prev/Next navigation within currently visible list (or all studies if filtered out)
+          var navList = getVisibleIds();
+          if (navList.indexOf(study.id) === -1) {
+            navList = allStudies.map(function (s) {
+              return s.id;
+            });
+          }
+          var idx = navList.indexOf(study.id);
+          document.getElementById('drawerPositionLabel').textContent =
+            idx + 1 + ' of ' + navList.length;
+
+          if (drawerPrevBtn) {
+            drawerPrevBtn.disabled = navList.length <= 1;
+            drawerPrevBtn.dataset.targetId = navList[(idx - 1 + navList.length) % navList.length];
+          }
+          if (drawerNextBtn) {
+            drawerNextBtn.disabled = navList.length <= 1;
+            drawerNextBtn.dataset.targetId = navList[(idx + 1) % navList.length];
+          }
+
+          if (drawerScrollBody) drawerScrollBody.scrollTop = 0;
+        }
+
+        function openDrawer(studyId, skipUrlUpdate) {
+          var study = studyMap[studyId];
+          if (!study || !drawerRoot) return;
+          if (!currentStudyId) {
+            lastFocusedEl = document.activeElement;
+          }
+          currentStudyId = studyId;
+          renderDrawerContent(study);
+
+          drawerRoot.classList.remove('hidden');
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
+
+          requestAnimationFrame(function () {
+            if (drawerBackdrop) drawerBackdrop.classList.remove('opacity-0');
+            if (drawerPanel) drawerPanel.classList.remove('translate-x-full');
+          });
+
+          if (!skipUrlUpdate && window.history && window.history.replaceState) {
+            var url = new URL(window.location.href);
+            url.searchParams.set('study', studyId);
+            window.history.replaceState({}, '', url.toString());
+          }
+
+          if (drawerCloseBtn) {
+            setTimeout(function () {
+              drawerCloseBtn.focus();
+            }, 60);
+          }
+        }
+
+        function closeDrawer() {
+          if (!currentStudyId || !drawerRoot) return;
+          currentStudyId = null;
+
+          if (drawerBackdrop) drawerBackdrop.classList.add('opacity-0');
+          if (drawerPanel) drawerPanel.classList.add('translate-x-full');
+
+          document.documentElement.style.overflow = '';
+          document.body.style.overflow = '';
+
+          if (window.history && window.history.replaceState) {
+            var url = new URL(window.location.href);
+            url.searchParams.delete('study');
+            window.history.replaceState({}, '', url.toString());
+          }
+
+          setTimeout(function () {
+            if (!currentStudyId && drawerRoot) {
+              drawerRoot.classList.add('hidden');
+            }
+          }, 260);
+
+          if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+            lastFocusedEl = null;
+          }
+        }
+
+        function resetAllFilters() {
+          activeIndustry = 'All';
+          searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          updateFilterUI();
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            activeIndustry = tab.getAttribute('data-industry-tab') || 'All';
+            updateFilterUI();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            searchQuery = searchInput.value || '';
+            updateFilterUI();
+          });
+        }
+
+        if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+        if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+
+        document.addEventListener('click', function (ev) {
+          var target = ev.target && ev.target.closest ? ev.target.closest('[data-open-study]') : null;
+          if (!target) return;
+          var sid = target.getAttribute('data-open-study');
+          if (sid) openDrawer(sid);
+        });
+
+        if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+        if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+
+        if (drawerPrevBtn) {
+          drawerPrevBtn.addEventListener('click', function () {
+            var tid = drawerPrevBtn.dataset.targetId;
+            if (tid) openDrawer(tid);
+          });
+        }
+
+        if (drawerNextBtn) {
+          drawerNextBtn.addEventListener('click', function () {
+            var tid = drawerNextBtn.dataset.targetId;
+            if (tid) openDrawer(tid);
+          });
+        }
+
+        document.addEventListener('keydown', function (ev) {
+          if (!currentStudyId) return;
+          if (ev.key === 'Escape') {
+            ev.preventDefault();
+            closeDrawer();
+          } else if (ev.key === 'ArrowLeft' && document.activeElement !== searchInput) {
+            ev.preventDefault();
+            if (drawerPrevBtn && drawerPrevBtn.dataset.targetId) {
+              openDrawer(drawerPrevBtn.dataset.targetId);
+            }
+          } else if (ev.key === 'ArrowRight' && document.activeElement !== searchInput) {
+            ev.preventDefault();
+            if (drawerNextBtn && drawerNextBtn.dataset.targetId) {
+              openDrawer(drawerNextBtn.dataset.targetId);
+            }
+          }
+        });
+
+        // Open deep-linked study (?study=<id>) on load if present
+        var params = new URLSearchParams(window.location.search);
+        var initialStudy = params.get('study');
+        if (initialStudy && studyMap[initialStudy]) {
+          openDrawer(initialStudy, true);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCaseStudiesExplorer);
+      } else {
+        initCaseStudiesExplorer();
+      }
+      document.addEventListener('astro:page-load', initCaseStudiesExplorer);
+    })();
+  </script>
+</MarketingLayout>

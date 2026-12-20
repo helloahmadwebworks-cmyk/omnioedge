@@ -85,11 +85,8 @@ export function initOmnioEdgeMotion() {
       sweepRafId = requestAnimationFrame(tick);
     };
 
-    // Match responsive CSS default without load-time layout sweep
-    syncTogglePills(defaultHeroSplit);
-    if (heroHandle) {
-      heroHandle.setAttribute('aria-valuenow', String(defaultHeroSplit));
-    }
+    // Synchronize responsive default split across overlay clip-path, divider, and handle
+    applyHeroSplit(defaultHeroSplit);
 
     const toggleHandlers: Array<{ btn: HTMLButtonElement; fn: () => void }> = [];
     curtainToggles.forEach((btn) => {
@@ -110,6 +107,7 @@ export function initOmnioEdgeMotion() {
     const onHeroPointerDown = (e: PointerEvent) => {
       const targetEl = e.target as HTMLElement | null;
       if (targetEl?.closest('a, button:not([data-hero-handle])')) return;
+      if (e.pointerType !== 'touch') e.preventDefault();
 
       cancelEntranceSweep();
       const rect = heroSplit.getBoundingClientRect();
@@ -161,7 +159,7 @@ export function initOmnioEdgeMotion() {
       }
     };
 
-    heroSplit.addEventListener('pointerdown', onHeroPointerDown, { passive: true });
+    heroSplit.addEventListener('pointerdown', onHeroPointerDown);
     heroSplit.addEventListener('pointermove', onHeroPointerMove, { passive: true });
     heroSplit.addEventListener('pointerup', onHeroPointerUp, { passive: true });
     heroSplit.addEventListener('pointercancel', onHeroPointerUp, { passive: true });
@@ -182,11 +180,16 @@ export function initOmnioEdgeMotion() {
   // =========================================================================
   // 2. Mount 3D GCC Globe Lazily Near Viewport
   // =========================================================================
+  let globeHandle: GCCGlobeHandle | null = null;
   const globeCanvas = document.querySelector<HTMLCanvasElement>('[data-gcc-globe]');
   if (globeCanvas) {
-    let globeHandle: GCCGlobeHandle | null = null;
     let globeDestroyed = false;
+    let globeIdleTimer: ReturnType<typeof setTimeout> | null = null;
     const loadGlobe = () => {
+      if (globeIdleTimer) {
+        clearTimeout(globeIdleTimer);
+        globeIdleTimer = null;
+      }
       if (globeDestroyed || globeHandle) return;
       void import('./gcc-globe').then(({ mountGCCGlobe }) => {
         if (!globeDestroyed && globeCanvas.isConnected) {
@@ -195,7 +198,14 @@ export function initOmnioEdgeMotion() {
       });
     };
 
-    if ('IntersectionObserver' in window) {
+    const nearBottomViewport = globeCanvas.getBoundingClientRect().top <= window.innerHeight + 650;
+    if (nearBottomViewport || !('IntersectionObserver' in window)) {
+      loadGlobe();
+      cleanups.push(() => {
+        globeDestroyed = true;
+        globeHandle?.destroy();
+      });
+    } else {
       const globeObs = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
@@ -203,18 +213,14 @@ export function initOmnioEdgeMotion() {
             loadGlobe();
           }
         },
-        { rootMargin: '320px 0px' }
+        { rootMargin: '650px 0px' }
       );
       globeObs.observe(globeCanvas);
+      globeIdleTimer = setTimeout(loadGlobe, 1800);
       cleanups.push(() => {
         globeDestroyed = true;
+        if (globeIdleTimer) clearTimeout(globeIdleTimer);
         globeObs.disconnect();
-        globeHandle?.destroy();
-      });
-    } else {
-      loadGlobe();
-      cleanups.push(() => {
-        globeDestroyed = true;
         globeHandle?.destroy();
       });
     }
@@ -417,6 +423,7 @@ export function initOmnioEdgeMotion() {
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') e.preventDefault();
       const rect = curtain.getBoundingClientRect();
       cachedLeft = rect.left;
       cachedWidth = rect.width || 1;
@@ -453,7 +460,7 @@ export function initOmnioEdgeMotion() {
       }
     };
 
-    curtain.addEventListener('pointerdown', onPointerDown, { passive: true });
+    curtain.addEventListener('pointerdown', onPointerDown);
     curtain.addEventListener('pointermove', onPointerMove, { passive: true });
     curtain.addEventListener('pointerup', onPointerUp, { passive: true });
     curtain.addEventListener('pointercancel', onPointerUp, { passive: true });
@@ -846,116 +853,25 @@ export function initOmnioEdgeMotion() {
     gsap.registerPlugin(ScrollTrigger);
     const localCleanups: Array<() => void> = [];
 
-    // 9a. Line-by-line masked typographic reveals ([data-reveal-lines], desktop below-hero only)
+    // 9a. Subtle vertical arrival without hiding headings or splitting colors
     const isDesktopMotionViewport = window.innerWidth >= 1024;
     if (!reducedMotion && isDesktopMotionViewport) {
       document.querySelectorAll<HTMLElement>('[data-reveal-lines]').forEach((heading) => {
         if (heading.closest('#top') || heading.dataset.linesSplit === 'true') return;
         heading.dataset.linesSplit = 'true';
 
-        const wordSpans: HTMLElement[] = [];
-        const walkAndWrap = (node: ChildNode, insideEm = false) => {
-          if (node.nodeType === Node.TEXT_NODE) {
-            const text = node.textContent || '';
-            const parts = text.split(/(\s+)/);
-            const frag = document.createDocumentFragment();
-            parts.forEach((part) => {
-              if (!part) return;
-              if (/^\s+$/.test(part)) {
-                frag.appendChild(document.createTextNode(part));
-              } else {
-                const span = document.createElement('span');
-                span.className = insideEm
-                  ? 'inline-block font-serif italic text-[#D94E1F]'
-                  : 'inline-block';
-                span.textContent = part;
-                wordSpans.push(span);
-                frag.appendChild(span);
-              }
-            });
-            node.parentNode?.replaceChild(frag, node);
-          } else if (node.nodeType === Node.ELEMENT_NODE) {
-            const el = node as HTMLElement;
-            if (el.tagName === 'BR') return;
-            const isEm = insideEm || el.tagName === 'EM';
-            Array.from(el.childNodes).forEach((child) => walkAndWrap(child, isEm));
-          }
-        };
-
-        // Preserve simple span text cleanly without mutating layout metrics unexpectedly
-        const origHtml = heading.innerHTML;
-        walkAndWrap(heading, false);
-
-        if (wordSpans.length > 0 && wordSpans.length <= 28) {
-          const lineTops = wordSpans.map((s) => Math.round(s.offsetTop));
-          const lines: HTMLElement[][] = [];
-          let currentTop = lineTops[0];
-          let currentLine: HTMLElement[] = [];
-
-          wordSpans.forEach((span, idx) => {
-            if (Math.abs(lineTops[idx] - currentTop) > 8 && currentLine.length > 0) {
-              lines.push(currentLine);
-              currentLine = [span];
-              currentTop = lineTops[idx];
-            } else {
-              currentLine.push(span);
-            }
-          });
-          if (currentLine.length > 0) lines.push(currentLine);
-
-          heading.innerHTML = '';
-          const innerEls: HTMLElement[] = [];
-          lines.forEach((lineWords) => {
-            const mask = document.createElement('span');
-            mask.className = 'reveal-line-mask';
-            const inner = document.createElement('span');
-            inner.className = 'reveal-line-inner';
-            lineWords.forEach((w, wIdx) => {
-              inner.appendChild(w);
-              if (wIdx < lineWords.length - 1) {
-                inner.appendChild(document.createTextNode(' '));
-              }
-            });
-            mask.appendChild(inner);
-            heading.appendChild(mask);
-            innerEls.push(inner);
-          });
-
+        if (heading.getBoundingClientRect().top > window.innerHeight * 0.95) {
           gsap.fromTo(
-            innerEls,
-            { yPercent: 105 },
+            heading,
+            { y: 10 },
             {
-              yPercent: 0,
-              duration: 0.72,
-              ease: 'power4.out',
-              stagger: 0.06,
+              y: 0,
+              duration: 0.55,
+              ease: 'power3.out',
               clearProps: 'transform',
               scrollTrigger: {
                 trigger: heading,
-                start: 'top 90%',
-                once: true,
-              },
-            }
-          );
-
-          localCleanups.push(() => {
-            heading.innerHTML = origHtml;
-            delete heading.dataset.linesSplit;
-          });
-        } else {
-          heading.innerHTML = origHtml;
-          gsap.fromTo(
-            heading,
-            { y: 24, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.72,
-              ease: 'power4.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: heading,
-                start: 'top 90%',
+                start: 'top 95%',
                 once: true,
               },
             }
@@ -963,23 +879,25 @@ export function initOmnioEdgeMotion() {
         }
       });
 
-      // 9b. Self-drawing 1px architectural divider hairlines ([data-draw-line])
+      // 9b. Architectural divider hairlines (keep visible, subtle draw settle)
       document.querySelectorAll<HTMLElement>('[data-draw-line]').forEach((lineEl) => {
-        gsap.fromTo(
-          lineEl,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: 0.85,
-            ease: 'expo.out',
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: lineEl,
-              start: 'top 92%',
-              once: true,
-            },
-          }
-        );
+        if (lineEl.getBoundingClientRect().top > window.innerHeight * 0.95) {
+          gsap.fromTo(
+            lineEl,
+            { scaleX: 0.45 },
+            {
+              scaleX: 1,
+              duration: 0.7,
+              ease: 'expo.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: lineEl,
+                start: 'top 95%',
+                once: true,
+              },
+            }
+          );
+        }
       });
     }
 
@@ -1328,3 +1246,9 @@ export function initOmnioEdgeMotion() {
 
 document.addEventListener('astro:before-swap', destroyOmnioEdgeMotion);
 document.addEventListener('astro:page-load', initOmnioEdgeMotion);
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initOmnioEdgeMotion, { once: true });
+} else {
+  initOmnioEdgeMotion();
+}

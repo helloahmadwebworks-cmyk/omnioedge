@@ -42,6 +42,7 @@ export default defineConfig({
             'hosting-cloud-care/managed-cloud-edge-hosting',
             'digital-marketing-seo/technical-seo-audit',
             'digital-marketing-seo/google-ads-ppc',
+            'digital-marketing-seo/whatsapp-marketing',
             'digital-marketing-seo/whatsapp-email-lifecycle-marketing',
             'ui-ux-branding/brand-identity-design',
             'ui-ux-branding/creative-content-social-media',

@@ -1221,7 +1221,7 @@ export const genericPagesData: Record<string, GenericPageData> = {
     ],
     seo: {
       title: 'About OMNIOEDGE | Creative Technology & Strategic Capital',
-      description: 'Learn about OMNIOEDGE: our philosophy, integrated studio-laboratory model, and constitutional engineering standards.'
+      description: 'Learn about OmnioEdge: our Dubai and India studio-laboratory model, senior governance standards, and fixed-scope digital growth advisory for the UAE.'
     }
   },
 
@@ -1304,8 +1304,8 @@ export const genericPagesData: Record<string, GenericPageData> = {
       }
     ],
     seo: {
-      title: 'Contact OmnioEdge | Dubai, UAE & GCC Advisory',
-      description: 'Get in touch with OmnioEdge in Dubai, Abu Dhabi, and the wider GCC. Direct founder review and fixed-scope Edge Audits.'
+      title: 'Contact OmnioEdge | Dubai, UAE & GCC Growth Advisory Hub',
+      description: 'Get in touch with OmnioEdge in Dubai, Abu Dhabi, and across the GCC for direct founder review, fixed-scope Edge Audits, web builds, and digital growth.'
     }
   },
 

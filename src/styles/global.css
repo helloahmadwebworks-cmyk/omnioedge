@@ -628,8 +628,17 @@ button:focus-visible {
 }
 
 .split-curtain-handle {
-  transform: translate3d(var(--split, 52%), 0, 0);
-  will-change: transform;
+  left: var(--split, 52%);
+  transform: translateX(-50%);
+  will-change: left;
+}
+
+[data-hero-handle] {
+  touch-action: none;
+}
+
+[data-split-curtain] {
+  touch-action: pan-y;
 }
 
 /* Contextual Editorial Cursor */
@@ -763,10 +772,10 @@ button:focus-visible {
   }
 }
 
-/* Weighted Architectural Reveal & Clip-Path Curtain */
+/* Weighted Architectural Reveal & Clip-Path Curtain — visible by default so no section ever stalls blank */
 [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
+  opacity: 1;
+  transform: none;
   transition: opacity var(--motion-duration-folio) var(--motion-ease-folio), transform var(--motion-duration-folio) var(--motion-ease-folio);
 }
 
@@ -776,8 +785,8 @@ button:focus-visible {
 }
 
 [data-curtain-reveal] [data-curtain-inner] {
-  clip-path: inset(0 0 10% 0);
-  opacity: 0.92;
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
   transition: clip-path 680ms cubic-bezier(0.19, 1, 0.22, 1), opacity 520ms cubic-bezier(0.19, 1, 0.22, 1);
 }
 
@@ -932,30 +941,6 @@ button:focus-visible {
 [hidden] {
   display: none !important;
   content-visibility: hidden;
-}
-
-#capabilities,
-#ecommerce-hub,
-#deliverables,
-#selected-work,
-#verified-case-studies,
-#sectors,
-#comparison,
-#estimator,
-#book,
-#contact,
-#faq,
-footer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 620px;
-}
-
-@media (max-width: 1023px) {
-  #reality,
-  #method {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 640px;
-  }
 }
 
 /* Reserve calendar month-grid box height before lazy hydration to keep CLS = 0 */

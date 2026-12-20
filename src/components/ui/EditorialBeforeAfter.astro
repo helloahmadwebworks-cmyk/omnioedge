@@ -40,15 +40,15 @@ const {
     <slot name="after" />
   </div>
 
-  <!-- Razor-Sharp 1.5px #D94E1F Hairline Divider -->
+  <!-- Razor-Sharp 1.5px #B8390F Hairline Divider (Positioned via left: var(--split)) -->
   <div
     data-split-handle
-    class="pointer-events-none absolute inset-y-0 z-20 -translate-x-1/2"
-    style={`left: var(--split, ${initialSplit}%);`}
+    class="pointer-events-none absolute inset-y-0 z-20 w-[1.5px] bg-[#B8390F] split-curtain-handle"
   >
-    <div class="h-full w-[1.5px] bg-[#D94E1F]"></div>
-    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[4px] bg-[#D94E1F] px-3 py-1.5 font-mono text-[12px] font-medium tracking-[0.04em] text-white">
-      &harr; DRAG
+    <div class="relative h-full w-full">
+      <div class="pointer-events-auto touch-none cursor-ew-resize absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[4px] bg-[#B8390F] px-3 py-1.5 font-mono text-[12px] font-semibold tracking-[0.04em] text-white shadow-sm select-none">
+        &harr; DRAG
+      </div>
     </div>
   </div>
 </div>

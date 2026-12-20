@@ -7,7 +7,7 @@ export function constructMetadata(customSeo: Partial<SEOData>, defaultPath: stri
   const canonicalUrl = customSeo.canonical || (cleanPath ? `${siteUrl}/${cleanPath}/` : `${siteUrl}/`);
 
   return {
-    title: customSeo.title || 'Whole-Business Growth Partner UAE | Strategy, Web, SEO & Data — OmnioEdge',
+    title: customSeo.title || 'Whole-Business Growth Partner | Web, SEO & AI — OmnioEdge',
     description: customSeo.description || 'Whole-business growth partner in Dubai and the UAE uniting commercial strategy, corporate web, technical SEO, and applied AI. Start with an Edge Audit.',
     canonical: canonicalUrl,
     ogType: customSeo.ogType || 'website',

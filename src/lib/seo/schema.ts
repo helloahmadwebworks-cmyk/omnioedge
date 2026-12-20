@@ -240,7 +240,7 @@ export function buildHowToMethodSchema() {
         '@type': 'HowToStep',
         position: 3,
         name: '03 Build & Launch',
-        text: 'Senior execution uniting web engineering, bilingual SEO/GEO, and in-house AI automations alongside disclosed partners Algoscale and Insighto.ai.',
+        text: 'Senior execution uniting web engineering, bilingual SEO/GEO, WhatsApp automation, and custom workflows under single-point accountability.',
         url: `${ids.base}/#method`,
       },
       {

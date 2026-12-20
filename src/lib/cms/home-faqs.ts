@@ -21,8 +21,8 @@ export const homeFaqs: HomeFaqItem[] = [
     a: 'Rebuilding before diagnosing stalls growth around existing funnel leaks. A 14-day Edge Audit pinpoints checkout drop-offs, search gaps, tracking errors, and workflow bottlenecks first, leaving you with a ranked roadmap you can execute immediately.',
   },
   {
-    q: 'How do specialist technical partners (Algoscale & Insighto.ai) work with OmnioEdge?',
-    a: 'OmnioEdge F.Z.E. remains your single point of leadership and commercial accountability. For deep data engineering, enterprise software, or conversational AI voice workflows, dedicated teams from Algoscale and Insighto.ai deliver under one unified schedule.',
+    q: 'How are multi-disciplinary digital, web, and automation workflows governed?',
+    a: 'OmnioEdge F.Z.E. remains your single point of leadership and commercial accountability. Custom websites, bilingual SEO/GEO, creative content, CRM integrations, and automated workflows deliver under one unified written schedule.',
   },
   {
     q: 'Do we retain complete ownership of all code, ad accounts, and customer data?',

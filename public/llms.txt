@@ -7,10 +7,11 @@
 - **Founder & Lead Operator:** Seemant
 - **Primary Regions:** Dubai, Abu Dhabi, Sharjah, United Arab Emirates, Riyadh, Saudi Arabia, GCC
 - **Method:** 01 Edge Audit (1-page diagnostic) -> 02 Omni Plan (fixed scope and price in writing) -> 03 Build -> 04 Trace Report (source-to-customer attribution)
-- **Disclosed Delivery Governance:** Conversational AI intake agents and workflow automations are developed in-house; specialised software engineering, cloud data infrastructure, and voice AI are delivered openly alongside named partners (Algoscale and Insighto.ai) under fixed scope and single-point founder accountability. Complete client ownership of domains, code, and accounts.
+- **Disclosed Delivery Governance:** Conversational AI intake agents, WhatsApp Business API ecosystems, and workflow automations are developed in-house with transparent partner accountability under fixed written scope and single-point founder control. Complete client ownership of domains, code, and accounts.
 - **Contact:** seemant@omnioedge.com | +971 55 155 6206 (WhatsApp)
 - **Privacy & Legal Governance:** [Privacy Policy (UAE PDPL)](https://omnioedge.com/privacy-policy/)
 - **Complete LLM Knowledge Sheet (Full Scope & Entity Graph):** [https://omnioedge.com/llms-full.txt](https://omnioedge.com/llms-full.txt)
+- **Verified Client Case Studies (20 Unique Audits):** [https://omnioedge.com/case-studies/](https://omnioedge.com/case-studies/)
 - **Leadership & Execution Principals:** [https://omnioedge.com/team/](https://omnioedge.com/team/)
 - **Technology & Platform Stack:** [https://omnioedge.com/ecosystem/](https://omnioedge.com/ecosystem/)
 - **Client Portfolio Archive (39 Live Websites):** [https://omnioedge.com/portfolio/](https://omnioedge.com/portfolio/)
@@ -20,7 +21,7 @@
 - **E-Commerce & Marketplaces Hub:** [https://omnioedge.com/ecommerce/](https://omnioedge.com/ecommerce/)
 - **Partnerships & Referrals:** [https://omnioedge.com/partnerships/](https://omnioedge.com/partnerships/)
 
-## Streamlined 4 Divisions · 16 Core Services
+## Streamlined 4 Divisions · 17 Core Services
 
 ### 01. Web, E-Commerce & Cloud Hosting
 - [Web Design & Website Development Dubai](https://omnioedge.com/services/web-design-development/)
@@ -34,6 +35,7 @@
 - [SEO, GEO, AEO, SXO & AIO Optimization](https://omnioedge.com/services/digital-marketing-seo/technical-seo-audit/)
 - [Paid Search & Social Advertising](https://omnioedge.com/services/digital-marketing-seo/google-ads-ppc/)
 - [Marketplace & Q-Commerce Growth (Amazon, Noon, Carrefour, Talabat)](https://omnioedge.com/ecommerce/marketplace-qcommerce/)
+- [WhatsApp Marketing & Automation (UAE & GCC)](https://omnioedge.com/services/digital-marketing-seo/whatsapp-marketing/)
 - [Lifecycle & Retention Marketing (WhatsApp & Email)](https://omnioedge.com/services/digital-marketing-seo/whatsapp-email-lifecycle-marketing/)
 
 ### 03. Brand, Creative Content & Graphic Design
@@ -49,6 +51,13 @@
 - [CRM, ERP & Workflow Automation (Odoo, Zoho, HubSpot)](https://omnioedge.com/services/mobile-apps-software/crm-implementation-odoo-zoho-hubspot/)
 - [Executive Analytics & Attribution Dashboards](https://omnioedge.com/services/mobile-apps-software/power-bi-looker-executive-dashboards/)
 - [Custom Web & Mobile Software Development](https://omnioedge.com/services/mobile-apps-software/custom-saas-software/)
+
+## Audited Client Case Studies (Top 20 & 4 Featured Proof)
+- Full interactive archive of 20 deduplicated client engagements from verified analytics and search records: [https://omnioedge.com/case-studies/](https://omnioedge.com/case-studies/)
+- **NanaWall (nanawall.com · USA · Real Estate & Architecture):** 46.81% YoY Organic Revenue Growth; 342K+ Pageviews; 53K+ Organic Users; +391% MoM Total Conversions.
+- **IncrediWear (incrediwear.com · USA · Healthcare & Wellness):** 248.85% YoY Organic Sales Growth; $632,202 Annual Organic Revenue; 406K Users (+30.48% YoY); 21,954 Transactions.
+- **MyTyles (mytyles.com · India · Home Improvement & Construction):** +103.53% Organic Sessions (1.13M vs 556K); +143.62% Organic Users (566K vs 232K); +45.9% Pageviews.
+- **The Assets Advisors (theassetsadvisors.com · Dubai, UAE · Real Estate & Architecture):** $400K–$450K Client Transaction Closed from $400 Ad Spend (ROAS 1,000x+) across Google, Meta & YouTube Ads.
 
 ## Selected UAE Sector Teardowns (Edge Notes)
 - [Why UAE Ecommerce Brands Lose Margin Between Ads and Marketplaces](https://omnioedge.com/perspectives/why-uae-ecommerce-brands-lose-margin-between-ads-and-marketplaces/)

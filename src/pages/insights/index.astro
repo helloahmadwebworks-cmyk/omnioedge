@@ -28,10 +28,13 @@ const insightTabs = [
   { id: 'awards', label: 'Awards' },
 ];
 
-const seo = constructMetadata({
-  title: 'Edge Notes | UAE Commercial Teardowns & Strategy Insights | OmnioEdge',
-  description: 'Commercial teardowns for UAE and GCC founders covering ecommerce margin leakage, B2B distribution portals, fragmented agency costs, and GEO/AI search authority.',
-});
+const seo = constructMetadata(
+  {
+    title: 'Edge Notes | UAE Commercial Growth Insights — OmnioEdge',
+    description: 'Commercial teardowns for UAE and GCC founders covering ecommerce margin leakage, B2B distribution portals, fragmented agency costs, and GEO/AI search authority.',
+  },
+  'insights'
+);
 
 const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
 ---
@@ -62,9 +65,10 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
           {insightTabs.map((tab) => (
             <button
               type="button"
+              role="tab"
               data-insight-tab={tab.id}
-              aria-pressed={tab.id === 'all' ? 'true' : 'false'}
-              class={`min-h-[40px] px-4 py-1.5 rounded-[4px] font-sans text-[14px] font-medium border transition-colors cursor-pointer ${
+              aria-selected={tab.id === 'all' ? 'true' : 'false'}
+              class={`min-h-[44px] px-4 py-1.5 rounded-[4px] font-sans text-[14px] font-medium border transition-colors cursor-pointer ${
                 tab.id === 'all'
                   ? 'bg-[#111315] text-[#FAF8F5] border-[#111315]'
                   : 'bg-white text-[#3F434B] border-[#111315]/16 hover:border-[#D94E1F]'
@@ -83,7 +87,7 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
       <!-- Empty / Editorial Honesty Notice for Non-Populated Verified Categories -->
       <div data-insight-notice class="hidden mb-10 rounded-[4px] bg-white border border-[#111315]/16 p-8 space-y-2">
         <span class="font-mono text-[13px] font-medium text-[#0D6E5B] block" data-insight-notice-tag>Verified Archive Policy</span>
-        <h3 class="font-display text-2xl font-semibold text-[#111315] m-0" data-insight-notice-title></h3>
+        <h2 class="font-display text-2xl font-semibold text-[#111315] m-0" data-insight-notice-title></h2>
         <p class="font-sans text-[16px] text-[#3F434B] m-0 max-w-[62ch]" data-insight-notice-body></p>
       </div>
 
@@ -228,7 +232,7 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
         function applyCategory(cat) {
           buttons.forEach(function (btn) {
             var active = btn.getAttribute('data-insight-tab') === cat;
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
             btn.classList.toggle('bg-[#111315]', active);
             btn.classList.toggle('text-[#FAF8F5]', active);
             btn.classList.toggle('border-[#111315]', active);

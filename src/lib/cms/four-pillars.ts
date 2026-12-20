@@ -92,6 +92,9 @@ export function getFourPillars(): FourPillarDivision[] {
         pickService('digital-marketing-seo', 'whatsapp-email-lifecycle-marketing', {
           name: 'Lifecycle & Retention Marketing',
         }),
+        pickService('digital-marketing-seo', 'whatsapp-marketing', {
+          name: 'WhatsApp Marketing & Automation',
+        }),
       ],
     },
     {

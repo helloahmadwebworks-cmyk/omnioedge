@@ -8,6 +8,7 @@ import MethodSection from '../components/sections/MethodSection.astro';
 import EcommerceHubSection from '../components/sections/EcommerceHubSection.astro';
 import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
 import SelectedWorkStrip from '../components/sections/SelectedWorkStrip.astro';
+import FeaturedCaseStudiesStrip from '../components/sections/FeaturedCaseStudiesStrip.astro';
 import IndustriesSection from '../components/sections/IndustriesSection.astro';
 import ComparisonMatrix from '../components/sections/ComparisonMatrix.astro';
 import EdgeEstimator from '../components/sections/EdgeEstimator.astro';
@@ -19,8 +20,8 @@ import { buildFAQSchema, buildHowToMethodSchema } from '../lib/seo/schema';
 import { homeFaqs } from '../lib/cms/home-faqs';
 
 const seo = constructMetadata({
-  title: 'Websites, E-Commerce, SEO/GEO/SXO, Creative & Software Automation | OmnioEdge UAE',
-  description: 'OmnioEdge builds custom websites, Shopify & marketplace growth, Managed Cloud & WordPress hosting, SEO/GEO/AEO/SXO/AIO, creative content & graphic design, and software automation with AI chatbots across the UAE & GCC.',
+  title: 'Websites, E-Commerce, SEO/GEO & AI Automation | OmnioEdge',
+  description: 'OmnioEdge unites custom websites, Shopify growth, technical SEO/GEO, creative content & AI automation across the UAE & GCC. Start with an Edge Audit today.',
 });
 
 const homeSchemas = [
@@ -50,6 +51,9 @@ const homeSchemas = [
 
   <!-- 7. Selected Client Platforms Strip (ProRealtor, Libas, Usamont, WorldTrips -> /portfolio/) -->
   <SelectedWorkStrip />
+
+  <!-- 7b. Featured Audited Case Studies (4 featured: true -> /case-studies/) -->
+  <FeaturedCaseStudiesStrip />
 
   <!-- 8. Priority UAE Sectors (Lookbook Grid + Links to Real Estate & Ideology) -->
   <IndustriesSection />

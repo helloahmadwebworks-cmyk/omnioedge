@@ -20,6 +20,7 @@ interface Props {
 
 const { seo, breadcrumbs } = Astro.props;
 const pillars = getFourPillars();
+const totalCoreServices = pillars.reduce((sum, div) => sum + div.services.length, 0);
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
@@ -41,8 +42,8 @@ const pillars = getFourPillars();
   />
 
   <QuickAnswerBox
-    eyebrow="OMNIOEDGE SERVICES · 4 DIVISIONS · 16 CORE SERVICES"
-    answer="OmnioEdge delivers 16 streamlined core services across four connected divisions: Web, E-Commerce & Cloud Hosting (cloud hosting only + Managed WordPress), Search & AI Visibility (SEO, GEO, AEO, SXO & AIO), Brand, Creative Content & Graphic Designing, and Software Development & Automation (including AI chatbots and CRM integration). Every engagement begins with a 14-day Edge Audit under fixed written scope."
+    eyebrow={`OMNIOEDGE SERVICES · 4 DIVISIONS · ${totalCoreServices} CORE SERVICES`}
+    answer={`OmnioEdge delivers ${totalCoreServices} streamlined core services across four connected divisions: Web, E-Commerce & Cloud Hosting (cloud hosting only + Managed WordPress), Search & AI Visibility (SEO, GEO, AEO, SXO & AIO, and WhatsApp Marketing & Automation), Brand, Creative Content & Graphic Designing, and Software Development & Automation (including AI chatbots and CRM integration). Every engagement begins with a 14-day Edge Audit under fixed written scope.`}
     timeline="14-Day Edge Audit · 4–12w Execution"
     pricing="Fixed Written Scope & Milestones"
   />

@@ -40,6 +40,30 @@ export function mountGCCGlobe(canvas: HTMLCanvasElement): GCCGlobeHandle {
         powerPreference: 'high-performance',
       });
     } catch {
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(240, Math.floor(rect.width || 320));
+        const h = Math.max(240, Math.floor(rect.height || 320));
+        canvas.width = w;
+        canvas.height = h;
+        const cx = w / 2;
+        const cy = h / 2;
+        const r = Math.min(w, h) * 0.34;
+        ctx.strokeStyle = 'rgba(245, 239, 228, 0.18)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, r * 1.15, r * 0.42, 0.35, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(13, 110, 91, 0.65)';
+        ctx.stroke();
+        ctx.fillStyle = '#D94E1F';
+        ctx.beginPath();
+        ctx.arc(cx + r * 0.28, cy - r * 0.18, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
       return;
     }
 
@@ -257,23 +281,13 @@ export function mountGCCGlobe(canvas: HTMLCanvasElement): GCCGlobeHandle {
     };
   };
 
-  // Lazy-load Three.js globe only when user scrolls within 300px of Contact Studio
-  const mountObserver = new IntersectionObserver(
-    (entries) => {
-      if (entries[0]?.isIntersecting) {
-        mountObserver.disconnect();
-        void initGlobe();
-      }
-    },
-    { rootMargin: '300px' }
-  );
-  mountObserver.observe(canvas);
+  // Mount immediately when invoked (animations.ts already lazy-observes near viewport)
+  void initGlobe();
 
   return {
     addScrollVelocity: (vel: number) => onScrollVel?.(vel),
     destroy: () => {
       destroyed = true;
-      mountObserver.disconnect();
       innerCleanup?.();
     },
   };

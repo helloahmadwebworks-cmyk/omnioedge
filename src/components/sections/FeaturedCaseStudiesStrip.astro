@@ -1,0 +1,166 @@
+---
+// FeaturedCaseStudiesStrip.astro - Homepage Proof Strip showing ONLY the 4 featured: true verified case studies
+import caseStudies from '../../data/caseStudies.json';
+
+interface CaseStudyRecord {
+  id: string;
+  title: string;
+  client: string;
+  industry: string;
+  location: string;
+  timeframe: string | null;
+  headlineMetric: string;
+  secondaryMetrics: string[];
+  summary: string;
+  challenge: string;
+  strategy: string;
+  results: string[];
+  tags: string[];
+  featured: boolean;
+  logo: string | null;
+  logoWidth: number | null;
+  logoHeight: number | null;
+}
+
+const featuredCases = (caseStudies as CaseStudyRecord[]).filter((item) => item.featured === true);
+---
+
+<section
+  id="verified-case-studies"
+  class="bg-[#F4F1E8] text-[#102E32] py-24 lg:py-32 border-b border-[#102E32]/16 overflow-x-clip"
+>
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
+
+    <!-- Section Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#102E32]/16">
+      <div class="max-w-[780px] space-y-3">
+        <div class="inline-flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#729B96]" aria-hidden="true"></span>
+          <span class="font-mono text-[12.5px] uppercase tracking-[0.06em] font-medium text-[#102E32]/75">
+            Audited Client Outcomes &middot; Featured Proof
+          </span>
+        </div>
+        <h2
+          class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
+          style="font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.08;"
+        >
+          Verified search, commerce &amp; <em class="italic text-[#102E32]/75">pipeline results.</em>
+        </h2>
+        <p class="font-sans text-[17px] leading-[1.65] text-[#102E32]/80 max-w-[60ch] m-0">
+          Four flagship engagements drawn directly from audited Google Analytics, Search Console, and revenue records across architecture, medical recovery, home improvement, and Dubai real estate.
+        </p>
+      </div>
+
+      <a
+        href="/case-studies/"
+        class="inline-flex items-center gap-3 self-start lg:self-end shrink-0 rounded-[2px] bg-[#102E32] text-[#F4F1E8] px-5 py-3.5 font-sans text-[14.5px] font-semibold tracking-[-0.01em] hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors border border-[#102E32]"
+      >
+        <span>Explore All Case Studies</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <!-- Strictly 4 Featured Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {featuredCases.map((cs, idx) => (
+        <article class="group flex flex-col justify-between bg-[#FFFFFF] border border-[#102E32]/16 rounded-[4px] p-6 transition-colors hover:border-[#102E32]">
+          <div class="space-y-4">
+            <!-- Top Meta Bar -->
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#102E32]/12">
+              <span class="font-mono text-[11.5px] uppercase tracking-[0.04em] text-[#102E32]/70 truncate">
+                {cs.industry}
+              </span>
+              <span class="font-mono text-[11.5px] text-[#2A5C57] font-semibold shrink-0 tabular-figures">
+                0{idx + 1}
+              </span>
+            </div>
+
+            <!-- Official Client Logo (38px-44px, local asset, wordmark fallback) -->
+            <div class="h-[44px] flex items-center">
+              {cs.logo ? (
+                <img
+                  src={cs.logo}
+                  alt={`${cs.client} official logo`}
+                  width={cs.logoWidth ?? 160}
+                  height={cs.logoHeight ?? 40}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[40px] w-auto max-w-[170px] object-contain object-left rounded-[2px]"
+                  onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                />
+              ) : null}
+              <span class={`font-serif text-[17px] font-medium tracking-[-0.01em] text-[#102E32] truncate ${cs.logo ? 'hidden' : ''}`}>
+                {cs.client.replace(/\s*\([^)]*\)\s*$/, '')}
+              </span>
+            </div>
+
+            <!-- Headline Metric Callout -->
+            <div class="bg-[#102E32] text-[#F4F1E8] rounded-[3px] p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#729B96]">
+                  {cs.location}
+                </span>
+                <span class="inline-block w-2 h-2 rounded-full bg-[#D5F36B]" aria-hidden="true"></span>
+              </div>
+              <div class="font-serif text-[22px] leading-[1.2] text-[#D5F36B] font-normal">
+                {cs.headlineMetric}
+              </div>
+            </div>
+
+            <!-- Client & Summary -->
+            <div class="space-y-2">
+              <h3 class="font-serif text-[22px] font-normal leading-[1.22] text-[#102E32] m-0">
+                <a
+                  href={`/case-studies/?study=${encodeURIComponent(cs.id)}`}
+                  class="inline-block py-1 hover:underline decoration-[#729B96] underline-offset-4"
+                >
+                  {cs.client}
+                </a>
+              </h3>
+              <p class="font-sans text-[14.5px] leading-[1.6] text-[#102E32]/78 m-0">
+                {cs.summary}
+              </p>
+            </div>
+
+            <!-- Key Secondary Metrics -->
+            <ul class="space-y-1.5 pt-2 list-none pl-0 m-0 border-t border-[#102E32]/10">
+              {cs.secondaryMetrics.slice(0, 2).map((metric) => (
+                <li class="font-mono text-[12px] text-[#102E32]/80 flex items-start gap-2">
+                  <span class="text-[#729B96] shrink-0" aria-hidden="true">&bull;</span>
+                  <span>{metric}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-[#102E32]/12">
+            <a
+              href={`/case-studies/?study=${encodeURIComponent(cs.id)}`}
+              class="inline-flex items-center justify-between w-full font-sans text-[14px] font-semibold text-[#102E32] group-hover:text-[#102E32] transition-colors"
+            >
+              <span>Inspect Case Study</span>
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-[2px] bg-[#F4F1E8] group-hover:bg-[#D5F36B] transition-colors" aria-hidden="true">
+                &rarr;
+              </span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Bottom Archive Callout -->
+    <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#102E32]/14">
+      <p class="font-sans text-[15.5px] text-[#102E32]/75 m-0">
+        Inspect all 20 deduplicated client engagements across E-Commerce, Real Estate, Healthcare, Logistics, Fintech &amp; Hospitality.
+      </p>
+      <a
+        href="/case-studies/"
+        class="inline-flex items-center gap-2 font-sans text-[15px] font-semibold text-[#102E32] hover:underline decoration-[#729B96] underline-offset-4 shrink-0"
+      >
+        <span>Explore All Case Studies (/case-studies)</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+  </div>
+</section>
