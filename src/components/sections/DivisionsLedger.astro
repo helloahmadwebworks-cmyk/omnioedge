@@ -3,10 +3,11 @@
 import { getFourPillars } from '../../lib/cms/four-pillars';
 
 const divisions = getFourPillars();
+const totalCoreServices = divisions.reduce((sum, div) => sum + div.services.length, 0);
 
 const stackMap: Record<string, string[]> = {
   'web-design-development': ['Custom Websites', 'Shopify & WooCommerce', 'Cloud Hosting Only', 'Managed WordPress'],
-  'digital-marketing-seo': ['SEO, GEO, AEO, SXO & AIO', 'Paid Search & Social', 'Amazon & Noon Hub', 'WhatsApp Retention'],
+  'digital-marketing-seo': ['SEO, GEO, AEO, SXO & AIO', 'Paid Search & Social', 'Amazon & Noon Hub', 'WhatsApp Marketing & Retention'],
   'ui-ux-branding': ['Brand Strategy & UI/UX', 'Creative Content & Social', 'Graphic Designing & 3D', 'Pitch Decks & Collateral'],
   'mobile-apps-software': ['AI Chatbots & Voice AI', 'Odoo / Zoho / HubSpot CRM', 'Analytics Dashboards', 'Custom Web Software'],
 };
@@ -55,7 +56,7 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
       </div>
 
       <a href="/services/" class="arch-link shrink-0 self-start lg:self-end">
-        <span>Browse all 16 core capabilities &rarr;</span>
+        <span>Browse all {totalCoreServices} core capabilities &rarr;</span>
       </a>
     </div>
 
@@ -135,10 +136,9 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
                       <li>
                         <a
                           href={srv.href}
-                          class="inline-flex items-center justify-between w-full py-1.5 font-sans text-[15px] font-medium text-[#111315] border-b border-[#111315]/10 hover:text-[#D94E1F] hover:border-[#D94E1F] transition-colors"
+                          class="cap-service-link inline-flex items-center justify-between w-full py-1.5 font-sans text-[15px] font-medium text-[#111315] border-b border-[#111315]/10 hover:text-[#D94E1F] hover:border-[#D94E1F] transition-colors"
                         >
-                          <span>{srv.name}</span>
-                          <span aria-hidden="true">&rarr;</span>
+                          {srv.name}
                         </a>
                       </li>
                     ))}
@@ -158,47 +158,53 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
 
   </div>
 
-  <!-- Desktop Cursor-Following Physics-Lagged Floating Preview Window (0.35s Lag, Velocity Tilt, Clip-Path Wipe) -->
+  <!-- Desktop Cursor-Following Physics-Lagged Floating Preview Window (hydrated lazily on desktop hover only) -->
   <div
     id="capabilitiesCursorPreview"
     data-cursor-preview
     aria-hidden="true"
     class="hidden lg:block cursor-float-preview rounded-[4px] bg-[#0B1215] text-[#F5EFE4] border border-[#C99A45]/35 overflow-hidden"
   >
-    <div class="relative aspect-[16/11] bg-[#0B1215]" data-cursor-preview-screen>
-      {divisions.map((div, idx) => {
-        const meta = previewMeta[div.slug] || previewMeta['web-design-development'];
-        return (
-          <div
-            data-cursor-slide={idx}
-            class={`absolute inset-0 p-5 flex flex-col justify-between transition-opacity duration-200 ${idx === 0 ? 'opacity-100' : 'opacity-0'}`}
-          >
-            <div class="flex items-center justify-between border-b border-white/14 pb-2.5 font-mono text-[11.5px] text-[#F5EFE4]/75">
-              <span>{meta.label}</span>
-              <span class="text-[#E04515]">OMNIOEDGE</span>
-            </div>
+    <div class="relative aspect-[16/11] bg-[#0B1215]" data-cursor-preview-screen></div>
+  </div>
+  <template id="capabilitiesCursorTpl">
+    {divisions.map((div, idx) => {
+      const meta = previewMeta[div.slug] || previewMeta['web-design-development'];
+      return (
+        <div
+          data-cursor-slide={idx}
+          class={`absolute inset-0 p-5 flex flex-col justify-between transition-opacity duration-200 ${idx === 0 ? 'opacity-100' : 'opacity-0'}`}
+        >
+          <div class="flex items-center justify-between border-b border-white/14 pb-2.5 font-mono text-[11.5px] text-[#F5EFE4]/75">
+            <span>{meta.label}</span>
+            <span class="text-[#E04515]">OMNIOEDGE</span>
+          </div>
 
-            <div class="my-auto space-y-1.5">
-              <div class="font-serif italic text-[28px] leading-[1.05]" style={`color: ${meta.accent};`}>
-                {meta.stat}
-              </div>
-              <div class="font-sans text-[13.5px] text-[#F5EFE4]/84">
-                {meta.sub}
-              </div>
+          <div class="my-auto space-y-1.5">
+            <div class="font-serif italic text-[28px] leading-[1.05]" style={`color: ${meta.accent};`}>
+              {meta.stat}
             </div>
-
-            <div class="border-t border-white/12 pt-2.5 flex items-center justify-between font-mono text-[11px] text-[#F5EFE4]/60">
-              <span>FIXED WRITTEN SCOPE</span>
-              <span class="text-[#C99A45]">INSPECT &rarr;</span>
+            <div class="font-sans text-[13.5px] text-[#F5EFE4]/84">
+              {meta.sub}
             </div>
           </div>
-        );
-      })}
-    </div>
-  </div>
+
+          <div class="border-t border-white/12 pt-2.5 flex items-center justify-between font-mono text-[11px] text-[#F5EFE4]/60">
+            <span>FIXED WRITTEN SCOPE</span>
+            <span class="text-[#C99A45]">INSPECT &rarr;</span>
+          </div>
+        </div>
+      );
+    })}
+  </template>
 </section>
 
 <style>
+  .cap-service-link::after {
+    content: "\2192";
+    margin-left: 0.75rem;
+    flex-shrink: 0;
+  }
   .cap-row.is-open {
     border-left: 3px solid #E04515;
   }

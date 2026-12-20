@@ -1,6 +1,39 @@
 @import "tailwindcss";
 @import "./design-tokens.css";
 
+/* Self-Hosted Lean Latin Variable Webfonts (Zero External Roundtrip + Instant Swap) */
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-italic.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2-variations");
+}
+
 /* Metric-Matched Fallback Fonts to Eliminate FOUT/FOIT Layout Shifts (CLS = 0) */
 @font-face {
   font-family: "Plus Jakarta Sans Fallback";
@@ -74,10 +107,10 @@
   --color-deep-ember: #0B1215;
 
   /* Typography Families */
-  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader Variable', 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 }
 
 :root {
@@ -93,10 +126,10 @@
   --color-ember-dot: #E04515;
   --color-status-green: #0A4A3E;
 
-  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader Variable', 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 }
 
 /* Enforce readable 14px minimum floor on legacy text-xs metadata */
@@ -170,7 +203,7 @@ body::before {
   mix-blend-mode: multiply;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
   body::before {
     display: none;
   }
@@ -188,7 +221,6 @@ body::before {
     color: #111315;
     margin: 0 0 0.45em;
     overflow-wrap: break-word;
-    text-wrap: balance;
   }
 
   h2 {
@@ -199,7 +231,6 @@ body::before {
     color: #111315;
     margin: 0 0 0.45em;
     overflow-wrap: break-word;
-    text-wrap: balance;
   }
 
   h3,
@@ -212,8 +243,11 @@ body::before {
     color: #111315;
     margin: 0 0 0.4em;
     overflow-wrap: break-word;
-    text-wrap: balance;
   }
+}
+
+@view-transition {
+  navigation: auto;
 }
 
 .arch-display {
@@ -224,7 +258,6 @@ body::before {
   letter-spacing: -0.03em;
   color: #111315;
   overflow-wrap: break-word;
-  text-wrap: balance;
 }
 
 .arch-heading {
@@ -235,7 +268,6 @@ body::before {
   letter-spacing: -0.025em;
   color: #111315;
   overflow-wrap: break-word;
-  text-wrap: balance;
 }
 
 .arch-eyebrow {
@@ -348,21 +380,21 @@ p {
 
   .btn-roll-primary:hover,
   .btn-roll-primary:focus-visible {
-    background-color: #E04515;
-    border-color: #E04515;
+    background-color: #C4380E;
+    border-color: #C4380E;
     color: #FFFFFF !important;
   }
 
   .btn-roll-ember {
-    background-color: #E04515;
+    background-color: #C4380E;
     color: #FFFFFF !important;
-    border: 1px solid #E04515;
+    border: 1px solid #C4380E;
   }
 
   .btn-roll-ember:hover,
   .btn-roll-ember:focus-visible {
-    background-color: #C4380E;
-    border-color: #C4380E;
+    background-color: #A62D09;
+    border-color: #A62D09;
   }
 
   .btn-roll-secondary {
@@ -386,8 +418,8 @@ p {
 
   .btn-roll-ghost-dark:hover,
   .btn-roll-ghost-dark:focus-visible {
-    background-color: #E04515;
-    border-color: #E04515;
+    background-color: #C4380E;
+    border-color: #C4380E;
     color: #FFFFFF !important;
   }
 
@@ -587,7 +619,7 @@ button:focus-visible {
 .split-curtain-stage {
   position: relative;
   --split: 52%;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .split-curtain-overlay {
@@ -596,9 +628,8 @@ button:focus-visible {
 }
 
 .split-curtain-handle {
-  left: var(--split, 52%);
-  transform: translateX(-50%);
-  will-change: left;
+  transform: translate3d(var(--split, 52%), 0, 0);
+  will-change: transform;
 }
 
 /* Contextual Editorial Cursor */
@@ -895,4 +926,52 @@ button:focus-visible {
   .editorial-cursor {
     display: none !important;
   }
+}
+
+/* Mobile & Offscreen Layout Containment: Skip Layout/Paint for offscreen sections without CLS */
+[hidden] {
+  display: none !important;
+  content-visibility: hidden;
+}
+
+#capabilities,
+#ecommerce-hub,
+#deliverables,
+#selected-work,
+#verified-case-studies,
+#sectors,
+#comparison,
+#estimator,
+#book,
+#contact,
+#faq,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+
+@media (max-width: 1023px) {
+  #reality,
+  #method {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+}
+
+/* Reserve calendar month-grid box height before lazy hydration to keep CLS = 0 */
+[data-cal-grid] {
+  min-height: 274px;
+}
+
+/* Single-node browser dots (replaces 3 nested spans per preview card) */
+.preview-dots {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 22px;
+  border-radius: 9999px;
+  background-color: rgba(11, 18, 21, 0.3);
+  box-shadow:
+    11px 0 0 rgba(11, 18, 21, 0.2),
+    22px 0 0 rgba(11, 18, 21, 0.12);
 }

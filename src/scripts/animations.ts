@@ -1,4 +1,4 @@
-import { mountGCCGlobe, type GCCGlobeHandle } from './gcc-globe';
+import type { GCCGlobeHandle } from './gcc-globe';
 
 let activeCleanup: (() => void) | null = null;
 
@@ -30,7 +30,7 @@ export function initOmnioEdgeMotion() {
     let heroRectWidth = 1;
     let heroRafId = 0;
     let pendingHeroClientX = 0;
-    let sweepTween: { kill: () => void } | null = null;
+    let sweepRafId = 0;
 
     const syncTogglePills = (pct: number) => {
       const alignedActive = pct <= 50;
@@ -39,7 +39,7 @@ export function initOmnioEdgeMotion() {
         const isActive = (mode === 'aligned' && alignedActive) || (mode === 'disconnected' && !alignedActive);
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         btn.classList.toggle('bg-[#0B1215]', isActive);
-        btn.classList.toggle('text-[#C99A45]', isActive);
+        btn.classList.toggle('text-[#E2B764]', isActive);
         btn.classList.toggle('bg-transparent', !isActive);
         btn.classList.toggle('text-[#0B1215]', !isActive);
       });
@@ -55,70 +55,40 @@ export function initOmnioEdgeMotion() {
     };
 
     const cancelEntranceSweep = () => {
-      if (sweepTween) {
-        sweepTween.kill();
-        sweepTween = null;
+      if (sweepRafId) {
+        cancelAnimationFrame(sweepRafId);
+        sweepRafId = 0;
       }
     };
 
-    const animateHeroTo = (targetPct: number, duration = 0.55) => {
+    const animateHeroTo = (targetPct: number, duration = 0.42) => {
       cancelEntranceSweep();
       if (reducedMotion) {
         applyHeroSplit(targetPct);
         return;
       }
-      const state = { split: currentHeroSplit };
-      void import('gsap').then(({ default: gsapLib }) => {
+      const startPct = currentHeroSplit;
+      const delta = targetPct - startPct;
+      const startTime = performance.now();
+      const durationMs = Math.max(120, duration * 1000);
+      const tick = (now: number) => {
         if (!heroSplit.isConnected) return;
-        sweepTween = gsapLib.to(state, {
-          split: targetPct,
-          duration,
-          ease: 'expo.out',
-          onUpdate: () => applyHeroSplit(state.split),
-          onComplete: () => {
-            sweepTween = null;
-          },
-        });
-      });
+        const t = Math.min(1, (now - startTime) / durationMs);
+        const eased = 1 - Math.pow(1 - t, 3);
+        applyHeroSplit(startPct + delta * eased);
+        if (t < 1) {
+          sweepRafId = requestAnimationFrame(tick);
+        } else {
+          sweepRafId = 0;
+        }
+      };
+      sweepRafId = requestAnimationFrame(tick);
     };
 
-    // Subtle 1-time micro-nudge at 55% on desktop (or clean sweep 55% -> 8% on mobile)
-    if (!reducedMotion) {
-      applyHeroSplit(55);
-      void import('gsap').then(({ default: gsapLib }) => {
-        if (!heroSplit.isConnected || isDraggingHero) return;
-        const nudgeState = { split: 55 };
-        const tl = gsapLib.timeline({
-          onComplete: () => {
-            sweepTween = null;
-          },
-        });
-        if (isNarrowMobile) {
-          tl.to(nudgeState, {
-            split: 8,
-            duration: 0.95,
-            delay: 0.2,
-            ease: 'expo.out',
-            onUpdate: () => applyHeroSplit(nudgeState.split),
-          });
-        } else {
-          tl.to(nudgeState, {
-            split: 59,
-            duration: 0.45,
-            delay: 0.3,
-            ease: 'sine.out',
-            onUpdate: () => applyHeroSplit(nudgeState.split),
-          }).to(nudgeState, {
-            split: 55,
-            duration: 0.55,
-            ease: 'sine.inOut',
-            onUpdate: () => applyHeroSplit(nudgeState.split),
-          });
-        }
-        sweepTween = tl;
-      });
-    } else {
-      applyHeroSplit(defaultHeroSplit);
+    // Match responsive CSS default without load-time layout sweep
+    syncTogglePills(defaultHeroSplit);
+    if (heroHandle) {
+      heroHandle.setAttribute('aria-valuenow', String(defaultHeroSplit));
     }
 
     const toggleHandlers: Array<{ btn: HTMLButtonElement; fn: () => void }> = [];
@@ -210,13 +180,44 @@ export function initOmnioEdgeMotion() {
   }
 
   // =========================================================================
-  // 2. Mount 3D GCC Globe
+  // 2. Mount 3D GCC Globe Lazily Near Viewport
   // =========================================================================
   const globeCanvas = document.querySelector<HTMLCanvasElement>('[data-gcc-globe]');
-  let globeHandle: GCCGlobeHandle | null = null;
   if (globeCanvas) {
-    globeHandle = mountGCCGlobe(globeCanvas);
-    cleanups.push(() => globeHandle?.destroy());
+    let globeHandle: GCCGlobeHandle | null = null;
+    let globeDestroyed = false;
+    const loadGlobe = () => {
+      if (globeDestroyed || globeHandle) return;
+      void import('./gcc-globe').then(({ mountGCCGlobe }) => {
+        if (!globeDestroyed && globeCanvas.isConnected) {
+          globeHandle = mountGCCGlobe(globeCanvas);
+        }
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const globeObs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            globeObs.disconnect();
+            loadGlobe();
+          }
+        },
+        { rootMargin: '320px 0px' }
+      );
+      globeObs.observe(globeCanvas);
+      cleanups.push(() => {
+        globeDestroyed = true;
+        globeObs.disconnect();
+        globeHandle?.destroy();
+      });
+    } else {
+      loadGlobe();
+      cleanups.push(() => {
+        globeDestroyed = true;
+        globeHandle?.destroy();
+      });
+    }
   }
 
   // =========================================================================
@@ -475,7 +476,7 @@ export function initOmnioEdgeMotion() {
     const capRows = Array.from(capLedger.querySelectorAll<HTMLElement>('[data-cap-row]'));
     let activeCapIdx = 0;
 
-    const setCapRow = async (targetIdx: number, toggleIfOpen = true) => {
+    const setCapRow = (targetIdx: number, toggleIfOpen = true) => {
       const targetRow = capRows[targetIdx];
       if (!targetRow) return;
       const isAlreadyOpen = targetRow.classList.contains('is-open');
@@ -483,13 +484,6 @@ export function initOmnioEdgeMotion() {
 
       const nextOpen = isAlreadyOpen && toggleIfOpen ? -1 : targetIdx;
       activeCapIdx = nextOpen;
-
-      let gsapLib: typeof import('gsap').default | null = null;
-      if (!reducedMotion) {
-        try {
-          ({ default: gsapLib } = await import('gsap'));
-        } catch {}
-      }
 
       capRows.forEach((row, idx) => {
         const open = idx === nextOpen;
@@ -501,39 +495,34 @@ export function initOmnioEdgeMotion() {
         row.classList.toggle('bg-[#EFE6D8]', open);
         trig.setAttribute('aria-expanded', open ? 'true' : 'false');
 
-        if (reducedMotion || !gsapLib) {
+        if (reducedMotion) {
+          panel.style.transition = 'none';
           panel.style.height = open ? 'auto' : '0px';
           panel.style.opacity = open ? '1' : '0';
           panel.style.overflow = open ? 'visible' : 'hidden';
           return;
         }
 
+        panel.style.transition = 'height 380ms cubic-bezier(0.19, 1, 0.22, 1), opacity 280ms ease';
         if (open) {
-          gsapLib.killTweensOf(panel);
           panel.style.overflow = 'hidden';
-          const measured = panel.scrollHeight;
-          gsapLib.to(panel, {
-            height: measured,
-            opacity: 1,
-            duration: 0.42,
-            ease: 'expo.out',
-            onComplete: () => {
-              if (row.classList.contains('is-open')) {
-                panel.style.height = 'auto';
-                panel.style.overflow = 'visible';
-              }
-            },
-          });
+          panel.style.height = `${panel.scrollHeight}px`;
+          panel.style.opacity = '1';
+          const onEnd = () => {
+            if (row.classList.contains('is-open')) {
+              panel.style.height = 'auto';
+              panel.style.overflow = 'visible';
+            }
+          };
+          panel.addEventListener('transitionend', onEnd, { once: true });
         } else {
-          gsapLib.killTweensOf(panel);
-          panel.style.height = `${panel.offsetHeight}px`;
+          if (panel.style.height === 'auto') {
+            panel.style.height = `${panel.offsetHeight}px`;
+            void panel.offsetHeight;
+          }
           panel.style.overflow = 'hidden';
-          gsapLib.to(panel, {
-            height: 0,
-            opacity: 0,
-            duration: 0.34,
-            ease: 'expo.out',
-          });
+          panel.style.height = '0px';
+          panel.style.opacity = '0';
         }
       });
     };
@@ -701,6 +690,27 @@ export function initOmnioEdgeMotion() {
       cleanups.push(() => btn.removeEventListener('click', onSetupClick));
     });
 
+    // Skip eager load-time layout/style recalculation; sync once near viewport or on interaction
+    let estSynced = false;
+    const syncEstimatorOnce = () => {
+      if (estSynced) return;
+      estSynced = true;
+      recalculate(false);
+    };
+    if ('IntersectionObserver' in window) {
+      const estObs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            estObs.disconnect();
+            syncEstimatorOnce();
+          }
+        },
+        { rootMargin: '350px' }
+      );
+      estObs.observe(estimator);
+      cleanups.push(() => estObs.disconnect());
+    }
+
     const onSendClick = () => {
       const { rev, spend, profile, annualRecoverable, leakagePct, paybackDays } = computeTargets();
       const formEl = document.getElementById('edgeAuditForm') as HTMLFormElement | null;
@@ -740,7 +750,6 @@ export function initOmnioEdgeMotion() {
 
     sendBtn?.addEventListener('click', onSendClick);
     cleanups.push(() => sendBtn?.removeEventListener('click', onSendClick));
-    recalculate(false);
   }
 
   // =========================================================================
@@ -837,10 +846,11 @@ export function initOmnioEdgeMotion() {
     gsap.registerPlugin(ScrollTrigger);
     const localCleanups: Array<() => void> = [];
 
-    // 9a. Line-by-line masked typographic reveals ([data-reveal-lines])
-    if (!reducedMotion) {
+    // 9a. Line-by-line masked typographic reveals ([data-reveal-lines], desktop below-hero only)
+    const isDesktopMotionViewport = window.innerWidth >= 1024;
+    if (!reducedMotion && isDesktopMotionViewport) {
       document.querySelectorAll<HTMLElement>('[data-reveal-lines]').forEach((heading) => {
-        if (heading.dataset.linesSplit === 'true') return;
+        if (heading.closest('#top') || heading.dataset.linesSplit === 'true') return;
         heading.dataset.linesSplit = 'true';
 
         const wordSpans: HTMLElement[] = [];
@@ -873,16 +883,6 @@ export function initOmnioEdgeMotion() {
         };
 
         // Preserve simple span text cleanly without mutating layout metrics unexpectedly
-        const inHero = Boolean(heading.closest('#top'));
-        if (inHero) {
-          gsap.fromTo(
-            heading,
-            { y: 22, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.75, ease: 'power4.out' }
-          );
-          return;
-        }
-
         const origHtml = heading.innerHTML;
         walkAndWrap(heading, false);
 
@@ -923,14 +923,13 @@ export function initOmnioEdgeMotion() {
 
           gsap.fromTo(
             innerEls,
-            { yPercent: 105, opacity: 0.01 },
+            { yPercent: 105 },
             {
               yPercent: 0,
-              opacity: 1,
-              duration: 0.75,
+              duration: 0.72,
               ease: 'power4.out',
-              stagger: 0.065,
-              clearProps: 'transform,opacity',
+              stagger: 0.06,
+              clearProps: 'transform',
               scrollTrigger: {
                 trigger: heading,
                 start: 'top 90%',
@@ -1112,8 +1111,12 @@ export function initOmnioEdgeMotion() {
       // 9e. Physics-Lagged Cursor-Following Floating Preview Window (DivisionsLedger)
       const cursorPreview = document.getElementById('capabilitiesCursorPreview');
       const cursorPreviewScreen = cursorPreview?.querySelector<HTMLElement>('[data-cursor-preview-screen]');
+      const cursorTpl = document.getElementById('capabilitiesCursorTpl') as HTMLTemplateElement | null;
       const capLedgerDesktop = document.querySelector<HTMLElement>('[data-cap-ledger]');
-      if (cursorPreview && capLedgerDesktop && supportsHover && !reducedMotion) {
+      if (cursorPreview && cursorPreviewScreen && capLedgerDesktop && supportsHover && !reducedMotion) {
+        if (cursorTpl && cursorPreviewScreen.childElementCount === 0) {
+          cursorPreviewScreen.appendChild(cursorTpl.content.cloneNode(true));
+        }
         const slides = Array.from(cursorPreview.querySelectorAll<HTMLElement>('[data-cursor-slide]'));
         const rows = Array.from(capLedgerDesktop.querySelectorAll<HTMLElement>('[data-cap-row]'));
         const px = gsap.quickTo(cursorPreview, 'x', { duration: 0.35, ease: 'power3.out' });
@@ -1273,10 +1276,46 @@ export function initOmnioEdgeMotion() {
     };
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => void hydrateMotionSystems(), { once: true });
-  } else {
-    mountTimer = setTimeout(() => void hydrateMotionSystems(), 16);
+  const isDesktopLayout = window.innerWidth >= 1024;
+  const hasDesktopFeatures =
+    isDesktopLayout &&
+    Boolean(
+      document.querySelector('[data-method-cinema], [data-draw-line], [data-parallax-depth], #capabilitiesCursorPreview, [data-reveal-lines]')
+    );
+
+  if (hasDesktopFeatures) {
+    const triggerMotionHydrate = () => {
+      if (cancelled || heavyLoaded) return;
+      void hydrateMotionSystems();
+    };
+
+    const scheduleIdle = () => {
+      const idleWindow = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (typeof idleWindow.requestIdleCallback === 'function') {
+        const idleId = idleWindow.requestIdleCallback(triggerMotionHydrate, { timeout: 2200 });
+        cleanups.push(() => idleWindow.cancelIdleCallback?.(idleId));
+      } else {
+        mountTimer = setTimeout(triggerMotionHydrate, 900);
+      }
+    };
+
+    const onFirstInteract = () => triggerMotionHydrate();
+    window.addEventListener('scroll', onFirstInteract, { once: true, passive: true });
+    window.addEventListener('pointerdown', onFirstInteract, { once: true, passive: true });
+    cleanups.push(() => {
+      window.removeEventListener('scroll', onFirstInteract);
+      window.removeEventListener('pointerdown', onFirstInteract);
+    });
+
+    if (document.readyState === 'complete') {
+      scheduleIdle();
+    } else {
+      window.addEventListener('load', scheduleIdle, { once: true });
+      cleanups.push(() => window.removeEventListener('load', scheduleIdle));
+    }
   }
 
   activeCleanup = () => {

@@ -30,11 +30,7 @@ const {
   {(chromeLabelLeft || chromeLabelCenter || chromeLabelRight) && (
     <div class="h-[38px] px-3.5 border-b border-[#111315]/12 bg-[#FAF8F5] flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0 shrink-0">
-        <div class="flex items-center gap-1.5" aria-hidden="true">
-          <span class="w-[6px] h-[6px] rounded-full bg-[#111315]/30"></span>
-          <span class="w-[6px] h-[6px] rounded-full bg-[#111315]/20"></span>
-          <span class="w-[6px] h-[6px] rounded-full bg-[#111315]/12"></span>
-        </div>
+        <span class="preview-dots shrink-0" aria-hidden="true"></span>
         {chromeLabelLeft && (
           <span class="font-mono text-[11.5px] text-[#5C5E63] hidden sm:inline">
             {chromeLabelLeft}

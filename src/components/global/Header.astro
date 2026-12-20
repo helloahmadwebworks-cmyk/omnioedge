@@ -4,6 +4,7 @@ import { getFourPillars } from '../../lib/cms/four-pillars';
 import { siteConfig } from '../../lib/site-config';
 
 const divisions = getFourPillars();
+const totalCoreServices = divisions.reduce((sum, div) => sum + div.services.length, 0);
 
 const sectorMenuItems = [
   { label: 'Real Estate Brokerage Arm', desc: 'Brand, 3D, GEO, AI & CRM pipelines', href: '/industries/real-estate/' },
@@ -56,7 +57,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       >
         <span>Services</span>
         <span class="inline-flex items-center justify-center rounded-[2px] border border-[#0B1215]/18 bg-[#EFE6D8] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#0B1215] tabular-figures">
-          16
+          {totalCoreServices}
         </span>
       </button>
 
@@ -196,8 +197,8 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       <button
         id="archMenuToggle"
         type="button"
-        class="min-h-[42px] px-3.5 sm:px-4 rounded-[4px] border border-[#111315]/20 bg-white text-[#111315] hover:border-[#111315] transition-colors inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
-        aria-label="Open Complete Directory"
+        class="min-h-[44px] px-3.5 sm:px-4 rounded-[4px] border border-[#111315]/20 bg-white text-[#111315] hover:border-[#111315] transition-colors inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
+        aria-label="Index — Open Complete Services Directory"
         aria-expanded="false"
       >
         <span class="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
@@ -232,7 +233,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#E04515]">.</span>
         </a>
         <span class="hidden sm:inline-block font-mono text-[13px] text-white/60 tabular-figures">
-          4 Divisions &middot; 16 Core Services
+          4 Divisions &middot; {totalCoreServices} Core Services
         </span>
       </div>
 
@@ -256,17 +257,17 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
             Dedicated Arms &amp; Hubs
           </span>
           <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/industries/real-estate/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Real Estate Marketing Arm</span><span class="text-[15px]">&rarr;</span>
+            <a href="/industries/real-estate/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Real Estate Marketing Arm
             </a>
-            <a href="/industries/consultants-advisory/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Consultants &amp; Advisory Arm</span><span class="text-[15px]">&rarr;</span>
+            <a href="/industries/consultants-advisory/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Consultants &amp; Advisory Arm
             </a>
-            <a href="/ecommerce/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>E-Commerce &amp; Marketplaces Hub</span><span class="text-[15px]">&rarr;</span>
+            <a href="/ecommerce/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              E-Commerce &amp; Marketplaces Hub
             </a>
-            <a href="/partnerships/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Partnerships &amp; Referrals</span><span class="text-[15px]">&rarr;</span>
+            <a href="/partnerships/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Partnerships &amp; Referrals
             </a>
           </nav>
         </div>
@@ -277,26 +278,26 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
             Proof &amp; Thinking
           </span>
           <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/portfolio/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Portfolio &amp; Case Studies</span><span class="text-[15px]">&rarr;</span>
+            <a href="/portfolio/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Portfolio &amp; Case Studies
             </a>
-            <a href="/services/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>All 16 Core Services</span><span class="text-[15px]">&rarr;</span>
+            <a href="/services/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              All {totalCoreServices} Core Services
             </a>
-            <a href="/insights/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Insights &amp; Guides</span><span class="text-[15px]">&rarr;</span>
+            <a href="/insights/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Insights &amp; Guides
             </a>
-            <a href="/ideology/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Our Ideology &amp; 4-Step Method</span><span class="text-[15px]">&rarr;</span>
+            <a href="/ideology/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Our Ideology &amp; 4-Step Method
             </a>
-            <a href="/team/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Leadership &amp; Team</span><span class="text-[15px]">&rarr;</span>
+            <a href="/team/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Leadership &amp; Team
             </a>
-            <a href="/subscribe/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>Subscribe to Edge Notes</span><span class="text-[15px]">&rarr;</span>
+            <a href="/subscribe/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Subscribe to Edge Notes
             </a>
-            <a href="/about/" class="drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              <span>About OmnioEdge</span><span class="text-[15px]">&rarr;</span>
+            <a href="/about/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              About OmnioEdge
             </a>
           </nav>
 
@@ -319,7 +320,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
 
       <div class="lg:col-span-8">
         <span class="font-mono text-[13px] font-medium text-white/60 block mb-4">
-          Capabilities &middot; 4 Divisions &middot; 16 Core Services
+          Capabilities &middot; 4 Divisions &middot; {totalCoreServices} Core Services
         </span>
         <div class="grid grid-cols-1 md:grid-cols-2 border border-white/14 bg-[#171A1E] rounded-[4px] overflow-hidden">
           {divisions.map((div, idx) => (
@@ -342,10 +343,9 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
                   <li>
                     <a
                       href={srv.href}
-                      class="drawer-close-link text-[14.5px] text-white/80 hover:text-white hover:underline underline-offset-4 flex items-baseline justify-between gap-1.5 py-1"
+                      class="drawer-srv-link drawer-close-link text-[14.5px] text-white/80 hover:text-white hover:underline underline-offset-4 flex items-baseline justify-between gap-1.5 py-1"
                     >
-                      <span>{srv.name}</span>
-                      <span class="text-[13px] text-[#FF7A4D] shrink-0">&rarr;</span>
+                      {srv.name}
                     </a>
                   </li>
                 ))}
@@ -364,22 +364,30 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <a href="/#contact" class="drawer-close-link btn-roll btn-roll-ember !py-3 !px-6 !text-[15px] whitespace-nowrap">
-          <span class="btn-roll-track">
-            <span class="btn-roll-label">Request Edge Audit &rarr;</span>
-            <span class="btn-roll-label-dup" aria-hidden="true">Request Edge Audit &rarr;</span>
-          </span>
+          Request Edge Audit &rarr;
         </a>
         <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-roll btn-roll-ghost-dark !py-3 !px-6 !text-[15px] whitespace-nowrap">
-          <span class="btn-roll-track">
-            <span class="btn-roll-label">WhatsApp Direct</span>
-            <span class="btn-roll-label-dup" aria-hidden="true">WhatsApp Direct</span>
-          </span>
+          WhatsApp Direct
         </a>
       </div>
     </div>
 
   </div>
 </div>
+
+<style>
+  .drawer-nav-link::after {
+    content: "\2192";
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .drawer-srv-link::after {
+    content: "\2192";
+    font-size: 13px;
+    color: #E04515;
+    flex-shrink: 0;
+  }
+</style>
 
 <script is:inline>
   (function () {
