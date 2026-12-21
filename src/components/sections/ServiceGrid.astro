@@ -231,38 +231,38 @@ const practices = [
               </span>
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-tide"></span>
-                <span class="font-display text-[10px] uppercase tracking-ultra text-slate-light font-semibold">
+                <span class="font-sans text-[12px] uppercase tracking-[0.12em] text-slate-light font-semibold">
                   {practice.eyebrow}
                 </span>
               </div>
             </div>
 
             <!-- Title -->
-            <h3 class="font-headline text-2xl font-semibold text-harbour-ink mb-3 group-hover:text-ember transition-colors">
+            <h3 class="font-display text-2xl font-semibold text-harbour-ink mb-3 group-hover:text-ember transition-colors">
               <a href={practice.link}>{practice.name}</a>
             </h3>
 
             <!-- Strategic Premise -->
-            <p class="font-editorial italic text-base text-harbour-ink/85 leading-snug mb-4">
+            <p class="font-serif italic text-base text-harbour-ink/85 leading-snug mb-4">
               &ldquo;{practice.question}&rdquo;
             </p>
 
             <!-- Description -->
-            <p class="text-slate text-[13px] leading-relaxed mb-6">
+            <p class="text-slate text-[15px] leading-relaxed mb-6">
               {practice.description}
             </p>
 
             <!-- Visual Architecture Specimen Mini-Box -->
             <div class="p-3.5 rounded-xl bg-dune/60 border border-hairline/80 mb-6 group-hover:bg-dune-warm transition-colors">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[9px] font-display uppercase tracking-widest text-slate-light font-semibold">
+                <span class="text-[12px] font-sans uppercase tracking-[0.1em] text-slate-light font-semibold">
                   {practice.specimen.title}
                 </span>
-                <span class="px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-white text-harbour-ink border border-hairline">
+                <span class="px-2 py-0.5 rounded text-[12px] font-sans font-semibold bg-white text-harbour-ink border border-hairline">
                   {practice.specimen.badge}
                 </span>
               </div>
-              <div class="text-[11px] font-mono text-harbour-ink/80 flex items-center gap-1.5">
+              <div class="text-[13px] font-sans font-medium text-harbour-ink/85 flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-ember"></span>
                 <span>{practice.specimen.detail}</span>
               </div>
@@ -270,15 +270,15 @@ const practices = [
 
             <!-- Interactive Capabilities Pills -->
             <div class="space-y-2 pt-2 border-t border-hairline/70 mb-6">
-              <span class="text-[10px] font-display uppercase tracking-wider text-slate-light block mb-2 font-semibold">Key Capabilities</span>
+              <span class="text-[12px] font-sans uppercase tracking-[0.12em] text-slate-light block mb-2 font-semibold">Key Capabilities</span>
               <div class="grid grid-cols-1 gap-1.5">
                 {practice.services.map((srv) => (
                   <a 
                     href={`${practice.link}${srv.slug}/`}
-                    class="p-2 rounded-lg bg-dune/40 hover:bg-harbour-ink hover:text-white transition-all flex items-center justify-between text-xs text-harbour-ink group/srv"
+                    class="p-2 rounded-lg bg-dune/40 hover:bg-harbour-ink hover:text-white transition-all flex items-center justify-between text-[14px] text-harbour-ink group/srv"
                   >
                     <span class="font-medium">{srv.name}</span>
-                    <span class="text-[10px] text-slate-light group-hover/srv:text-ember group-hover/srv:translate-x-0.5 transition-all">&rarr;</span>
+                    <span class="text-[12px] text-slate-light group-hover/srv:text-ember group-hover/srv:translate-x-0.5 transition-all">&rarr;</span>
                   </a>
                 ))}
               </div>
@@ -287,12 +287,12 @@ const practices = [
 
           <!-- Bottom Action Link -->
           <div class="pt-5 border-t border-hairline flex items-center justify-between">
-            <span class="text-[11px] font-display uppercase tracking-widest text-slate-light">
+            <span class="text-[12px] font-sans font-semibold uppercase tracking-[0.1em] text-slate-light">
               {practice.highlight}
             </span>
             <a 
               href={practice.link} 
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dune group-hover:bg-harbour-ink text-harbour-ink group-hover:text-white text-[11px] font-display uppercase tracking-widest font-semibold transition-all duration-300"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dune group-hover:bg-harbour-ink text-harbour-ink group-hover:text-white text-[14px] font-sans tracking-[0.01em] font-semibold transition-all duration-300"
             >
               <span>Explore Practice</span>
               <span>&rarr;</span>
@@ -307,15 +307,15 @@ const practices = [
       <div class="flex items-center gap-4">
         <div class="w-3.5 h-3.5 rounded-full bg-ember animate-pulse flex-shrink-0"></div>
         <div>
-          <span class="block text-sm font-headline font-semibold text-harbour-ink">Looking for our complete capability directory?</span>
-          <span class="text-xs text-slate">Browse all 24 commercial service blueprints across our 6 core divisions.</span>
+          <span class="block text-sm font-display font-semibold text-harbour-ink">Looking for our complete capability directory?</span>
+          <span class="text-[15px] text-slate">Browse all 24 commercial service blueprints across our 6 core divisions.</span>
         </div>
       </div>
       <div class="flex items-center gap-4">
-        <a href="/services/" class="px-6 py-2.5 rounded-full border border-harbour-ink text-harbour-ink text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-harbour-ink hover:text-white transition-all">
+        <a href="/services/" class="px-6 py-2.5 rounded-full border border-harbour-ink text-harbour-ink text-[15px] font-sans tracking-[0.01em] font-semibold hover:bg-harbour-ink hover:text-white transition-all">
           All Services Directory &rarr;
         </a>
-        <a href="#contact" class="px-6 py-2.5 rounded-full bg-ember text-white text-[11px] font-display uppercase tracking-widest font-semibold hover:bg-ember-dark transition-all shadow-subtle">
+        <a href="#contact" class="px-6 py-2.5 rounded-full bg-ember text-white text-[15px] font-sans tracking-[0.01em] font-semibold hover:bg-ember-dark transition-all shadow-subtle">
           Start a Project &rarr;
         </a>
       </div>

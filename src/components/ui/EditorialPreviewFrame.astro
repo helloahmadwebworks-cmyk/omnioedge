@@ -32,7 +32,7 @@ const {
       <div class="flex items-center gap-2 min-w-0 shrink-0">
         <span class="preview-dots shrink-0" aria-hidden="true"></span>
         {chromeLabelLeft && (
-          <span class="font-mono text-[11.5px] text-[#5C5E63] hidden sm:inline">
+          <span class="font-sans text-[12px] font-medium text-[#5C5E63] hidden sm:inline">
             {chromeLabelLeft}
           </span>
         )}
@@ -56,7 +56,7 @@ const {
     <slot />
     {hintText && (
       <span
-        class="pointer-events-none absolute bottom-2.5 right-3 z-10 rounded-[2px] bg-[#111315]/86 px-2 py-1 font-mono text-[11px] font-medium text-[#FAF8F5] opacity-90 group-hover:opacity-0 transition-opacity duration-300"
+        class="pointer-events-none absolute bottom-2.5 right-3 z-10 rounded-[2px] bg-[#111315]/86 px-2.5 py-1 font-sans text-[12px] font-medium text-[#FAF8F5] opacity-90 group-hover:opacity-0 transition-opacity duration-300"
         aria-hidden="true"
       >
         {hintText}

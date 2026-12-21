@@ -86,26 +86,26 @@ const caseStudiesSchemas = [
           </div>
 
           <h1
-            class="font-serif font-normal tracking-[-0.02em] text-[#102E32] m-0"
-            style="font-size: clamp(2.4rem, 4.8vw, 4.25rem); line-height: 1.05;"
+            class="font-serif font-medium tracking-[-0.025em] text-[#102E32] m-0"
+            style="font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.06; font-optical-sizing: auto;"
           >
             Audited growth across search, commerce &amp; <em class="italic text-[#102E32]/75">demand pipelines.</em>
           </h1>
 
-          <p class="max-w-[62ch] font-sans text-[17.5px] leading-[1.65] text-[#102E32]/80 m-0">
+          <p class="type-lead font-sans font-normal leading-[1.55] text-[#102E32]/80 m-0">
             Every case study below is extracted from primary Google Analytics, Search Console, SEMrush, and ad-platform records. Zero extrapolated numbers, zero duplicate accounts. Select any engagement to inspect the full challenge, execution, and verified metrics.
           </p>
         </div>
 
         <div class="lg:col-span-4 lg:text-right border-t lg:border-t-0 pt-5 lg:pt-0 border-[#102E32]/14">
           <div class="inline-flex flex-col lg:items-end gap-1.5 bg-[#102E32] text-[#F4F1E8] px-5 py-4 rounded-[4px] w-full lg:w-auto">
-            <span class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#729B96]">
+            <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96]">
               Archive Ledger
             </span>
             <div class="font-serif italic text-[32px] leading-none text-[#D5F36B] tabular-figures">
               {caseStudies.length} Unique Clients
             </div>
-            <span class="font-sans text-[13.5px] text-[#F4F1E8]/80">
+            <span class="font-sans text-[14px] text-[#F4F1E8]/85 tabular-figures">
               {featuredCount} Featured &middot; {industryTabs.length} Industry Groups
             </span>
           </div>
@@ -135,7 +135,7 @@ const caseStudiesSchemas = [
               class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[13.5px] font-semibold transition-colors cursor-pointer bg-[#102E32] text-[#F4F1E8] border border-[#102E32]"
             >
               <span>All Industries</span>
-              <span class="cs-tab-count font-mono text-[11.5px] px-1.5 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#102E32] tabular-figures">
+              <span class="cs-tab-count font-sans text-[12px] font-semibold px-1.5 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#102E32] tabular-figures">
                 {caseStudies.length}
               </span>
             </button>
@@ -146,10 +146,10 @@ const caseStudiesSchemas = [
                 role="tab"
                 aria-selected="false"
                 data-industry-tab={tab.name}
-                class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[13.5px] font-medium transition-colors cursor-pointer bg-[#F4F1E8] text-[#102E32] border border-[#102E32]/18 hover:border-[#102E32]"
+                class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[14px] font-medium transition-colors cursor-pointer bg-[#F4F1E8] text-[#102E32] border border-[#102E32]/18 hover:border-[#102E32]"
               >
                 <span>{tab.name}</span>
-                <span class="cs-tab-count font-mono text-[11.5px] px-1.5 py-0.5 rounded-[2px] bg-[#102E32]/10 text-[#102E32] tabular-figures">
+                <span class="cs-tab-count font-sans text-[12px] font-semibold px-1.5 py-0.5 rounded-[2px] bg-[#102E32]/10 text-[#102E32] tabular-figures">
                   {tab.count}
                 </span>
               </button>
@@ -203,17 +203,17 @@ const caseStudiesSchemas = [
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#102E32]/12">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#729B96] shrink-0" aria-hidden="true"></span>
-                  <span class="font-mono text-[11.5px] uppercase tracking-[0.04em] text-[#102E32]/75 truncate">
+                  <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#102E32]/75 truncate">
                     {cs.industry}
                   </span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   {cs.featured && (
-                    <span class="font-mono text-[10.5px] uppercase tracking-[0.05em] font-semibold px-2 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#102E32]">
+                    <span class="font-sans text-[12px] uppercase tracking-[0.08em] font-semibold px-2 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#102E32]">
                       Featured
                     </span>
                   )}
-                  <span class="font-mono text-[11.5px] text-[#102E32]/75 tabular-figures">
+                  <span class="font-sans text-[12px] font-semibold text-[#102E32]/75 tabular-figures">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>
@@ -241,16 +241,16 @@ const caseStudiesSchemas = [
               <!-- Obsidian Teal Metric Banner -->
               <div class="bg-[#102E32] text-[#F4F1E8] rounded-[3px] p-4 space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#729B96]">
+                  <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#729B96]">
                     {cs.location}
                   </span>
                   {cs.timeframe && (
-                    <span class="font-mono text-[10.5px] text-[#F4F1E8]/70">
+                    <span class="font-sans text-[12px] font-medium text-[#F4F1E8]/75 tabular-figures">
                       {cs.timeframe}
                     </span>
                   )}
                 </div>
-                <div class="font-serif text-[21px] leading-[1.2] text-[#D5F36B]">
+                <div class="font-serif font-medium text-[21px] leading-[1.2] text-[#D5F36B] tabular-figures">
                   {cs.headlineMetric}
                 </div>
               </div>
@@ -266,10 +266,10 @@ const caseStudiesSchemas = [
                     {cs.client}
                   </button>
                 </h2>
-                <p class="font-sans text-[14.5px] font-medium leading-[1.45] text-[#102E32]/85 m-0">
+                <p class="font-sans text-[15px] leading-[1.6] text-[#102E32]/85 m-0">
                   {cs.title}
                 </p>
-                <p class="font-sans text-[14px] leading-[1.6] text-[#102E32]/72 m-0">
+                <p class="font-sans text-[15px] leading-[1.65] text-[#102E32]/75 m-0">
                   {cs.summary}
                 </p>
               </div>
@@ -277,7 +277,7 @@ const caseStudiesSchemas = [
               <!-- Tags -->
               <div class="flex flex-wrap gap-1.5 pt-1">
                 {cs.tags.slice(0, 3).map((tag) => (
-                  <span class="font-mono text-[11px] px-2 py-0.5 rounded-[2px] bg-[#F4F1E8] text-[#102E32]/80 border border-[#102E32]/12">
+                  <span class="font-sans text-[12px] font-medium px-2.5 py-1 rounded-[2px] bg-[#F4F1E8] text-[#102E32]/85 border border-[#102E32]/12">
                     {tag}
                   </span>
                 ))}
@@ -383,12 +383,12 @@ const caseStudiesSchemas = [
           </div>
           <span class="hidden sm:inline text-[#102E32]/20" aria-hidden="true">|</span>
           <div class="flex flex-wrap items-center gap-2 min-w-0">
-            <span id="drawerIndustry" class="font-mono text-[11.5px] uppercase tracking-[0.05em] text-[#102E32] font-semibold"></span>
+            <span id="drawerIndustry" class="font-sans text-[12px] uppercase tracking-[0.1em] text-[#102E32] font-semibold"></span>
             <span class="text-[#729B96]" aria-hidden="true">&middot;</span>
-            <span id="drawerLocation" class="font-mono text-[11.5px] text-[#102E32]/75"></span>
+            <span id="drawerLocation" class="font-sans text-[12px] font-medium text-[#102E32]/75"></span>
             <span id="drawerTimeframeWrap" class="hidden items-center gap-2">
               <span class="text-[#729B96]" aria-hidden="true">&middot;</span>
-              <span id="drawerTimeframe" class="font-mono text-[11.5px] text-[#102E32]/70"></span>
+              <span id="drawerTimeframe" class="font-sans text-[12px] font-medium text-[#102E32]/75 tabular-figures"></span>
             </span>
           </div>
         </div>
@@ -408,26 +408,26 @@ const caseStudiesSchemas = [
         <!-- Client & Title -->
         <div class="space-y-2.5">
           <div id="drawerFeaturedBadge" class="hidden">
-            <span class="inline-block font-mono text-[11px] uppercase tracking-[0.05em] font-semibold px-2.5 py-1 rounded-[2px] bg-[#D5F36B] text-[#102E32]">
+            <span class="inline-block font-sans text-[12px] uppercase tracking-[0.1em] font-semibold px-2.5 py-1 rounded-[2px] bg-[#D5F36B] text-[#102E32]">
               Featured Case Study
             </span>
           </div>
-          <h2 id="drawerClientTitle" class="font-serif text-[30px] sm:text-[36px] font-normal leading-[1.12] text-[#102E32] m-0"></h2>
-          <p id="drawerHeadlineTitle" class="font-sans text-[16px] font-medium leading-[1.5] text-[#102E32]/85 m-0"></p>
+          <h2 id="drawerClientTitle" class="font-serif font-medium text-[30px] sm:text-[36px] leading-[1.12] text-[#102E32] m-0"></h2>
+          <p id="drawerHeadlineTitle" class="font-sans text-[16px] font-medium leading-[1.55] text-[#102E32]/85 m-0"></p>
         </div>
 
         <!-- Headline Metric Hero Block -->
         <div class="bg-[#102E32] text-[#F4F1E8] rounded-[4px] p-5 sm:p-6 space-y-3">
-          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#729B96] block">
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96] block">
             Headline Verified Outcome
           </span>
-          <div id="drawerHeadlineMetric" class="font-serif text-[28px] sm:text-[34px] leading-[1.15] text-[#D5F36B]"></div>
-          <p id="drawerSummary" class="font-sans text-[14.5px] leading-[1.6] text-[#F4F1E8]/85 m-0 pt-2 border-t border-white/14"></p>
+          <div id="drawerHeadlineMetric" class="font-serif font-medium text-[28px] sm:text-[34px] leading-[1.15] text-[#D5F36B] tabular-figures"></div>
+          <p id="drawerSummary" class="font-sans text-[15px] leading-[1.65] text-[#F4F1E8]/85 m-0 pt-2 border-t border-white/14"></p>
         </div>
 
         <!-- Secondary Proof Strip -->
         <div class="space-y-2.5">
-          <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#102E32]/70 m-0">
+          <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#102E32]/75 m-0">
             Secondary Verified Metrics
           </h3>
           <div id="drawerSecondaryMetrics" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -436,23 +436,23 @@ const caseStudiesSchemas = [
         <!-- Challenge & Strategy -->
         <div class="grid grid-cols-1 gap-5">
           <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-2">
-            <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#729B96] font-semibold m-0">
+            <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96] m-0">
               01 &middot; The Challenge
             </h3>
-            <p id="drawerChallenge" class="font-sans text-[15px] leading-[1.65] text-[#102E32]/85 m-0"></p>
+            <p id="drawerChallenge" class="font-sans text-[15.5px] leading-[1.65] text-[#102E32]/85 m-0"></p>
           </div>
 
           <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-2">
-            <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#729B96] font-semibold m-0">
+            <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96] m-0">
               02 &middot; Strategy &amp; Execution
             </h3>
-            <p id="drawerStrategy" class="font-sans text-[15px] leading-[1.65] text-[#102E32]/85 m-0"></p>
+            <p id="drawerStrategy" class="font-sans text-[15.5px] leading-[1.65] text-[#102E32]/85 m-0"></p>
           </div>
         </div>
 
         <!-- Verified Results List -->
         <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-3">
-          <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#102E32] font-semibold m-0">
+          <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#102E32] m-0">
             03 &middot; Verified Results &amp; Audit Notes
           </h3>
           <ul id="drawerResultsList" class="space-y-2.5 list-none pl-0 m-0"></ul>
@@ -460,7 +460,7 @@ const caseStudiesSchemas = [
 
         <!-- Tags -->
         <div class="space-y-2">
-          <h3 class="font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#102E32]/70 m-0">
+          <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#102E32]/75 m-0">
             Scope Tags
           </h3>
           <div id="drawerTags" class="flex flex-wrap gap-2"></div>
@@ -681,7 +681,7 @@ const caseStudiesSchemas = [
           tagsEl.innerHTML = '';
           (study.tags || []).forEach(function (tag) {
             var span = document.createElement('span');
-            span.className = 'font-mono text-[11.5px] px-2.5 py-1 rounded-[2px] bg-[#FFFFFF] text-[#102E32] border border-[#102E32]/16';
+            span.className = 'font-sans text-[12px] font-medium px-2.5 py-1 rounded-[2px] bg-[#FFFFFF] text-[#102E32] border border-[#102E32]/16';
             span.textContent = tag;
             tagsEl.appendChild(span);
           });

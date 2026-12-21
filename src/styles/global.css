@@ -11,27 +11,19 @@
 }
 
 @font-face {
-  font-family: "Newsreader Variable";
+  font-family: "Fraunces Variable";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/newsreader-latin.woff2") format("woff2-variations");
+  src: url("/fonts/fraunces-latin.woff2") format("woff2-variations");
 }
 
 @font-face {
-  font-family: "Newsreader Variable";
+  font-family: "Fraunces Variable";
   font-style: italic;
-  font-weight: 200 800;
+  font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/newsreader-latin-italic.woff2") format("woff2-variations");
-}
-
-@font-face {
-  font-family: "JetBrains Mono Variable";
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2-variations");
+  src: url("/fonts/fraunces-latin-italic.woff2") format("woff2-variations");
 }
 
 /* Metric-Matched Fallback Fonts to Eliminate FOUT/FOIT Layout Shifts (CLS = 0) */
@@ -45,12 +37,12 @@
 }
 
 @font-face {
-  font-family: "Newsreader Fallback";
+  font-family: "Fraunces Fallback";
   src: local("Georgia"), local("Times New Roman");
-  ascent-override: 92%;
-  descent-override: 22%;
+  ascent-override: 96%;
+  descent-override: 24%;
   line-gap-override: 0%;
-  size-adjust: 97%;
+  size-adjust: 100%;
 }
 
 @theme {
@@ -107,10 +99,10 @@
   --color-deep-ember: #0B1215;
 
   /* Typography Families */
-  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Newsreader Variable', 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Fraunces Fallback', Georgia, serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces', 'Fraunces Fallback', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -126,17 +118,22 @@
   --color-ember-dot: #E04515;
   --color-status-green: #0A4A3E;
 
-  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Newsreader Variable', 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Fraunces Fallback', Georgia, serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces', 'Fraunces Fallback', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
 }
 
-/* Enforce readable 14px minimum floor on legacy text-xs metadata */
+/* Enforce readable metadata floor & crisp tabular figures */
 @layer utilities {
   .text-xs {
     font-size: 0.875rem !important;
     line-height: 1.5 !important;
+  }
+
+  .font-mono {
+    font-family: var(--font-sans) !important;
+    font-variant-numeric: tabular-nums lining-nums;
   }
 }
 
@@ -164,6 +161,7 @@ html {
   overflow-y: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 html.lenis,
@@ -181,10 +179,13 @@ body {
   font-weight: 400;
   background-color: #F5EFE4;
   color: #171C1E;
-  font-size: clamp(1.03125rem, 0.4vw + 0.94rem, 1.125rem);
+  font-size: clamp(1rem, 0.3vw + 0.93rem, 1.0625rem);
   line-height: 1.65;
   font-kerning: normal;
   font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   max-width: 100%;
   overflow-x: clip;
   position: relative;
@@ -215,20 +216,24 @@ body::before {
 @layer base {
   h1 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.028em;
-    line-height: 1.05;
-    color: #111315;
+    font-weight: 500;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    font-optical-sizing: auto;
+    color: #0B1215;
     margin: 0 0 0.45em;
     overflow-wrap: break-word;
   }
 
   h2 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-    color: #111315;
+    font-weight: 500;
+    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    font-optical-sizing: auto;
+    color: #0B1215;
     margin: 0 0 0.45em;
     overflow-wrap: break-word;
   }
@@ -237,12 +242,19 @@ body::before {
   h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
-    letter-spacing: -0.02em;
-    line-height: 1.22;
-    color: #111315;
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    font-optical-sizing: auto;
+    color: #0B1215;
     margin: 0 0 0.4em;
     overflow-wrap: break-word;
+  }
+
+  table,
+  td,
+  th {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 }
 
@@ -252,35 +264,46 @@ body::before {
 
 .arch-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: #111315;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+  color: #0B1215;
   overflow-wrap: break-word;
 }
 
 .arch-heading {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.95rem, 3.8vw, 3.15rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: #111315;
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  color: #0B1215;
   overflow-wrap: break-word;
+}
+
+.type-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.55;
+  max-width: 62ch;
 }
 
 .arch-eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: #5C5E63;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #4A5255;
   line-height: 1.4;
 }
 
 .tabular-figures {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .font-serif-editorial {
@@ -363,8 +386,9 @@ p {
     border-radius: 6px;
     padding: 15px 28px;
     font-family: var(--font-sans);
-    font-size: 15.5px;
+    font-size: 0.9375rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.1;
     text-decoration: none;
     cursor: pointer;
@@ -465,8 +489,9 @@ p {
     border-radius: 6px;
     padding: 15px 28px;
     font-family: var(--font-sans);
-    font-size: 15.5px;
+    font-size: 0.9375rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.1;
     text-decoration: none;
     cursor: pointer;
@@ -489,8 +514,9 @@ p {
     border-radius: 6px;
     padding: 15px 28px;
     font-family: var(--font-sans);
-    font-size: 15.5px;
+    font-size: 0.9375rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.1;
     text-decoration: none;
     cursor: pointer;

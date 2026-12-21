@@ -317,8 +317,8 @@ const industryPhoto = type === 'industry' ? getIndustryPhoto(data.slug) : { imag
             <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center md:text-left">
               {data.metrics.map((m: any) => (
                 <div class="arch-bento">
-                  <span class="block font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-ink mb-1">{m.value}</span>
-                  <span class="text-[11px] font-mono uppercase tracking-[0.06em] text-ink-muted">{m.label}</span>
+                  <span class="block font-display text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink mb-1 tabular-figures">{m.value}</span>
+                  <span class="text-[12px] font-sans font-semibold uppercase tracking-[0.12em] text-ink-muted">{m.label}</span>
                 </div>
               ))}
             </div>

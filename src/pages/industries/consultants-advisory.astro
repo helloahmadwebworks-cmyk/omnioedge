@@ -226,7 +226,7 @@ const practiceAreas = [
 ] as const;
 
 const googleFontsUrl =
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap';
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap';
 ---
 
 <BaseLayout seo={seo} customSchema={advisorySchemas}>
@@ -926,16 +926,19 @@ const googleFontsUrl =
 
   <style>
     .ad-shell {
-      font-family: 'IBM Plex Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: var(--font-sans);
     }
     .ad-serif {
-      font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
     }
     .ad-mono {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums lining-nums;
     }
     .ad-arabic {
-      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      font-family: 'IBM Plex Sans Arabic', var(--font-sans);
       font-size: 1.18em;
     }
   </style>
