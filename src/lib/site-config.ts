@@ -11,6 +11,10 @@ export const siteConfig = {
   email: 'seemant@omnioedge.com',
   partnershipsEmail: 'hello@omnioedge.com',
   founder: 'Seemant',
+  web3formsAccessKey:
+    typeof import.meta !== 'undefined' && import.meta.env?.PUBLIC_WEB3FORMS_ACCESS_KEY
+      ? import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY
+      : '9ae9e682-0dd4-4311-a084-469e9f688a88',
   siteUrl: (typeof import.meta !== 'undefined' && import.meta.env?.SITE) ? import.meta.env.SITE.replace(/\/$/, '') : 'https://omnioedge.com',
   areaServed: ['Ajman', 'Dubai', 'Abu Dhabi', 'Sharjah', 'United Arab Emirates', 'Riyadh', 'Saudi Arabia', 'GCC', 'India'],
 } as const;

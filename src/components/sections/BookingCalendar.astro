@@ -128,6 +128,8 @@ import { siteConfig } from '../../lib/site-config';
         <div class="lg:col-span-6 p-6 sm:p-9 lg:p-10 bg-[#121B1F]">
 
           <form data-cal-form class="space-y-5" novalidate>
+            <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
+            <input type="hidden" name="subject" value="New Consultation Booking — OmnioEdge" />
             <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
             <!-- Selected Slot Summary Ledger -->
@@ -536,6 +538,27 @@ import { siteConfig } from '../../lib/site-config';
               if (submitBtn) submitBtn.disabled = false;
               if (submitLabel) submitLabel.textContent = 'Confirm Consultation Time \u2192';
               return;
+            }
+
+            if (!result.emailDispatched && typeof window.__omnioSubmitWeb3Form === 'function') {
+              const w3 = await window.__omnioSubmitWeb3Form(
+                'Consultation Booking: ' + name + ' (' + (result.booking?.formattedDate || selectedDate) + ', ' + selectedTime + ')',
+                {
+                  name,
+                  email,
+                  phone,
+                  date: result.booking?.formattedDate || selectedDate,
+                  time_gst: selectedTime,
+                  format: selectedFormat,
+                  topic: topic || 'Whole-Business Edge Audit Discussion',
+                }
+              );
+              if (!w3.ok) {
+                showError(w3.message || 'Could not confirm consultation delivery right now. Please WhatsApp us directly.');
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitLabel) submitLabel.textContent = 'Confirm Consultation Time \u2192';
+                return;
+              }
             }
 
             if (confirmDateEl) confirmDateEl.textContent = result.booking?.formattedDate || formatHumanDate(selectedDate);

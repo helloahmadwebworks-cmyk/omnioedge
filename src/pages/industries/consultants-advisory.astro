@@ -771,6 +771,8 @@ const googleFontsUrl =
           <div class="lg:col-span-7">
             <div class="rounded-[4px] bg-[#102E32] text-[#F4F1E8] p-6 sm:p-10">
               <form id="advisoryIntakeForm" class="space-y-5" novalidate>
+                <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
+                <input type="hidden" name="subject" value="New Advisory Practice Edge Audit Request — OmnioEdge" />
                 <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -1010,6 +1012,23 @@ const googleFontsUrl =
             if (!res.ok) {
               showErr(result.error || 'Please check your submission details and try again.');
               return;
+            }
+            if (!result.emailDispatched && typeof window.__omnioSubmitWeb3Form === 'function') {
+              var w3 = await window.__omnioSubmitWeb3Form(
+                'New Advisory Edge Audit Request: ' + (company || name),
+                {
+                  name: name,
+                  company: company,
+                  objective: objective,
+                  email: contact,
+                  message: goal || 'Practice Edge Audit inquiry',
+                  formType: 'advisory',
+                }
+              );
+              if (!w3.ok) {
+                showErr(w3.message || 'Unable to submit automatically. Please email seemant@omnioedge.com or message on WhatsApp.');
+                return;
+              }
             }
             if (successMsg && result.message) successMsg.textContent = result.message;
             form.classList.add('hidden');

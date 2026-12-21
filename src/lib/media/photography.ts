@@ -13,7 +13,9 @@ import logisticsPort from '../../assets/editorial/logistics-port.jpg';
 import professionalServices from '../../assets/editorial/professional-services.jpg';
 import founderPortrait from '../../assets/editorial/founder-portrait.jpg';
 import mohdAhmadPortrait from '../../assets/editorial/mohd-ahmad.jpg';
+import upendraPortrait from '../../assets/editorial/upendra-kumar.jpg';
 import satwikPortrait from '../../assets/editorial/satwik-bhattacharji.jpg';
+import tasneemPortrait from '../../assets/editorial/tasneem-saboowala.jpg';
 import farhanPortrait from '../../assets/editorial/farhan-ansari.jpg';
 import strategyTeam from '../../assets/editorial/strategy-team.jpg';
 import cloudInfrastructure from '../../assets/editorial/cloud-infrastructure.jpg';
@@ -29,7 +31,9 @@ export const generalPhotos = {
   strategyTeam,
   founderPortrait,
   mohdAhmadPortrait,
+  upendraPortrait,
   satwikPortrait,
+  tasneemPortrait,
   farhanPortrait,
   webCommerce,
   searchMarketing,

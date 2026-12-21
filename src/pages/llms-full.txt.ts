@@ -74,7 +74,7 @@ export const GET: APIRoute = async () => {
   lines.push('');
 
   lines.push(`## Ideology, Portfolio & Dedicated Sector Practice Pages`);
-  lines.push(`- **Leadership & Team** (${siteUrl}/team/): Principal leadership pairing 16+ years of UAE commercial strategy (Seemant Prakash) with web, SEO/GEO, digital marketing, and creative execution (Mohd Ahmad, Satwik Bhattacharji, Farhan Ansari).`);
+  lines.push(`- **Leadership & Team** (${siteUrl}/team/): Principal leadership pairing 16+ years of UAE commercial strategy (Seemant Prakash) with web, UI/UX, SEO/GEO, digital marketing, and creative execution (Mohd Ahmad, Upendra Kumar, Satwik Bhattacharji, Tasneem Saboowala, Farhan Ansari).`);
   lines.push(`- **Technology & Platform Stack** (${siteUrl}/ecosystem/): Connected cloud, AI, commerce, ERP, payments, search, and engagement platforms built on.`);
   lines.push(`- **Client Portfolio Index (39 Live Builds)** (${siteUrl}/portfolio/): Full catalog of ${portfolioProjects.length} delivered client websites across Real Estate, Ecommerce, Education, Travel, Architecture, Legal, and Corporate Tech.`);
   lines.push(`- **Consultants & Advisory Firms Extended Arm** (${siteUrl}/industries/consultants-advisory/): Partner-led LinkedIn positioning, corporate brochures and collaterals, practice websites, search/AI visibility, and B2B mandate generation.`);

@@ -3,6 +3,7 @@ import SEOHead from '../components/global/SEOHead.astro';
 import SchemaMarkup from '../components/global/SchemaMarkup.astro';
 import EditorialCursor from '../components/ui/EditorialCursor.astro';
 import { buildKnowledgeGraphSchema } from '../lib/seo/schema';
+import { siteConfig } from '../lib/site-config';
 import type { SEOData } from '../types/content';
 import '../styles/global.css';
 
@@ -35,8 +36,71 @@ const globalGraphSchema = buildKnowledgeGraphSchema(extraNodes);
     <SchemaMarkup schema={globalGraphSchema} />
     <EditorialCursor />
     <slot />
-    <script is:inline>
+    <script is:inline define:vars={{ web3formsAccessKey: siteConfig.web3formsAccessKey }}>
       (function () {
+        if (!window.__omnioSubmitWeb3Form) {
+          window.__omnioSubmitWeb3Form = async function (subject, fields) {
+            if (!web3formsAccessKey) return { ok: false, message: 'Missing Web3Forms access key.' };
+            var payload = {
+              access_key: web3formsAccessKey,
+              subject: String(subject || 'New Submission — OmnioEdge'),
+              from_name: 'OmnioEdge Website',
+              botcheck: '',
+            };
+            var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var detectedEmail = '';
+            if (fields && typeof fields === 'object') {
+              Object.keys(fields).forEach(function (k) {
+                if (k === 'access_key' || k === 'honeypot' || k === 'botcheck') return;
+                var val = fields[k];
+                if (val === undefined || val === null) return;
+                if (Array.isArray(val)) {
+                  if (val.length > 0) payload[k] = val.join(', ');
+                  return;
+                }
+                var str = String(val).trim();
+                if (!str) return;
+                if (k === 'email') {
+                  if (emailRe.test(str)) {
+                    detectedEmail = str;
+                    payload.email = str;
+                  } else {
+                    payload.contact_whatsapp = str;
+                  }
+                  return;
+                }
+                if ((k === 'referrerContact' || k === 'prospectContact') && !detectedEmail && emailRe.test(str)) {
+                  detectedEmail = str;
+                }
+                payload[k] = str;
+              });
+            }
+            if (!payload.email && detectedEmail) {
+              payload.email = detectedEmail;
+            }
+            if (detectedEmail) {
+              payload.replyto = detectedEmail;
+            }
+            try {
+              var res = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json',
+                },
+                body: JSON.stringify(payload),
+              });
+              var data = await res.json().catch(function () { return {}; });
+              return {
+                ok: Boolean(res.ok && data && data.success),
+                message: (data && data.message) || '',
+              };
+            } catch (err) {
+              return { ok: false, message: 'Network error dispatching form.' };
+            }
+          };
+        }
+
         if (window.__omnioRouteProgressBound) return;
         window.__omnioRouteProgressBound = true;
         var finishTimer = null;

@@ -14,7 +14,7 @@ const seo = constructMetadata(
   {
     title: 'Leadership & Team | Seemant & Specialists — OmnioEdge UAE',
     description:
-      'Meet OmnioEdge founding principal Seemant Prakash alongside digital growth, marketing, and creative specialists Mohd Ahmad, Satwik, and Farhan Ansari.',
+      'Meet OmnioEdge founding principal Seemant Prakash alongside web, UI/UX, digital growth, marketing, and creative specialists Mohd Ahmad, Upendra Kumar, Satwik Bhattacharji, Tasneem Saboowala, and Farhan Ansari.',
   },
   'team'
 );
@@ -56,11 +56,31 @@ const teamSchemas = [
   },
   {
     '@type': 'Person',
+    '@id': 'https://omnioedge.com/team/#upendra-kumar',
+    name: 'Upendra Kumar',
+    jobTitle: 'Professional Web Developer & UI/UX Specialist',
+    description:
+      'Over 10 years of experience in UI-to-Code development, converting Figma and PSD designs into responsive, SEO-ready WordPress, Shopify, React.js, Laravel, PHP, CRM, and e-commerce builds.',
+    worksFor: { '@id': 'https://omnioedge.com/#organization' },
+    url: 'https://omnioedge.com/team/',
+  },
+  {
+    '@type': 'Person',
     '@id': 'https://omnioedge.com/team/#satwik-bhattacharji',
     name: 'Satwik Bhattacharji',
     jobTitle: 'Digital Marketing Strategist | AI Content & Creative Solutions',
     description:
       '5 years in digital marketing and content-driven growth spanning creative strategy, graphic branding, social media management, e-commerce marketing, and AI avatar video production.',
+    worksFor: { '@id': 'https://omnioedge.com/#organization' },
+    url: 'https://omnioedge.com/team/',
+  },
+  {
+    '@type': 'Person',
+    '@id': 'https://omnioedge.com/team/#tasneem-saboowala',
+    name: 'Tasneem Saboowala',
+    jobTitle: 'Graphic Designer',
+    description:
+      'Graphic designer specialising in brand identity, digital marketing, and print media, combining Adobe Creative Suite with modern AI workflows.',
     worksFor: { '@id': 'https://omnioedge.com/#organization' },
     url: 'https://omnioedge.com/team/',
   },
@@ -133,28 +153,55 @@ const executionTeam = [
     role: 'Principal, Digital Growth, Web & Product Execution',
     photo: generalPhotos.mohdAhmadPortrait,
     photoAlt: 'Mohd Ahmad, Principal, Digital Growth, Web & Product Execution at OmnioEdge',
+    photoClass: 'object-cover object-top',
     summary:
       'Builds conversion-ready websites, custom software applications, technical & local SEO, paid search campaigns, and B2B lead systems—delivering 100+ fast digital properties without bloated agency timelines.',
     tags: ['Websites & Apps', 'Technical & Local SEO', 'Paid Search', 'Conversion Systems'],
   },
   {
     index: '03',
+    badge: 'WEB & UI/UX ENGINEERING',
+    name: 'Upendra Kumar',
+    role: 'Professional Web Developer & UI/UX Specialist',
+    photo: generalPhotos.upendraPortrait,
+    photoAlt: 'Upendra Kumar, Professional Web Developer & UI/UX Specialist at OmnioEdge',
+    photoClass: 'object-cover object-top',
+    summary:
+      'Over 10 years turning Figma and PSD designs into clean, responsive, SEO-ready websites across WordPress, Shopify, React.js, Laravel, PHP, and headless CMS—alongside custom CRM systems, AI websites, and e-commerce builds.',
+    tags: ['UI-to-Code', 'WordPress & Shopify', 'React.js & Laravel', 'Custom CRM & Web Apps', 'E-Commerce'],
+  },
+  {
+    index: '04',
     badge: 'DIGITAL MARKETING & AI CONTENT',
     name: 'Satwik Bhattacharji',
     role: 'Digital Marketing Strategist | AI Content & Creative Solutions',
     photo: generalPhotos.satwikPortrait,
     photoAlt: 'Satwik Bhattacharji, Digital Marketing Strategist & AI Content Lead at OmnioEdge',
+    photoClass: 'object-cover object-top',
     summary:
       'With 5 years of experience in digital marketing and content-driven growth, he combines creative storytelling, graphic design, social media growth, e-commerce marketing, and AI avatar video production to turn attention into measurable reach.',
     tags: ['Digital Marketing', 'AI Advertising', 'Social Media Growth', 'E-Commerce', 'Creative Strategy'],
   },
   {
-    index: '04',
+    index: '05',
+    badge: 'BRAND & GRAPHIC DESIGN',
+    name: 'Tasneem Saboowala',
+    role: 'Graphic Designer',
+    photo: generalPhotos.tasneemPortrait,
+    photoAlt: 'Tasneem Saboowala, Graphic Designer at OmnioEdge',
+    photoClass: 'object-cover object-top scale-[1.09] origin-top',
+    summary:
+      'Specialises in brand identity, digital marketing visuals, and print media—combining Adobe Creative Suite with modern AI workflows to produce consistent, effective visual solutions that strengthen audience engagement.',
+    tags: ['Brand Identity', 'Digital Marketing Design', 'Print Media', 'Adobe Creative Suite', 'AI Visuals'],
+  },
+  {
+    index: '06',
     badge: 'CREATIVE DESIGN & VISUALS',
     name: 'Farhan Ansari',
     role: 'Creative Designer & Visual Editor',
     photo: generalPhotos.farhanPortrait,
     photoAlt: 'Farhan Ansari, Creative Designer & Visual Editor at OmnioEdge',
+    photoClass: 'object-cover object-top',
     summary:
       'Over 2 years of hands-on experience crafting visually compelling designs, edits, and brand storytelling. Holds an MSc in Animation & VFX from Noida Film City, combining artistic vision with clean technical execution.',
     tags: ['Creative Design', 'Animation & VFX', 'Video Editing', 'Visual Storytelling'],
@@ -346,7 +393,7 @@ const ecosystemPillars = [
             </h3>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {executionTeam.map((member) => (
               <article
                 class="flex flex-col justify-between bg-[#FAF8F2] border border-[#E4DFD3] hover:border-[#B8935A] transition-colors duration-200 overflow-hidden"
@@ -359,7 +406,7 @@ const ecosystemPillars = [
                       widths={[400, 800]}
                       formats={['avif', 'webp']}
                       sizes="(max-width: 768px) 100vw, 400px"
-                      class="w-full h-full object-cover object-top"
+                      class={`w-full h-full ${member.photoClass || 'object-cover object-top'}`}
                       loading="lazy"
                       decoding="async"
                     />

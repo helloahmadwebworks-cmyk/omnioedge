@@ -1,5 +1,6 @@
 ---
 import Container from '../ui/Container.astro';
+import { siteConfig } from '../../lib/site-config';
 ---
 
 <section class="py-20 lg:py-26 bg-[#FAF8F5] border-b border-hairline relative" id="audit-tool">
@@ -50,6 +51,8 @@ import Container from '../ui/Container.astro';
           </div>
 
           <form id="instantAuditToolForm" class="space-y-4">
+            <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
+            <input type="hidden" name="subject" value="New Platform Audit Request — OmnioEdge" />
             <div>
               <label for="auditUrlInput" class="block text-[13.5px] font-semibold text-[#111315] mb-1.5">
                 Your Website URL *
@@ -175,12 +178,27 @@ import Container from '../ui/Container.astro';
 
         const data = await res.json();
         if (auditFeedback) {
-          auditFeedback.classList.remove('hidden');
           if (res.ok) {
+            let delivered = Boolean(data.emailDispatched);
+            if (!delivered && typeof window.__omnioSubmitWeb3Form === 'function') {
+              const w3 = await window.__omnioSubmitWeb3Form(
+                'Platform Audit Request: ' + String(payload.website || payload.name || ''),
+                payload
+              );
+              delivered = w3.ok;
+              if (!w3.ok) {
+                auditFeedback.classList.remove('hidden');
+                auditFeedback.className = 'p-3 rounded-xl text-center text-xs font-display tracking-wider bg-rose-50 text-rose-900 border border-rose-200';
+                auditFeedback.textContent = w3.message || 'Unable to submit right now. Please email seemant@omnioedge.com directly.';
+                return;
+              }
+            }
+            auditFeedback.classList.remove('hidden');
             auditFeedback.className = 'p-3 rounded-xl text-center text-xs font-display tracking-wider bg-emerald-50 text-emerald-900 border border-emerald-200';
             auditFeedback.textContent = 'Platform audit queued. A senior partner will email your diagnostic report within 1 business day.';
             auditForm.reset();
           } else {
+            auditFeedback.classList.remove('hidden');
             auditFeedback.className = 'p-3 rounded-xl text-center text-xs font-display tracking-wider bg-rose-50 text-rose-900 border border-rose-200';
             auditFeedback.textContent = data.error || 'Submission error. Please email partner@omnioedge.com directly.';
           }

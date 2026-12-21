@@ -365,6 +365,8 @@ const processSteps = [
 
           <div class="rounded-[4px] bg-[#FFFFFF] border border-[#102E32]/16 p-6 sm:p-10">
             <form id="referralSubmissionForm" class="space-y-8" novalidate>
+              <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
+              <input type="hidden" name="subject" value="New Partner Referral — OmnioEdge" />
               <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
               <!-- Part 1 — Your Details (Referrer) -->
@@ -714,6 +716,19 @@ const processSteps = [
                 errBox.classList.remove('hidden');
               }
             } else {
+              if (!json.emailDispatched && typeof window.__omnioSubmitWeb3Form === 'function') {
+                var w3 = await window.__omnioSubmitWeb3Form(
+                  'Partner Referral: ' + String(payload.prospectCompany || '') + ' (from ' + String(payload.referrerName || '') + ')',
+                  payload
+                );
+                if (!w3.ok) {
+                  if (errBox) {
+                    errBox.textContent = w3.message || 'Unable to deliver referral right now. Please use WhatsApp or email.';
+                    errBox.classList.remove('hidden');
+                  }
+                  return;
+                }
+              }
               form.classList.add('hidden');
               if (okBox) okBox.classList.remove('hidden');
             }

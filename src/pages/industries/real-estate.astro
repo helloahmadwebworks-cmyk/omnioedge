@@ -834,6 +834,8 @@ const googleFontsUrl =
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
               <form id="realEstateBrokerageForm" class="space-y-6" novalidate>
+                <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
+                <input type="hidden" name="subject" value="New Real Estate Brokerage Audit Request — OmnioEdge" />
                 <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -1105,6 +1107,24 @@ const googleFontsUrl =
             if (!res.ok) {
               showErr(result.error || 'Please verify your submission details and try again.');
               return;
+            }
+            if (!result.emailDispatched && typeof window.__omnioSubmitWeb3Form === 'function') {
+              var w3 = await window.__omnioSubmitWeb3Form(
+                'New Real Estate Brokerage Edge Audit: ' + (company || name),
+                {
+                  name: name,
+                  company: company,
+                  email: contact,
+                  objective: 'Real Estate Brokerage Edge Audit',
+                  interests: interestsList,
+                  message: notes || (interestsList.length ? 'Selected areas: ' + interestsList.join(', ') : 'Brokerage marketing inquiry'),
+                  formType: 'real-estate',
+                }
+              );
+              if (!w3.ok) {
+                showErr(w3.message || 'Unable to submit automatically. Please contact via email or WhatsApp below.');
+                return;
+              }
             }
 
             if (successMsg && result.message) {

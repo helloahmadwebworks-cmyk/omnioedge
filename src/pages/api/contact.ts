@@ -124,6 +124,7 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(
       JSON.stringify({
         success: true,
+        emailDispatched,
         message: 'Your Edge Audit request has been received. Seemant will review your website and reply within one working day.',
       }),
       {

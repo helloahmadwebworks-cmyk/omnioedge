@@ -119,7 +119,8 @@ const { showPortrait = true } = Astro.props;
         </div>
 
         <form id="edgeAuditForm" class="space-y-5" novalidate>
-
+          <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
+          <input type="hidden" name="subject" value="New Edge Audit Request — OmnioEdge" />
           <input type="text" name="honeypot" class="hidden" aria-hidden="true" tabindex="-1" autocomplete="off" />
 
           <div>
@@ -334,6 +335,19 @@ const { showPortrait = true } = Astro.props;
             if (submitBtn) submitBtn.disabled = false;
             if (btnLabel) btnLabel.textContent = 'Request an Edge Audit \u2192';
             return;
+          }
+
+          if (!result.emailDispatched && typeof window.__omnioSubmitWeb3Form === 'function') {
+            const w3 = await window.__omnioSubmitWeb3Form(
+              'New Edge Audit Request: ' + (company || name),
+              { name, email, company, preferred_contact: objective, message, formType: 'audit' }
+            );
+            if (!w3.ok) {
+              showError(w3.message || 'Unable to submit request automatically. Please message on WhatsApp or email seemant@omnioedge.com.');
+              if (submitBtn) submitBtn.disabled = false;
+              if (btnLabel) btnLabel.textContent = 'Request an Edge Audit \u2192';
+              return;
+            }
           }
 
           if (successMsgEl && result.message) {
