@@ -41,12 +41,13 @@ const globalGraphSchema = buildKnowledgeGraphSchema(extraNodes);
         if (!window.__omnioSubmitWeb3Form) {
           window.__omnioSubmitWeb3Form = async function (subject, fields) {
             if (!web3formsAccessKey) return { ok: false, message: 'Missing Web3Forms access key.' };
-            var payload = {
-              access_key: web3formsAccessKey,
-              subject: String(subject || 'New Submission — OmnioEdge'),
-              from_name: 'OmnioEdge Website',
-              botcheck: '',
-            };
+            if (fields && fields.honeypot && String(fields.honeypot).trim() !== '') {
+              return { ok: false, message: 'Invalid submission.' };
+            }
+            var formData = new FormData();
+            formData.append('access_key', web3formsAccessKey);
+            formData.append('subject', String(subject || 'New Submission — OmnioEdge'));
+            formData.append('from_name', 'OmnioEdge Website');
             var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             var detectedEmail = '';
             if (fields && typeof fields === 'object') {
@@ -54,41 +55,33 @@ const globalGraphSchema = buildKnowledgeGraphSchema(extraNodes);
                 if (k === 'access_key' || k === 'honeypot' || k === 'botcheck') return;
                 var val = fields[k];
                 if (val === undefined || val === null) return;
-                if (Array.isArray(val)) {
-                  if (val.length > 0) payload[k] = val.join(', ');
-                  return;
-                }
-                var str = String(val).trim();
+                var str = Array.isArray(val) ? val.join(', ') : String(val).trim();
                 if (!str) return;
                 if (k === 'email') {
                   if (emailRe.test(str)) {
                     detectedEmail = str;
-                    payload.email = str;
+                    formData.append('email', str);
                   } else {
-                    payload.contact_whatsapp = str;
+                    formData.append('contact_whatsapp', str);
                   }
                   return;
                 }
                 if ((k === 'referrerContact' || k === 'prospectContact') && !detectedEmail && emailRe.test(str)) {
                   detectedEmail = str;
                 }
-                payload[k] = str;
+                formData.append(k, str);
               });
             }
-            if (!payload.email && detectedEmail) {
-              payload.email = detectedEmail;
+            if (!formData.has('email') && detectedEmail) {
+              formData.append('email', detectedEmail);
             }
             if (detectedEmail) {
-              payload.replyto = detectedEmail;
+              formData.append('replyto', detectedEmail);
             }
             try {
               var res = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Accept: 'application/json',
-                },
-                body: JSON.stringify(payload),
+                body: formData,
               });
               var data = await res.json().catch(function () { return {}; });
               return {
@@ -96,7 +89,11 @@ const globalGraphSchema = buildKnowledgeGraphSchema(extraNodes);
                 message: (data && data.message) || '',
               };
             } catch (err) {
-              return { ok: false, message: 'Network error dispatching form.' };
+              console.error('[Web3Forms submit error]:', err);
+              return {
+                ok: false,
+                message: 'Could not reach Web3Forms from your browser. Please message on WhatsApp or email seemant@omnioedge.com directly.',
+              };
             }
           };
         }
