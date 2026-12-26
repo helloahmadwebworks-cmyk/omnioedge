@@ -138,6 +138,45 @@ const globalGraphSchema = buildKnowledgeGraphSchema(extraNodes);
         });
       })();
     </script>
-    <script src="../scripts/animations.ts"></script>
+    <script>
+      const bootOmnioMotion = () => {
+        const w = window as Window & { __omnioMotionPromise?: Promise<void> };
+        if (w.__omnioMotionPromise) return w.__omnioMotionPromise;
+        w.__omnioMotionPromise = import('../scripts/animations').then((m) => {
+          m.initOmnioEdgeMotion();
+        });
+        return w.__omnioMotionPromise;
+      };
+
+      const onEarlyTriggerClick = (e: Event) => {
+        const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cap-trigger], [data-faq-trigger], [data-est-setup], [data-hotspot-pin], [data-hotspot-step], [data-hotspot-reset]');
+        if (!trigger) return;
+        const w = window as Window & { __omnioMotionReady?: boolean };
+        if (w.__omnioMotionReady) return;
+        e.preventDefault();
+        void bootOmnioMotion().then(() => {
+          trigger.click();
+        });
+      };
+
+      document.addEventListener('click', onEarlyTriggerClick);
+      window.addEventListener('scroll', () => { void bootOmnioMotion(); }, { once: true, passive: true });
+      window.addEventListener('pointerdown', () => { void bootOmnioMotion(); }, { once: true, passive: true });
+      window.addEventListener('touchstart', () => { void bootOmnioMotion(); }, { once: true, passive: true });
+      window.addEventListener('keydown', () => { void bootOmnioMotion(); }, { once: true });
+
+      if (window.innerWidth >= 1024) {
+        const scheduleDesktop = () => {
+          const iw = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+          if (typeof iw.requestIdleCallback === 'function') {
+            iw.requestIdleCallback(() => { void bootOmnioMotion(); }, { timeout: 2200 });
+          } else {
+            setTimeout(() => { void bootOmnioMotion(); }, 1200);
+          }
+        };
+        if (document.readyState === 'complete') scheduleDesktop();
+        else window.addEventListener('load', scheduleDesktop, { once: true });
+      }
+    </script>
   </body>
 </html>

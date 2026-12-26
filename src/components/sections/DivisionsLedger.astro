@@ -106,50 +106,94 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
               </div>
             </button>
 
-            <!-- Smooth GSAP Expandable Drawer -->
+            <!-- Smooth Expandable Drawer (Closed accordions deferred via template) -->
             <div
               data-cap-expand
               style={isFirst ? 'height: auto; opacity: 1;' : 'height: 0px; opacity: 0; overflow: hidden;'}
             >
-              <div class="pb-10 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-6 lg:col-start-3 space-y-5">
-                  <p class="font-sans text-[18px] leading-[1.68] text-[#3F434B] m-0 max-w-[54ch]">
-                    {div.lead}
-                  </p>
+              {isFirst ? (
+                <div class="pb-10 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div class="lg:col-span-6 lg:col-start-3 space-y-5">
+                    <p class="font-sans text-[18px] leading-[1.68] text-[#3F434B] m-0 max-w-[54ch]">
+                      {div.lead}
+                    </p>
 
-                  <!-- UAE Stack Chips -->
-                  <div class="flex flex-wrap gap-2 pt-1">
-                    {stacks.map((tech) => (
-                      <span class="font-mono text-[12.5px] px-3 py-1 rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] text-[#111315]">
-                        {tech}
-                      </span>
-                    ))}
+                    <!-- UAE Stack Chips -->
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      {stacks.map((tech) => (
+                        <span class="font-mono text-[12.5px] px-3 py-1 rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] text-[#111315]">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-4 space-y-4">
+                    <div class="font-mono text-[12px] text-[#5C5E63] uppercase tracking-[0.04em]">
+                      Core Deliverables
+                    </div>
+                    <ul class="space-y-2 list-none p-0 m-0">
+                      {div.services.slice(0, 4).map((srv) => (
+                        <li>
+                          <a
+                            href={srv.href}
+                            class="cap-service-link inline-flex items-center justify-between w-full py-1.5 font-sans text-[15px] font-medium text-[#111315] border-b border-[#111315]/10 hover:text-[#D94E1F] hover:border-[#D94E1F] transition-colors"
+                          >
+                            {srv.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="pt-2">
+                      <a href={div.overviewHref} class="arch-link">
+                        <span>Explore {div.title} Division &rarr;</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
+              ) : (
+                <template data-cap-tpl>
+                  <div class="pb-10 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-6 lg:col-start-3 space-y-5">
+                      <p class="font-sans text-[18px] leading-[1.68] text-[#3F434B] m-0 max-w-[54ch]">
+                        {div.lead}
+                      </p>
 
-                <div class="lg:col-span-4 space-y-4">
-                  <div class="font-mono text-[12px] text-[#5C5E63] uppercase tracking-[0.04em]">
-                    Core Deliverables
-                  </div>
-                  <ul class="space-y-2 list-none p-0 m-0">
-                    {div.services.slice(0, 4).map((srv) => (
-                      <li>
-                        <a
-                          href={srv.href}
-                          class="cap-service-link inline-flex items-center justify-between w-full py-1.5 font-sans text-[15px] font-medium text-[#111315] border-b border-[#111315]/10 hover:text-[#D94E1F] hover:border-[#D94E1F] transition-colors"
-                        >
-                          {srv.name}
+                      <!-- UAE Stack Chips -->
+                      <div class="flex flex-wrap gap-2 pt-1">
+                        {stacks.map((tech) => (
+                          <span class="font-mono text-[12.5px] px-3 py-1 rounded-[2px] border border-[#111315]/14 bg-[#F3EFE8] text-[#111315]">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div class="lg:col-span-4 space-y-4">
+                      <div class="font-mono text-[12px] text-[#5C5E63] uppercase tracking-[0.04em]">
+                        Core Deliverables
+                      </div>
+                      <ul class="space-y-2 list-none p-0 m-0">
+                        {div.services.slice(0, 4).map((srv) => (
+                          <li>
+                            <a
+                              href={srv.href}
+                              class="cap-service-link inline-flex items-center justify-between w-full py-1.5 font-sans text-[15px] font-medium text-[#111315] border-b border-[#111315]/10 hover:text-[#D94E1F] hover:border-[#D94E1F] transition-colors"
+                            >
+                              {srv.name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <div class="pt-2">
+                        <a href={div.overviewHref} class="arch-link">
+                          <span>Explore {div.title} Division &rarr;</span>
                         </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <div class="pt-2">
-                    <a href={div.overviewHref} class="arch-link">
-                      <span>Explore {div.title} Division &rarr;</span>
-                    </a>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
+                </template>
+              )}
             </div>
           </article>
         );

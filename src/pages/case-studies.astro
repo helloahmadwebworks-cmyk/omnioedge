@@ -54,13 +54,13 @@ const caseStudiesSchemas = [
     name: 'OmnioEdge Verified Client Case Studies',
     url: 'https://omnioedge.com/case-studies/',
     description:
-      'Audited archive of 20 unique client engagements across E-Commerce, Real Estate & Architecture, Healthcare & Wellness, Industrial, Logistics, Fintech, Staffing, and Travel.',
+      `Audited archive of ${caseStudies.length} unique client engagements across Financial & Tax Advisory, E-Commerce, Real Estate & Architecture, Healthcare & Wellness, Industrial, Logistics, Fintech, Staffing, and Travel.`,
     mainEntity: { '@id': 'https://omnioedge.com/case-studies/#itemlist' },
   },
   {
     '@type': 'ItemList',
     '@id': 'https://omnioedge.com/case-studies/#itemlist',
-    name: 'OmnioEdge Top 20 Verified Case Studies',
+    name: `OmnioEdge Top ${caseStudies.length} Verified Case Studies`,
     numberOfItems: caseStudies.length,
     itemListElement: caseStudies.map((cs, idx) => ({
       '@type': 'ListItem',

@@ -258,6 +258,10 @@ body::before {
   }
 }
 
+main#main-content > section {
+  contain: layout style;
+}
+
 @view-transition {
   navigation: auto;
 }

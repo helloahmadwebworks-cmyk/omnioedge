@@ -1,5 +1,41 @@
 [
   {
+    "id": "hal-consulting",
+    "title": "UAE Search Authority, E-Invoicing Rankings & #1 AI Answer Citations Across ChatGPT, Perplexity & Gemini",
+    "client": "HAL Consulting (haluae.com)",
+    "industry": "Financial, Tax & Business Advisory",
+    "location": "Dubai & Abu Dhabi, UAE",
+    "timeframe": "Jan–Nov 2026 (GA4 90-Day & GSC Audit)",
+    "headlineMetric": "+82.1% Organic Sessions & #1 AI Answers",
+    "secondaryMetrics": [
+      "+79.92% Engaged Sessions · +102.12% Events",
+      "GSC Clicks 82 → 154 · AI Impr. 313 → 408",
+      "Referring Domains 115 → 1.6K · Backlinks 951 → 3K",
+      "#1 Business Consulting Abu Dhabi & #1 Mgmt Consulting UAE"
+    ],
+    "summary": "Search-intent SEO, Core Web Vitals, and Generative Engine Optimisation program across Dubai and Abu Dhabi lifting organic sessions by +82.1% and securing #1 placement in ChatGPT, Perplexity, and Gemini for Dubai CFO queries.",
+    "challenge": "Strengthen organic search visibility and domain authority for high-intent UAE corporate advisory queries across Dubai and Abu Dhabi—covering virtual CFO services, UAE corporate tax, audit, business consulting, and e-invoicing solutions.",
+    "strategy": "Aligned landing and service pages to the 3C search-intent framework (content type, format, angle); flattened site hierarchy for crawl efficiency; improved Core Web Vitals (JS reduction, image compression, lazy loading, server speed); and scaled off-page authority from 115 to 1.6K referring domains.",
+    "results": [
+      "GA4 90-day comparison (7 Aug – 4 Nov vs. 9 May – 6 Aug 2026): total sessions grew +82.1% (763 vs. 419), engaged sessions +79.92% (475 vs. 264), average engagement time +32.61% (41s vs. 31s), events per session +10.99%, and total events +102.12% (5,253 vs. 2,599).",
+      "Google Search Console 28-day total clicks rose from 82 to 154 and impressions from 16.3K to 18.5K; Generative AI impressions rose from 313 to 408; branded 'hal uae' clicks grew from 11 to 59 and homepage clicks from 65 to 101.",
+      "Authority & backlink growth: referring domains scaled from 115 to 1.6K, backlinks from 951 to 3K, Page Authority from 21 to 47, Domain Authority from 15 to 16, and estimated monthly visits from 322 to 1.9K.",
+      "Ranked #1 on Google for 'Business Consulting Abu Dhabi' and 'Business Management Consulting UAE', #2 for 'Business Consulting' and 'Bookkeeping Services UAE', #4 for 'Corporate Finance Services UAE' and 'Business Consulting UAE', and #6 for 'CFO Services' and 'Fractional CFO Dubai'.",
+      "Ranked #1 across ChatGPT, Perplexity, and Gemini for 'Which company provides reliable CFO services in Dubai?' with direct brand and domain citations."
+    ],
+    "tags": [
+      "Financial & Tax Advisory",
+      "UAE Technical SEO",
+      "AI Answer Visibility (GEO)",
+      "Core Web Vitals",
+      "Authority Link Building"
+    ],
+    "featured": true,
+    "logo": null,
+    "logoWidth": null,
+    "logoHeight": null
+  },
+  {
     "id": "nanawall",
     "title": "Omnichannel Search, 3D Configurator & AI Discovery Growth for Architectural Glass Wall Systems",
     "client": "NanaWall (nanawall.com)",
@@ -131,7 +167,7 @@
       "Authority Building",
       "LinkedIn & Meta"
     ],
-    "featured": true,
+    "featured": false,
     "logo": "/assets/case-study-logos/the-assets-advisors.svg",
     "logoHeight": 44,
     "logoWidth": 82

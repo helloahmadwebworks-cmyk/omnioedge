@@ -84,8 +84,9 @@ export const GET: APIRoute = async () => {
   lines.push(`- **Partnerships & Referrals** (${siteUrl}/partnerships/): Structured partner and referral collaboration across UAE, GCC, and international markets.`);
   lines.push('');
 
-  lines.push(`## Verified Client Case Studies (Top 20 Deduplicated Audits)`);
-  lines.push(`- **Case Studies Archive** (${siteUrl}/case-studies/): Audited archive of 20 deduplicated client engagements with verified GA4, Search Console, and paid acquisition outcomes.`);
+  const totalStudies = (caseStudiesRaw as Array<unknown>).length;
+  lines.push(`## Verified Client Case Studies (Top ${totalStudies} Deduplicated Audits)`);
+  lines.push(`- **Case Studies Archive** (${siteUrl}/case-studies/): Audited archive of ${totalStudies} deduplicated client engagements with verified GA4, Search Console, and paid acquisition outcomes.`);
   for (const cs of caseStudiesRaw as Array<{ client: string; industry: string; location: string; headlineMetric: string; summary: string; featured?: boolean }>) {
     lines.push(`- **${cs.client}** (${cs.industry} · ${cs.location}${cs.featured ? ' · Featured' : ''}) — ${cs.headlineMetric}: ${cs.summary}`);
   }

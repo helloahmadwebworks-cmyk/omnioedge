@@ -10,16 +10,18 @@ function destroyOmnioEdgeMotion() {
 }
 
 export function initOmnioEdgeMotion() {
+  (window as Window & { __omnioMotionReady?: boolean }).__omnioMotionReady = true;
   destroyOmnioEdgeMotion();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cleanups: Array<() => void> = [];
 
   // =========================================================================
-  // 1. Interactive Curtain Comparison Hero (55% Default + Nudge + Mobile Pill)
+  // 1. Interactive Curtain Comparison Hero (bound inline for 0ms drag when present)
   // =========================================================================
   const heroSplit = document.querySelector<HTMLElement>('[data-hero-split]');
-  if (heroSplit) {
+  if (heroSplit && heroSplit.dataset.heroBound !== 'true') {
+    heroSplit.dataset.heroBound = 'true';
     const heroHandle = heroSplit.querySelector<HTMLButtonElement>('[data-hero-handle]');
     const curtainToggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-curtain-toggle]'));
     const isNarrowMobile = window.innerWidth < 768;
@@ -502,6 +504,14 @@ export function initOmnioEdgeMotion() {
         row.classList.toggle('bg-[#EFE6D8]', open);
         trig.setAttribute('aria-expanded', open ? 'true' : 'false');
 
+        if (open) {
+          const tpl = panel.querySelector<HTMLTemplateElement>('template[data-cap-tpl]');
+          if (tpl) {
+            panel.appendChild(tpl.content.cloneNode(true));
+            tpl.remove();
+          }
+        }
+
         if (reducedMotion) {
           panel.style.transition = 'none';
           panel.style.height = open ? 'auto' : '0px';
@@ -512,6 +522,11 @@ export function initOmnioEdgeMotion() {
 
         panel.style.transition = 'height 380ms cubic-bezier(0.19, 1, 0.22, 1), opacity 280ms ease';
         if (open) {
+          const faqTpl = panel.querySelector<HTMLTemplateElement>('template[data-faq-tpl]');
+          if (faqTpl) {
+            panel.appendChild(faqTpl.content.cloneNode(true));
+            faqTpl.remove();
+          }
           panel.style.overflow = 'hidden';
           panel.style.height = `${panel.scrollHeight}px`;
           panel.style.opacity = '1';
@@ -779,6 +794,11 @@ export function initOmnioEdgeMotion() {
         if (vbar) vbar.style.opacity = open ? '0' : '1';
 
         if (open) {
+          const faqTpl = panel.querySelector<HTMLTemplateElement>('template[data-faq-tpl]');
+          if (faqTpl) {
+            panel.appendChild(faqTpl.content.cloneNode(true));
+            faqTpl.remove();
+          }
           panel.style.overflow = 'hidden';
           const targetH = panel.scrollHeight;
           panel.style.height = `${targetH}px`;

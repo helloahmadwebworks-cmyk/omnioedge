@@ -608,12 +608,7 @@ import { siteConfig } from '../../lib/site-config';
         updateSummary();
       };
 
-      const rect = root.getBoundingClientRect();
-      if (
-        window.location.hash === '#book' ||
-        window.location.hash === '#booking' ||
-        rect.top <= window.innerHeight + 900
-      ) {
+      if (window.location.hash === '#book' || window.location.hash === '#booking') {
         bootCalendarGrid();
       } else if ('IntersectionObserver' in window) {
         const calObserver = new IntersectionObserver(
@@ -623,12 +618,11 @@ import { siteConfig } from '../../lib/site-config';
               bootCalendarGrid();
             }
           },
-          { rootMargin: '900px 0px' }
+          { rootMargin: '420px 0px' }
         );
         calObserver.observe(root);
         root.addEventListener('pointerdown', bootCalendarGrid, { once: true, passive: true });
         root.addEventListener('focusin', bootCalendarGrid, { once: true });
-        window.setTimeout(bootCalendarGrid, 1400);
       } else {
         bootCalendarGrid();
       }

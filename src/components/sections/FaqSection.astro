@@ -66,11 +66,21 @@ import { homeFaqs } from '../../lib/cms/home-faqs';
                 data-faq-panel
                 style={isFirst ? 'height: auto; opacity: 1;' : 'height: 0px; opacity: 0; overflow: hidden;'}
               >
-                <div class="pb-7 pl-9 sm:pl-10 pr-2 md:pr-12">
-                  <p class="font-sans text-[17px] leading-[1.7] text-[#3F434B] m-0">
-                    {item.a}
-                  </p>
-                </div>
+                {isFirst ? (
+                  <div class="pb-7 pl-9 sm:pl-10 pr-2 md:pr-12">
+                    <p class="font-sans text-[17px] leading-[1.7] text-[#3F434B] m-0">
+                      {item.a}
+                    </p>
+                  </div>
+                ) : (
+                  <template data-faq-tpl>
+                    <div class="pb-7 pl-9 sm:pl-10 pr-2 md:pr-12">
+                      <p class="font-sans text-[17px] leading-[1.7] text-[#3F434B] m-0">
+                        {item.a}
+                      </p>
+                    </div>
+                  </template>
+                )}
               </div>
             </div>
           );

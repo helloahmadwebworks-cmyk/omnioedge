@@ -224,7 +224,8 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
   aria-label="OmnioEdge Complete Services Directory"
   hidden
 >
-  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 min-h-screen flex flex-col justify-between py-6 lg:py-10">
+  <template id="archMenuTpl">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 min-h-screen flex flex-col justify-between py-6 lg:py-10">
 
     <!-- Drawer Header -->
     <div class="flex items-center justify-between border-b border-white/14 pb-5 mb-8">
@@ -373,6 +374,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     </div>
 
   </div>
+  </template>
 </div>
 
 <style>
@@ -394,16 +396,33 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     function initArchMenu() {
       const toggle = document.getElementById('archMenuToggle');
       const capBtn = document.getElementById('capabilitiesMenuBtn');
-      const closeBtn = document.getElementById('archMenuClose');
       const drawer = document.getElementById('archMenuDrawer');
 
       if (!drawer || drawer.dataset.menuBound === 'true') return;
       drawer.dataset.menuBound = 'true';
 
       let previousFocus = null;
+      let drawerHydrated = false;
+
+      const hydrateDrawerDOM = () => {
+        if (drawerHydrated) return;
+        drawerHydrated = true;
+        const tpl = document.getElementById('archMenuTpl');
+        if (tpl && 'content' in tpl) {
+          drawer.appendChild(tpl.content.cloneNode(true));
+          tpl.remove();
+        }
+        const closeBtn = document.getElementById('archMenuClose');
+        if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+        drawer.querySelectorAll('.drawer-close-link').forEach((link) => {
+          link.addEventListener('click', closeDrawer);
+        });
+      };
 
       const openDrawer = () => {
         previousFocus = document.activeElement;
+        hydrateDrawerDOM();
+        const closeBtn = document.getElementById('archMenuClose');
         drawer.removeAttribute('hidden');
         drawer.classList.remove('hidden');
         drawer.scrollTop = 0;
@@ -438,10 +457,6 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
 
       if (toggle) toggle.addEventListener('click', openDrawer);
       if (capBtn) capBtn.addEventListener('click', openDrawer);
-      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-      drawer.querySelectorAll('.drawer-close-link').forEach((link) => {
-        link.addEventListener('click', closeDrawer);
-      });
 
       const dropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
       const closeAllDropdowns = (exceptEl) => {

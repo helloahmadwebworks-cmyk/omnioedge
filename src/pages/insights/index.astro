@@ -28,6 +28,34 @@ const insightTabs = [
   { id: 'awards', label: 'Awards' },
 ];
 
+const eliteShorts = [
+  {
+    id: 'm8cz9ep6UNo',
+    title: "Your October Reset: A Men's Grooming Ritual in Dubai",
+    url: 'https://www.youtube.com/shorts/m8cz9ep6UNo',
+  },
+  {
+    id: 'Yf7fjRY0Bmo',
+    title: "Switch Off for an Hour | Elite Men's Salon Dubai",
+    url: 'https://www.youtube.com/shorts/Yf7fjRY0Bmo',
+  },
+  {
+    id: 't7UvVn0W1WM',
+    title: "That Fresh-Cut Confidence | Elite Men's Salon Dubai",
+    url: 'https://www.youtube.com/shorts/t7UvVn0W1WM',
+  },
+  {
+    id: 'JDk3uwKC4Wo',
+    title: "More Than a Haircut: The Elite Men's Salon Experience in Dubai",
+    url: 'https://www.youtube.com/shorts/JDk3uwKC4Wo',
+  },
+  {
+    id: 'bn6nmDk_L74',
+    title: 'Dubai Work Stress? This Is Your Sign to Book',
+    url: 'https://m.youtube.com/shorts/bn6nmDk_L74',
+  },
+];
+
 const seo = constructMetadata(
   {
     title: 'Edge Notes | UAE Commercial Growth Insights — OmnioEdge',
@@ -164,6 +192,125 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
           </article>
         ))}
       </div>
+
+      <!-- Vertical 9:16 YouTube Shorts Video Showcase (@Eliteluxuriousretreat · Dubai) -->
+      <div
+        id="insightsVideosSection"
+        data-insight-videos-section
+        class="mt-12 rounded-[6px] border border-[#102E32]/16 bg-[#F4F1E8] text-[#102E32] p-6 sm:p-8 lg:p-10 space-y-8"
+      >
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#102E32]/16">
+          <div class="max-w-[740px] space-y-3">
+            <div class="inline-flex items-center gap-2.5 rounded-[3px] bg-[#102E32] px-3 py-1">
+              <span class="w-2 h-2 rounded-full bg-[#D5F36B]" aria-hidden="true"></span>
+              <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D5F36B]">
+                CLIENT VIDEO PRODUCTION &middot; YOUTUBE SHORTS
+              </span>
+            </div>
+            <h2 class="font-serif font-medium tracking-[-0.02em] text-[#102E32] m-0" style="font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12;">
+              Elite Men&rsquo;s Salon Dubai &mdash; Social &amp; Brand Film Reels
+            </h2>
+            <p class="font-sans text-[16px] leading-[1.6] text-[#102E32]/80 max-w-[60ch] m-0">
+              Five vertical 9:16 YouTube Shorts produced for <strong class="font-semibold text-[#102E32]">@Eliteluxuriousretreat</strong> in Dubai. Select any thumbnail below to play cleanly inside this page without initial iframe weight.
+            </p>
+          </div>
+
+          <a
+            href="https://www.youtube.com/@Eliteluxuriousretreat/shorts"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 self-start lg:self-end shrink-0 rounded-[4px] bg-[#102E32] text-[#F4F1E8] px-4 py-2.5 font-sans text-[14px] font-semibold hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors border border-[#102E32]"
+          >
+            <span>@Eliteluxuriousretreat</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+          {eliteShorts.map((short, idx) => (
+            <article class="group flex flex-col justify-between rounded-[6px] border border-[#102E32]/18 bg-[#FFFFFF] overflow-hidden hover:border-[#102E32] transition-colors">
+              {/* 9:16 Click-to-Play Facade Slot */}
+              <div
+                class="relative w-full bg-[#102E32] overflow-hidden"
+                style="aspect-ratio: 9 / 16;"
+                data-yt-container={short.id}
+              >
+                <button
+                  type="button"
+                  data-yt-play={short.id}
+                  data-yt-title={short.title}
+                  aria-label={`Play YouTube Short: ${short.title}`}
+                  class="relative w-full h-full p-0 border-0 bg-[#102E32] cursor-pointer block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5F36B] focus-visible:ring-inset"
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${short.id}/hqdefault.jpg`}
+                    alt={`${short.title} thumbnail`}
+                    width="480"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102E32]/88 via-[#102E32]/25 to-[#102E32]/35"
+                    aria-hidden="true"
+                  ></div>
+
+                  {/* Top index strip */}
+                  <div class="pointer-events-none absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+                    <span class="rounded-[3px] bg-[#102E32]/90 border border-[#729B96]/50 px-2 py-0.5 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#F4F1E8] tabular-figures">
+                      0{idx + 1} &middot; Shorts
+                    </span>
+                    <span class="rounded-[3px] bg-[#D5F36B] px-2 py-0.5 font-sans text-[12px] font-semibold text-[#102E32] tabular-figures">
+                      9:16
+                    </span>
+                  </div>
+
+                  {/* Centered Digital Citrus Play Button */}
+                  <span
+                    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#D5F36B] text-[#102E32] flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="ml-0.5">
+                      <path d="M8 5.14v14l11-7-11-7z" />
+                    </svg>
+                  </span>
+
+                  {/* Bottom Watch Hint */}
+                  <span
+                    class="pointer-events-none absolute bottom-3 left-3 right-3 font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#F4F1E8]/90"
+                    aria-hidden="true"
+                  >
+                    Click to play video
+                  </span>
+                </button>
+              </div>
+
+              {/* Card Metadata */}
+              <div class="p-4 flex flex-col justify-between flex-grow gap-3 border-t border-[#102E32]/14 bg-[#FAF8F2]">
+                <div class="space-y-1.5">
+                  <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#729B96] block">
+                    Elite Men&rsquo;s Salon Dubai
+                  </span>
+                  <h3 class="font-serif font-medium text-[17px] leading-[1.32] text-[#102E32] m-0">
+                    {short.title}
+                  </h3>
+                </div>
+
+                <a
+                  href={short.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-between font-sans text-[13px] font-semibold text-[#102E32] hover:text-[#B5320C] pt-2 border-t border-[#102E32]/10 transition-colors"
+                >
+                  <span>Open on YouTube</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -213,6 +360,7 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
         var articleCards = Array.from(document.querySelectorAll('[data-insight-item]'));
         var articlesGrid = document.querySelector('[data-insight-articles-grid]');
         var casesGrid = document.querySelector('[data-insight-cases-grid]');
+        var videosSection = document.querySelector('[data-insight-videos-section]');
         var monographs = document.querySelector('[data-insight-monographs]');
         var headingBlock = document.querySelector('[data-insight-heading-block]');
         var notice = document.querySelector('[data-insight-notice]');
@@ -225,9 +373,33 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
           announcements: ['Company Announcements', 'Product milestones, new UAE/India operational dispatches, and named partner updates appear here as issued. Subscribe for direct notification.'],
           'daily-news': ['Daily News & Market Briefings', 'Timely regulatory, marketplace, and platform updates affecting UAE and GCC operators are published directly here and via subscriber dispatch.'],
           testimonials: ['Client & Partner Testimonials', 'OmnioEdge never publishes anonymous or fabricated quotes. Signed executive testimonials are added alongside attributed client engagements.'],
-          videos: ['Video Teardowns & Briefings', 'Founder architecture walkthroughs and product teardowns are published selectively when a full live system demonstration is ready.'],
           awards: ['Verified Recognition & Awards', 'Only third-party awards and official client recognitions with verifiable public attribution are listed in this section—zero self-declared badges or unverified claims.'],
         };
+
+        // Click-to-Play Facade: Mount youtube-nocookie iframe in-place only on user activation
+        Array.from(document.querySelectorAll('[data-yt-play]')).forEach(function (playBtn) {
+          if (playBtn.dataset.ytBound === 'true') return;
+          playBtn.dataset.ytBound = 'true';
+          playBtn.addEventListener('click', function () {
+            var videoId = playBtn.getAttribute('data-yt-play');
+            var videoTitle = playBtn.getAttribute('data-yt-title') || 'OmnioEdge Client YouTube Short';
+            var container = playBtn.parentElement;
+            if (!videoId || !container) return;
+
+            var iframe = document.createElement('iframe');
+            iframe.src =
+              'https://www.youtube-nocookie.com/embed/' +
+              encodeURIComponent(videoId) +
+              '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+            iframe.title = videoTitle;
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.className = 'w-full h-full border-0 block';
+
+            container.innerHTML = '';
+            container.appendChild(iframe);
+          });
+        });
 
         function applyCategory(cat) {
           buttons.forEach(function (btn) {
@@ -248,14 +420,29 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
             }
             if (articlesGrid) articlesGrid.classList.add('hidden');
             if (casesGrid) casesGrid.classList.add('hidden');
+            if (videosSection) videosSection.classList.add('hidden');
             if (monographs) monographs.classList.add('hidden');
             if (headingBlock) headingBlock.classList.add('hidden');
+          } else if (cat === 'videos') {
+            if (notice) notice.classList.add('hidden');
+            if (headingBlock) headingBlock.classList.add('hidden');
+            if (articlesGrid) articlesGrid.classList.add('hidden');
+            if (casesGrid) casesGrid.classList.add('hidden');
+            if (monographs) monographs.classList.add('hidden');
+            if (videosSection) {
+              videosSection.classList.remove('hidden');
+              videosSection.classList.remove('mt-12');
+            }
           } else {
             if (notice) notice.classList.add('hidden');
             if (headingBlock) headingBlock.classList.remove('hidden');
             if (articlesGrid) articlesGrid.classList.remove('hidden');
             if (casesGrid) casesGrid.classList.remove('hidden');
             if (monographs) monographs.classList.toggle('hidden', cat === 'case-studies');
+            if (videosSection) {
+              videosSection.classList.toggle('hidden', cat !== 'all');
+              videosSection.classList.add('mt-12');
+            }
 
             articleCards.forEach(function (el) {
               var tags = (el.getAttribute('data-insight-item') || '').split(',');

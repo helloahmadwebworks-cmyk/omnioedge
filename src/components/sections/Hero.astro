@@ -258,10 +258,10 @@ const comparisonRows = [
         {/* ================================================================= */}
         <div
           data-hero-divider
-          class="pointer-events-none absolute inset-y-0 z-30 w-0"
-          style="left: var(--split, 55%); will-change: left;"
+          class="pointer-events-none absolute inset-0 z-30"
+          style="transform: translate3d(var(--split, 55%), 0, 0); will-change: transform;"
         >
-          <div class="relative h-full w-0">
+          <div class="relative h-full w-full">
             <div class="absolute top-0 bottom-0 left-0 -translate-x-1/2 w-[2px] bg-[#C4380E]"></div>
             <div class="pointer-events-none absolute top-[50%] left-0 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 whitespace-nowrap w-max">
               <button
@@ -409,3 +409,118 @@ const comparisonRows = [
     margin-right: auto;
   }
 </style>
+
+{collage && (
+  <script is:inline>
+    (function () {
+      function initHeroCurtain() {
+        var heroSplit = document.querySelector('[data-hero-split]');
+        if (!heroSplit || heroSplit.dataset.heroBound === 'true') return;
+        heroSplit.dataset.heroBound = 'true';
+
+        var heroHandle = heroSplit.querySelector('[data-hero-handle]');
+        var curtainToggles = Array.from(document.querySelectorAll('[data-curtain-toggle]'));
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var currentHeroSplit = window.innerWidth < 768 ? 8 : 55;
+        var isDragging = false;
+        var rectLeft = 0;
+        var rectWidth = 1;
+        var dragRaf = 0;
+        var sweepRaf = 0;
+        var pendingX = 0;
+
+        var syncPills = function (pct) {
+          var aligned = pct <= 50;
+          curtainToggles.forEach(function (btn) {
+            var mode = btn.dataset.curtainToggle;
+            var active = (mode === 'aligned' && aligned) || (mode === 'disconnected' && !aligned);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.classList.toggle('bg-[#0B1215]', active);
+            btn.classList.toggle('text-[#E2B764]', active);
+            btn.classList.toggle('bg-transparent', !active);
+            btn.classList.toggle('text-[#0B1215]', !active);
+          });
+        };
+
+        var applySplit = function (pct) {
+          currentHeroSplit = Math.max(4, Math.min(96, pct));
+          heroSplit.style.setProperty('--split', currentHeroSplit.toFixed(2) + '%');
+          if (heroHandle) heroHandle.setAttribute('aria-valuenow', String(Math.round(currentHeroSplit)));
+          syncPills(currentHeroSplit);
+        };
+
+        var animateTo = function (targetPct) {
+          if (sweepRaf) cancelAnimationFrame(sweepRaf);
+          if (reducedMotion) { applySplit(targetPct); return; }
+          var start = currentHeroSplit;
+          var delta = targetPct - start;
+          var t0 = performance.now();
+          var tick = function (now) {
+            if (!heroSplit.isConnected) return;
+            var p = Math.min(1, (now - t0) / 380);
+            applySplit(start + delta * (1 - Math.pow(1 - p, 3)));
+            sweepRaf = p < 1 ? requestAnimationFrame(tick) : 0;
+          };
+          sweepRaf = requestAnimationFrame(tick);
+        };
+
+        curtainToggles.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            animateTo(btn.dataset.curtainToggle === 'disconnected' ? 92 : 8);
+          });
+        });
+
+        var flushDrag = function () {
+          dragRaf = 0;
+          applySplit(((pendingX - rectLeft) / Math.max(rectWidth, 1)) * 100);
+        };
+
+        heroSplit.addEventListener('pointerdown', function (e) {
+          if (e.target && e.target.closest && e.target.closest('a, button:not([data-hero-handle])')) return;
+          if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
+          var r = heroSplit.getBoundingClientRect();
+          rectLeft = r.left;
+          rectWidth = r.width || 1;
+          isDragging = true;
+          pendingX = e.clientX;
+          try { (e.target.closest('[data-hero-handle]') || heroSplit).setPointerCapture(e.pointerId); } catch (_) {}
+          if (!dragRaf) dragRaf = requestAnimationFrame(flushDrag);
+        }, { passive: true });
+
+        heroSplit.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          pendingX = e.clientX;
+          if (!dragRaf) dragRaf = requestAnimationFrame(flushDrag);
+        }, { passive: true });
+
+        var stopDrag = function (e) {
+          if (!isDragging) return;
+          isDragging = false;
+          try {
+            if (heroSplit.hasPointerCapture(e.pointerId)) heroSplit.releasePointerCapture(e.pointerId);
+            if (heroHandle && heroHandle.hasPointerCapture(e.pointerId)) heroHandle.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+        };
+        heroSplit.addEventListener('pointerup', stopDrag, { passive: true });
+        heroSplit.addEventListener('pointercancel', stopDrag, { passive: true });
+
+        if (heroHandle) {
+          heroHandle.addEventListener('keydown', function (e) {
+            if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); applySplit(currentHeroSplit - 5); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); applySplit(currentHeroSplit + 5); }
+            else if (e.key === 'Home') { e.preventDefault(); applySplit(4); }
+            else if (e.key === 'End') { e.preventDefault(); applySplit(96); }
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHeroCurtain, { once: true });
+      } else {
+        initHeroCurtain();
+      }
+      document.addEventListener('astro:page-load', initHeroCurtain);
+    })();
+  </script>
+)}
