@@ -1,10 +1,9 @@
 ---
-// Header.astro - Quiet Architectural Navigation Bar + Unified Dropdowns + 4-Division Index Drawer
+// Header.astro - Quiet Architectural Navigation Bar + Unified Dropdowns + Capabilities Directory Drawer
 import { getFourPillars } from '../../lib/cms/four-pillars';
 import { siteConfig } from '../../lib/site-config';
 
 const divisions = getFourPillars();
-const totalCoreServices = divisions.reduce((sum, div) => sum + div.services.length, 0);
 
 const sectorMenuItems = [
   { label: 'Real Estate Brokerage Arm', desc: 'Brand, 3D, GEO, AI & CRM pipelines', href: '/industries/real-estate/' },
@@ -19,12 +18,8 @@ const insightsMenuItems = [
   { label: 'Announcements', href: '/insights/?category=announcements' },
   { label: 'Articles', href: '/insights/?category=articles' },
   { label: 'Blogs', href: '/insights/?category=blogs' },
-  { label: 'Case Studies', href: '/insights/?category=case-studies' },
   { label: 'Daily News', href: '/insights/?category=daily-news' },
   { label: 'Guides', href: '/insights/?category=guides' },
-  { label: 'Testimonials', href: '/insights/?category=testimonials' },
-  { label: 'Videos', href: '/insights/?category=videos' },
-  { label: 'Awards', href: '/insights/?category=awards' },
 ];
 
 const practiceMenuItems = [
@@ -37,6 +32,8 @@ const practiceMenuItems = [
 ];
 
 const currentPath = Astro.url?.pathname || '/';
+const isPortfolioActive = currentPath === '/portfolio' || currentPath === '/portfolio/' || currentPath.startsWith('/portfolio/');
+const isCaseStudiesActive = currentPath === '/case-studies' || currentPath === '/case-studies/' || currentPath.startsWith('/case-studies/');
 const isTeamActive = currentPath === '/team' || currentPath === '/team/' || currentPath.startsWith('/team/');
 ---
 
@@ -48,21 +45,38 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#E04515]">.</span>
     </a>
 
-    <!-- Centre: 6 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
-    <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
+    <!-- Centre: 7 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
+    <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
       <button
         type="button"
         id="capabilitiesMenuBtn"
         class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
       >
         <span>Services</span>
-        <span class="inline-flex items-center justify-center rounded-[2px] border border-[#0B1215]/18 bg-[#EFE6D8] px-2 py-0.5 font-sans text-[12px] font-semibold text-[#0B1215] tabular-figures">
-          {totalCoreServices}
-        </span>
       </button>
 
-      <a class="py-2 text-ink-secondary hover:text-ink transition-colors whitespace-nowrap" href="/portfolio/">
+      <a
+        href="/portfolio/"
+        aria-current={isPortfolioActive ? 'page' : undefined}
+        class={`py-2 transition-colors whitespace-nowrap ${
+          isPortfolioActive
+            ? 'text-ink font-semibold underline decoration-[#D94E1F] underline-offset-[6px]'
+            : 'text-ink-secondary hover:text-ink'
+        }`}
+      >
         Portfolio
+      </a>
+
+      <a
+        href="/case-studies/"
+        aria-current={isCaseStudiesActive ? 'page' : undefined}
+        class={`py-2 transition-colors whitespace-nowrap ${
+          isCaseStudiesActive
+            ? 'text-ink font-semibold underline decoration-[#D94E1F] underline-offset-[6px]'
+            : 'text-ink-secondary hover:text-ink'
+        }`}
+      >
+        Case Studies
       </a>
 
       <a
@@ -233,8 +247,8 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
         <a href="/" class="wm !text-[#F5EFE4] drawer-close-link" aria-label="OmnioEdge home">
           Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#E04515]">.</span>
         </a>
-        <span class="hidden sm:inline-block font-mono text-[13px] text-white/60 tabular-figures">
-          4 Divisions &middot; {totalCoreServices} Core Services
+        <span class="hidden sm:inline-block font-mono text-[13px] text-white/60">
+          Services &amp; Capabilities Directory
         </span>
       </div>
 
@@ -280,10 +294,13 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           </span>
           <nav class="divide-y divide-white/12 border-t border-b border-white/12">
             <a href="/portfolio/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              Portfolio &amp; Case Studies
+              Portfolio (Web &amp; Content)
+            </a>
+            <a href="/case-studies/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+              Case Studies
             </a>
             <a href="/services/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              All {totalCoreServices} Core Services
+              All Services &amp; Capabilities
             </a>
             <a href="/insights/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               Insights &amp; Guides
@@ -321,14 +338,14 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
 
       <div class="lg:col-span-8">
         <span class="font-mono text-[13px] font-medium text-white/60 block mb-4">
-          Capabilities &middot; 4 Divisions &middot; {totalCoreServices} Core Services
+          Capabilities &amp; Services
         </span>
         <div class="grid grid-cols-1 md:grid-cols-2 border border-white/14 bg-[#171A1E] rounded-[4px] overflow-hidden">
           {divisions.map((div, idx) => (
             <div class={`p-6 space-y-4 border-white/12 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} last:border-b-0`}>
               <div class="flex items-center justify-between">
                 <span class="font-mono text-[13px] font-medium text-[#FF7A4D]">
-                  {div.number} &middot; {div.services.length} Core Services
+                  {div.number} &middot; Practice
                 </span>
                 <a href={div.overviewHref} class="drawer-close-link font-sans text-[13.5px] font-medium text-white/75 hover:text-white">
                   View Division &rarr;

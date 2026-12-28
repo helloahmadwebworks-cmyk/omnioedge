@@ -3,7 +3,6 @@
 import { getFourPillars } from '../../lib/cms/four-pillars';
 
 const divisions = getFourPillars();
-const totalCoreServices = divisions.reduce((sum, div) => sum + div.services.length, 0);
 
 const stackMap: Record<string, string[]> = {
   'web-design-development': ['Custom Websites', 'Shopify & WooCommerce', 'Cloud Hosting Only', 'Managed WordPress'],
@@ -56,7 +55,7 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
       </div>
 
       <a href="/services/" class="arch-link shrink-0 self-start lg:self-end">
-        <span>Browse all {totalCoreServices} core capabilities &rarr;</span>
+        <span>Explore all services &rarr;</span>
       </a>
     </div>
 
@@ -81,9 +80,6 @@ const previewMeta: Record<string, { label: string; stat: string; sub: string; ac
               <div class="lg:col-span-2 flex items-baseline gap-3">
                 <span class="font-mono text-[13.5px] font-medium text-[#B5320C] tabular-figures">
                   {div.number}
-                </span>
-                <span class="font-mono text-[12px] text-[#4A5255] tabular-figures">
-                  / {div.services.length} Services
                 </span>
               </div>
 

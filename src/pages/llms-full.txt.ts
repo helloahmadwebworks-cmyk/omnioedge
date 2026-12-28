@@ -33,9 +33,9 @@ export const GET: APIRoute = async () => {
     `- **14-Day Whole-Business Edge Audit:** Diagnostic blueprint & 3 ranked commercial moves — 14 Days`,
     `- **Websites, Stores & Cloud / WordPress Hosting (UAE & GCC):** Fixed written scope & milestone delivery — 4 to 10 Weeks`,
     `- **SEO, GEO, AEO, SXO, AIO & Paid Growth:** Fixed milestone roadmap — Paid pipeline in 14–21 days; SEO/GEO/SXO compounding in 60–120 days`,
-    `- **Software Development, AI Chatbots & CRM Automation:** Fixed written specification — 4 to 12 Weeks`,
+    `- **Software Development, AI Chatbots & CRM Automation:** Fixed written specification — Timeline agreed by project scope`,
     '',
-    `## 4 Streamlined Core Divisions · 17 Core Services`,
+    `## Services & Capabilities Directory`,
   ];
 
   for (const p of pillars) {

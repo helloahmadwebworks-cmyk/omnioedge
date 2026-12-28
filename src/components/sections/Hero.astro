@@ -269,8 +269,8 @@ const comparisonRows = [
                 data-hero-handle
                 role="slider"
                 aria-label="Compare Disconnected and Reactive state with Aligned With OmnioEdge"
-                aria-valuemin="4"
-                aria-valuemax="96"
+                aria-valuemin="0"
+                aria-valuemax="100"
                 aria-valuenow="55"
                 tabindex="0"
                 style="touch-action: none;"
@@ -359,7 +359,7 @@ const comparisonRows = [
           </div>
 
           <div class="pt-5 border-t border-[#0B1215]/16 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-[#171C1E]/75">
-            <span>Founder-Led &middot; UAE &amp; GCC</span>
+            <span>UAE &amp; GCC Growth Partner</span>
             <span>Fixed Written Scope</span>
             <span>Client Owns Everything</span>
           </div>
@@ -398,7 +398,11 @@ const comparisonRows = [
   }
   @media (max-width: 767px) {
     [data-hero-split] {
-      --split: 8%;
+      --split: 0%;
+    }
+    [data-hero-split][data-hero-parked="true"] [data-hero-divider] {
+      opacity: 0;
+      pointer-events: none;
     }
   }
   #top p {
@@ -421,8 +425,11 @@ const comparisonRows = [
         var heroHandle = heroSplit.querySelector('[data-hero-handle]');
         var curtainToggles = Array.from(document.querySelectorAll('[data-curtain-toggle]'));
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var currentHeroSplit = window.innerWidth < 768 ? 8 : 55;
+        var currentHeroSplit = window.innerWidth < 768 ? 0 : 55;
         var isDragging = false;
+        var pendingTouch = false;
+        var startX = 0;
+        var startY = 0;
         var rectLeft = 0;
         var rectWidth = 1;
         var dragRaf = 0;
@@ -436,18 +443,26 @@ const comparisonRows = [
             var active = (mode === 'aligned' && aligned) || (mode === 'disconnected' && !aligned);
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
             btn.classList.toggle('bg-[#0B1215]', active);
-            btn.classList.toggle('text-[#E2B764]', active);
+            btn.classList.toggle('text-[#C99A45]', active);
             btn.classList.toggle('bg-transparent', !active);
             btn.classList.toggle('text-[#0B1215]', !active);
           });
         };
 
         var applySplit = function (pct) {
-          currentHeroSplit = Math.max(4, Math.min(96, pct));
+          var clamped = Math.max(0, Math.min(100, pct));
+          currentHeroSplit = clamped <= 2 ? 0 : clamped >= 98 ? 100 : clamped;
           heroSplit.style.setProperty('--split', currentHeroSplit.toFixed(2) + '%');
+          if (currentHeroSplit === 0 || currentHeroSplit === 100) {
+            heroSplit.setAttribute('data-hero-parked', 'true');
+          } else {
+            heroSplit.removeAttribute('data-hero-parked');
+          }
           if (heroHandle) heroHandle.setAttribute('aria-valuenow', String(Math.round(currentHeroSplit)));
           syncPills(currentHeroSplit);
         };
+
+        applySplit(currentHeroSplit);
 
         var animateTo = function (targetPct) {
           if (sweepRaf) cancelAnimationFrame(sweepRaf);
@@ -466,7 +481,7 @@ const comparisonRows = [
 
         curtainToggles.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            animateTo(btn.dataset.curtainToggle === 'disconnected' ? 92 : 8);
+            animateTo(btn.dataset.curtainToggle === 'disconnected' ? 100 : 0);
           });
         });
 
@@ -481,6 +496,15 @@ const comparisonRows = [
           var r = heroSplit.getBoundingClientRect();
           rectLeft = r.left;
           rectWidth = r.width || 1;
+          var startedOnHandle = Boolean(e.target && e.target.closest && e.target.closest('[data-hero-handle]'));
+          if (e.pointerType === 'touch' && !startedOnHandle) {
+            pendingTouch = true;
+            isDragging = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            return;
+          }
+          pendingTouch = false;
           isDragging = true;
           pendingX = e.clientX;
           try { (e.target.closest('[data-hero-handle]') || heroSplit).setPointerCapture(e.pointerId); } catch (_) {}
@@ -488,12 +512,20 @@ const comparisonRows = [
         }, { passive: true });
 
         heroSplit.addEventListener('pointermove', function (e) {
+          if (pendingTouch) {
+            var dx = Math.abs(e.clientX - startX);
+            var dy = Math.abs(e.clientY - startY);
+            if (dy > 8 && dy >= dx) { pendingTouch = false; return; }
+            if (dx > 10 && dx > dy * 1.25) { pendingTouch = false; isDragging = true; }
+            else return;
+          }
           if (!isDragging) return;
           pendingX = e.clientX;
           if (!dragRaf) dragRaf = requestAnimationFrame(flushDrag);
         }, { passive: true });
 
         var stopDrag = function (e) {
+          pendingTouch = false;
           if (!isDragging) return;
           isDragging = false;
           try {
@@ -509,8 +541,8 @@ const comparisonRows = [
             if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
             if (e.key === 'ArrowLeft') { e.preventDefault(); applySplit(currentHeroSplit - 5); }
             else if (e.key === 'ArrowRight') { e.preventDefault(); applySplit(currentHeroSplit + 5); }
-            else if (e.key === 'Home') { e.preventDefault(); applySplit(4); }
-            else if (e.key === 'End') { e.preventDefault(); applySplit(96); }
+            else if (e.key === 'Home') { e.preventDefault(); applySplit(0); }
+            else if (e.key === 'End') { e.preventDefault(); applySplit(100); }
           });
         }
       }

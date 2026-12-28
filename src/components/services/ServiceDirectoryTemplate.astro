@@ -20,14 +20,13 @@ interface Props {
 
 const { seo, breadcrumbs } = Astro.props;
 const pillars = getFourPillars();
-const totalCoreServices = pillars.reduce((sum, div) => sum + div.services.length, 0);
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
   <!-- Full-Width Visual Editorial Hero -->
   <Hero
-    eyebrow="OmnioEdge Practice Architecture · 4 Core Divisions"
-    headline="Four core divisions."
+    eyebrow="OmnioEdge Practice Architecture · Capabilities"
+    headline="Connected capabilities."
     italicHeadline="One accountable growth engine."
     supportingText="We unite brand positioning, corporate web platforms, headless commerce, custom software, and search acquisition under fixed-scope commercial governance."
     primaryCtaText="Request an Edge Audit"
@@ -42,9 +41,9 @@ const totalCoreServices = pillars.reduce((sum, div) => sum + div.services.length
   />
 
   <QuickAnswerBox
-    eyebrow={`OMNIOEDGE SERVICES · 4 DIVISIONS · ${totalCoreServices} CORE SERVICES`}
-    answer={`OmnioEdge delivers ${totalCoreServices} streamlined core services across four connected divisions: Web, E-Commerce & Cloud Hosting (cloud hosting only + Managed WordPress), Search & AI Visibility (SEO, GEO, AEO, SXO & AIO, and WhatsApp Marketing & Automation), Brand, Creative Content & Graphic Designing, and Software Development & Automation (including AI chatbots and CRM integration). Every engagement begins with a 14-day Edge Audit under fixed written scope.`}
-    timeline="14-Day Edge Audit · 4–12w Execution"
+    eyebrow="OMNIOEDGE SERVICES & CAPABILITIES"
+    answer="OmnioEdge delivers expanding commercial and technical services across web, e-commerce and managed cloud/WordPress hosting, search and AI visibility (SEO, GEO, AEO, SXO & AIO, and WhatsApp Marketing & Automation), brand, creative content and graphic designing, and software development & automation (including AI chatbots and CRM integration). Every engagement begins with an Edge Audit under fixed written scope."
+    timeline="14-Day Edge Audit · Scope-Matched Execution"
     pricing="Fixed Written Scope & Milestones"
   />
 
@@ -71,7 +70,7 @@ const totalCoreServices = pillars.reduce((sum, div) => sum + div.services.length
                 />
                 <div class="bg-[#111315] text-[#FAF8F5] px-5 py-4 border-t border-[#111315]/14">
                   <span class="font-mono text-[12px] uppercase tracking-[0.04em] text-[#FF7A4D] block mb-1">
-                    Division {division.number} &middot; {division.services.length} Core Services
+                    Practice {division.number}
                   </span>
                   <span class="font-serif-editorial italic text-[19px] text-[#FAF8F5] block leading-snug">
                     &ldquo;{division.shortTitle}&rdquo;
@@ -98,7 +97,7 @@ const totalCoreServices = pillars.reduce((sum, div) => sum + div.services.length
                 {division.lead}
               </p>
 
-              <!-- Architectural Capability Links (4 Core Services per Division) -->
+              <!-- Architectural Capability Links -->
               <div class="flex flex-wrap gap-2 mb-8">
                 {division.services.map((srv) => (
                   <a 

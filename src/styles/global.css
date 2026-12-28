@@ -652,13 +652,23 @@ button:focus-visible {
   touch-action: pan-y;
 }
 
+@media (max-width: 767px) {
+  .split-curtain-stage {
+    --split: 0%;
+  }
+  .split-curtain-stage[data-edge-parked="true"] .split-curtain-handle {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .split-curtain-overlay {
   clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);
   will-change: clip-path;
 }
 
 .split-curtain-handle {
-  left: var(--split, 52%);
+  left: clamp(2px, var(--split, 52%), calc(100% - 2px));
   transform: translateX(-50%);
   will-change: left;
 }

@@ -409,44 +409,138 @@ export function initOmnioEdgeMotion() {
     const handle = curtain.querySelector<HTMLElement>('[data-split-handle]');
     if (handle) handle.removeAttribute('aria-valuenow');
 
-    let split = Number(curtain.getAttribute('aria-valuenow') || 52);
+    const section = curtain.closest('#deliverables') || document;
+    const mobileToggles = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-trace-toggle]'));
+    const isMobileViewport = () => window.innerWidth < 768;
+    const desktopInitial = Number(curtain.dataset.initialSplit || curtain.getAttribute('aria-valuenow') || 52);
+
+    let split = isMobileViewport() ? 0 : desktopInitial;
     let dragging = false;
+    let pendingTouchIntent = false;
+    let startX = 0;
+    let startY = 0;
     let cachedLeft = 0;
     let cachedWidth = 1;
+    let sweepRaf = 0;
+
+    const syncMobileTabs = (pct: number) => {
+      const sheetActive = pct < 50;
+      mobileToggles.forEach((btn) => {
+        const mode = btn.dataset.traceToggle;
+        const active = (mode === 'sheet' && sheetActive) || (mode === 'blueprint' && !sheetActive);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-[#0B1215]', active);
+        btn.classList.toggle('text-[#F5EFE4]', active);
+        btn.classList.toggle('bg-transparent', !active);
+        btn.classList.toggle('text-[#0B1215]', !active);
+      });
+    };
 
     const applySplit = (pct: number) => {
-      split = Math.max(8, Math.min(92, pct));
+      const clamped = Math.max(0, Math.min(100, pct));
+      split = clamped <= 2 ? 0 : clamped >= 98 ? 100 : clamped;
       curtain.style.setProperty('--split', `${split.toFixed(2)}%`);
       curtain.setAttribute('aria-valuenow', String(Math.round(split)));
+      if (split === 0 || split === 100) {
+        curtain.setAttribute('data-edge-parked', 'true');
+      } else {
+        curtain.removeAttribute('data-edge-parked');
+      }
+      syncMobileTabs(split);
     };
+
+    const animateSplitTo = (targetPct: number) => {
+      if (sweepRaf) cancelAnimationFrame(sweepRaf);
+      if (reducedMotion) {
+        applySplit(targetPct);
+        return;
+      }
+      const start = split;
+      const delta = targetPct - start;
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        if (!curtain.isConnected) return;
+        const p = Math.min(1, (now - t0) / 340);
+        applySplit(start + delta * (1 - Math.pow(1 - p, 3)));
+        sweepRaf = p < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      sweepRaf = requestAnimationFrame(tick);
+    };
+
+    applySplit(split);
+
+    mobileToggles.forEach((btn) => {
+      const onTabClick = () => {
+        animateSplitTo(btn.dataset.traceToggle === 'blueprint' ? 100 : 0);
+      };
+      btn.addEventListener('click', onTabClick);
+      cleanups.push(() => btn.removeEventListener('click', onTabClick));
+    });
 
     const updateFromClientX = (clientX: number) => {
       applySplit(((clientX - cachedLeft) / Math.max(cachedWidth, 1)) * 100);
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'touch') e.preventDefault();
+      if (sweepRaf) {
+        cancelAnimationFrame(sweepRaf);
+        sweepRaf = 0;
+      }
       const rect = curtain.getBoundingClientRect();
       cachedLeft = rect.left;
       cachedWidth = rect.width || 1;
+      const startedOnHandle = Boolean(e.target instanceof Element && e.target.closest('[data-split-handle]'));
+
+      if (e.pointerType === 'touch' && !startedOnHandle) {
+        pendingTouchIntent = true;
+        dragging = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        return;
+      }
+
+      if (e.pointerType !== 'touch') e.preventDefault();
+      pendingTouchIntent = false;
       dragging = true;
       try {
         curtain.setPointerCapture(e.pointerId);
       } catch {}
       updateFromClientX(e.clientX);
     };
+
     const onPointerMove = (e: PointerEvent) => {
+      if (pendingTouchIntent) {
+        const dx = Math.abs(e.clientX - startX);
+        const dy = Math.abs(e.clientY - startY);
+        if (dy > 8 && dy >= dx) {
+          pendingTouchIntent = false;
+          return;
+        }
+        if (dx > 10 && dx > dy * 1.25) {
+          pendingTouchIntent = false;
+          dragging = true;
+        } else {
+          return;
+        }
+      }
       if (!dragging) return;
       updateFromClientX(e.clientX);
     };
+
     const onPointerUp = (e: PointerEvent) => {
+      pendingTouchIntent = false;
       if (!dragging) return;
       dragging = false;
       try {
         if (curtain.hasPointerCapture(e.pointerId)) curtain.releasePointerCapture(e.pointerId);
       } catch {}
     };
+
     const onKeyDown = (e: KeyboardEvent) => {
+      if (sweepRaf) {
+        cancelAnimationFrame(sweepRaf);
+        sweepRaf = 0;
+      }
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         applySplit(split - 5);
@@ -455,10 +549,10 @@ export function initOmnioEdgeMotion() {
         applySplit(split + 5);
       } else if (e.key === 'Home') {
         e.preventDefault();
-        applySplit(8);
+        applySplit(0);
       } else if (e.key === 'End') {
         e.preventDefault();
-        applySplit(92);
+        applySplit(100);
       }
     };
 
@@ -469,6 +563,7 @@ export function initOmnioEdgeMotion() {
     curtain.addEventListener('keydown', onKeyDown);
 
     cleanups.push(() => {
+      if (sweepRaf) cancelAnimationFrame(sweepRaf);
       curtain.removeEventListener('pointerdown', onPointerDown);
       curtain.removeEventListener('pointermove', onPointerMove);
       curtain.removeEventListener('pointerup', onPointerUp);

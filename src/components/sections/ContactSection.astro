@@ -16,12 +16,9 @@ const { showPortrait = true } = Astro.props;
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-      <!-- Left 6 Cols: Founder Dossier & Offices -->
+      <!-- Left 6 Cols: Leadership Dossier & Globe -->
       <div class="lg:col-span-6 space-y-8">
         <div>
-          <p class="font-mono text-[13px] font-medium text-[#C99A45] mb-3">
-            09 &middot; Direct Intake &amp; Offices
-          </p>
           <h2 data-reveal-lines class="arch-heading !text-[#F5EFE4] mb-4">
             Everything considered.<br />
             <em class="font-serif-editorial italic font-normal text-[#C99A45]">One edge.</em>
@@ -37,7 +34,7 @@ const { showPortrait = true } = Astro.props;
               <span class="font-serif italic text-[52px] text-[#C99A45]/50 select-none" aria-hidden="true">S</span>
               <Image
                 src={generalPhotos.founderPortrait}
-                alt={`${siteConfig.founder}, Founder & Lead Commercial Operator at OmnioEdge`}
+                alt={`${siteConfig.founder}, Principal, Commercial Strategy & Client Growth at OmnioEdge`}
                 widths={[500, 900]}
                 formats={['avif', 'webp']}
                 sizes="(max-width: 640px) 240px, 160px"
@@ -49,7 +46,7 @@ const { showPortrait = true } = Astro.props;
 
             <div class="space-y-3 flex-grow">
               <div>
-                <span class="font-mono text-[12.5px] text-[#C99A45] block">Founder &amp; Operator &middot; 16&nbsp;Yrs UAE Experience</span>
+                <span class="font-mono text-[12.5px] text-[#C99A45] block">Principal, Commercial Strategy &middot; 16&nbsp;Yrs UAE Experience</span>
                 <span class="font-display text-[24px] font-semibold text-[#F5EFE4] block mt-0.5">{siteConfig.founder}</span>
               </div>
 
@@ -58,14 +55,8 @@ const { showPortrait = true } = Astro.props;
                   “I read every enquiry myself. If a smaller fix, a cleaner Shopify setup, or simply spending less will get you there faster, I will tell you straight on day one.”
                 </p>
                 <span class="font-mono text-[12px] text-[#F5EFE4]/65 block">
-                  &mdash; {siteConfig.founder}, Founder, OmnioEdge &middot; UAE &amp; GCC
+                  &mdash; {siteConfig.founder}, OmnioEdge &middot; UAE &amp; GCC
                 </span>
-              </div>
-
-              <div class="pt-3 border-t border-white/14 text-[13.5px] text-[#F5EFE4]/75 space-y-1">
-                <div class="text-[#F5EFE4] font-semibold">{siteConfig.legalName}</div>
-                <div>UAE: {siteConfig.uaeAddress}</div>
-                <div>India: {siteConfig.indiaAddress}</div>
               </div>
             </div>
           </div>
