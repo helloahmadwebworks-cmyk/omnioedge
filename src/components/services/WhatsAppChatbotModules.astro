@@ -1,0 +1,284 @@
+---
+// WhatsAppChatbotModules.astro - Interactive Demo Preview, Brand-Voice Examples, Human Handover Flow & 2 Use Cases
+const demoScenarios = [
+  {
+    id: 'shopify',
+    prompt: 'Do you handle Shopify + Tabby?',
+    reply: 'Yes. We set up Shopify stores with Tabby, Tamara, and Apple Pay checkout, plus stock sync with Odoo or Zoho. Share your store URL and Seemant will send a free 48-hour review.',
+    source: 'Source: Approved Service Scope · Commerce & Payments',
+    action: 'Reply routed -> Free Website Audit link offered',
+  },
+  {
+    id: 'price',
+    prompt: 'How much is a corporate website?',
+    reply: 'Every website is quoted at a fixed written scope after reviewing your pages and integrations. If you share your current site URL, I can pass it to Seemant for a short written review first.',
+    source: 'Source: Approved Pricing Policy · Fixed-Scope Quotes',
+    action: 'Handover check -> High-intent lead logged for Seemant',
+  },
+  {
+    id: 'human',
+    prompt: 'Can I speak to someone directly?',
+    reply: 'Of course. I have shared this summary with Seemant on WhatsApp (+971 55 155 6206). You can expect a direct reply during Mon–Sat, 9:00 AM–6:00 PM GST.',
+    source: 'Source: Human Escalation Rule · Immediate Transfer',
+    action: 'Status -> Transferred to human team with full transcript',
+  },
+];
+
+const voiceExamples = [
+  {
+    label: '01 · Direct Advisory',
+    audience: 'B2B, Consultants & Legal',
+    sample: 'Thank you for sharing your requirements. We scope websites on a fixed written fee after reviewing your goals. May I share a brief summary with our principal for a reply within one working day?',
+  },
+  {
+    label: '02 · Warm Retail & Hospitality',
+    audience: 'Clinics, Salons & D2C Stores',
+    sample: 'Hi there — happy to help. Yes, evening slots are open on Thursday at 6:30 PM. Would you like me to hold that time or connect you directly with our front desk?',
+  },
+  {
+    label: '03 · Bilingual Concise (EN / AR)',
+    audience: 'UAE Real Estate & Property',
+    sample: 'Available in English and Arabic: captures preferred community, budget range, and viewing time, then assigns the enquiry straight to the relevant broker queue.',
+  },
+];
+
+const handoverSteps = [
+  {
+    num: '01',
+    title: 'Enquiry arrives',
+    detail: 'A customer messages your official WhatsApp Business number or website chat widget — day or night.',
+  },
+  {
+    num: '02',
+    title: 'Grounded reply from approved docs',
+    detail: 'The assistant answers only from your approved price lists, FAQs, hours, and policies. If a question falls outside those docs, it says so honestly.',
+  },
+  {
+    num: '03',
+    title: 'Trigger for human handover',
+    detail: 'Custom quotes, complaints, high-value deals, or any request to "speak to a person" immediately pauses automated replies.',
+  },
+  {
+    num: '04',
+    title: 'Warm transfer with full summary',
+    detail: 'Your team receives the chat transcript, buyer contact details, and topic directly inside WhatsApp, Odoo, Zoho, or HubSpot.',
+  },
+];
+
+const useCases = [
+  {
+    num: 'CASE 01',
+    sector: 'UAE Real Estate Brokerage',
+    title: 'After-hours property enquiry triage & viewing booking',
+    flow: 'Answers questions on off-plan vs. ready listings using approved developer sheets, captures buyer budget and timeline, checks cash vs. mortgage preference, and routes warm viewing requests straight to the assigned broker in your CRM.',
+  },
+  {
+    num: 'CASE 02',
+    sector: 'Dubai Clinic / Retail Brand',
+    title: 'Order status, branch hours & appointment support',
+    flow: 'Handles repeat WhatsApp questions on delivery windows, return policies, branch timings, and Tabby/Tamara options, while handing urgent clinical or billing enquiries straight to front-desk staff with zero loop frustration.',
+  },
+];
+---
+
+<section id="chatbot-showcase" class="bg-[#F4F1E8] text-[#102E32] py-20 lg:py-26 border-t border-[#102E32]/14 overflow-x-clip">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-20">
+
+    <!-- 1. Interactive Demo Preview Slot -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+          Interactive flow preview
+        </p>
+        <h2 class="font-serif text-[clamp(1.85rem,3.2vw,2.75rem)] font-medium tracking-[-0.02em] leading-[1.12] text-[#102E32] m-0">
+          See how a source-grounded WhatsApp reply works.
+        </h2>
+        <p class="font-sans text-[16.5px] leading-[1.68] text-[#202B2B]/84 m-0">
+          Click any sample buyer prompt to preview how answers stay anchored to approved company documents and escalate cleanly to a real person.
+        </p>
+        <p class="font-sans text-[13px] font-medium text-[#2A5C57] m-0 pt-1">
+          Interactive demo preview — live client bots connect to your approved docs and official WhatsApp Business API.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 bg-[#102E32] text-[#F4F1E8] border border-[#729B96]/35 rounded-[6px] p-6 sm:p-8 space-y-6" data-wa-demo>
+        <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#729B96]/30">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#D5F36B]" aria-hidden="true"></span>
+            <span class="font-sans text-[14px] font-semibold text-[#F4F1E8]">OmnioEdge Assistant Preview</span>
+          </div>
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#729B96]">Approved Docs Only</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Sample WhatsApp buyer questions">
+          {demoScenarios.map((sc, idx) => (
+            <button
+              type="button"
+              data-wa-prompt={sc.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class={`rounded-full px-4 py-2 font-sans text-[13.5px] font-semibold border cursor-pointer transition-colors ${
+                idx === 0
+                  ? 'bg-[#D5F36B] text-[#102E32] border-[#D5F36B]'
+                  : 'bg-[#0D2529] text-[#F4F1E8] border-[#729B96]/45 hover:border-[#D5F36B]'
+              }`}
+            >
+              {sc.prompt}
+            </button>
+          ))}
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <div class="flex justify-end">
+            <div data-wa-user class="max-w-[85%] rounded-[6px] bg-[#0D2529] border border-[#729B96]/35 px-4 py-3 font-sans text-[15px] text-[#F4F1E8]">
+              {demoScenarios[0].prompt}
+            </div>
+          </div>
+
+          <div class="flex justify-start">
+            <div class="max-w-[90%] rounded-[6px] bg-[#F4F1E8] text-[#102E32] px-5 py-4 space-y-2">
+              <p data-wa-reply class="font-sans text-[15.5px] leading-[1.6] m-0">
+                {demoScenarios[0].reply}
+              </p>
+              <div class="pt-2 border-t border-[#102E32]/12 flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] font-medium text-[#2A5C57]">
+                <span data-wa-source>{demoScenarios[0].source}</span>
+                <span data-wa-action class="font-semibold">{demoScenarios[0].action}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script type="application/json" data-wa-scenarios set:html={JSON.stringify(demoScenarios)}></script>
+      </div>
+    </div>
+
+    <!-- 2. Brand-Voice Examples -->
+    <div class="space-y-8 pt-12 border-t border-[#102E32]/14">
+      <div class="max-w-[680px] space-y-3">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+          Brand-voice calibration
+        </p>
+        <h3 class="font-serif text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium text-[#102E32] m-0">
+          Sounds like your team, not a generic bot.
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {voiceExamples.map((ex) => (
+          <article class="bg-white border border-[#102E32]/14 rounded-[4px] p-6 space-y-3">
+            <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#2A5C57] block">
+              {ex.label}
+            </span>
+            <h4 class="font-serif text-[20px] font-medium text-[#102E32] m-0">
+              {ex.audience}
+            </h4>
+            <p class="font-sans text-[15px] italic leading-[1.65] text-[#202B2B]/84 m-0 pt-2 border-t border-[#102E32]/10">
+              &ldquo;{ex.sample}&rdquo;
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- 3. Human Handover Flow -->
+    <div class="space-y-8 pt-12 border-t border-[#102E32]/14">
+      <div class="max-w-[680px] space-y-3">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+          Human handover flow
+        </p>
+        <h3 class="font-serif text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium text-[#102E32] m-0">
+          Knows when to step aside and pass the conversation.
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#102E32]/14 border border-[#102E32]/14 rounded-[4px] overflow-hidden">
+        {handoverSteps.map((st) => (
+          <div class="bg-[#FAF8F2] p-6 space-y-3">
+            <span class="font-serif italic text-[32px] leading-none text-[#2A5C57] block tabular-figures">
+              {st.num}
+            </span>
+            <h4 class="font-serif text-[20px] font-medium text-[#102E32] m-0">
+              {st.title}
+            </h4>
+            <p class="font-sans text-[14.5px] leading-[1.6] text-[#202B2B]/82 m-0">
+              {st.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 4. Two Practical Use Cases -->
+    <div class="space-y-8 pt-12 border-t border-[#102E32]/14">
+      <div class="max-w-[680px] space-y-3">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+          Practical UAE use cases
+        </p>
+        <h3 class="font-serif text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium text-[#102E32] m-0">
+          Built around real daily enquiries.
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {useCases.map((uc) => (
+          <article class="bg-[#102E32] text-[#F4F1E8] border border-[#729B96]/35 rounded-[4px] p-7 space-y-3">
+            <div class="flex items-center justify-between gap-4 border-b border-[#729B96]/25 pb-3">
+              <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#D5F36B]">
+                {uc.num}
+              </span>
+              <span class="font-sans text-[13px] text-[#729B96]">
+                {uc.sector}
+              </span>
+            </div>
+            <h4 class="font-serif text-[24px] font-medium !text-[#F4F1E8] m-0">
+              {uc.title}
+            </h4>
+            <p class="font-sans text-[15.5px] leading-[1.68] text-[#F4F1E8]/85 m-0">
+              {uc.flow}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-wa-demo]').forEach(function (root) {
+      if (root.dataset.waBound === 'true') return;
+      root.dataset.waBound = 'true';
+      var dataEl = root.querySelector('[data-wa-scenarios]');
+      if (!dataEl) return;
+      var scenarios = [];
+      try { scenarios = JSON.parse(dataEl.textContent || '[]'); } catch (_) { return; }
+      var userEl = root.querySelector('[data-wa-user]');
+      var replyEl = root.querySelector('[data-wa-reply]');
+      var srcEl = root.querySelector('[data-wa-source]');
+      var actEl = root.querySelector('[data-wa-action]');
+      var buttons = Array.from(root.querySelectorAll('[data-wa-prompt]'));
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-wa-prompt');
+          var sc = scenarios.find(function (s) { return s.id === id; });
+          if (!sc) return;
+          if (userEl) userEl.textContent = sc.prompt;
+          if (replyEl) replyEl.textContent = sc.reply;
+          if (srcEl) srcEl.textContent = sc.source;
+          if (actEl) actEl.textContent = sc.action;
+          buttons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-[#D5F36B]', active);
+            b.classList.toggle('text-[#102E32]', active);
+            b.classList.toggle('border-[#D5F36B]', active);
+            b.classList.toggle('bg-[#0D2529]', !active);
+            b.classList.toggle('text-[#F4F1E8]', !active);
+            b.classList.toggle('border-[#729B96]/45', !active);
+          });
+        });
+      });
+    });
+  })();
+</script>

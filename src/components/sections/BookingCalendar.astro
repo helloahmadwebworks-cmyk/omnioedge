@@ -11,7 +11,7 @@ import { siteConfig } from '../../lib/site-config';
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
       <div class="max-w-[780px] space-y-3">
         <p class="font-mono text-[13px] font-medium text-[#B5320C] m-0">
-          08 &middot; Direct Consultation Calendar &middot; Dubai Time (GST)
+          Direct Consultation Calendar &middot; Dubai Time (GST)
         </p>
         <h2 data-reveal-lines class="arch-heading m-0">
           Book 20–30 minutes with <em class="font-serif-editorial italic font-normal text-[#E04515]">{siteConfig.founder}.</em>
@@ -576,6 +576,14 @@ import { siteConfig } from '../../lib/site-config';
               icsBtn.dataset.blobUrl = blobUrl;
               icsBtn.setAttribute('href', blobUrl);
               icsBtn.setAttribute('download', `omnioedge-consultation-${selectedDate}.ics`);
+            }
+
+            if (typeof window.__omnioTrack === 'function') {
+              window.__omnioTrack('book_consultation', {
+                date: result.booking?.formattedDate || selectedDate,
+                time_slot: result.booking?.timeSlot || selectedTime,
+                format: result.booking?.format || selectedFormat,
+              });
             }
 
             form.classList.add('hidden');

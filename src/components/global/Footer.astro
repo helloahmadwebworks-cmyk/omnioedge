@@ -3,20 +3,20 @@
 import { siteConfig } from '../../lib/site-config';
 ---
 
-<footer class="bg-[#0B1215] text-[#F5EFE4] pt-20 pb-24 md:py-24 border-t border-[#C99A45]/25 overflow-x-clip">
+<footer class="bg-[#102E32] text-[#F4F1E8] pt-20 pb-24 md:py-24 border-t border-[#729B96]/30 overflow-x-clip">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <!-- Top Multi-Column Architecture -->
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start pb-16 border-b border-white/14">
 
       <div class="md:col-span-5 space-y-4">
-        <span class="font-mono text-[13px] font-medium text-[#C99A45] block">
+        <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D5F36B] block">
           Whole-business growth partner
         </span>
-        <p class="font-sans text-[#FAF8F5]/80 text-[16.5px] max-w-[44ch] leading-relaxed m-0">
-          UAE &amp; GCC commercial strategy, backed by 70+ technical and creative specialists in India. Websites, search, brand, e-commerce, and software built under one accountable team.
+        <p class="font-sans text-[#F4F1E8]/82 text-[16.5px] max-w-[44ch] leading-relaxed m-0">
+          UAE &amp; GCC commercial strategy, paired with our dedicated 70+ specialist execution team in Noida, India. Websites, search, brand, e-commerce, and software built under one accountable team.
         </p>
-        <p class="font-serif-editorial italic text-2xl text-[#FAF8F5] m-0">
+        <p class="font-serif italic text-2xl text-[#F4F1E8] m-0">
           Everything considered. One edge.
         </p>
       </div>
@@ -46,7 +46,7 @@ import { siteConfig } from '../../lib/site-config';
         </span>
         <ul class="space-y-1.5 text-[#FAF8F5]/85 list-none pl-0 m-0">
           <li><a href="/services/web-design-development/" class="inline-block py-1 hover:text-[#FF7A4D] transition-colors">Web, Stores &amp; Cloud Hosting</a></li>
-          <li><a href="/services/digital-marketing-seo/" class="inline-block py-1 hover:text-[#FF7A4D] transition-colors">SEO, GEO, SXO &amp; Growth</a></li>
+          <li><a href="/services/digital-marketing-seo/" class="inline-block py-1 hover:text-[#FF7A4D] transition-colors">SEO, AEO, GEO &amp; Growth</a></li>
           <li><a href="/services/ui-ux-branding/" class="inline-block py-1 hover:text-[#FF7A4D] transition-colors">Brand, Content &amp; Graphic Design</a></li>
           <li><a href="/services/mobile-apps-software/" class="inline-block py-1 hover:text-[#FF7A4D] transition-colors">Software &amp; Automation</a></li>
           <li><a href="/ecommerce/" class="inline-block py-1 hover:text-[#FF7A4D] transition-colors">E-Commerce &amp; Marketplaces</a></li>
@@ -62,17 +62,31 @@ import { siteConfig } from '../../lib/site-config';
         <p class="text-[#FAF8F5] font-semibold m-0">{siteConfig.legalName}</p>
         <p class="text-[14px] text-[#FAF8F5]/75 leading-snug m-0">UAE: {siteConfig.uaeAddress}</p>
         <p class="text-[14px] text-[#FAF8F5]/75 leading-snug m-0">India: {siteConfig.indiaAddress}</p>
-        <p class="font-mono text-[12px] text-white/55 pt-1 m-0">Sun&ndash;Fri &middot; 9:00 AM&ndash;6:00 PM GST (Dubai)</p>
+        <p class="text-[13.5px] text-[#729B96] leading-snug m-0">Serving Riyadh, Doha, and Muscat.</p>
+        <p class="font-mono text-[12px] text-white/55 pt-1 m-0">Mon&ndash;Sat &middot; 9:00 AM&ndash;6:00 PM GST (Sundays closed)</p>
         <div class="pt-3 space-y-2 text-[15px]">
-          <a href={`mailto:${siteConfig.email}`} class="text-[#FAF8F5] hover:text-[#FF7A4D] block transition-colors">
+          <a href={`mailto:${siteConfig.email}`} class="text-[#FAF8F5] hover:text-[#D5F36B] block transition-colors">
             {siteConfig.email}
           </a>
-          <a href={`mailto:${siteConfig.partnershipsEmail}`} class="text-[#FAF8F5]/80 hover:text-[#FF7A4D] block transition-colors">
+          <a href={`mailto:${siteConfig.partnershipsEmail}`} class="text-[#FAF8F5]/80 hover:text-[#D5F36B] block transition-colors">
             {siteConfig.partnershipsEmail}
           </a>
-          <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-[#FAF8F5]/80 hover:text-[#FF7A4D] block transition-colors">
+          <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-[#FAF8F5]/80 hover:text-[#D5F36B] block transition-colors">
             {siteConfig.whatsappDisplay} (WhatsApp) &rarr;
           </a>
+          <a href={siteConfig.founderLinkedIn} target="_blank" rel="noopener noreferrer" class="text-[#FAF8F5]/80 hover:text-[#D5F36B] block transition-colors">
+            LinkedIn ({siteConfig.founderFullName}) &#8599;
+          </a>
+          {siteConfig.companyLinkedIn && (
+            <a href={siteConfig.companyLinkedIn} target="_blank" rel="noopener noreferrer" class="text-[#FAF8F5]/80 hover:text-[#D5F36B] block transition-colors">
+              OmnioEdge on LinkedIn &#8599;
+            </a>
+          )}
+          {siteConfig.googleBusinessProfile && (
+            <a href={siteConfig.googleBusinessProfile} target="_blank" rel="noopener noreferrer" class="text-[#FAF8F5]/80 hover:text-[#D5F36B] block transition-colors">
+              Google Business Profile &#8599;
+            </a>
+          )}
         </div>
       </div>
 
@@ -80,8 +94,8 @@ import { siteConfig } from '../../lib/site-config';
 
     <!-- Display Wordmark Signature -->
     <div class="py-10 lg:py-14 border-b border-white/14">
-      <a href="#top" class="wm !text-[clamp(2.2rem,8vw,6.75rem)] !text-[#F5EFE4] tracking-[-0.04em] leading-none block w-fit max-w-full" aria-label="Back to top of OmnioEdge">
-        Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#E04515]">.</span>
+      <a href="#top" class="wm !text-[clamp(2.2rem,8vw,6.75rem)] !text-[#F4F1E8] tracking-[-0.04em] leading-none block w-fit max-w-full" aria-label="Back to top of OmnioEdge">
+        Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#D5F36B]">.</span>
       </a>
     </div>
 

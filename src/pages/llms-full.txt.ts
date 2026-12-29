@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [
     `# ${siteConfig.legalName} — Complete Commercial, Service & Technical Reference`,
     '',
-    `> OmnioEdge studies how a business earns and grows before recommending a move, uniting web engineering, ecommerce & marketplaces, cloud-only & Managed WordPress hosting, SEO/GEO/AEO/SXO/AIO, creative content & graphic design, and software development with AI chatbots across UAE and GCC markets.`,
+    `> OmnioEdge studies how a business earns and grows before recommending a move, uniting web engineering, ecommerce & marketplaces, cloud-only & Managed WordPress hosting, SEO/AEO/GEO, creative content & graphic design, and software development with AI chatbots across UAE and GCC markets.`,
     '',
     `## Entity & Governance Facts`,
     `- **Legal Entity:** ${siteConfig.legalName} (${siteConfig.jurisdiction})`,
@@ -23,8 +23,8 @@ export const GET: APIRoute = async () => {
     `- **India Office:** ${siteConfig.indiaAddress}`,
     `- **Canonical Root:** ${siteUrl}/`,
     `- **Founder & Lead Operator:** ${siteConfig.founder} (16+ years UAE commercial operator across retail, ecommerce, distribution, and technology)`,
-    `- **Operating Regions:** ${siteConfig.areaServed.join(', ')}`,
-    `- **4-Step Engagement Method:** 01 Edge Audit (14-day whole-business diagnostic) -> 02 Omni Plan (fixed written scope & milestones) -> 03 Build & Launch -> 04 Trace Report (monthly source-to-revenue statement)`,
+    `- **Serving:** ${siteConfig.areaServed.join(', ')} (serving Riyadh, Doha, and Muscat)`,
+    `- **4-Step Engagement Method:** 01 Edge Audit (14-day whole-business diagnostic) -> 02 Written Scope Plan (fixed written scope & milestones) -> 03 Build & Launch -> 04 Monthly Performance Report (source-to-revenue statement)`,
     `- **Disclosed Technical Delivery Governance:** Conversational AI intake agents, WhatsApp Business API setups, and workflow automations are engineered in-house with transparent partner accountability under fixed written scope and single-point founder oversight.`,
     `- **Asset & Account Ownership:** Full client ownership of domains, code repositories, cloud hosting, Google Ads/Meta accounts, GA4, and CRM pipelines from day one.`,
     `- **Commercial Contact:** ${siteConfig.email} | ${siteConfig.partnershipsEmail} | ${siteConfig.whatsappDisplay} (WhatsApp)`,
@@ -32,7 +32,7 @@ export const GET: APIRoute = async () => {
     `## Indicative Scope & Timeline Matrix`,
     `- **14-Day Whole-Business Edge Audit:** Diagnostic blueprint & 3 ranked commercial moves — 14 Days`,
     `- **Websites, Stores & Cloud / WordPress Hosting (UAE & GCC):** Fixed written scope & milestone delivery — 4 to 10 Weeks`,
-    `- **SEO, GEO, AEO, SXO, AIO & Paid Growth:** Fixed milestone roadmap — Paid pipeline in 14–21 days; SEO/GEO/SXO compounding in 60–120 days`,
+    `- **SEO, AEO, GEO & Paid Growth:** Fixed milestone roadmap — Paid pipeline in 14–21 days; SEO/AEO/GEO compounding in 3–6 months`,
     `- **Software Development, AI Chatbots & CRM Automation:** Fixed written specification — Timeline agreed by project scope`,
     '',
     `## Services & Capabilities Directory`,
@@ -67,7 +67,7 @@ export const GET: APIRoute = async () => {
   }
   lines.push('');
 
-  lines.push(`## Regional Hubs Served`);
+  lines.push(`## Markets Served (Serving Riyadh, Doha, and Muscat)`);
   for (const loc of Object.values(locationsData)) {
     lines.push(`- **${loc.city}, ${loc.country}** (${siteUrl}/locations/${loc.slug}/): ${loc.summary}`);
   }
@@ -77,8 +77,8 @@ export const GET: APIRoute = async () => {
   lines.push(`- **Leadership & Team** (${siteUrl}/team/): Principal leadership pairing 16+ years of UAE commercial strategy (Seemant Prakash) with web, UI/UX, SEO/GEO, digital marketing, and creative execution (Mohd Ahmad, Upendra Kumar, Satwik Bhattacharji, Tasneem Saboowala, Farhan Ansari).`);
   lines.push(`- **Technology & Platform Stack** (${siteUrl}/ecosystem/): Connected cloud, AI, commerce, ERP, payments, search, and engagement platforms built on.`);
   lines.push(`- **Client Portfolio Index (39 Live Builds)** (${siteUrl}/portfolio/): Full catalog of ${portfolioProjects.length} delivered client websites across Real Estate, Ecommerce, Education, Travel, Architecture, Legal, and Corporate Tech.`);
-  lines.push(`- **Consultants & Advisory Firms Extended Arm** (${siteUrl}/industries/consultants-advisory/): Partner-led LinkedIn positioning, corporate brochures and collaterals, practice websites, search/AI visibility, and B2B mandate generation.`);
-  lines.push(`- **Real Estate Extended Marketing Arm** (${siteUrl}/industries/real-estate/): Full-funnel brokerage marketing covering brand positioning, 3D visualisation, videography, SEO/AEO/GEO, paid acquisition, AI chatbots, CRM routing, and property intelligence platforms.`);
+  lines.push(`- **Consultants & Advisory Firms Practice** (${siteUrl}/industries/consultants-advisory/): Partner-led LinkedIn positioning, corporate brochures and collaterals, practice websites, Google and AI search visibility, and B2B mandate generation.`);
+  lines.push(`- **Real Estate Marketing Practice** (${siteUrl}/industries/real-estate/): Full-funnel brokerage marketing covering brand positioning, 3D visualisation, videography, SEO/AEO/GEO, paid acquisition, AI chatbots, CRM routing, and property intelligence platforms.`);
   lines.push(`- **E-Commerce & Marketplaces Hub** (${siteUrl}/ecommerce/): [Store Builds](${siteUrl}/ecommerce/store-development/), [Marketplaces & Q-Commerce](${siteUrl}/ecommerce/marketplace-qcommerce/), [Account Operations](${siteUrl}/ecommerce/account-management/), [Catalogue Content](${siteUrl}/ecommerce/catalogue-content/), [Search/Ads/CRO](${siteUrl}/ecommerce/growth-analytics/), and [Cross-Border Expansion](${siteUrl}/ecommerce/cross-border/).`);
   lines.push(`- **Our Ideology & Why OmnioEdge Exists** (${siteUrl}/ideology/): Built on 16 years of UAE commercial experience and supported by a 70+ specialist execution bench in India.`);
   lines.push(`- **Partnerships & Referrals** (${siteUrl}/partnerships/): Structured partner and referral collaboration across UAE, GCC, and international markets.`);
@@ -98,7 +98,7 @@ export const GET: APIRoute = async () => {
   }
   lines.push('');
 
-  lines.push(`## Edge Notes & Commercial Research Essays`);
+  lines.push(`## UAE Growth Insights & Commercial Research Essays`);
   for (const art of Object.values(articlesData)) {
     lines.push(`- **${art.title}** (${siteUrl}/perspectives/${art.slug}/): ${art.excerpt}`);
   }

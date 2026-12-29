@@ -120,7 +120,7 @@ export const servicesData: Record<string, ServiceData> = {
       { phase: 'PHASE 01', title: 'Domain Analysis', desc: 'Deconstructing core business logic and operational constraints.', output: 'Domain Blueprint' },
       { phase: 'PHASE 02', title: 'API & Schema Design', desc: 'Designing OpenAPI contracts, GraphQL schemas, and PostgreSQL models.', output: 'Data Specification' },
       { phase: 'PHASE 03', title: 'Iterative Sprints', desc: 'Building modular services with automated test coverage.', output: 'Verified Codebase' },
-      { phase: 'PHASE 04', title: 'Deployment & Telemetry', desc: 'Provisioning multi-region failovers and real-time logging.', output: 'Production Cluster' }
+      { phase: 'PHASE 04', title: 'Deployment & Monitoring', desc: 'Provisioning multi-region failovers and real-time logging.', output: 'Production Cluster' }
     ],
     relatedServices: ['website-development', 'custom-api-integration', 'applied-ai-architecture'],
     relatedIndustries: ['finance', 'healthcare', 'logistics'],
@@ -155,7 +155,7 @@ export const servicesData: Record<string, ServiceData> = {
     category: 'Search & Intelligence',
     eyebrow: '06 / SEARCH TOPOLOGY',
     summary: 'Moving beyond superficial keyword stuffing to structural content modeling, semantic entity mapping, and technical search authority that drives commercial compounding.',
-    deliverables: ['Technical SEO Audit', 'Semantic Entity Architecture', 'Internal Link Graph Optimization', 'Continuous Ranking Telemetry'],
+    deliverables: ['Technical SEO Audit', 'Semantic Entity Architecture', 'Internal Link Graph Optimization', 'Continuous Ranking Tracking'],
     vectors: [
       { vector: 'Vector A', title: 'Entity Authority', desc: 'Establishing verifiable Schema.org knowledge graphs that search engines trust.' },
       { vector: 'Vector B', title: 'Indexation Efficiency', desc: 'Optimizing crawl budgets and eliminating duplicate canonical conflicts.' },
@@ -165,7 +165,7 @@ export const servicesData: Record<string, ServiceData> = {
       { phase: 'PHASE 01', title: 'Forensic Audit', desc: 'Crawling site architecture to pinpoint indexation leaks, redirect chains, and schema errors.', output: 'Technical SEO Monograph' },
       { phase: 'PHASE 02', title: 'Ontology Modeling', desc: 'Structuring content pillars, cluster relationships, and JSON-LD entities.', output: 'Content Taxonomy' },
       { phase: 'PHASE 03', title: 'Algorithmic Optimization', desc: 'Refactoring page speed, Core Web Vitals, and semantic HTML markup.', output: 'Optimized Codebase' },
-      { phase: 'PHASE 04', title: 'Compounding Moats', desc: 'Monitoring ranking vectors, Google Search Console telemetry, and AI citation visibility.', output: 'Quarterly Growth Report' }
+      { phase: 'PHASE 04', title: 'Compounding Moats', desc: 'Monitoring ranking vectors, Google Search Console data, and AI citation visibility.', output: 'Quarterly Growth Report' }
     ],
     faqs: [
       { question: 'How is this different from traditional agency SEO?', answer: 'We engineer SEO into the code architecture itself—semantic HTML, fast TTFB, structured JSON-LD entities, and programmatic internal linking—rather than relying on shallow blog posts and cheap backlinks.' }
@@ -236,7 +236,7 @@ export const servicesData: Record<string, ServiceData> = {
     title: 'B2B Lead Generation & LinkedIn Acquisition UAE',
     category: 'Growth',
     eyebrow: '10 / CONVERSION ARCHITECTURE',
-    summary: 'Unlike conventional B2B lead generation companies in Dubai, we connect LinkedIn B2B acquisition in the UAE with high-speed landing funnels, instant CRM routing, and revenue Trace Reports.',
+    summary: 'Unlike conventional B2B lead generation companies in Dubai, we connect LinkedIn B2B acquisition in the UAE with high-speed landing funnels, instant CRM routing, and monthly performance reports.',
     deliverables: ['Conversion Rate Optimisation', 'LinkedIn B2B Acquisition UAE', 'CRM & HubSpot Webhook Pipeline', 'Automated Lead Scoring'],
     relatedServices: ['ppc-advertising', 'web-design', 'search-engine-optimization'],
     relatedIndustries: ['finance', 'construction', 'manufacturing'],
@@ -329,7 +329,7 @@ export const servicesData: Record<string, ServiceData> = {
     summary: 'Operating as a direct AI chatbot development company in the UAE, we engineer proprietary RAG conversational intake agents that qualify enquiries in 90 seconds and sync directly to your CRM.',
     deliverables: ['Semantic Knowledge Graph', 'Vector Database Cluster', 'RAG Query Pipeline', 'In-House Conversational AI Agents'],
     vectors: [
-      { vector: 'Vector A', title: 'Zero Hallucination', desc: 'Strict deterministic retrieval from verified corporate documents only.' },
+      { vector: 'Vector A', title: 'Source-Grounded Answers', desc: 'Retrieves answers from approved corporate documents with clear fallback to human escalation.' },
       { vector: 'Vector B', title: 'Data Isolation', desc: 'Ensuring enterprise intellectual property is never exposed to public LLM training sets.' }
     ],
     relatedServices: ['custom-software-development', 'custom-api-integration'],
@@ -378,7 +378,7 @@ export const industriesData: Record<string, IndustryData> = {
     ],
     strategicSolutions: [
       { title: 'Executive Command Canvases', desc: 'Calm, high-contrast dashboards designed for instantaneous risk and liquidity assessment.' },
-      { title: 'Sub-Second Telemetry Feeds', desc: 'Websocket-powered real-time asset pricing with institutional security.' }
+      { title: 'Sub-Second Market Feeds', desc: 'Websocket-powered real-time asset pricing with institutional security.' }
     ],
     applicableServices: ['web-design', 'custom-software-development', 'search-engine-optimization'],
     seo: {
@@ -391,11 +391,11 @@ export const industriesData: Record<string, IndustryData> = {
     slug: 'logistics',
     name: 'Logistics, Freight & Supply Chain',
     eyebrow: 'SECTOR 03 / GLOBAL LOGISTICS',
-    heroTitle: 'Planetary Infrastructure Telemetry & Real-Time Fleet Routing',
+    heroTitle: 'Global Infrastructure Monitoring & Real-Time Fleet Routing',
     summary: 'Sub-second tracking interfaces, automated route optimization, and edge sensor ingestion across international maritime and land transport corridors.',
     marketReality: 'Supply chain vulnerabilities require real-time visibility from factory floor to final destination.',
     challenges: [
-      { title: 'Telemetry Latency', desc: 'Delays in ingesting multi-modal sensor data from maritime and terrestrial fleets.' },
+      { title: 'Data Sync Latency', desc: 'Delays in ingesting multi-modal sensor data from maritime and terrestrial fleets.' },
       { title: 'Customs Bottlenecks', desc: 'Manual documentation errors stalling cross-border freight movements.' }
     ],
     strategicSolutions: [
@@ -405,7 +405,7 @@ export const industriesData: Record<string, IndustryData> = {
     applicableServices: ['custom-software-development', 'custom-api-integration', 'website-development'],
     seo: {
       title: 'Logistics & Supply Chain Digital Architecture | OMNIOEDGE',
-      description: 'Real-time fleet telemetry, supply chain digital platforms, and logistics software engineering.'
+      description: 'Real-time fleet monitoring, supply chain digital platforms, and logistics software engineering.'
     }
   },
 
@@ -515,15 +515,15 @@ export const industriesData: Record<string, IndustryData> = {
     slug: 'oil-gas',
     name: 'Energy, Oil & Gas Infrastructure',
     eyebrow: 'SECTOR 09 / INDUSTRIAL ENERGY',
-    heroTitle: 'Sub-Second Telemetry & Operational Safety for Energy Networks',
-    summary: 'Industrial telemetry platforms managing sovereign refinery nodes, offshore drilling safety, and renewable transition grids.',
+    heroTitle: 'Real-Time Monitoring & Operational Safety for Energy Networks',
+    summary: 'Industrial monitoring platforms managing regional refinery nodes, offshore drilling safety, and renewable transition grids.',
     marketReality: 'Energy networks operate under zero-tolerance safety environments requiring continuous uptime.',
-    challenges: [{ title: 'Harsh Environment Telemetry', desc: 'Ingesting sensor data from remote pipeline terminals.' }],
+    challenges: [{ title: 'Harsh Environment Data Feeds', desc: 'Ingesting sensor data from remote pipeline terminals.' }],
     strategicSolutions: [{ title: 'Resilient Edge Node Architecture', desc: 'Decoupled edge monitoring that functions even during satellite link degradation.' }],
     applicableServices: ['custom-software-development', 'custom-api-integration'],
     seo: {
       title: 'Energy & Oil Gas Digital Infrastructure | OMNIOEDGE',
-      description: 'Industrial energy software engineering, pipeline telemetry, and operational safety portals.'
+      description: 'Industrial energy software engineering, pipeline monitoring, and operational safety portals.'
     }
   },
 
@@ -535,11 +535,11 @@ export const industriesData: Record<string, IndustryData> = {
     summary: 'Connecting shop-floor robotics, supply chains, and executive ERP systems into a unified operational canvas.',
     marketReality: 'Traditional manufacturers struggle to monetize hardware data without modern software platforms.',
     challenges: [{ title: 'Legacy Protocol Fragmentation', desc: 'Bridging Modbus, OPC-UA, and cloud REST APIs.' }],
-    strategicSolutions: [{ title: 'Unified Manufacturing Gateway', desc: 'Edge converters standardizing industrial telemetry into clean JSON streams.' }],
+    strategicSolutions: [{ title: 'Unified Manufacturing Gateway', desc: 'Edge converters standardizing industrial sensor data into clean JSON streams.' }],
     applicableServices: ['custom-software-development', 'custom-api-integration'],
     seo: {
       title: 'Manufacturing & Industrial IoT Solutions | OMNIOEDGE',
-      description: 'Smart manufacturing software, industrial IoT integration, and factory telemetry platforms.'
+      description: 'Smart manufacturing software, industrial IoT integration, and factory monitoring platforms.'
     }
   },
 
@@ -547,7 +547,7 @@ export const industriesData: Record<string, IndustryData> = {
     slug: 'construction',
     name: 'Capital Projects & Infrastructure',
     eyebrow: 'SECTOR 11 / INFRASTRUCTURE',
-    heroTitle: 'BIM Synchronization & Field Telemetry for Mega-Projects',
+    heroTitle: 'BIM Synchronization & Field Tracking for Mega-Projects',
     summary: 'Streamlining communication between architectural blueprints, site contractors, and municipal compliance authorities.',
     marketReality: 'Multi-billion dollar infrastructure projects fail due to fragmented communications between field and office.',
     challenges: [{ title: 'Delayed As-Built Reports', desc: 'Days lost waiting for field discrepancy documentation.' }],
@@ -579,8 +579,8 @@ export const industriesData: Record<string, IndustryData> = {
     slug: 'automotive',
     name: 'Automotive & EV Mobility',
     eyebrow: 'SECTOR 13 / MOBILITY',
-    heroTitle: 'Next-Gen EV Telemetry & Connected Vehicle Platforms',
-    summary: 'In-vehicle touch interfaces, fleet charging telemetry, and digital test-drive reservation engines.',
+    heroTitle: 'Next-Gen EV Diagnostics & Connected Vehicle Platforms',
+    summary: 'In-vehicle touch interfaces, fleet charging data platforms, and digital test-drive reservation engines.',
     marketReality: 'Automakers are transitioning into software companies where in-car software defines brand equity.',
     challenges: [{ title: 'Charging Network Integration', desc: 'Syncing multi-operator DC fast chargers into one coherent driver app.' }],
     strategicSolutions: [{ title: 'Real-time Battery & Station Routing', desc: 'Predictive route calculations based on temperature and charger availability.' }],
@@ -599,7 +599,7 @@ export const industriesData: Record<string, IndustryData> = {
     summary: 'Enterprise client portals, bandwidth allocation engines, and self-service cloud provisioning for international carriers.',
     marketReality: 'Carriers must simplify complex billing and network options for corporate enterprises.',
     challenges: [{ title: 'Billing Complexity', desc: 'Opaque invoices driving support ticket volume and customer dissatisfaction.' }],
-    strategicSolutions: [{ title: 'Transparent Telemetry Portal', desc: 'Real-time bandwidth utilization and automated tier scaling.' }],
+    strategicSolutions: [{ title: 'Transparent Usage Portal', desc: 'Real-time bandwidth utilization and automated tier scaling.' }],
     applicableServices: ['custom-software-development', 'website-development'],
     seo: {
       title: 'Telecom & Cloud Infrastructure Web Development | OMNIOEDGE',
@@ -727,15 +727,15 @@ export const locationsData: Record<string, LocationData> = {
     city: 'London',
     country: 'United Kingdom',
     region: 'Northern Europe',
-    eyebrow: 'STRATEGIC CAPITAL',
+    eyebrow: 'UK & EUROPE',
     heroTitle: 'Commercial Velocity & Brand Distinction in the Global Financial Hub',
-    summary: 'Directing creative technology transformation for FTSE-listed corporations, high-growth fintechs, and cultural institutions across the UK and Europe.',
+    summary: 'Websites, search, and digital engineering for UK and European companies, fintechs, and B2B organisations.',
     marketContext: 'Bridging financial rigor with modern front-end design systems in Mayfair and the City.',
     keyPractices: ['Fintech Platform Engineering', 'Editorial Brand Design', 'B2B Pipeline Architecture'],
     contactEmail: 'london@omnioedge.com',
     seo: {
-      title: 'London Creative Technology & Digital Agency | OMNIOEDGE',
-      description: 'OMNIOEDGE London: Enterprise digital strategy, fintech platform engineering, and high-end web design.'
+      title: 'Websites, SEO & Digital Engineering London | OmnioEdge',
+      description: 'OmnioEdge London: websites, search, fintech platforms, and growth engineering.'
     }
   },
 
@@ -780,9 +780,9 @@ export const locationsData: Record<string, LocationData> = {
     region: 'Middle East',
     eyebrow: 'DEEP TECH',
     heroTitle: 'High-Security Platforms for Sovereign Capital & Energy Infrastructure',
-    summary: 'Engineering mission-critical telemetry, enterprise AI models, and sovereign public-sector digital interfaces.',
+    summary: 'Engineering mission-critical monitoring systems, enterprise AI models, and public-sector digital interfaces.',
     marketContext: 'Direct advisory for governmental authorities and institutional energy operators.',
-    keyPractices: ['Sovereign AI Systems', 'Industrial Energy Telemetry', 'Government Portals'],
+    keyPractices: ['Enterprise AI Systems', 'Industrial Energy Monitoring', 'Government Portals'],
     contactEmail: 'abudhabi@omnioedge.com',
     seo: {
       title: 'Abu Dhabi Digital Technology Laboratory | OMNIOEDGE',
@@ -802,8 +802,8 @@ export const locationsData: Record<string, LocationData> = {
     keyPractices: ['Cross-Border Payment Systems', 'Logistics Optimization', 'Decoupled Frontends'],
     contactEmail: 'singapore@omnioedge.com',
     seo: {
-      title: 'Singapore Creative Technology & Growth Studio | OMNIOEDGE',
-      description: 'OMNIOEDGE Singapore: Asia-Pacific digital engineering, fintech platforms, and web architecture.'
+      title: 'Websites, SEO & Digital Engineering Singapore | OmnioEdge',
+      description: 'OmnioEdge Singapore: websites, search, cross-border commerce, and software delivery.'
     }
   },
 
@@ -857,7 +857,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
       { label: 'OUTPUT', value: 'Static Edge' },
       { label: 'CLIENT LOCK-IN', value: 'Zero' }
     ],
-    servicesUsed: ['custom-website-development', 'technical-seo-audit', 'geo-ai-search-optimization'],
+    servicesUsed: ['custom-website-development', 'seo-services-dubai', 'geo-ai-search-optimization'],
     featuredImage: 'dubaiSkyline',
     seo: {
       title: 'OmnioEdge Self-Audit: Static Architecture & Attribution | OmnioEdge',
@@ -915,13 +915,18 @@ export const articlesData: Record<string, ArticleData> = {
     slug: 'why-uae-ecommerce-brands-lose-margin-between-ads-and-marketplaces',
     title: 'Why UAE Ecommerce Brands Lose Margin Between Meta Ads, Returns, and Noon/Amazon Fees',
     essayNo: 'EDGE NOTE 01',
-    author: 'Seemant • OmnioEdge',
+    author: 'Seemant Prakash',
     publishedAt: '2026-03-01',
     readingTime: '7 MIN READ',
     category: 'UAE Retail & Ecommerce',
     featuredImage: 'retailSpace',
     relatedDivisionSlug: 'ecommerce-development',
     relatedDivisionTitle: 'E-Commerce Development & Growth Programme',
+    sources: [
+      { label: 'Amazon.ae Seller Central — Referral & Fulfilment Fee Overview', url: 'https://sell.amazon.ae/pricing' },
+      { label: 'Baymard Institute — Cart Abandonment Rate & Checkout Usability Research', url: 'https://baymard.com/lists/cart-abandonment-rate' },
+      { label: 'Noon Seller Lab — Marketplace Fee & Fulfilment Documentation', url: 'https://www.noon.com/' }
+    ],
     excerpt: 'Gross revenue figures across UAE retail frequently mask severe net margin erosion caused by disconnected ad spend, marketplace commissions, and cash-on-delivery return rates.',
     content: `
       Across Dubai, Abu Dhabi, and Sharjah, many ecommerce founders assume revenue volume translates directly into commercial profit. In practice, top-line growth often conceals steady margin dilution across three uncoordinated leaks.
@@ -932,7 +937,7 @@ export const articlesData: Record<string, ArticleData> = {
 
       Third, sluggish mobile checkout experiences and delayed WhatsApp order confirmations forfeit high-intent shoppers who have already been paid for through ad spend.
 
-      Solving this requires connecting storefront engineering, marketplace unit economics, product content clarity, and a monthly Trace Report that measures profit per order rather than gross sales.
+      Solving this requires connecting storefront engineering, marketplace unit economics, product content clarity, and a Monthly Performance Report that measures profit per order rather than gross sales.
     `,
     seo: {
       title: 'Why UAE Ecommerce Brands Lose Margin Between Ads and Marketplaces | OmnioEdge',
@@ -944,13 +949,17 @@ export const articlesData: Record<string, ArticleData> = {
     slug: 'b2b-digital-growth-for-uae-distribution-and-trading-companies',
     title: 'How UAE Distribution & Trading Companies Build Repeatable Digital Order Channels',
     essayNo: 'EDGE NOTE 02',
-    author: 'Seemant • OmnioEdge',
+    author: 'Seemant Prakash',
     publishedAt: '2026-03-08',
     readingTime: '8 MIN READ',
     category: 'Distribution & Trading',
     featuredImage: 'logisticsPort',
     relatedDivisionSlug: 'mobile-apps-software',
     relatedDivisionTitle: 'Customer Portals & Custom Business Automation',
+    sources: [
+      { label: 'Odoo Official Documentation — B2B Customer Portal & Inventory Sync', url: 'https://www.odoo.com/documentation/' },
+      { label: 'WhatsApp Business Platform Documentation — Meta for Developers', url: 'https://developers.facebook.com/docs/whatsapp/' }
+    ],
     excerpt: 'Wholesale distributors across Jebel Ali, Sharjah, and Riyadh lose hours daily to manual WhatsApp quote chasing instead of structured B2B digital portals.',
     content: `
       Many long-established trading houses across the UAE and Saudi Arabia run multi-million dirham supply chains on manual WhatsApp messages, Excel price sheets, and repetitive telephone follow-ups.
@@ -971,13 +980,17 @@ export const articlesData: Record<string, ArticleData> = {
     slug: 'the-cost-of-fragmented-marketing-vendors-in-dubai',
     title: 'Growth Bought in Pieces: Why Hiring Separate Web, SEO, and CRM Agencies Fails UAE SMEs',
     essayNo: 'EDGE NOTE 03',
-    author: 'Seemant • OmnioEdge',
+    author: 'Seemant Prakash',
     publishedAt: '2026-03-14',
     readingTime: '6 MIN READ',
     category: 'Commercial Governance',
     featuredImage: 'architecture',
     relatedDivisionSlug: 'web-design-development',
     relatedDivisionTitle: 'Web Design & Corporate Flagship Development',
+    sources: [
+      { label: 'Google Search Central — SEO Starter Guide & Measurement Basics', url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' },
+      { label: 'UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021)', url: 'https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws' }
+    ],
     excerpt: 'When separate suppliers build the website, manage Google Ads, and configure the CRM, each claims success on isolated metrics while qualified revenue stalls.',
     content: `
       A common pattern among ambitious businesses in Dubai and Abu Dhabi is buying digital capabilities piecemeal: a boutique agency designs the website, a performance shop buys Google Ads, a freelancer writes monthly SEO posts, and an IT contractor sets up a CRM.
@@ -998,13 +1011,18 @@ export const articlesData: Record<string, ArticleData> = {
     slug: 'geo-ai-search-optimisation-for-uae-businesses',
     title: 'Beyond Google Rankings: How UAE Businesses Get Cited in ChatGPT and AI Overviews',
     essayNo: 'EDGE NOTE 04',
-    author: 'Seemant • OmnioEdge',
+    author: 'Seemant Prakash',
     publishedAt: '2026-03-21',
     readingTime: '9 MIN READ',
     category: 'Search & AI Discovery',
     featuredImage: 'searchMarketing',
     relatedDivisionSlug: 'digital-marketing-seo',
-    relatedDivisionTitle: 'Digital Marketing, SEO, GEO & AEO',
+    relatedDivisionTitle: 'Digital Marketing, Google & AI Search',
+    sources: [
+      { label: 'Google Search Central — AI Features and Your Website', url: 'https://developers.google.com/search/docs/appearance/ai-features' },
+      { label: 'OpenAI — Overview of OpenAI Crawlers (OAI-SearchBot)', url: 'https://platform.openai.com/docs/bots' },
+      { label: 'Schema.org — Structured Data Vocabulary Reference', url: 'https://schema.org/' }
+    ],
     excerpt: 'B2B procurement heads and founders across the GCC now query ChatGPT, Perplexity, and Google AI Overviews before shortlisting regional suppliers.',
     content: `
       Traditional SEO agencies still measure success solely by ten blue links. Yet across the UAE and Saudi Arabia, commercial buyers increasingly bypass search results pages and ask generative AI platforms directly: which software integrator fits our logistics workflow, or which agency builds headless storefronts in Dubai.
@@ -1013,175 +1031,11 @@ export const articlesData: Record<string, ArticleData> = {
 
       To earn reliable inclusion in ChatGPT Search, Perplexity, and Google AI Overviews, your platform must pair clean static HTML performance and valid JSON-LD Schema graphs with structured, human-written commercial teardowns that demonstrate genuine regional authority.
 
-      Technical architecture fixes and entity hygiene show improvements within weeks; sustained search and AI citation prominence builds steadily over three to six months, tracked transparently in our Trace Report.
+      Technical architecture fixes and entity hygiene show improvements within weeks; sustained search and AI citation prominence builds steadily over three to six months, tracked transparently in our Monthly Performance Report.
     `,
     seo: {
       title: 'GEO & AI Search Optimisation for UAE Businesses | OmnioEdge',
       description: 'How UAE enterprises structure entity authority, Schema.org data, and commercial content to get cited in ChatGPT, Perplexity, and AI Overviews.'
-    }
-  },
-
-  'post-commodity-web': {
-    slug: 'post-commodity-web',
-    title: 'The Post-Commodity Web: Why Craft Outperforms Standardization',
-    essayNo: 'ESSAY NO. 41',
-    author: 'Principal Editorial Research Pod',
-    publishedAt: '2025-01-15',
-    readingTime: '8 MIN READ',
-    category: 'Commercial Thesis',
-    excerpt: 'As automated design templates and AI code generation proliferate, commercial distinction migrates toward bespoke typographic precision and tactile interactions.',
-    content: `
-      In an era where generative AI and component libraries reduce the cost of creating a standard interface to near zero, generic cleanliness is no longer a moat.
-      
-      For the past decade, enterprise digital design converged toward homogenized, indistinguishable sameness. Design systems prioritized risk mitigation over cultural distinction. The result has been a web populated by cookie-cutter blue-button SaaS portals and sterile marketing sites.
-      
-      When every competitor purchases identical design templates and deploys identical analytics scripts, commercial differentiation migrates upward to tactile craft, typographic intention, and algorithmic speed. High-growth organizations are rediscovering that an editorial aesthetic signals institutional permanence and sovereign authority in a way commodity components never can.
-      
-      At OmnioEdge, we build digital infrastructure as permanent architecture rather than disposable software. This shift lowers long-term maintenance costs and compounds brand equity over time.
-    `,
-    seo: {
-      title: 'The Post-Commodity Web: Craft vs Standardization | OMNIOEDGE',
-      description: 'Why bespoke typographic craft and editorial design outperform generic SaaS templates for enterprise growth.'
-    }
-  },
-
-  'cognitive-systems-knowledge-architecture': {
-    slug: 'cognitive-systems-knowledge-architecture',
-    title: 'Cognitive Systems and the Architecture of Modern Knowledge',
-    essayNo: 'RESEARCH PAPER',
-    author: 'Applied AI & Systems Group',
-    publishedAt: '2025-01-28',
-    readingTime: '14 MIN READ',
-    category: 'Applied AI',
-    excerpt: 'Preparing corporate knowledge vaults for generative retrieval engines through structured ontology modeling and semantic vector indexing.',
-    content: `
-      Autonomous agents and generative retrieval engines cannot reason over fragmented PDFs and disconnected enterprise databases without structured semantic ontologies.
-      
-      The transition from keyword-based indexing to semantic vector space requires organizations to treat their institutional intelligence as an executable asset. We analyze how knowledge vaults must be structured to support retrieval-augmented generation (RAG) and sovereign reasoning agents without hallucination risk.
-      
-      By designing deterministic ontology models and low-latency vector pipelines, enterprise leadership can query decades of proprietary insights with mathematical precision.
-    `,
-    seo: {
-      title: 'Cognitive Systems & Modern Knowledge Architecture | OMNIOEDGE',
-      description: 'Structuring enterprise knowledge vaults for generative AI, vector search, and sovereign reasoning agents.'
-    }
-  },
-
-  'long-horizon-enterprise-value': {
-    slug: 'long-horizon-enterprise-value',
-    title: 'Designing for Long-Horizon Enterprise Value',
-    essayNo: 'COMMERCIAL THESIS',
-    author: 'Strategic Capital Advisory',
-    publishedAt: '2025-02-04',
-    readingTime: '11 MIN READ',
-    category: 'Technology Governance',
-    excerpt: 'How avoiding cyclical front-end framework rewrites in favor of foundational web standards creates sustainable margin expansion.',
-    content: `
-      The modern agency trap is the infinite rewrite cycle. Sustainable technical governance requires decoupling business logic from ephemeral framework fads.
-      
-      Every two years, organizations are persuaded to rebuild their web presence to match whichever JavaScript framework is trending. This cycle wastes millions in capital and paralyzes engineering velocity.
-      
-      Our deterministic framework establishes an immutable layer of semantic HTML, resilient web standards, and distributed edge microservices. This approach guarantees that a platform built today continues running with peak efficiency a decade from now.
-    `,
-    seo: {
-      title: 'Designing for Long-Horizon Enterprise Value | OMNIOEDGE',
-      description: 'Avoiding the infinite framework rewrite trap: sustainable web standards for enterprise capital efficiency.'
-    }
-  },
-
-  'the-headless-commerce-frontier': {
-    slug: 'the-headless-commerce-frontier',
-    title: 'The Headless Commerce Frontier: Sub-Second Checkout Benchmarks',
-    essayNo: 'TECHNICAL STUDY',
-    author: 'Commerce Engineering Team',
-    publishedAt: '2025-02-12',
-    readingTime: '9 MIN READ',
-    category: 'Commerce',
-    excerpt: 'Benchmarking the conversion impact of edge-cached product catalogs against monolithic e-commerce platforms.',
-    content: `
-      When checkout latency drops below 200 milliseconds, buyer psychological friction virtually vanishes. We analyze real-world telemetry across 2.4 million transactions, comparing traditional monolithic carts with distributed edge-rendered storefronts.
-      
-      The empirical results demonstrate a 23.4% lift in completed mobile purchases when storefront hydration is removed in favor of static edge HTML with isolated checkout islands.
-    `,
-    seo: {
-      title: 'Headless Commerce Benchmarks & Sub-Second Checkout | OMNIOEDGE',
-      description: 'Empirical data on conversion rate optimization through headless architecture and edge-cached product catalogs.'
-    }
-  },
-
-  'zero-monolith-systems-architecture': {
-    slug: 'zero-monolith-systems-architecture',
-    title: 'Zero-Monolith Systems Architecture for Enterprise Resilience',
-    essayNo: 'WHITE PAPER',
-    author: 'Core Architecture Pod',
-    publishedAt: '2025-02-18',
-    readingTime: '12 MIN READ',
-    category: 'Engineering',
-    excerpt: 'Principles of decoupling frontend interaction surfaces from backend transactional pipelines to eliminate single points of failure.',
-    content: `
-      A single database lock should never render a global marketing surface unavailable. Zero-monolith architecture isolates marketing discovery, customer identity, and transactional ordering into independent, resilient failure domains.
-      
-      This architectural separation ensures uninterrupted availability even during major backend ERP maintenance or cloud provider regional degradation.
-    `,
-    seo: {
-      title: 'Zero-Monolith Systems Architecture | OMNIOEDGE',
-      description: 'Decoupled system architecture, edge failure domain isolation, and enterprise software resiliency.'
-    }
-  },
-
-  'generative-engine-optimization': {
-    slug: 'generative-engine-optimization',
-    title: 'Generative Engine Optimization (GEO): The Next Frontier Beyond Traditional SEO',
-    essayNo: 'SEARCH THESIS',
-    author: 'Search & Intelligence Group',
-    publishedAt: '2025-02-25',
-    readingTime: '10 MIN READ',
-    category: 'Search & Intelligence',
-    excerpt: 'How AI search engines like ChatGPT Search, Perplexity, and Google AI Overviews evaluate corporate entity authority.',
-    content: `
-      Generative search engines do not rank blue links; they synthesize answers. To be cited as an authoritative source in AI synthesis, corporate websites must publish structured, factual claims supported by clear Schema.org entity graphs.
-      
-      We detail the three core pillars of GEO: verified entity ownership, factual citation density, and crawlable semantic HTML markup that machine reasoning models can ingest effortlessly.
-    `,
-    seo: {
-      title: 'Generative Engine Optimization (GEO) Guide | OMNIOEDGE',
-      description: 'How to optimize enterprise websites for AI search engines, Perplexity citations, and Google AI Overviews.'
-    }
-  },
-
-  'tactile-digital-modernism': {
-    slug: 'tactile-digital-modernism',
-    title: 'Tactile Digital Modernism: Bringing Materiality into Code',
-    essayNo: 'DESIGN MONOGRAPH',
-    author: 'Creative Direction Pod',
-    publishedAt: '2025-03-02',
-    readingTime: '7 MIN READ',
-    category: 'Design Systems',
-    excerpt: 'Why the tension between physical materials—stone, paper, titanium—and digital screens creates unforgettable brand experiences.',
-    content: `
-      When software interfaces mirror the proportions of physical architecture, users naturally perceive quality and permanence. We explore how Swiss graphic modernism and material restraint turn digital screens into durable craft.
-    `,
-    seo: {
-      title: 'Tactile Digital Modernism in Interface Design | OMNIOEDGE',
-      description: 'Exploring typographic discipline, material tension, and Swiss modernist design in digital platforms.'
-    }
-  },
-
-  'capital-efficient-engineering': {
-    slug: 'capital-efficient-engineering',
-    title: 'Capital-Efficient Engineering: Replacing Headcount with Technical Leverage',
-    essayNo: 'EXECUTIVE BRIEF',
-    author: 'Partner Advisory',
-    publishedAt: '2025-03-10',
-    readingTime: '8 MIN READ',
-    category: 'Technology Capital',
-    excerpt: 'How lean, senior engineering pods utilizing deterministic frameworks outperform sprawling 50-person agency teams.',
-    content: `
-      Adding more junior developers to a struggling software initiative invariably slows delivery. High-performing organizations achieve velocity through architectural simplicity, type-safe tooling, and direct partner governance.
-    `,
-    seo: {
-      title: 'Capital-Efficient Engineering & Strategic Leverage | OMNIOEDGE',
-      description: 'Strategic technology management: why small, highly senior engineering pods deliver superior ROI.'
     }
   }
 };
@@ -1189,12 +1043,12 @@ export const articlesData: Record<string, ArticleData> = {
 export const genericPagesData: Record<string, GenericPageData> = {
   'about': {
     slug: 'about',
-    title: 'About the Studio & Laboratory',
+    title: 'About OmnioEdge',
     type: 'landing',
     hero: {
-      eyebrow: '00 / INSTITUTIONAL IDENTITY',
-      headline: 'At the Confluence of Tactile Craft and Computing Rigor.',
-      supportingText: 'OMNIOEDGE is an integrated creative studio, engineering laboratory, and strategic capital partner. We reject the divide between aesthetic distinction and algorithmic durability.',
+      eyebrow: 'ABOUT OMNIOEDGE',
+      headline: 'Built around clear craft and reliable engineering.',
+      supportingText: 'OmnioEdge is an integrated creative, engineering, and commercial growth partner serving UAE and GCC businesses under one accountable team.',
       image: 'luxuryArchitecture'
     },
     sections: [
@@ -1210,7 +1064,7 @@ export const genericPagesData: Record<string, GenericPageData> = {
         component: 'FeatureShowcase',
         id: 'standards',
         eyebrow: '02 / STANDARDS',
-        headline: 'Constitutional Standards That Guard Quality',
+        headline: 'Delivery Standards That Guard Quality',
         features: [
           { title: 'Zero Monolith Code', desc: 'Every architecture is decoupled and modular, eliminating vendor lock-in.' },
           { title: 'Partner Direct Governance', desc: 'Senior partners lead both code architecture and strategic board reviews. No junior handoffs.' },
@@ -1220,8 +1074,8 @@ export const genericPagesData: Record<string, GenericPageData> = {
       }
     ],
     seo: {
-      title: 'About OMNIOEDGE | Creative Technology & Strategic Capital',
-      description: 'Learn about OmnioEdge: our Dubai and India studio-laboratory model, senior governance standards, and fixed-scope digital growth advisory for the UAE.'
+      title: 'About OmnioEdge | Websites, SEO & Marketing in Dubai, UAE',
+      description: 'Meet OmnioEdge: UAE commercial strategy paired with web, Google and AI search, content, and automation delivery in Noida, India — fixed written scope and full client ownership.'
     }
   },
 
@@ -1237,15 +1091,15 @@ export const genericPagesData: Record<string, GenericPageData> = {
     },
     sections: [
       {
-        component: 'ProcessTimeline',
-        id: 'audit-process',
-        eyebrow: 'AUDIT PHASES',
-        headline: 'What Our Forensic Review Evaluates',
-        phases: [
-          { phase: 'STEP 01', title: 'Edge Performance & TTFB', desc: 'Measuring real-world Time to First Byte and Core Web Vitals across 6 continents.', output: 'Latency Scorecard' },
-          { phase: 'STEP 02', title: 'Code Architecture & Debt', desc: 'Inspecting bundle sizes, DOM tree depth, third-party script bloat, and CSS efficiency.', output: 'Codebase Monograph' },
-          { phase: 'STEP 03', title: 'Search & Semantic Graph', desc: 'Checking Schema.org validity, canonical conflicts, and crawl budget consumption.', output: 'Technical SEO Audit' },
-          { phase: 'STEP 04', title: 'Executive Summary', desc: 'Delivering prioritized, high-ROI architectural recommendations for your leadership team.', output: 'Actionable Roadmap' }
+        component: 'FeatureShowcase',
+        id: 'audit-checks',
+        eyebrow: 'WHAT WE CHECK',
+        headline: 'What Your Free 48-Hour Website Audit Covers',
+        features: [
+          { title: 'Mobile Speed & UX', desc: 'How fast your site loads on a phone and whether navigation feels clear to first-time UAE buyers.' },
+          { title: 'Google & AI Search Visibility', desc: 'Crawl health, indexing gaps, Schema markup, and whether AI assistants reference your business accurately.' },
+          { title: 'Conversion Leaks', desc: 'Form friction, unclear messaging, and slow WhatsApp or email follow-up paths.' },
+          { title: 'Ranked Written Review', desc: 'Short plain-English notes on the highest-impact fixes within 48 hours — no call required.' }
         ]
       },
       {
@@ -1316,7 +1170,7 @@ export const genericPagesData: Record<string, GenericPageData> = {
     hero: {
       eyebrow: '02 / OPERATING METHOD',
       headline: 'One method. Clear outputs. Plain reporting.',
-      supportingText: 'We do not sell fragmented tasks or open-ended retainers. Every engagement follows a transparent four-stage sequence designed to uncover your single sharpest commercial edge.',
+      supportingText: 'We do not sell fragmented tasks or open-ended retainers. Every engagement follows a transparent four-stage sequence designed to identify your highest-impact growth priorities.',
       image: 'strategyTeam'
     },
     sections: [
@@ -1326,7 +1180,7 @@ export const genericPagesData: Record<string, GenericPageData> = {
         eyebrow: 'WHY TRADITIONAL MODELS BREAK',
         headline: 'Agencies profit from disconnected activity. Whole-business partners profit when unit economics expand.',
         quote: 'We study the whole business before recommending a move—and advise you openly on what not to buy.',
-        body: 'Across Dubai, Abu Dhabi, and Riyadh, ambitious companies lose capital to fragmented suppliers. Our four-stage method—Edge Audit, Omni Plan, Build, and Trace Report—connects strategy, design, technology, and search under fixed scope in writing.'
+        body: 'Across Dubai, Abu Dhabi, and Riyadh, ambitious companies lose capital to fragmented suppliers. Our four-stage method—Edge Audit, Written Scope Plan, Build, and Monthly Performance Report—connects strategy, design, technology, and search under fixed scope in writing.'
       },
       {
         component: 'ComparisonMatrix',
@@ -1347,7 +1201,7 @@ export const genericPagesData: Record<string, GenericPageData> = {
     ],
     seo: {
       title: 'How We Work | Agency vs. Whole-Business Partner | OmnioEdge',
-      description: 'See how OmnioEdge works across UAE and GCC: Edge Audit, Omni Plan, Build, and Trace Report—compared against traditional UAE agencies and freelancers.'
+      description: 'See how OmnioEdge works across UAE and GCC: Edge Audit, Written Scope Plan, Build, and Monthly Performance Report—compared against traditional UAE agencies and freelancers.'
     }
   }
 };

@@ -36,8 +36,48 @@ const globalGraphSchema = buildKnowledgeGraphSchema(extraNodes);
     <SchemaMarkup schema={globalGraphSchema} />
     <EditorialCursor />
     <slot />
-    <script is:inline define:vars={{ web3formsAccessKey: siteConfig.web3formsAccessKey }}>
+    {siteConfig.ga4MeasurementId && (
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.ga4MeasurementId}`}></script>
+    )}
+    <script is:inline define:vars={{ web3formsAccessKey: siteConfig.web3formsAccessKey, ga4MeasurementId: siteConfig.ga4MeasurementId }}>
       (function () {
+        window.dataLayer = window.dataLayer || [];
+        if (ga4MeasurementId && !window.gtag) {
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          var bootGa4 = function () {
+            window.gtag('js', new Date());
+            window.gtag('config', ga4MeasurementId, { anonymize_ip: true });
+          };
+          if (document.prerendering) {
+            document.addEventListener('prerenderingchange', bootGa4, { once: true });
+          } else {
+            bootGa4();
+          }
+        }
+        if (!window.__omnioTrack) {
+          window.__omnioTrack = function (eventName, params) {
+            var payload = Object.assign({ event: eventName, page_path: window.location.pathname }, params || {});
+            try {
+              window.dataLayer.push(payload);
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, params || {});
+              }
+              window.dispatchEvent(new CustomEvent('omnio:conversion', { detail: payload }));
+            } catch (_) {}
+          };
+        }
+        if (!window.__omnioWhatsAppTrackBound) {
+          window.__omnioWhatsAppTrackBound = true;
+          document.addEventListener('click', function (e) {
+            var link = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"]');
+            if (!link) return;
+            window.__omnioTrack('whatsapp_click', {
+              link_text: (link.textContent || '').trim().slice(0, 80),
+              link_url: link.getAttribute('href') || '',
+              page_path: window.location.pathname,
+            });
+          }, { passive: true });
+        }
         if (!window.__omnioSubmitWeb3Form) {
           window.__omnioSubmitWeb3Form = async function (subject, fields) {
             if (!web3formsAccessKey) return { ok: false, message: 'Missing Web3Forms access key.' };
@@ -149,7 +189,7 @@ const globalGraphSchema = buildKnowledgeGraphSchema(extraNodes);
       };
 
       const onEarlyTriggerClick = (e: Event) => {
-        const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cap-trigger], [data-faq-trigger], [data-est-setup], [data-hotspot-pin], [data-hotspot-step], [data-hotspot-reset]');
+        const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cap-trigger], [data-faq-trigger], [data-hotspot-pin], [data-hotspot-step], [data-hotspot-reset]');
         if (!trigger) return;
         const w = window as Window & { __omnioMotionReady?: boolean };
         if (w.__omnioMotionReady) return;

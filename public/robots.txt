@@ -54,7 +54,7 @@ Disallow: /api/
 Disallow: /team-lead/
 Disallow: /programmes/
 
-# AI / LLM Machine-Readable Endpoints (AIO & GEO)
+# AI / LLM Machine-Readable Endpoints (AI Search & GEO)
 # https://omnioedge.com/llms.txt
 # https://omnioedge.com/llms-full.txt
 

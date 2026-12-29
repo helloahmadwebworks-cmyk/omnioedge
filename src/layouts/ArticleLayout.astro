@@ -10,6 +10,7 @@ import RelatedCapabilitiesSectors from '../components/sections/RelatedCapabiliti
 import ContactSection from '../components/sections/ContactSection.astro';
 import { buildArticleSchema, buildBreadcrumbsSchema } from '../lib/seo/schema';
 import { resolvePhoto } from '../lib/media/photography';
+import { siteConfig } from '../lib/site-config';
 import type { ArticleData } from '../types/content';
 
 interface Props {
@@ -19,7 +20,7 @@ interface Props {
 const { article } = Astro.props;
 
 const breadcrumbs = [
-  { name: 'Edge Notes', url: '/insights/' },
+  { name: 'Insights', url: '/insights/' },
   { name: article.title, url: `/perspectives/${article.slug}/` }
 ];
 
@@ -37,6 +38,7 @@ const articleSchemas = [
     author: article.author,
     publishedAt: article.publishedAt,
     slug: article.slug,
+    sources: article.sources,
   }),
   buildBreadcrumbsSchema(breadcrumbs),
 ];
@@ -62,7 +64,17 @@ const articleSchemas = [
         </h1>
 
         <div class="flex flex-wrap items-center justify-between gap-4 text-[13px] font-mono uppercase tracking-[0.06em] text-ink-muted pb-8 border-b border-hairline">
-          <span>By <strong class="text-ink font-semibold">{article.author}</strong></span>
+          <span>
+            By{' '}
+            <a
+              href={siteConfig.founderLinkedIn}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink font-semibold underline decoration-[#729B96] underline-offset-4 hover:text-[#102E32]"
+            >
+              {article.author}
+            </a>
+          </span>
           <span>Published {article.publishedAt}</span>
         </div>
 
@@ -84,7 +96,7 @@ const articleSchemas = [
       </div>
     </section>
 
-    <StickyJumpNav items={jumpItems} title="Edge Note Sections" />
+    <StickyJumpNav items={jumpItems} title="Article Sections" />
 
     <!-- Monograph Content -->
     <section class="py-16 lg:py-24 overflow-x-clip">
@@ -97,6 +109,33 @@ const articleSchemas = [
         <div id="essay-body" class="space-y-6 text-ink-secondary text-[17px] sm:text-[18px] leading-[1.7] font-sans whitespace-pre-line">
           {article.content}
         </div>
+
+        {article.sources && article.sources.length > 0 && (
+          <div class="mt-12 pt-8 border-t border-hairline space-y-3" id="sources">
+            <h2 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+              Sources &amp; Primary References
+            </h2>
+            <ul class="space-y-2 list-none pl-0 m-0 text-[15px] font-sans text-[#202B2B]/84">
+              {article.sources.map((src) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#729B96] shrink-0" aria-hidden="true">&bull;</span>
+                  {src.url ? (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline decoration-[#729B96] underline-offset-4 hover:text-[#102E32]"
+                    >
+                      {src.label} &#8599;
+                    </a>
+                  ) : (
+                    <span>{src.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <!-- Connected Practice Division Callout -->
         {article.relatedDivisionSlug && (
@@ -124,7 +163,7 @@ const articleSchemas = [
         <!-- Footer Navigation Links -->
         <div class="pt-12 mt-12 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <a href="/insights/" class="arch-link min-h-[44px]">
-            &larr; All Edge Notes &amp; Teardowns
+            &larr; All Insights &amp; Articles
           </a>
           <a href="#contact" class="arch-link min-h-[44px]">
             Start with an Edge Audit &rarr;

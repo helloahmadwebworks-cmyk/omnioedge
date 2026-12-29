@@ -37,7 +37,7 @@ export const flagshipProgrammes: FlagshipProgramme[] = [
         'Amazon.ae & Noon Contribution-Margin Architecture',
         'Meta, Google & SEO Acquisition Engine',
         'Klaviyo & WhatsApp Lifecycle Retention System',
-        'Monthly Source-to-Profit Trace Report'
+        'Monthly Source-to-Profit Performance Report'
       ],
       technologies: ['Shopify Plus', 'Tabby / Tamara', 'Meta CAPI', 'Klaviyo', 'Power BI', 'WhatsApp API'],
       faqs: [
@@ -53,8 +53,8 @@ export const flagshipProgrammes: FlagshipProgramme[] = [
     slug: 'b2b-pipeline-outbound-engine',
     number: '02',
     title: 'B2B Pipeline & Outbound Engine',
-    tagline: 'Positioning + LinkedIn + Outbound + CRM + AI Qualification + Trace Report',
-    stackSummary: 'Corporate commercial positioning, executive LinkedIn thought leadership, ABM outbound sequences, HubSpot/Odoo CRM architecture, 90-second AI lead qualification, and Trace Reporting.',
+    tagline: 'Positioning + LinkedIn + Outbound + CRM + AI Qualification + Monthly Report',
+    stackSummary: 'Corporate commercial positioning, executive LinkedIn thought leadership, ABM outbound sequences, HubSpot/Odoo CRM architecture, 90-second AI lead qualification, and monthly performance reporting.',
     outcome: 'Predictable enterprise enquiries beyond word-of-mouth referrals.',
     serviceData: {
       slug: 'b2b-pipeline-outbound-engine',
@@ -75,7 +75,7 @@ export const flagshipProgrammes: FlagshipProgramme[] = [
         'Founder LinkedIn Ghostwriting & ABM Outreach',
         'CRM Pipeline Architecture (HubSpot / Odoo / Zoho)',
         'In-House AI Intake & Qualification Agent',
-        'Monthly Pipeline Trace Report'
+        'Monthly Pipeline Performance Report'
       ],
       technologies: ['LinkedIn Sales Navigator', 'HubSpot / Odoo CRM', 'In-House AI Agent', 'Technical SEO / GEO'],
       faqs: [

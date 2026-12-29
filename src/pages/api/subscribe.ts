@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const sub = validation.data;
     const submittedAtGst = formatDubaiTimestamp();
-    const interestsText = sub.interests.length > 0 ? sub.interests.join(', ') : 'All Edge Notes Briefings';
+    const interestsText = sub.interests.length > 0 ? sub.interests.join(', ') : 'All Insights Briefings';
 
     const htmlBody = `
       <div style="font-family: Arial, sans-serif; color: #1C1B18; line-height: 1.6; max-width: 600px; margin: 0 auto; padding: 24px; background: #F7F4EE; border: 1px solid #E5E2DA; border-radius: 14px;">

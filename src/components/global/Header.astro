@@ -6,7 +6,7 @@ import { siteConfig } from '../../lib/site-config';
 const divisions = getFourPillars();
 
 const sectorMenuItems = [
-  { label: 'Real Estate Brokerage Arm', desc: 'Brand, 3D, GEO, AI & CRM pipelines', href: '/industries/real-estate/' },
+  { label: 'Real Estate Practice', desc: 'Brand, 3D, search, AI & CRM pipelines', href: '/industries/real-estate/' },
   { label: 'Consultants & Advisory', desc: 'Partner authority & mandate generation', href: '/industries/consultants-advisory/' },
   { label: 'E-Commerce & Marketplaces', desc: 'D2C storefronts, Amazon, Noon & Q-commerce', href: '/ecommerce/' },
   { label: 'Retail & Consumer', desc: 'Unit economics & checkout conversion', href: '/industries/retail/' },
@@ -26,8 +26,8 @@ const practiceMenuItems = [
   { label: 'Our Ideology & Why We Exist', href: '/ideology/' },
   { label: 'Leadership & Team', href: '/team/' },
   { label: 'Partnerships & Referrals', href: '/partnerships/' },
-  { label: '4-Step Method & Trace Reports', href: '/how-we-work/' },
-  { label: 'Subscribe to Edge Notes', href: '/subscribe/' },
+  { label: '4-Step Method & Reporting', href: '/how-we-work/' },
+  { label: 'Subscribe to Insights', href: '/subscribe/' },
   { label: 'About OmnioEdge', href: '/about/' },
 ];
 
@@ -37,16 +37,16 @@ const isCaseStudiesActive = currentPath === '/case-studies' || currentPath === '
 const isTeamActive = currentPath === '/team' || currentPath === '/team/' || currentPath.startsWith('/team/');
 ---
 
-<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#F5EFE4]/95 backdrop-blur-md border-b border-[#0B1215]/14">
-  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-4 xl:gap-8">
+<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#F4F1E8]/95 backdrop-blur-md border-b border-[#102E32]/14">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-3 xl:gap-6">
 
     <!-- Left: OmnioEdge. Wordmark (Standard ASCII i for clean search/copy-paste) -->
-    <a href="/" class="wm shrink-0" aria-label="OmnioEdge home">
-      Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#E04515]">.</span>
+    <a href="/" class="wm !text-[#102E32] shrink-0" aria-label="OmnioEdge home">
+      Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#729B96]">.</span>
     </a>
 
     <!-- Centre: 7 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
-    <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
+    <nav class="hidden lg:flex items-center gap-3 xl:gap-5 text-[14px] xl:text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
       <button
         type="button"
         id="capabilitiesMenuBtn"
@@ -196,30 +196,26 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     </nav>
 
     <!-- Right: Crisp Unclipped Primary CTA + Directory Trigger -->
-    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
       <a
         href="/#contact"
-        data-cursor="AUDIT →"
-        class="hidden sm:inline-flex btn-roll btn-roll-ember !min-h-[42px] !py-2.5 !px-4 xl:!px-5 !text-[14px] whitespace-nowrap shrink-0"
+        class="hidden sm:inline-flex items-center justify-center min-h-[42px] py-2 px-3.5 xl:px-4 rounded-[4px] bg-[#D5F36B] text-[#102E32] border border-[#102E32] hover:bg-[#102E32] hover:text-[#F4F1E8] font-sans text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0"
       >
-        <span class="btn-roll-track">
-          <span class="btn-roll-label">Book an Edge Audit</span>
-          <span class="btn-roll-label-dup" aria-hidden="true">Book an Edge Audit</span>
-        </span>
+        Get my free website audit
       </a>
 
       <button
         id="archMenuToggle"
         type="button"
-        class="min-h-[44px] px-3.5 sm:px-4 rounded-[4px] border border-[#111315]/20 bg-white text-[#111315] hover:border-[#111315] transition-colors inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
+        class="min-h-[42px] px-3 sm:px-3.5 rounded-[4px] border border-[#102E32]/22 bg-[#FAF8F2] text-[#102E32] hover:border-[#102E32] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
         aria-label="Index — Open Complete Services Directory"
         aria-expanded="false"
       >
         <span class="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
           <span class="h-[1.5px] w-full bg-current block"></span>
-          <span class="h-[1.5px] w-2.5 bg-[#D94E1F] block"></span>
+          <span class="h-[1.5px] w-2.5 bg-[#729B96] block"></span>
         </span>
-        <span class="font-sans text-[14px] font-semibold">Index</span>
+        <span class="font-sans text-[13.5px] font-semibold">Index</span>
       </button>
     </div>
 
@@ -232,7 +228,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
   data-lenis-prevent
   data-lenis-prevent-wheel
   data-lenis-prevent-touch
-  class="fixed inset-0 z-50 h-[100dvh] w-full bg-[#0B1215] text-[#F5EFE4] hidden overflow-y-auto overscroll-contain touch-pan-y"
+  class="fixed inset-0 z-50 h-[100dvh] w-full bg-[#102E32] text-[#F4F1E8] hidden overflow-y-auto overscroll-contain touch-pan-y"
   role="dialog"
   aria-modal="true"
   aria-label="OmnioEdge Complete Services Directory"
@@ -266,22 +262,22 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 flex-grow items-start">
 
       <div class="lg:col-span-4 space-y-7">
-        <!-- Group 1: Dedicated Arms & Hubs -->
-        <div class="rounded-[4px] border border-white/14 bg-[#171A1E] p-5 sm:p-6">
-          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block mb-3">
-            Dedicated Arms &amp; Hubs
+        <!-- Group 1: Dedicated Practices & Hubs -->
+        <div class="rounded-[4px] border border-[#729B96]/30 bg-[#0D2529] p-5 sm:p-6">
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#D5F36B] block mb-3">
+            Dedicated Practices &amp; Hubs
           </span>
           <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/industries/real-estate/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              Real Estate Marketing Arm
+            <a href="/industries/real-estate/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors">
+              Real Estate Marketing
             </a>
-            <a href="/industries/consultants-advisory/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              Consultants &amp; Advisory Arm
+            <a href="/industries/consultants-advisory/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors">
+              Consultants &amp; Advisory
             </a>
-            <a href="/ecommerce/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/ecommerce/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors">
               E-Commerce &amp; Marketplaces Hub
             </a>
-            <a href="/partnerships/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/partnerships/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors">
               Partnerships &amp; Referrals
             </a>
           </nav>
@@ -312,7 +308,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
               Leadership &amp; Team
             </a>
             <a href="/subscribe/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
-              Subscribe to Edge Notes
+              Subscribe to Insights
             </a>
             <a href="/about/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
               About OmnioEdge
@@ -381,11 +377,11 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
         {siteConfig.legalName} &middot; {siteConfig.uaeAddress} &middot; {siteConfig.indiaAddress}
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a href="/#contact" class="drawer-close-link btn-roll btn-roll-ember !py-3 !px-6 !text-[15px] whitespace-nowrap">
-          Request Edge Audit &rarr;
+        <a href="/#contact" class="drawer-close-link inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] text-[#102E32] border border-[#D5F36B] px-5 py-2.5 font-sans text-[14.5px] font-semibold hover:bg-[#E4FA94] transition-colors whitespace-nowrap">
+          Get my free website audit &rarr;
         </a>
-        <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-roll btn-roll-ghost-dark !py-3 !px-6 !text-[15px] whitespace-nowrap">
-          WhatsApp Direct
+        <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#729B96] text-[#F4F1E8] px-5 py-2.5 font-sans text-[14.5px] font-semibold hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors whitespace-nowrap">
+          Chat on WhatsApp
         </a>
       </div>
     </div>

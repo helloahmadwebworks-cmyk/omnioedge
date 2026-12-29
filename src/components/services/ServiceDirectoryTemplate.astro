@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Hero from '../sections/Hero.astro';
 import QuickAnswerBox from '../sections/QuickAnswerBox.astro';
-import ComparisonMatrix from '../sections/ComparisonMatrix.astro';
 import EcommerceHubSection from '../sections/EcommerceHubSection.astro';
 import RelatedCapabilitiesSectors from '../sections/RelatedCapabilitiesSectors.astro';
 import ContactSection from '../sections/ContactSection.astro';
@@ -42,7 +41,7 @@ const pillars = getFourPillars();
 
   <QuickAnswerBox
     eyebrow="OMNIOEDGE SERVICES & CAPABILITIES"
-    answer="OmnioEdge delivers expanding commercial and technical services across web, e-commerce and managed cloud/WordPress hosting, search and AI visibility (SEO, GEO, AEO, SXO & AIO, and WhatsApp Marketing & Automation), brand, creative content and graphic designing, and software development & automation (including AI chatbots and CRM integration). Every engagement begins with an Edge Audit under fixed written scope."
+    answer="OmnioEdge delivers expanding commercial and technical services across web, e-commerce and managed cloud/WordPress hosting, search and AI visibility (SEO, AEO & GEO, and WhatsApp Marketing & Automation), brand, creative content and graphic designing, and software development & automation (including AI chatbots and CRM integration). Every engagement begins with an Edge Audit under fixed written scope."
     timeline="14-Day Edge Audit · Scope-Matched Execution"
     pricing="Fixed Written Scope & Milestones"
   />
@@ -128,8 +127,6 @@ const pillars = getFourPillars();
       })}
     </div>
   </section>
-
-  <ComparisonMatrix />
 
   <EcommerceHubSection />
 

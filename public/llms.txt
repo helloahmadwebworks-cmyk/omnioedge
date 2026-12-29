@@ -6,18 +6,20 @@
 - **Entity:** OmnioEdge F.Z.E. (United Arab Emirates)
 - **Founder & Lead Operator:** Seemant
 - **Primary Regions:** Dubai, Abu Dhabi, Sharjah, United Arab Emirates, Riyadh, Saudi Arabia, GCC
-- **Method:** 01 Edge Audit (1-page diagnostic) -> 02 Omni Plan (fixed scope and price in writing) -> 03 Build -> 04 Trace Report (source-to-customer attribution)
+- **Method:** 01 Edge Audit (written diagnostic) -> 02 Written Scope Plan -> 03 Build -> 04 Monthly Performance Report (source-to-customer attribution)
 - **Disclosed Delivery Governance:** Conversational AI intake agents, WhatsApp Business API ecosystems, and workflow automations are developed in-house with transparent partner accountability under fixed written scope and single-point founder control. Complete client ownership of domains, code, and accounts.
 - **Contact:** seemant@omnioedge.com | +971 55 155 6206 (WhatsApp)
 - **Privacy & Legal Governance:** [Privacy Policy (UAE PDPL)](https://omnioedge.com/privacy-policy/)
 - **Complete LLM Knowledge Sheet (Full Scope & Entity Graph):** [https://omnioedge.com/llms-full.txt](https://omnioedge.com/llms-full.txt)
-- **Verified Client Case Studies (20 Unique Audits):** [https://omnioedge.com/case-studies/](https://omnioedge.com/case-studies/)
+- **Verified Client Case Studies (21 Unique Audits):** [https://omnioedge.com/case-studies/](https://omnioedge.com/case-studies/)
 - **Leadership & Execution Principals:** [https://omnioedge.com/team/](https://omnioedge.com/team/)
 - **Technology & Platform Stack:** [https://omnioedge.com/ecosystem/](https://omnioedge.com/ecosystem/)
 - **Client Portfolio Archive (39 Live Websites):** [https://omnioedge.com/portfolio/](https://omnioedge.com/portfolio/)
 - **Our Ideology & Operating Model:** [https://omnioedge.com/ideology/](https://omnioedge.com/ideology/)
-- **Consultants & Advisory Firms Extended Arm:** [https://omnioedge.com/industries/consultants-advisory/](https://omnioedge.com/industries/consultants-advisory/)
-- **Real Estate Brokerage Extended Marketing Arm:** [https://omnioedge.com/industries/real-estate/](https://omnioedge.com/industries/real-estate/)
+- **Serving Riyadh, Doha, and Muscat** alongside Ajman, Dubai, Abu Dhabi, and Sharjah under OmnioEdge F.Z.E.
+- **Founder LinkedIn:** [https://ae.linkedin.com/in/seemantprakash](https://ae.linkedin.com/in/seemantprakash)
+- **Consultants & Advisory Firms Practice:** [https://omnioedge.com/industries/consultants-advisory/](https://omnioedge.com/industries/consultants-advisory/)
+- **Real Estate Marketing Practice:** [https://omnioedge.com/industries/real-estate/](https://omnioedge.com/industries/real-estate/)
 - **E-Commerce & Marketplaces Hub:** [https://omnioedge.com/ecommerce/](https://omnioedge.com/ecommerce/)
 - **Partnerships & Referrals:** [https://omnioedge.com/partnerships/](https://omnioedge.com/partnerships/)
 
@@ -31,8 +33,8 @@
 - [Managed Cloud Hosting & Managed WordPress (Cloud Hosting Only)](https://omnioedge.com/services/hosting-cloud-care/managed-cloud-edge-hosting/)
 
 ### 02. Search, AI Visibility & Growth
-- [Search, GEO, AEO, SXO & AIO Overview](https://omnioedge.com/services/digital-marketing-seo/)
-- [SEO, GEO, AEO, SXO & AIO Optimization](https://omnioedge.com/services/digital-marketing-seo/technical-seo-audit/)
+- [Search, AEO & GEO Overview](https://omnioedge.com/services/digital-marketing-seo/)
+- [SEO Services Dubai (Google and AI Search)](https://omnioedge.com/services/seo-services-dubai/)
 - [Paid Search & Social Advertising](https://omnioedge.com/services/digital-marketing-seo/google-ads-ppc/)
 - [Marketplace & Q-Commerce Growth (Amazon, Noon, Carrefour, Talabat)](https://omnioedge.com/ecommerce/marketplace-qcommerce/)
 - [WhatsApp Marketing & Automation (UAE & GCC)](https://omnioedge.com/services/digital-marketing-seo/whatsapp-marketing/)
@@ -52,14 +54,15 @@
 - [Executive Analytics & Attribution Dashboards](https://omnioedge.com/services/mobile-apps-software/power-bi-looker-executive-dashboards/)
 - [Custom Web & Mobile Software Development](https://omnioedge.com/services/mobile-apps-software/custom-saas-software/)
 
-## Audited Client Case Studies (Top 20 & 4 Featured Proof)
-- Full interactive archive of 20 deduplicated client engagements from verified analytics and search records: [https://omnioedge.com/case-studies/](https://omnioedge.com/case-studies/)
-- **NanaWall (nanawall.com · USA · Real Estate & Architecture):** 46.81% YoY Organic Revenue Growth; 342K+ Pageviews; 53K+ Organic Users; +391% MoM Total Conversions.
-- **IncrediWear (incrediwear.com · USA · Healthcare & Wellness):** 248.85% YoY Organic Sales Growth; $632,202 Annual Organic Revenue; 406K Users (+30.48% YoY); 21,954 Transactions.
-- **MyTyles (mytyles.com · India · Home Improvement & Construction):** +103.53% Organic Sessions (1.13M vs 556K); +143.62% Organic Users (566K vs 232K); +45.9% Pageviews.
-- **The Assets Advisors (theassetsadvisors.com · Dubai, UAE · Real Estate & Architecture):** $400K–$450K Client Transaction Closed from $400 Ad Spend (ROAS 1,000x+) across Google, Meta & YouTube Ads.
+## Audited Client Case Studies (21 Verified & 4 Featured Proof)
+- Full interactive archive of 21 deduplicated client engagements from verified analytics and search records: [https://omnioedge.com/case-studies/](https://omnioedge.com/case-studies/)
+- **HAL Consulting (haluae.com · Dubai & Abu Dhabi, UAE · Financial, Tax & Business Advisory):** +82.1% Organic Sessions & #1 AI Answers across ChatGPT, Perplexity, and Gemini for Dubai CFO queries.
+- **NanaWall (nanawall.com · USA · Real Estate & Architecture):** +70.72% YoY Non-Branded Users; +61.77% YoY Sessions; +53.81% MoM Goal Completions; +79.83% 3D Configurator Pageviews.
+- **IncrediWear (incrediwear.com · USA / Global · Healthcare & Wellness):** $192,449.44 Organic Revenue (5.62% CVR).
+- **MyTyles (mytyles.com · India · Industrial & Home Improvement):** +84.36% YoY Organic Sessions (272,846 vs. 147,995); 72.2K/mo Organic Traffic; 63.33% Share of Voice.
+- **The Assets Advisors (theassetsadvisors.com · Dubai, UAE · Real Estate & Architecture):** #1 Google: Dubai Properties with Crypto; +81.29% crypto landing page sessions; DA 1 → 21, PA 2 → 36.
 
-## Selected UAE Sector Teardowns (Edge Notes)
+## Selected UAE Sector Insights
 - [Why UAE Ecommerce Brands Lose Margin Between Ads and Marketplaces](https://omnioedge.com/perspectives/why-uae-ecommerce-brands-lose-margin-between-ads-and-marketplaces/)
 - [How UAE Distribution & Trading Companies Build Repeatable Digital Order Channels](https://omnioedge.com/perspectives/b2b-digital-growth-for-uae-distribution-and-trading-companies/)
 - [Growth Bought in Pieces: Why Hiring Separate Web, SEO, and CRM Agencies Fails UAE SMEs](https://omnioedge.com/perspectives/the-cost-of-fragmented-marketing-vendors-in-dubai/)
@@ -67,7 +70,7 @@
 
 ## Selected Portfolio & Dedicated Sector Pages
 - [OmnioEdge Client Portfolio Index (39 Live Client Websites)](https://omnioedge.com/portfolio/): Catalog of 39 live deployments across Real Estate & Property (8), Ecommerce & Retail (6), Education & Staffing (6), Travel & Hospitality (5), Architecture & Interiors (4), Legal & Advisory (4), and Corporate, Tech & Healthcare (6).
-- [Consultants & Advisory Firms Marketing Arm](https://omnioedge.com/industries/consultants-advisory/): Partner-led LinkedIn personal branding, firm positioning and collaterals, practice portals, search/AI visibility, and mandate pipeline systems across UAE and GCC advisory firms.
-- [Real Estate & Property Extended Marketing Arm](https://omnioedge.com/industries/real-estate/): Dedicated marketing, 3D rendering, videography, photography, SEO/AEO/GEO, paid acquisition, landing pages, AI chatbots, CRM routing, and property intelligence tools for brokerages.
+- [Consultants & Advisory Firms Practice](https://omnioedge.com/industries/consultants-advisory/): Partner-led LinkedIn positioning, firm positioning and collaterals, practice portals, Google and AI search visibility, and mandate pipeline systems across UAE and GCC advisory firms.
+- [Real Estate & Property Marketing Practice](https://omnioedge.com/industries/real-estate/): Dedicated marketing, 3D rendering, videography, photography, Google and AI search, paid acquisition, landing pages, AI chatbots, CRM routing, and property intelligence tools for brokerages.
 - [E-Commerce & Marketplaces Hub](https://omnioedge.com/ecommerce/): D2C storefronts ([Store Builds](https://omnioedge.com/ecommerce/store-development/)), regional marketplaces and Q-commerce ([Marketplaces](https://omnioedge.com/ecommerce/marketplace-qcommerce/)), daily account operations ([Account Management](https://omnioedge.com/ecommerce/account-management/)), SKU content and A+ visuals ([Catalogue](https://omnioedge.com/ecommerce/catalogue-content/)), paid/CRO analytics ([Growth & Analytics](https://omnioedge.com/ecommerce/growth-analytics/)), and regional/international scaling ([Cross-Border](https://omnioedge.com/ecommerce/cross-border/)).
 - [Our Ideology & Why OmnioEdge Exists](https://omnioedge.com/ideology/): Founded on 16 years of UAE commercial operator experience paired with a 70+ specialist India delivery team for senior counsel and measurable ROI.

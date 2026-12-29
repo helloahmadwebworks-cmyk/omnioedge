@@ -34,14 +34,15 @@ export const POST: APIRoute = async ({ request }) => {
     const contactValue = (lead.email || lead.phone || '').trim();
     const hasEmailReplyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactValue);
 
+    const websiteValue = (lead.website || lead.company || '').trim();
     const leadSummaryText = [
       `Form Type: ${lead.formType || 'enquiry'}`,
       `Name: ${lead.name || 'Not provided'}`,
-      `Email / Contact: ${contactValue || 'Not provided'}`,
-      `Company & Website: ${lead.company || 'Not provided'}`,
-      `Preferred Contact: ${lead.objective || 'Email'}`,
+      `WhatsApp or Email: ${contactValue || 'Not provided'}`,
+      `Website URL: ${websiteValue || 'Not provided'}`,
+      ...(lead.objective ? [`Preferred Contact: ${lead.objective}`] : []),
       ...(lead.interests && lead.interests.length > 0 ? [`Areas of Interest: ${lead.interests.join(', ')}`] : []),
-      `Commercial Friction / Notes: ${lead.message || 'Not provided'}`,
+      ...(lead.message ? [`Notes: ${lead.message}`] : []),
       `Submitted At: ${timestamp}`,
     ].join('\n');
 
@@ -61,7 +62,7 @@ export const POST: APIRoute = async ({ request }) => {
         const resendPayload: Record<string, any> = {
           from: `OmnioEdge Intake <intake@omnioedge.com>`,
           to: [siteConfig.email],
-          subject: `New ${subjectPrefix}Edge Audit Request: ${lead.company || lead.name || contactValue}`,
+          subject: `New Free ${subjectPrefix}Website Audit Request: ${websiteValue || lead.name || contactValue}`,
           text: leadSummaryText,
         };
         if (hasEmailReplyTo) resendPayload.reply_to = contactValue;
@@ -94,9 +95,11 @@ export const POST: APIRoute = async ({ request }) => {
             source: 'omnioedge.com',
             formType: lead.formType || 'audit',
             name: lead.name || '',
-            email: lead.email,
-            company: lead.company || '',
-            preferredContact: lead.objective || 'Email',
+            email: lead.email || '',
+            phone: lead.phone || '',
+            website: websiteValue,
+            company: lead.company || websiteValue,
+            preferredContact: lead.objective || (hasEmailReplyTo ? 'Email' : 'WhatsApp'),
             message: lead.message || '',
             submittedAt: timestamp,
           }),
@@ -112,11 +115,10 @@ export const POST: APIRoute = async ({ request }) => {
 
     // 5. Clean Structured Logging Fallback / Audit Trail
     if (!emailDispatched && !crmForwarded) {
-      console.info('[EDGE_AUDIT_LEAD_LOGGED]', JSON.stringify({
+      console.info('[FREE_WEBSITE_AUDIT_LEAD_LOGGED]', JSON.stringify({
         name: lead.name || 'N/A',
-        email: lead.email,
-        company: lead.company || 'N/A',
-        preferredContact: lead.objective || 'Email',
+        contact: contactValue,
+        website: websiteValue || 'N/A',
         submittedAt: timestamp,
       }));
     }
@@ -125,7 +127,7 @@ export const POST: APIRoute = async ({ request }) => {
       JSON.stringify({
         success: true,
         emailDispatched,
-        message: 'Your Edge Audit request has been received. Seemant will review your website and reply within one working day.',
+        message: 'Thanks — your free website audit request is in. Seemant will send a short written review of your site speed, search visibility, and conversion leaks within 48 hours.',
       }),
       {
         status: 200,

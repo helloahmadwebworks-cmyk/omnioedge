@@ -2,8 +2,6 @@
 // ServiceDivisionTemplate.astro - Benchmark-Beating Money Page Template for UAE & GCC Divisions
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Hero from '../sections/Hero.astro';
-import ProcessTimeline from '../sections/ProcessTimeline.astro';
-import ComparisonMatrix from '../sections/ComparisonMatrix.astro';
 import QuickAnswerBox from '../sections/QuickAnswerBox.astro';
 import RelatedCapabilitiesSectors from '../sections/RelatedCapabilitiesSectors.astro';
 import FAQ from '../sections/FAQ.astro';
@@ -27,16 +25,16 @@ const isSearchDivision = division.slug === 'digital-marketing-seo';
 const costIntentFaq = isWebOrCommerce
   ? {
       question: 'How is website engineering scope defined at OmnioEdge?',
-      answer: 'Scope is defined around commercial complexity rather than arbitrary page counts. After a short Edge Audit, we issue an Omni Plan with fixed written deliverables and milestone dates upfront, eliminating hourly surprises.'
+      answer: 'Scope is defined around commercial complexity rather than arbitrary page counts. After a short Edge Audit, we issue a written scope plan with fixed deliverables and milestone dates upfront, eliminating hourly surprises.'
     }
   : isSearchDivision
   ? {
       question: 'How do you structure SEO consulting versus cookie-cutter monthly packages?',
-      answer: 'We avoid rigid SEO packages built around arbitrary link quotas. Scope is agreed transparently in writing based on your technical architecture, regional competition across the UAE and GCC, and revenue targets traced through plain-language monthly Trace Reports.'
+      answer: 'We avoid rigid SEO packages built around arbitrary link quotas. Scope is agreed transparently in writing based on your technical architecture, regional competition across the UAE and GCC, and revenue targets reviewed in plain-language Monthly Performance Reports.'
     }
   : {
       question: `How do you structure milestones and scope for ${division.shortTitle}?`,
-      answer: 'Every engagement begins with an Edge Audit and transitions into a fixed-scope Omni Plan written upfront. We do not bill open-ended retainers or surprise hourly overages.'
+      answer: 'Every engagement begins with an Edge Audit and transitions into a fixed-scope written plan upfront. We do not bill open-ended retainers or surprise hourly overages.'
     };
 
 // Core UAE buyer-intent FAQs appended cleanly to division FAQs
@@ -52,7 +50,7 @@ const uaeBuyerFaqs = [
   },
   {
     question: 'How soon should we expect measurable commercial results?',
-    answer: 'Technical architecture fixes, site speed improvements, and automated AI lead intake go live within weeks. Competitive organic search and AI citation authority across Dubai, Abu Dhabi, and Riyadh typically compounds over 3 to 6 months. We report both plainly in our monthly Trace Report.'
+    answer: 'Technical architecture fixes, site speed improvements, and automated AI lead intake go live within weeks. Competitive organic search and AI citation authority across Dubai, Abu Dhabi, and Riyadh typically compounds over 3 to 6 months. We report both plainly in our Monthly Performance Report.'
   }
 ];
 
@@ -69,7 +67,7 @@ const isSoftwareDivision = division.slug === 'mobile-apps-software';
 const divisionQuickAnswer = isWebOrCommerce
   ? `OmnioEdge’s ${division.title} practice builds fast corporate websites, Shopify and WooCommerce stores, and B2B portals engineered for UAE buyers. Projects move from a short Edge Audit to a fixed written launch plan in 4–10 weeks.`
   : isSearchDivision
-  ? `OmnioEdge’s ${division.title} team connects technical SEO, Answer & Generative Engine Optimisation (AEO & GEO), Search Experience (SXO), AIO, and paid acquisition for UAE companies. Paid campaigns go live in 14–21 days while organic and AI search compound over 3–6 months.`
+  ? `OmnioEdge’s ${division.title} team connects technical SEO, Answer & Generative Engine Optimisation (AEO & GEO), landing page conversion, and paid acquisition for UAE companies. Paid campaigns go live in 14–21 days while organic and AI search compound over 3–6 months.`
   : isHostingDivision
   ? `OmnioEdge runs cloud hosting only (AWS and Cloudflare Edge—no oversold shared servers) paired with Managed WordPress hosting, staging workflows, WAF security, and continuous monitoring.`
   : isBrandDivision
@@ -220,7 +218,7 @@ const divisionQuickAnswer = isWebOrCommerce
               Built for verifiable commercial traction
             </h2>
             <p class="font-sans text-[#3F434B] text-[16.5px] leading-[1.68] m-0">
-              We never offer artificial page-one guarantees. Technical infrastructure fixes, performance upgrades, and AI lead intake deploy within weeks; competitive organic and AI search visibility compounds over 3 to 6 months. Both are reported in our plain-language monthly Trace Report.
+              We never offer artificial page-one guarantees. Technical infrastructure fixes, performance upgrades, and AI lead intake deploy within weeks; competitive organic and AI search visibility compounds over 3 to 6 months. Both are reported in our plain-language Monthly Performance Report.
             </p>
           </div>
 
@@ -244,10 +242,7 @@ const divisionQuickAnswer = isWebOrCommerce
     </div>
   </section>
 
-  <!-- 4. Agency vs Whole-Business Partner Matrix -->
-  <ComparisonMatrix />
-
-  <ProcessTimeline />
+  <!-- 4. Comparison & Process tables live exclusively on /how-we-work/ -->
 
   <!-- 5. Buyer-Intent FAQ with FAQPage JSON-LD -->
   <FAQ eyebrow="BUYER-INTENT QUESTIONS &bull; UAE & GCC" title="Direct answers before you commit." faqs={combinedFaqs} />

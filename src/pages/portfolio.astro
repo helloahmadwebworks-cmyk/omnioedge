@@ -9,6 +9,18 @@ import {
   getPortfolioCategoryCounts,
   type PortfolioProject,
 } from '../data/portfolio';
+import { contentCreationReels } from '../data/clientVideos';
+import caseStudiesRaw from '../data/caseStudies.json';
+
+const featuredSeoCases = (caseStudiesRaw as Array<{
+  id: string;
+  client: string;
+  industry: string;
+  location: string;
+  headlineMetric: string;
+  summary: string;
+  featured: boolean;
+}>).filter((c) => c.featured === true);
 
 const counts = getPortfolioCategoryCounts();
 
@@ -67,34 +79,6 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
   legal: '#0D6E5B',
   corporate: '#111315',
 };
-
-const contentCreationReels = [
-  {
-    id: 'm8cz9ep6UNo',
-    title: "Your October Reset: A Men's Grooming Ritual in Dubai",
-    url: 'https://www.youtube.com/shorts/m8cz9ep6UNo',
-  },
-  {
-    id: 'Yf7fjRY0Bmo',
-    title: "Switch Off for an Hour | Elite Men's Salon Dubai",
-    url: 'https://www.youtube.com/shorts/Yf7fjRY0Bmo',
-  },
-  {
-    id: 't7UvVn0W1WM',
-    title: "That Fresh-Cut Confidence | Elite Men's Salon Dubai",
-    url: 'https://www.youtube.com/shorts/t7UvVn0W1WM',
-  },
-  {
-    id: 'JDk3uwKC4Wo',
-    title: "More Than a Haircut: The Elite Men's Salon Experience in Dubai",
-    url: 'https://www.youtube.com/shorts/JDk3uwKC4Wo',
-  },
-  {
-    id: 'bn6nmDk_L74',
-    title: 'Dubai Work Stress? This Is Your Sign to Book',
-    url: 'https://m.youtube.com/shorts/bn6nmDk_L74',
-  },
-];
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={portfolioSchemas}>
@@ -130,6 +114,12 @@ const contentCreationReels = [
             >
               <span>02 &middot; Content Creation ({contentCreationReels.length} Videos)</span>
             </a>
+            <a
+              href="#seo-portfolio"
+              class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#111315]/20 bg-white px-4 py-2 font-sans text-[13.5px] font-semibold text-[#111315] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+            >
+              <span>03 &middot; SEO &amp; Case Studies ({caseStudiesRaw.length})</span>
+            </a>
           </div>
         </div>
 
@@ -137,11 +127,8 @@ const contentCreationReels = [
           <div class="font-mono text-[12.5px] text-[#5C5E63] uppercase tracking-[0.04em]">
             PORTFOLIO DISCIPLINES
           </div>
-          <div class="font-serif italic text-[36px] leading-tight text-[#111315] tabular-figures mt-1">
-            Web &amp; Content
-          </div>
-          <div class="font-sans text-[14.5px] text-[#0D6E5B] font-medium">
-            39 Live Websites &middot; {contentCreationReels.length} Brand Film Reels
+          <div class="font-serif italic text-[32px] leading-tight text-[#111315] tabular-figures mt-1">
+            Web, Content &amp; SEO
           </div>
         </div>
       </div>
@@ -527,6 +514,59 @@ const contentCreationReels = [
     </div>
   </section>
 
+  <!-- Section 03: SEO & Growth Case Studies -->
+  <section id="seo-portfolio" class="bg-[#F4F1E8] text-[#102E32] py-16 sm:py-20 lg:py-24 border-t border-[#102E32]/15 overflow-x-clip">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#102E32]/14">
+        <div class="max-w-[720px] space-y-3">
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] block">
+            03 &middot; SEO &amp; Growth Case Studies
+          </span>
+          <h2 class="font-serif font-medium tracking-[-0.02em] text-[#102E32] m-0" style="font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12;">
+            Verified Google &amp; AI search outcomes
+          </h2>
+          <p class="font-sans text-[16px] leading-[1.6] text-[#202B2B]/80 m-0">
+            Featured highlights from our {caseStudiesRaw.length} documented SEO and growth case studies.
+          </p>
+        </div>
+        <a
+          href="/case-studies/"
+          class="inline-flex items-center gap-2 self-start lg:self-end shrink-0 rounded-[4px] bg-[#102E32] text-[#F4F1E8] px-5 py-3 font-sans text-[14.5px] font-semibold hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors border border-[#102E32]"
+        >
+          <span>Explore all {caseStudiesRaw.length} case studies</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {featuredSeoCases.map((cs, idx) => (
+          <article class="flex flex-col justify-between bg-white border border-[#102E32]/14 rounded-[4px] p-6 space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#102E32]/12 font-sans text-[12px]">
+                <span class="font-semibold uppercase tracking-[0.06em] text-[#202B2B]/75 truncate">{cs.industry}</span>
+                <span class="font-semibold text-[#2A5C57] shrink-0">0{idx + 1}</span>
+              </div>
+              <div class="bg-[#102E32] text-[#F4F1E8] rounded-[3px] p-3.5">
+                <div class="font-sans text-[12px] text-[#729B96] uppercase tracking-[0.06em]">{cs.location}</div>
+                <div class="font-serif text-[20px] leading-[1.2] text-[#D5F36B] mt-1">{cs.headlineMetric}</div>
+              </div>
+              <h3 class="font-serif text-[20px] font-medium text-[#102E32] m-0">
+                <a href={`/case-studies/?study=${encodeURIComponent(cs.id)}`} class="hover:underline decoration-[#729B96] underline-offset-4">
+                  {cs.client}
+                </a>
+              </h3>
+              <p class="font-sans text-[14.5px] leading-[1.58] text-[#202B2B]/80 m-0">{cs.summary}</p>
+            </div>
+            <a href={`/case-studies/?study=${encodeURIComponent(cs.id)}`} class="font-sans text-[14px] font-semibold text-[#102E32] pt-3 border-t border-[#102E32]/10 inline-flex items-center justify-between">
+              <span>Inspect case study</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Bottom #111315 Deep Obsidian Closing Conversion Band -->
   <section class="bg-[#111315] text-[#FAF8F5] py-20 lg:py-24 border-t border-white/14 overflow-x-clip">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -550,7 +590,7 @@ const contentCreationReels = [
           </span>
         </a>
         <a href="/industries/real-estate/" class="font-sans text-[15px] font-medium text-[#FAF8F5]/80 underline underline-offset-4 hover:text-white transition-colors">
-          Explore Real Estate Brokerage Arm &rarr;
+          Explore Real Estate Practice &rarr;
         </a>
       </div>
     </div>

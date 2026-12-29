@@ -1,75 +1,50 @@
 ---
-// index.astro - Flagship Architectural Homepage (Pentagram / Work & Co / Locomotive Studio Rebuild)
+// index.astro - Phase 2 Calm, Focused 8-Section Homepage (One CTA: Get my free website audit + WhatsApp secondary)
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import ProblemSection from '../components/sections/ProblemSection.astro';
-import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
-import MethodSection from '../components/sections/MethodSection.astro';
-import EcommerceHubSection from '../components/sections/EcommerceHubSection.astro';
-import DeliverablesPreview from '../components/sections/DeliverablesPreview.astro';
-import SelectedWorkStrip from '../components/sections/SelectedWorkStrip.astro';
 import FeaturedCaseStudiesStrip from '../components/sections/FeaturedCaseStudiesStrip.astro';
-import IndustriesSection from '../components/sections/IndustriesSection.astro';
-import ComparisonMatrix from '../components/sections/ComparisonMatrix.astro';
-import EdgeEstimator from '../components/sections/EdgeEstimator.astro';
-import BookingCalendar from '../components/sections/BookingCalendar.astro';
-import ContactSection from '../components/sections/ContactSection.astro';
+import DivisionsLedger from '../components/sections/DivisionsLedger.astro';
+import FreeAuditSteps from '../components/sections/FreeAuditSteps.astro';
+import FounderSection from '../components/sections/FounderSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
 import { constructMetadata } from '../lib/seo/metadata';
-import { buildFAQSchema, buildHowToMethodSchema } from '../lib/seo/schema';
+import { buildFAQSchema } from '../lib/seo/schema';
 import { homeFaqs } from '../lib/cms/home-faqs';
 
 const seo = constructMetadata({
-  title: 'Websites, E-Commerce, SEO/GEO & AI Automation | OmnioEdge',
-  description: 'OmnioEdge unites custom websites, Shopify growth, technical SEO/GEO, creative content & AI automation across the UAE & GCC. Start with an Edge Audit today.',
+  title: 'OmnioEdge | Websites, SEO & Digital Marketing for UAE Businesses',
+  description: 'Websites, SEO, and digital marketing for UAE businesses. Fix your site, show up on Google and AI search, and get more calls and WhatsApp enquiries.',
 });
 
 const homeSchemas = [
-  buildHowToMethodSchema(),
   buildFAQSchema(homeFaqs.map((item) => ({ question: item.q, answer: item.a }))),
 ];
 ---
 
 <MarketingLayout seo={seo} customSchema={homeSchemas}>
-  <!-- 1. Editorial & Architectural Opening + Obsidian Blueprint Switcher -->
+  <!-- 1. Hero ("See the whole. Find the edge. Build it.") -->
   <Hero collage={true} />
 
-  <!-- 2. The Problem (Full-Bleed #111315 Chapter, 4/8 Sticky Split + Oversized Numbered Rows) -->
+  <!-- 2. The Problem (Plain, Honest Headlines) -->
   <ProblemSection />
 
-  <!-- 3. Work & Co Interactive Typographic Capabilities Index + Cursor Preview -->
-  <DivisionsLedger />
-
-  <!-- 4. E-Commerce & Marketplaces Hub -->
-  <EcommerceHubSection />
-
-  <!-- 5. Pinned Horizontal Method Cinema Track -->
-  <MethodSection />
-
-  <!-- 6. Interactive AED 480,000 Before/After Trace Report Curtain & UAE Edge Notes -->
-  <DeliverablesPreview />
-
-  <!-- 7. Selected Client Platforms Strip (ProRealtor, Libas, Usamont, WorldTrips -> /portfolio/) -->
-  <SelectedWorkStrip />
-
-  <!-- 7b. Featured Audited Case Studies (4 featured: true -> /case-studies/) -->
+  <!-- 3. Proof Strip ("What changed, and by how much.") -->
   <FeaturedCaseStudiesStrip />
 
-  <!-- 8. Priority UAE Sectors (Lookbook Grid + Links to Real Estate & Ideology) -->
-  <IndustriesSection />
+  <!-- 4. Four Core Services (Plain English + Fixed-Scope Pricing Note) -->
+  <DivisionsLedger />
 
-  <!-- 9. Governance & UAE Scope Comparison Tables -->
-  <ComparisonMatrix />
+  <!-- 5. How the Free Audit Works ("Start small. Earn the next step.") -->
+  <FreeAuditSteps />
 
-  <!-- 10. Interactive UAE Margin & Growth Edge Estimator -->
-  <EdgeEstimator />
+  <!-- 6. Who You're Working With ("Why I started OmnioEdge" — Seemant Only) -->
+  <FounderSection />
 
-  <!-- 11. Interactive Seemant Appointment Calendar (Dubai GST) -->
-  <BookingCalendar />
-
-  <!-- 12. Executive Contact Intake & 3D GCC Globe -->
-  <ContactSection showPortrait={true} />
-
-  <!-- 13. 2-Column Editorial Governance FAQ Index -->
+  <!-- 7. FAQ (Plain Buyer Q&A) -->
   <FaqSection />
+
+  <!-- 8. Final 3-Field Form Section (Name, Website URL, WhatsApp or Email) -->
+  <ContactSection showPortrait={false} />
 </MarketingLayout>

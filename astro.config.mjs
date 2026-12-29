@@ -40,7 +40,6 @@ export default defineConfig({
             'ecommerce-development/shopify-plus-development',
             'web-design-development/enterprise-web-portals',
             'hosting-cloud-care/managed-cloud-edge-hosting',
-            'digital-marketing-seo/technical-seo-audit',
             'digital-marketing-seo/google-ads-ppc',
             'digital-marketing-seo/whatsapp-marketing',
             'digital-marketing-seo/whatsapp-email-lifecycle-marketing',
@@ -53,6 +52,7 @@ export default defineConfig({
             'mobile-apps-software/power-bi-looker-executive-dashboards',
             'mobile-apps-software/custom-saas-software',
           ]);
+          if (pathname === 'services/seo-services-dubai') return true;
           if (parts.length === 2) return allowedDivisions.has(parts[1]);
           if (parts.length === 3) return canonicalServices.has(`${parts[1]}/${parts[2]}`);
           return false;

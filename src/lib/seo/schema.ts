@@ -22,27 +22,28 @@ export function buildOrganizationSchema() {
     url: `${ids.base}/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${ids.base}/images/editorial-fallback.jpg`,
+      url: `${ids.base}/images/omnioedge-og.png`,
     },
     description:
-      'Whole-business growth partner in Dubai and the UAE uniting custom websites, e-commerce, Managed Cloud & WordPress hosting, SEO/GEO/AEO/SXO/AIO, creative content, graphic design, and software automation with AI chatbots.',
+      'Whole-business growth partner in Dubai and the UAE uniting custom websites, e-commerce, Managed Cloud & WordPress hosting, Google and AI search, creative content, graphic design, and software automation with AI chatbots.',
     foundingDate: '2018',
     founder: { '@id': ids.founder },
+    sameAs: [
+      siteConfig.founderLinkedIn,
+      ...(siteConfig.companyLinkedIn ? [siteConfig.companyLinkedIn] : []),
+      ...(siteConfig.googleBusinessProfile ? [siteConfig.googleBusinessProfile] : []),
+    ],
     knowsAbout: [
       'Website Design & Development',
       'E-Commerce & Marketplace Growth',
       'Managed Cloud Hosting',
       'Managed WordPress Hosting',
-      'Search Engine Optimization (SEO)',
-      'Generative Engine Optimization (GEO)',
-      'Answer Engine Optimization (AEO)',
-      'Search Experience Optimization (SXO)',
-      'AI Optimization (AIO)',
+      'Google and AI Search Optimisation (SEO, AEO, GEO)',
       'Creative Content Creation',
       'Social Media Strategy',
       'Graphic Designing',
       'Software Development & Automation',
-      'AI Chatbots & Voice Qualification Agents',
+      'WhatsApp & Web AI Chatbots',
       'CRM & ERP Workflow Automation',
     ],
     address: [
@@ -79,10 +80,11 @@ export function buildFounderSchema() {
   return {
     '@type': 'Person',
     '@id': ids.founder,
-    name: siteConfig.founder,
-    jobTitle: 'Founder & Lead Commercial Operator',
+    name: siteConfig.founderFullName,
+    jobTitle: 'Founder & Principal',
     description:
-      'Commercial operator with 16+ years leading retail, ecommerce, distribution, and digital technology growth across Dubai and the UAE.',
+      'Commercial operator leading retail, ecommerce, distribution, and digital technology growth across Dubai and the UAE.',
+    sameAs: [siteConfig.founderLinkedIn],
     worksFor: { '@id': ids.organization },
     url: `${ids.base}/about/`,
   };
@@ -95,9 +97,9 @@ export function buildProfessionalServiceSchema() {
     '@id': ids.localBusiness,
     name: siteConfig.legalName,
     url: `${ids.base}/`,
-    image: `${ids.base}/images/editorial-fallback.jpg`,
+    image: `${ids.base}/images/omnioedge-og.png`,
     description:
-      'Whole-business growth partner in Dubai and the UAE uniting custom web engineering, e-commerce & marketplaces, cloud-only & Managed WordPress hosting, SEO/GEO/AEO/SXO/AIO, creative content, graphic design, and software automation.',
+      'Whole-business growth partner in Dubai and the UAE uniting custom web engineering, e-commerce & marketplaces, cloud-only & Managed WordPress hosting, Google and AI search, creative content, graphic design, and software automation.',
     founder: { '@id': ids.founder },
     parentOrganization: { '@id': ids.organization },
     address: {
@@ -110,6 +112,7 @@ export function buildProfessionalServiceSchema() {
     areaServed: [...siteConfig.areaServed],
     email: siteConfig.email,
     telephone: `+${siteConfig.whatsappNumber}`,
+    ...(siteConfig.googleBusinessProfile ? { hasMap: siteConfig.googleBusinessProfile } : {}),
   };
 }
 
@@ -147,7 +150,7 @@ export function buildServiceSchema(service: {
       '@type': 'Offer',
       availability: 'https://schema.org/InStock',
       url: `${resolvedUrl}#contact`,
-      description: 'Fixed-scope Omni Plan agreed in writing after an initial Edge Audit.',
+      description: 'Fixed-scope written plan agreed after an initial Edge Audit.',
     },
   };
 }
@@ -180,6 +183,7 @@ export function buildArticleSchema(article: {
   publishedAt: string;
   modifiedAt?: string;
   slug: string;
+  sources?: Array<{ label: string; url?: string }>;
 }) {
   const ids = getIds();
   const articleUrl = `${ids.base}/perspectives/${article.slug}/`;
@@ -195,6 +199,9 @@ export function buildArticleSchema(article: {
     mainEntityOfPage: articleUrl,
     url: articleUrl,
     inLanguage: 'en-AE',
+    ...(article.sources && article.sources.length > 0
+      ? { citation: article.sources.map((s) => (s.url ? `${s.label} (${s.url})` : s.label)) }
+      : {}),
   };
 }
 
@@ -219,7 +226,7 @@ export function buildHowToMethodSchema() {
     '@id': ids.howToMethod,
     name: 'OmnioEdge 4-Step UAE Growth Architecture Method',
     description:
-      'From whole-business Edge Audit to fixed-scope Omni Plan, integrated build, and plain-English revenue Trace Reporting.',
+      'From whole-business Edge Audit to fixed written scope, integrated build, and plain-English monthly performance reporting.',
     totalTime: 'P14D',
     step: [
       {
@@ -232,7 +239,7 @@ export function buildHowToMethodSchema() {
       {
         '@type': 'HowToStep',
         position: 2,
-        name: '02 Omni Plan',
+        name: '02 Written Scope Plan',
         text: 'Every deliverable and milestone timeline is agreed upfront in writing with complete client ownership of domains, repos, and accounts.',
         url: `${ids.base}/#method`,
       },
@@ -246,7 +253,7 @@ export function buildHowToMethodSchema() {
       {
         '@type': 'HowToStep',
         position: 4,
-        name: '04 Trace Report',
+        name: '04 Monthly Performance Report',
         text: 'Monthly reporting tracing every dirham from first Google click or AI inquiry through CRM stages directly to closed company revenue.',
         url: `${ids.base}/#method`,
       },

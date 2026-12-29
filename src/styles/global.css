@@ -645,7 +645,7 @@ button:focus-visible {
   }
 }
 
-/* Split Curtain Styling for Trace Report */
+/* Split Curtain Styling for Monthly Performance Report */
 .split-curtain-stage {
   position: relative;
   --split: 52%;
@@ -986,6 +986,15 @@ button:focus-visible {
 /* Reserve calendar month-grid box height before lazy hydration to keep CLS = 0 */
 [data-cal-grid] {
   min-height: 274px;
+}
+
+/* Defer layout/paint for non-sticky below-the-fold homepage chapters (keeps CLS = 0, cuts mobile TBT) */
+#verified-case-studies,
+#how-it-works,
+#about,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 /* Single-node browser dots (replaces 3 nested spans per preview card) */

@@ -180,7 +180,7 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     shortTitle: 'Marketing & SEO',
     tagline: 'High-Intent Search Acquisition & Performance Growth',
     description: 'Acting as a commercial SEO agency in Dubai and search engine marketing Dubai partner, we unite technical SEO consulting, local SEO services, B2B LinkedIn acquisition, and AI search optimisation (GEO).',
-    marketContext: 'Most agencies in Dubai sell monthly SEO packages built on vanity keyword counts. As an accountable SEO agency in Dubai, we connect search visibility directly to verified sales revenue in our Trace Report.',
+    marketContext: 'Most agencies in Dubai sell monthly SEO packages built on vanity keyword counts. As an accountable SEO agency in Dubai, we connect search visibility directly to verified sales revenue in our Monthly Performance Report.',
     keyDeliverables: [
       'Comprehensive Technical SEO Audits & Remediation',
       'High-Intent Keyword Architecture & Content Strategy',
@@ -206,14 +206,14 @@ export const serviceDivisionsData: Record<string, ServiceDivisionData> = {
     ],
     ctaText: 'Request an SEO & Growth Strategy',
     services: [
-      { slug: 'technical-seo-audit', name: 'SEO, GEO, AEO, SXO & AIO (Search & AI Visibility)', shortDesc: 'Technical, local, and bilingual optimization across Google, answer engines, AI search, and user experience.', isPopular: true },
+      { slug: 'seo-services-dubai', name: 'SEO Services Dubai (Google & AI Search)', shortDesc: 'Technical, local, and bilingual optimization across Google and AI search answers.', isPopular: true },
       { slug: 'google-ads-ppc', name: 'Paid Search & Social Advertising', shortDesc: 'Targeted Google, Meta, LinkedIn, and YouTube campaigns tied to qualified pipeline and sales.', isPopular: true },
       { slug: 'whatsapp-email-lifecycle-marketing', name: 'Lifecycle & Retention Marketing', shortDesc: 'Structured WhatsApp Business and email journeys converting enquiries into repeat buyers.' },
       { slug: 'whatsapp-marketing', name: 'WhatsApp Marketing & Automation', shortDesc: 'Official Meta API onboarding, bilingual template approvals, automated reminders, targeted broadcasts, and CRM-connected conversations.', isPopular: true },
     ],
     seo: {
-      title: 'SEO, GEO, AEO, SXO & AIO Agency Dubai | Search & AI Growth — OmnioEdge',
-      description: 'Search and AI visibility agency in Dubai delivering SEO, GEO, AEO, SXO, AIO, and ROI-tracked paid acquisition for UAE & GCC growth.'
+      title: 'SEO, AEO & GEO Agency Dubai | Search & AI Growth — OmnioEdge',
+      description: 'Search and AI visibility agency in Dubai delivering SEO, AEO, GEO, and ROI-tracked paid acquisition for UAE & GCC growth.'
     }
   },
 
@@ -371,7 +371,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
       { phase: 'STAGE 03', title: 'Design', desc: 'Building high-fidelity product screens with responsive container queries.', output: 'Design System Library' },
       { phase: 'STAGE 04', title: 'Develop', desc: 'Handing off inspectable component specs directly to frontend engineers.', output: 'Interactive Component Specs' },
       { phase: 'STAGE 05', title: 'Launch', desc: 'Conducting beta user testing and measuring task completion times.', output: 'Usability Audit Report' },
-      { phase: 'STAGE 06', title: 'Optimise', desc: 'Refining interface telemetry and optimizing high-frequency workflows.', output: 'Feature Iteration Sprints' },
+      { phase: 'STAGE 06', title: 'Optimise', desc: 'Refining interface performance and optimizing high-frequency workflows.', output: 'Feature Iteration Sprints' },
     ],
     faqs: [
       { question: 'How do you handle complex data visualization and dashboard design?', answer: 'We prioritize information hierarchy, using clear typographic metrics, high-contrast chart palettes, and customizable filtering systems.' }
@@ -428,10 +428,10 @@ export const detailedServicesData: Record<string, ServiceData> = {
   'custom-website-development': {
     slug: 'custom-website-development',
     parentCategory: 'web-design-development',
-    title: 'Custom Corporate Website Development',
+    title: 'Website Design Company Dubai',
     category: 'Web Design & Development',
-    eyebrow: 'PRACTICE 02 / CORPORATE FLAGSHIP',
-    summary: 'We build world-class corporate digital flagships on modern decoupled infrastructure. Sub-second load times, clean semantic markup, bespoke animations, and intuitive CMS governance.',
+    eyebrow: 'PRACTICE 01 / WEBSITES & LANDING PAGES',
+    summary: 'Custom corporate websites and landing pages built in Dubai for speed, trust, and enquiries — clean mobile UX, clear messaging, bilingual Arabic and English support, and easy content editing.',
     valueProposition: 'Your website is the single most scrutinised asset in any commercial evaluation. We build digital flagships that establish authority, outrank competitors, and convert qualified inbound demand.',
     targetAudience: ['CEOs', 'Chief Marketing Officers', 'Commercial Directors of Enterprise Organisations'],
     problemsSolved: [
@@ -454,13 +454,13 @@ export const detailedServicesData: Record<string, ServiceData> = {
       { question: 'How do you handle SEO redirects from our previous website?', answer: 'We map every indexed URL from your legacy site to its new equivalent in a strict 1:1 redirect manifest, ensuring no search authority or traffic is lost.' },
       { question: 'Do you offer ongoing technical maintenance after launch?', answer: 'Yes. Our continuous digital care plans include 24/7 uptime monitoring, security updates, daily offsite backups, and allocated monthly development hours.' }
     ],
-    relatedServices: ['ui-ux-design', 'headless-cms-development', 'technical-seo-audit'],
+    relatedServices: ['ui-ux-design', 'headless-cms-development', 'seo-services-dubai'],
     relatedIndustries: ['Corporate Services', 'Legal & Advisory', 'Real Estate', 'Logistics'],
-    ctaTitle: 'Build a corporate digital flagship that commands respect.',
-    ctaButtonText: 'Request a Website Consultation',
+    ctaTitle: 'Build a website that loads fast and converts UAE buyers.',
+    ctaButtonText: 'Get my free website audit',
     seo: {
-      title: 'Custom Corporate Website Development Agency | OMNIOEDGE',
-      description: 'Enterprise corporate web development, sub-second headless architectures, and custom digital flagships built to convert.'
+      title: 'Website Design Company Dubai | Custom Websites — OmnioEdge',
+      description: 'Fast, mobile-first custom website design and development in Dubai for UAE businesses. Fixed written scope and full client ownership.'
     }
   },
 
@@ -562,7 +562,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     faqs: [
       { question: 'Will our Google rankings drop when we redesign our website?', answer: 'Not with OmnioEdge. We audit your existing ranking URLs and configure strict 301 redirects, updated XML sitemaps, and preserved metadata so your search authority is protected and grows.' }
     ],
-    relatedServices: ['custom-website-development', 'ui-ux-design', 'technical-seo-audit'],
+    relatedServices: ['custom-website-development', 'ui-ux-design', 'seo-services-dubai'],
     relatedIndustries: ['Real Estate', 'Healthcare', 'Corporate Services', 'FinTech'],
     ctaTitle: 'Ready to modernize your corporate digital presence?',
     ctaButtonText: 'Request Redesign Assessment',
@@ -747,7 +747,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     faqs: [
       { question: 'How much traffic do we need to run meaningful CRO tests?', answer: 'We recommend at least 15,000 monthly store visitors or 300+ monthly orders to achieve statistical significance within a 2 to 4-week testing window.' }
     ],
-    relatedServices: ['shopify-plus-development', 'ui-ux-design', 'technical-seo-audit'],
+    relatedServices: ['shopify-plus-development', 'ui-ux-design', 'seo-services-dubai'],
     relatedIndustries: ['Retail & Consumer Goods', 'E-Commerce Brands', 'Luxury & Jewellery'],
     ctaTitle: 'Recover conversion revenue inside your existing storefront traffic.',
     ctaButtonText: 'Request a CRO Diagnostic Audit',
@@ -840,7 +840,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     title: 'Customer & Business B2B Portals',
     category: 'Software Development & Automation',
     eyebrow: 'PRACTICE 04 / B2B PORTALS',
-    summary: 'Custom B2B customer portals combined with senior Power BI consultant governance in Dubai—unifying real-time inventory, invoice settlement, and commercial telemetry.',
+    summary: 'Custom B2B customer portals combined with senior Power BI consultant governance in Dubai—unifying real-time inventory, invoice settlement, and commercial reporting.',
     valueProposition: 'Client satisfaction drops when customers have to wait for manual emails. Self-service portals empower customers to manage accounts 24/7 while freeing up internal staff.',
     targetAudience: ['B2B Wholesale Companies', 'Professional Service Firms', 'Financial & Wealth Institutions'],
     problemsSolved: [
@@ -865,7 +865,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     ctaButtonText: 'Plan Your B2B Portal',
     seo: {
       title: 'B2B Customer Portals & Power BI Consultant Dubai | OmnioEdge',
-      description: 'Senior Power BI consultant in Dubai and custom B2B portal engineering unifying real-time executive telemetry, ERP inventory, and self-service.'
+      description: 'Senior Power BI consultant in Dubai and custom B2B portal engineering unifying real-time executive reporting, ERP inventory, and self-service.'
     }
   },
 
@@ -908,47 +908,47 @@ export const detailedServicesData: Record<string, ServiceData> = {
   // -----------------------------------------------------------------------
   // Division 05: Digital Marketing & SEO
   // -----------------------------------------------------------------------
-  'technical-seo-audit': {
-    slug: 'technical-seo-audit',
+  'seo-services-dubai': {
+    slug: 'seo-services-dubai',
     parentCategory: 'digital-marketing-seo',
-    title: 'SEO, GEO, AEO, SXO & AIO Optimization',
+    title: 'SEO Services Dubai',
     category: 'Digital Marketing & SEO',
-    eyebrow: 'PRACTICE 02 / SEARCH & AI VISIBILITY',
-    summary: 'Complete search optimization covering Technical & Local SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Search Experience Optimization (SXO), and AI Optimization (AIO) for UAE & GCC visibility.',
-    valueProposition: 'Modern buyers discover vendors across Google search, Map Packs, featured answers, and AI engines like ChatGPT, Perplexity, Gemini, and Claude. We engineer every technical, semantic, and UX layer so humans convert and machines cite your brand accurately.',
+    eyebrow: 'PRACTICE 02 / GOOGLE & AI SEARCH',
+    summary: 'Get found across Google and AI search (ChatGPT, Perplexity, Gemini, and Google AI Overviews) with technical fixes, local Dubai visibility, and clear commercial content.',
+    valueProposition: 'Modern buyers check Google Search, Maps, and AI assistants before calling a supplier. We fix the technical foundation, align pages around real UAE buyer questions, and structure facts clearly so both search engines and AI answers cite your business accurately.',
     targetAudience: ['UAE & GCC Growth Businesses', 'E-Commerce & B2B Decision Websites', 'Founders Moving Beyond Paid-Only Dependency'],
     problemsSolved: [
-      { problem: 'Invisible in AI Search & Answer Engines (GEO / AEO)', solution: 'We structure entity-first copy, FAQ blocks, clean JSON-LD @graph schemas, and llms.txt documentation so AI platforms retrieve and recommend your business reliably.' },
-      { problem: 'Crawl Blocks, Slow Rendering & Weak SXO', solution: 'We resolve canonical conflicts, Core Web Vitals bottlenecks, index bloat, and conversion friction so organic visitors turn into commercial enquiries.' },
-      { problem: 'Fragmented Bilingual & Multi-Market Targeting (AIO)', solution: 'We configure hreflang taxonomy, regional Arabic/English intent architecture, and agentic crawler governance (Googlebot, OAI-SearchBot, PerplexityBot).' }
+      { problem: 'Missing from Google and AI Search Answers', solution: 'We structure plain-language buyer answers, clean Schema.org markup, and llms.txt documentation so Google and AI assistants retrieve and reference your business accurately.' },
+      { problem: 'Crawl Blocks, Slow Rendering & Weak Landing Conversion', solution: 'We resolve canonical conflicts, Core Web Vitals bottlenecks, index bloat, and conversion friction so organic visitors turn into commercial enquiries.' },
+      { problem: 'Fragmented Bilingual & Multi-Market Targeting', solution: 'We configure hreflang taxonomy, regional Arabic/English intent architecture, and AI crawler governance (Googlebot, OAI-SearchBot, PerplexityBot).' }
     ],
     deliverables: [
-      'Full SEO, GEO, AEO, SXO & AIO Technical Audit',
-      'Core Web Vitals & Search Experience (SXO) Engineering',
-      'JSON-LD @graph Entity Schema & Rich Answer Markup',
-      'llms.txt, llms-full.txt & AI Crawler Governance (AIO)',
-      'Bilingual English/Arabic Regional Search & Map Pack Optimization'
+      'Full Google and AI Search Technical Audit',
+      'Core Web Vitals & Landing Page Conversion Fixes',
+      'JSON-LD Schema.org Entity Markup & Rich Answer Blocks',
+      'llms.txt, llms-full.txt & AI Crawler Governance',
+      'Bilingual English/Arabic Local Search & Map Pack Optimization'
     ],
-    technologies: ['Google Search Console', 'Schema.org @graph', 'llms.txt / AIO', 'Lighthouse', 'Ahrefs', 'Screaming Frog'],
+    technologies: ['Google Search Console', 'Schema.org @graph', 'llms.txt', 'Lighthouse', 'Ahrefs', 'Screaming Frog'],
     process: [
-      { phase: 'STAGE 01', title: 'Discover', desc: 'Auditing Google indexation, SXO friction points, Core Web Vitals, and current brand citations across ChatGPT, Perplexity, and Gemini.', output: 'SEO + GEO + SXO Diagnostic' },
-      { phase: 'STAGE 02', title: 'Define', desc: 'Mapping commercial buyer queries, answer-engine prompts, and canonical URL hierarchy without keyword cannibalization.', output: 'Entity & Search Blueprint' },
-      { phase: 'STAGE 03', title: 'Design', desc: 'Structuring high-clarity answer blocks, semantic internal links, and conversion-focused page layouts (SXO).', output: 'Page & Answer Architecture' },
-      { phase: 'STAGE 04', title: 'Develop', desc: 'Implementing production code fixes, schema @graph entities, clean canonicals, and machine-readable llms.txt endpoints.', output: 'Production Optimization Build' },
-      { phase: 'STAGE 05', title: 'Launch', desc: 'Validating Search Console sitemaps, agentic crawl permissions, and live structured-data parsing.', output: 'Search & AI Index Verification' },
-      { phase: 'STAGE 06', title: 'Optimise', desc: 'Tracking organic commercial pipeline, answer-engine citations, and continuous search experience gains.', output: 'Monthly Visibility Ledger' },
+      { phase: 'STAGE 01', title: 'Discover', desc: 'Auditing Google indexation, conversion friction points, Core Web Vitals, and current brand citations across ChatGPT, Perplexity, and Gemini.', output: 'Search Visibility Diagnostic' },
+      { phase: 'STAGE 02', title: 'Define', desc: 'Mapping commercial buyer queries, AI prompts, and canonical URL hierarchy without keyword cannibalization.', output: 'Entity & Search Blueprint' },
+      { phase: 'STAGE 03', title: 'Design', desc: 'Structuring high-clarity answer blocks, semantic internal links, and conversion-focused page layouts.', output: 'Page & Answer Architecture' },
+      { phase: 'STAGE 04', title: 'Develop', desc: 'Implementing production code fixes, schema markup, clean canonicals, and machine-readable llms.txt endpoints.', output: 'Production Optimization Build' },
+      { phase: 'STAGE 05', title: 'Launch', desc: 'Validating Search Console sitemaps, crawler permissions, and live structured-data parsing.', output: 'Search & AI Index Verification' },
+      { phase: 'STAGE 06', title: 'Optimise', desc: 'Tracking organic enquiries, AI search citations, and ongoing page conversion.', output: 'Monthly Performance Report' },
     ],
     faqs: [
-      { question: 'What is the difference between SEO, GEO, AEO, SXO, and AIO?', answer: 'SEO builds foundational Google rankings and technical health; AEO structures concise answers for voice and featured snippets; GEO increases citations inside generative AI engines like ChatGPT and Perplexity; SXO improves on-page speed and conversion once visitors land; AIO configures Schema.org entities and llms.txt so AI systems understand and route traffic accurately.' },
-      { question: 'Do you implement these optimizations in code or just send recommendations?', answer: 'We engineer and deploy the codebase fixes directly—covering canonical tags, robots governance, JSON-LD @graph markup, llms.txt files, and Core Web Vitals performance.' }
+      { question: 'What is the difference between SEO, AEO, and GEO?', answer: 'In plain terms, we optimise for Google and AI search together. SEO covers Google rankings and technical site health; AEO (Answer Engine Optimisation) structures clear answers for featured snippets and voice search; GEO (Generative Engine Optimisation) helps AI assistants like ChatGPT and Perplexity cite your business accurately.' },
+      { question: 'Do you implement these optimizations in code or just send recommendations?', answer: 'We engineer and deploy the codebase fixes directly—covering canonical tags, robots governance, JSON-LD markup, llms.txt files, and Core Web Vitals performance.' }
     ],
     relatedServices: ['custom-website-development', 'google-ads-ppc', 'creative-content-social-media'],
     relatedIndustries: ['Real Estate', 'Consultants & Advisory', 'E-Commerce Brands', 'Healthcare'],
-    ctaTitle: 'Rank across Google Search, AI Answers, and generative engines together.',
-    ctaButtonText: 'Request an SEO, GEO & SXO Audit',
+    ctaTitle: 'Show up across Google and AI search together.',
+    ctaButtonText: 'Get my free website audit',
     seo: {
-      title: 'SEO, GEO, AEO, SXO & AIO Services Dubai | OmnioEdge',
-      description: 'Unified SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Search Experience (SXO), and AI Optimization (AIO) for UAE & GCC growth.'
+      title: 'SEO Services Dubai | Google & AI Search — OmnioEdge',
+      description: 'SEO services in Dubai covering Google search rankings, local Maps visibility, and AI search citations for UAE and GCC businesses.'
     }
   },
 
@@ -978,7 +978,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     faqs: [
       { question: 'Do you support bilingual English and Arabic SEO?', answer: 'Yes. We optimize both English and native Arabic search queries, including culturally resonant keywords and full RTL web formatting.' }
     ],
-    relatedServices: ['technical-seo-audit', 'geo-ai-search-optimization', 'google-ads-ppc'],
+    relatedServices: ['seo-services-dubai', 'geo-ai-search-optimization', 'google-ads-ppc'],
     relatedIndustries: ['Real Estate', 'Legal & Advisory', 'Healthcare', 'Hospitality'],
     ctaTitle: 'Dominate local and regional search in your industry.',
     ctaButtonText: 'Plan Regional Search Strategy',
@@ -1014,7 +1014,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     faqs: [
       { question: 'What monthly ad spend do you recommend to start?', answer: 'We typically recommend a minimum ad spend of $3,000–$5,000/month to collect sufficient search volume and conversion data to optimize bid strategies effectively.' }
     ],
-    relatedServices: ['landing-page-systems', 'technical-seo-audit', 'ecommerce-conversion-cro'],
+    relatedServices: ['landing-page-systems', 'seo-services-dubai', 'ecommerce-conversion-cro'],
     relatedIndustries: ['Real Estate', 'Legal & Advisory', 'Education', 'B2B SaaS'],
     ctaTitle: 'Stop wasting budget and capture qualified search demand.',
     ctaButtonText: 'Request a Paid Search Audit',
@@ -1050,7 +1050,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
     faqs: [
       { question: 'How does Generative Engine Optimization (GEO) differ from traditional SEO?', answer: 'Traditional SEO targets search keywords and backlinks to rank in search results. GEO targets semantic entity authority, statistical co-citations, and structured factual answers so AI models synthesize and recommend your business directly.' }
     ],
-    relatedServices: ['technical-seo-audit', 'local-international-seo', 'custom-website-development'],
+    relatedServices: ['seo-services-dubai', 'local-international-seo', 'custom-website-development'],
     relatedIndustries: ['FinTech', 'Legal & Advisory', 'Healthcare', 'Technology & B2B SaaS'],
     ctaTitle: 'Future-proof your search acquisition for the AI era.',
     ctaButtonText: 'Request a GEO Visibility Assessment',
@@ -1091,7 +1091,7 @@ export const detailedServicesData: Record<string, ServiceData> = {
         answer: 'Yes. We integrate WhatsApp with Shopify, WooCommerce, Odoo, Zoho, HubSpot, and custom webhooks so leads, order statuses, and chat history stay in one place.'
       }
     ],
-    relatedServices: ['whatsapp-email-lifecycle-marketing', 'google-ads-ppc', 'technical-seo-audit'],
+    relatedServices: ['whatsapp-email-lifecycle-marketing', 'google-ads-ppc', 'seo-services-dubai'],
     relatedIndustries: ['E-Commerce & Retail', 'Real Estate', 'Healthcare', 'Hospitality'],
     ctaTitle: 'Build a WhatsApp channel that actually converts—and stays compliant.',
     ctaButtonText: 'Request a WhatsApp Setup & Growth Plan',
@@ -1132,13 +1132,13 @@ export const detailedServicesData: Record<string, ServiceData> = {
       { phase: 'STAGE 03', title: 'Design', desc: 'Configuring WAF security rules, bot filtering, and strict Content Security headers.', output: 'Security & Edge Blueprint' },
       { phase: 'STAGE 04', title: 'Develop', desc: 'Provisioning isolated cloud/WordPress environments and migrating files and databases cleanly.', output: 'Verified Staging Cutover' },
       { phase: 'STAGE 05', title: 'Launch', desc: 'Zero-downtime DNS migration with live SSL verification and Core Web Vitals checks.', output: 'Production Cloud Go-Live' },
-      { phase: 'STAGE 06', title: 'Optimise', desc: 'Continuous weekly patching, backup verification, and uptime telemetry.', output: 'Monthly Infrastructure SLA' },
+      { phase: 'STAGE 06', title: 'Optimise', desc: 'Continuous weekly patching, backup verification, and uptime monitoring.', output: 'Monthly Infrastructure SLA' },
     ],
     faqs: [
       { question: 'Why do you offer cloud hosting only instead of shared hosting?', answer: 'Shared hosting packs hundreds of unrelated websites onto a single server, creating slow database contention and cross-site security risks. Dedicated cloud hosting isolates your compute and accelerates UAE/GCC delivery via global edge caching.' },
       { question: 'Does your Managed WordPress hosting include plugin updates and backups?', answer: 'Yes. We manage daily off-site backups, run core and plugin updates on an isolated staging copy before pushing live, and monitor uptime continuously.' }
     ],
-    relatedServices: ['custom-website-development', 'technical-seo-audit', 'shopify-plus-development'],
+    relatedServices: ['custom-website-development', 'seo-services-dubai', 'shopify-plus-development'],
     relatedIndustries: ['Corporate Services', 'E-Commerce Brands', 'Real Estate', 'Consultants & Advisory'],
     ctaTitle: 'Move onto fast, isolated cloud & Managed WordPress infrastructure.',
     ctaButtonText: 'Migrate to Managed Cloud Hosting',

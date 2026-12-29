@@ -40,10 +40,10 @@ export function initOmnioEdgeMotion() {
         const mode = btn.dataset.curtainToggle;
         const isActive = (mode === 'aligned' && alignedActive) || (mode === 'disconnected' && !alignedActive);
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        btn.classList.toggle('bg-[#0B1215]', isActive);
-        btn.classList.toggle('text-[#E2B764]', isActive);
+        btn.classList.toggle('bg-[#102E32]', isActive);
+        btn.classList.toggle('text-[#D5F36B]', isActive);
         btn.classList.toggle('bg-transparent', !isActive);
-        btn.classList.toggle('text-[#0B1215]', !isActive);
+        btn.classList.toggle('text-[#102E32]', !isActive);
       });
     };
 
@@ -403,7 +403,7 @@ export function initOmnioEdgeMotion() {
   });
 
   // =========================================================================
-  // 5. Instant Split Curtain ("EditorialBeforeAfter" Trace Report)
+  // 5. Instant Split Curtain ("EditorialBeforeAfter" Monthly Performance Report)
   // =========================================================================
   document.querySelectorAll<HTMLElement>('[data-split-curtain]').forEach((curtain) => {
     const handle = curtain.querySelector<HTMLElement>('[data-split-handle]');
@@ -596,7 +596,7 @@ export function initOmnioEdgeMotion() {
         if (!trig || !panel) return;
 
         row.classList.toggle('is-open', open);
-        row.classList.toggle('bg-[#EFE6D8]', open);
+        row.classList.toggle('bg-[#EAE5D8]/75', open);
         trig.setAttribute('aria-expanded', open ? 'true' : 'false');
 
         if (open) {
@@ -677,200 +677,7 @@ export function initOmnioEdgeMotion() {
   }
 
   // =========================================================================
-  // 7. Interactive UAE Margin & Growth Edge Estimator (#estimator)
-  // =========================================================================
-  const estimator = document.querySelector<HTMLElement>('[data-edge-estimator]');
-  if (estimator) {
-    const revInput = estimator.querySelector<HTMLInputElement>('[data-est-revenue]');
-    const spendInput = estimator.querySelector<HTMLInputElement>('[data-est-spend]');
-    const revLabel = estimator.querySelector<HTMLElement>('[data-est-revenue-label]');
-    const spendLabel = estimator.querySelector<HTMLElement>('[data-est-spend-label]');
-    const setupBtns = Array.from(estimator.querySelectorAll<HTMLButtonElement>('[data-est-setup]'));
-
-    const section = estimator.closest('section') || document;
-    const marginEl = section.querySelector<HTMLElement>('[data-est-margin]');
-    const leakageEl = section.querySelector<HTMLElement>('[data-est-leakage]');
-    const paybackEl = section.querySelector<HTMLElement>('[data-est-payback]');
-    const setupBadge = section.querySelector<HTMLElement>('[data-est-setup-badge]');
-    const sendBtn = section.querySelector<HTMLButtonElement>('[data-est-send]');
-
-    type SetupMode = 'multi-agency' | 'in-house' | 'starting-fresh';
-    const setupProfiles: Record<SetupMode, { label: string; leakage: number; revLift: number; spendWaste: number; paybackDays: number }> = {
-      'multi-agency': { label: 'Multiple Agencies', leakage: 24, revLift: 0.145, spendWaste: 0.24, paybackDays: 58 },
-      'in-house': { label: 'In-House + Freelancers', leakage: 18, revLift: 0.11, spendWaste: 0.18, paybackDays: 72 },
-      'starting-fresh': { label: 'Starting Fresh', leakage: 12, revLift: 0.085, spendWaste: 0.12, paybackDays: 45 },
-    };
-
-    let currentSetup: SetupMode = 'multi-agency';
-    const counterState = { margin: 714000, leakage: 24, payback: 58 };
-    let estRaf = 0;
-
-    const formatAed = (val: number, plusAtMax = false) => {
-      const formatted = `AED ${Math.round(val).toLocaleString('en-US')}`;
-      return plusAtMax ? `${formatted}+` : formatted;
-    };
-
-    const syncSliderTrack = (input: HTMLInputElement | null) => {
-      if (!input) return;
-      const min = Number(input.min || 0);
-      const max = Number(input.max || 100);
-      const val = Number(input.value || 0);
-      const pct = ((val - min) / Math.max(max - min, 1)) * 100;
-      input.style.setProperty('--range-pct', `${pct.toFixed(1)}%`);
-    };
-
-    const computeTargets = () => {
-      const rev = Number(revInput?.value || 350000);
-      const spend = Number(spendInput?.value || 45000);
-      const profile = setupProfiles[currentSetup];
-      const annualRecoverable = Math.round(((rev * profile.revLift + spend * profile.spendWaste) * 12) / 1000) * 1000;
-      const spendRatioBoost = Math.min(8, Math.round((spend / Math.max(rev, 1)) * 28));
-      const leakagePct = Math.min(36, Math.max(9, profile.leakage + (spendRatioBoost - 3)));
-      const paybackDays = Math.max(30, Math.min(95, Math.round(profile.paybackDays - (spend / 250000) * 10)));
-
-      if (revLabel) revLabel.textContent = formatAed(rev, rev >= 2000000);
-      if (spendLabel) spendLabel.textContent = formatAed(spend);
-      if (setupBadge) setupBadge.textContent = profile.label;
-
-      syncSliderTrack(revInput);
-      syncSliderTrack(spendInput);
-
-      return { rev, spend, profile, annualRecoverable, leakagePct, paybackDays };
-    };
-
-    const renderOutputs = () => {
-      if (marginEl) marginEl.textContent = formatAed(counterState.margin);
-      if (leakageEl) leakageEl.textContent = `${Math.round(counterState.leakage)}%`;
-      if (paybackEl) paybackEl.textContent = `${Math.round(counterState.payback)} Days`;
-    };
-
-    const recalculate = (animate = true) => {
-      const { annualRecoverable, leakagePct, paybackDays } = computeTargets();
-      cancelAnimationFrame(estRaf);
-      if (!animate || reducedMotion) {
-        counterState.margin = annualRecoverable;
-        counterState.leakage = leakagePct;
-        counterState.payback = paybackDays;
-        renderOutputs();
-        return;
-      }
-
-      const startMargin = counterState.margin;
-      const startLeakage = counterState.leakage;
-      const startPayback = counterState.payback;
-      const startTime = performance.now();
-      const duration = 380;
-
-      const step = (now: number) => {
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - t, 4);
-        counterState.margin = startMargin + (annualRecoverable - startMargin) * eased;
-        counterState.leakage = startLeakage + (leakagePct - startLeakage) * eased;
-        counterState.payback = startPayback + (paybackDays - startPayback) * eased;
-        renderOutputs();
-        if (t < 1) estRaf = requestAnimationFrame(step);
-      };
-      estRaf = requestAnimationFrame(step);
-    };
-
-    const updateSetupButtons = (activeMode: SetupMode) => {
-      setupBtns.forEach((btn) => {
-        const isSelected = btn.getAttribute('data-est-setup') === activeMode;
-        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        btn.classList.toggle('bg-[#111315]', isSelected);
-        btn.classList.toggle('text-[#FAF8F5]', isSelected);
-        btn.classList.toggle('border-[#111315]', isSelected);
-        btn.classList.toggle('bg-[#FAF8F5]', !isSelected);
-        btn.classList.toggle('text-[#111315]', !isSelected);
-        btn.classList.toggle('border-hairline', !isSelected);
-      });
-    };
-
-    const onInput = () => recalculate(true);
-    revInput?.addEventListener('input', onInput);
-    spendInput?.addEventListener('input', onInput);
-    cleanups.push(() => {
-      revInput?.removeEventListener('input', onInput);
-      spendInput?.removeEventListener('input', onInput);
-      cancelAnimationFrame(estRaf);
-    });
-
-    setupBtns.forEach((btn) => {
-      const onSetupClick = () => {
-        const mode = btn.getAttribute('data-est-setup') as SetupMode | null;
-        if (!mode || !setupProfiles[mode]) return;
-        currentSetup = mode;
-        updateSetupButtons(mode);
-        recalculate(true);
-      };
-      btn.addEventListener('click', onSetupClick);
-      cleanups.push(() => btn.removeEventListener('click', onSetupClick));
-    });
-
-    // Skip eager load-time layout/style recalculation; sync once near viewport or on interaction
-    let estSynced = false;
-    const syncEstimatorOnce = () => {
-      if (estSynced) return;
-      estSynced = true;
-      recalculate(false);
-    };
-    if ('IntersectionObserver' in window) {
-      const estObs = new IntersectionObserver(
-        (entries) => {
-          if (entries[0]?.isIntersecting) {
-            estObs.disconnect();
-            syncEstimatorOnce();
-          }
-        },
-        { rootMargin: '350px' }
-      );
-      estObs.observe(estimator);
-      cleanups.push(() => estObs.disconnect());
-    }
-
-    const onSendClick = () => {
-      const { rev, spend, profile, annualRecoverable, leakagePct, paybackDays } = computeTargets();
-      const formEl = document.getElementById('edgeAuditForm') as HTMLFormElement | null;
-      const successPanel = document.getElementById('formSuccessPanel');
-      const challengeBox = document.getElementById('contactChallenge') as HTMLTextAreaElement | null;
-      const contactSection = document.getElementById('contact');
-
-      if (formEl && formEl.classList.contains('hidden')) {
-        formEl.classList.remove('hidden');
-        successPanel?.classList.add('hidden');
-      }
-
-      if (challengeBox) {
-        challengeBox.value =
-          `UAE Edge Estimator Snapshot:\n` +
-          `• Monthly Revenue: ${formatAed(rev, rev >= 2000000)}\n` +
-          `• Monthly Marketing & Tech Spend: ${formatAed(spend)}\n` +
-          `• Current Setup: ${profile.label}\n` +
-          `• Forecasted Recoverable Margin: ${formatAed(annualRecoverable)}/yr (~${leakagePct}% leakage, ~${paybackDays}-day payback)\n\n` +
-          `Primary priorities / notes: `;
-        challengeBox.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-
-      if (contactSection) {
-        const lenisRef = (window as Window & { __omnioLenis?: { scrollTo?: (el: HTMLElement, opts?: object) => void } }).__omnioLenis;
-        if (lenisRef && typeof lenisRef.scrollTo === 'function') {
-          lenisRef.scrollTo(contactSection, { offset: -84 });
-        } else {
-          contactSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-        }
-        setTimeout(() => {
-          const nameInput = document.getElementById('contactName') as HTMLInputElement | null;
-          nameInput?.focus({ preventScroll: true });
-        }, 420);
-      }
-    };
-
-    sendBtn?.addEventListener('click', onSendClick);
-    cleanups.push(() => sendBtn?.removeEventListener('click', onSendClick));
-  }
-
-  // =========================================================================
-  // 8. Editorial + / − FAQ Accordion (#faq)
+  // 7. Editorial + / − FAQ Accordion (#faq)
   // =========================================================================
   document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
     const items = Array.from(group.querySelectorAll<HTMLElement>('[data-faq-item]'));

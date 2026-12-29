@@ -49,8 +49,8 @@ export function buildConsultationInvite(input: ConsultationCalendarPayload) {
 
   const summary = `OmnioEdge 30-Min Growth Consultation — ${input.name}`;
   const location =
-    input.format === 'Dubai Office'
-      ? 'OmnioEdge Executive Studio, Dubai, United Arab Emirates'
+    input.format === 'In-Person (Ajman / By Arrangement)'
+      ? `By arrangement (${siteConfig.legalName}, ${siteConfig.uaeAddress})`
       : input.format === 'Google Meet Video'
       ? 'Google Meet Video (Link sent via Seemant)'
       : `Phone Call (${input.phone})`;

@@ -46,11 +46,21 @@ const seo = constructMetadata(
 );
 
 const pathParts = slug.split('/');
-const breadcrumbs = pathParts.map((part: string, idx: number) => {
-  const url = '/' + pathParts.slice(0, idx + 1).join('/') + '/';
-  const name = part.charAt(0).toUpperCase() + part.slice(1).replace(/-/g, ' ');
-  return { name, url };
-});
+const breadcrumbs =
+  type === 'industry'
+    ? [{ name: data.name || slug, url: `/${slug}/` }]
+    : type === 'location'
+    ? [{ name: data.city ? `${data.city}, ${data.country}` : slug, url: `/${slug}/` }]
+    : type === 'programme'
+    ? [
+        { name: 'Services', url: '/services/' },
+        { name: data.title || slug, url: `/${slug}/` },
+      ]
+    : pathParts.map((part: string, idx: number) => {
+        const url = '/' + pathParts.slice(0, idx + 1).join('/') + '/';
+        const name = part.charAt(0).toUpperCase() + part.slice(1).replace(/-/g, ' ');
+        return { name, url };
+      });
 
 const industryFaqs = type === 'industry'
   ? [
@@ -60,7 +70,7 @@ const industryFaqs = type === 'industry'
       },
       {
         question: 'How long before measurable pipeline or margin gains appear?',
-        answer: 'Paid acquisition, CRM automation, and checkout improvements deploy within 2 to 4 weeks, while organic search and AI search (GEO) authority typically compound across 60 to 120 days.',
+        answer: 'Paid acquisition, CRM automation, and checkout improvements deploy within 2 to 4 weeks, while organic search and AI search (GEO) authority typically compound across 3 to 6 months.',
       },
       {
         question: 'Do we keep full ownership of all technology, ad accounts, and customer data?',
@@ -77,7 +87,7 @@ const locationFaqs = type === 'location'
       },
       {
         question: `How are ${data.city} engagements scoped and structured?`,
-        answer: 'Every engagement opens with a 14-day Edge Audit and transitions into a fixed written Omni Plan specifying deliverables and milestones upfront—no open-ended agency retainers.',
+        answer: 'Every engagement opens with a 14-day Edge Audit and transitions into a fixed written scope plan specifying deliverables and milestones upfront—no open-ended agency retainers.',
       },
       {
         question: 'Who executes specialist technical infrastructure or AI workflows?',

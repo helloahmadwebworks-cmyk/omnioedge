@@ -1,0 +1,103 @@
+---
+// FreeAuditSteps.astro - Calm 3-step explanation of how the free website audit works
+import { siteConfig } from '../../lib/site-config';
+
+const steps = [
+  {
+    num: '01',
+    title: 'Send your website URL',
+    detail: 'Fill in your name, website URL, and WhatsApp or email. It takes about 30 seconds. No brief or sales call needed upfront.',
+    meta: '30 seconds',
+  },
+  {
+    num: '02',
+    title: 'We review it properly',
+    detail: 'Seemant checks how your site loads on mobile, whether buyers can find you on Google and AI search, and where enquiries are slipping through.',
+    meta: 'Human review',
+  },
+  {
+    num: '03',
+    title: 'Get a short written review',
+    detail: 'Within 48 hours you receive plain-English notes on the top fixes, ranked by impact. Hand them to your team, or ask us for a fixed-scope quote.',
+    meta: 'Within 48 hours',
+  },
+];
+---
+
+<section
+  id="how-it-works"
+  class="bg-[#102E32] text-[#F4F1E8] py-24 lg:py-32 border-b border-[#729B96]/25 overflow-x-clip"
+>
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#729B96]/30">
+      <div class="max-w-[740px] space-y-4">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D5F36B] m-0">
+          How the free audit works
+        </p>
+        <h2
+          class="font-serif font-medium tracking-[-0.02em] !text-[#F4F1E8] m-0"
+          style="font-size: clamp(1.95rem, 3.4vw, 2.95rem); line-height: 1.1;"
+        >
+          Start small. <em class="italic font-normal text-[#D5F36B]">Earn the next step.</em>
+        </h2>
+        <p class="font-sans text-[17.5px] leading-[1.65] text-[#F4F1E8]/84 max-w-[58ch] m-0">
+          Before asking you to sign a website build or monthly retainer, we show you clearly what is slowing enquiries down today.
+        </p>
+      </div>
+
+      <span class="font-sans text-[13px] font-semibold uppercase tracking-[0.1em] text-[#D5F36B] shrink-0">
+        Free &middot; No call required
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#729B96]/30 border border-[#729B96]/30 rounded-[4px] overflow-hidden">
+      {steps.map((step) => (
+        <article class="bg-[#102E32] p-8 sm:p-10 flex flex-col justify-between gap-8">
+          <div class="space-y-5">
+            <div class="flex items-baseline justify-between gap-4 border-b border-[#729B96]/25 pb-4">
+              <span class="font-serif italic text-[42px] leading-none text-[#D5F36B] tabular-figures">
+                {step.num}
+              </span>
+              <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#729B96]">
+                {step.meta}
+              </span>
+            </div>
+
+            <h3 class="font-serif text-[25px] font-medium leading-[1.2] !text-[#F4F1E8] m-0">
+              {step.title}
+            </h3>
+
+            <p class="font-sans text-[16px] leading-[1.68] text-[#F4F1E8]/84 m-0">
+              {step.detail}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-2">
+      <p class="font-sans text-[15.5px] text-[#F4F1E8]/80 m-0 max-w-[56ch]">
+        What you get: a short written review of your site’s speed, search visibility, and conversion leaks within 48 hours.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 shrink-0">
+        <a
+          href="#contact"
+          class="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#D5F36B] text-[#102E32] border border-[#D5F36B] px-6 py-3 font-sans text-[15px] font-semibold hover:bg-[#E4FA94] transition-colors whitespace-nowrap"
+        >
+          Get my free website audit &rarr;
+        </a>
+        <a
+          href={siteConfig.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-[#729B96] text-[#F4F1E8] px-5 py-3 font-sans text-[15px] font-semibold hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors whitespace-nowrap"
+        >
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -126,6 +126,7 @@ export interface ArticleData {
   featuredImage?: string;
   relatedDivisionSlug?: string;
   relatedDivisionTitle?: string;
+  sources?: Array<{ label: string; url?: string }>;
   seo: SEOData;
 }
 

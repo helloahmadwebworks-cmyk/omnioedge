@@ -35,7 +35,7 @@ function buildCapability(spec: ExpandedSpec): ServiceData {
       { problem: spec.problemTitle, solution: spec.problemSolution },
       {
         problem: 'Disconnected Agency Handoffs & Hidden Retainers',
-        solution: 'Delivered under fixed written scope with plain-language Trace Reporting connecting technical activity directly to commercial yield.'
+        solution: 'Delivered under fixed written scope with plain-language monthly reporting connecting technical activity directly to commercial yield.'
       },
       {
         problem: 'Loss of Asset Ownership & Vendor Lock-In',
@@ -45,10 +45,10 @@ function buildCapability(spec: ExpandedSpec): ServiceData {
     deliverables: spec.deliverables,
     technologies: spec.technologies,
     process: [
-      { phase: 'STAGE 01', title: 'Edge Audit', desc: 'Studying unit economics, buyer friction, and technical constraints across your business.', output: '1-Page Edge Map' },
-      { phase: 'STAGE 02', title: 'Omni Plan', desc: 'Fixing exact scope, written deliverables, named contributors, and total price upfront.', output: 'Fixed Scope Agreement' },
+      { phase: 'STAGE 01', title: 'Edge Audit', desc: 'Studying unit economics, buyer friction, and technical constraints across your business.', output: 'Written Diagnostic' },
+      { phase: 'STAGE 02', title: 'Written Scope Plan', desc: 'Fixing exact scope, written deliverables, named contributors, and total price upfront.', output: 'Fixed Scope Agreement' },
       { phase: 'STAGE 03', title: 'Build', desc: 'Hands-on implementation governed directly by Seemant with in-house and named technical specialists.', output: 'Production System' },
-      { phase: 'STAGE 04', title: 'Trace Report', desc: 'Monthly source-to-revenue reporting tying investment cleanly to verified commercial accounts.', output: 'Monthly Trace Report' }
+      { phase: 'STAGE 04', title: 'Monthly Report', desc: 'Monthly source-to-revenue reporting tying investment cleanly to verified commercial accounts.', output: 'Monthly Performance Report' }
     ],
     faqs: [
       { question: spec.faqQuestion, answer: spec.faqAnswer }
@@ -178,14 +178,14 @@ const expandedSpecs: ExpandedSpec[] = [
     summary: 'Disciplined paid social and video acquisition across Meta (Instagram & Facebook), TikTok, and YouTube—measured strictly against net contribution margin and verified sales rather than platform ROAS.',
     valueProposition: 'Creative fatigue and broad targeting waste thousands in UAE ad spend. We pair crisp commercial video angles with strict server-side CAPI tracking and landed margin reporting.',
     problemTitle: 'Rising CPMs & Inflated Platform ROAS Claims',
-    problemSolution: 'We implement server-side Conversion APIs (CAPI) reconciled against your real CRM orders and return rates in the monthly Trace Report.',
+    problemSolution: 'We implement server-side Conversion APIs (CAPI) reconciled against your real CRM orders and return rates in the Monthly Performance Report.',
     deliverables: ['Server-Side Meta & TikTok CAPI Tracking', 'Commercial Creative & Hook Testing Matrix', 'Audience Cohort & Margin Attribution', 'Landing Page Funnel Alignment'],
     technologies: ['Meta Business Suite', 'TikTok Ads Manager', 'Google Tag Manager Server-Side', 'GA4'],
     relatedIndustries: ['Retail & Ecommerce', 'Luxury & Jewellery', 'Hospitality'],
     seoTitle: 'Meta, TikTok & YouTube Performance Ads Dubai | OmnioEdge',
     seoDescription: 'Performance advertising across Meta, TikTok, and YouTube in Dubai anchored to server-side attribution and verified net margin.',
     faqQuestion: 'How do you stop ad platforms from over-reporting conversions?',
-    faqAnswer: 'We deploy server-side conversion deduplication and cross-check every reported conversion against cleared invoices and net courier deliveries inside your Trace Report.'
+    faqAnswer: 'We deploy server-side conversion deduplication and cross-check every reported conversion against cleared invoices and net courier deliveries inside your Monthly Performance Report.'
   },
   {
     slug: 'bilingual-arabic-english-seo-campaigns',
@@ -324,7 +324,7 @@ const expandedSpecs: ExpandedSpec[] = [
     seoTitle: 'GITEX, Gulfood & Exhibition Branding Dubai | OmnioEdge',
     seoDescription: 'Exhibition stand branding, trade show collateral, and digital lead capture systems for GITEX, Gulfood, and Dubai trade events.',
     faqQuestion: 'Do you connect exhibition stand graphics to digital lead tracking?',
-    faqAnswer: 'Yes. Every booth display integrates clean QR or NFC touchpoints that capture prospect enquiries directly into your CRM and Trace Report.'
+    faqAnswer: 'Yes. Every booth display integrates clean QR or NFC touchpoints that capture prospect enquiries directly into your CRM and Monthly Performance Report.'
   },
   {
     slug: 'founder-thought-leadership-linkedin',
@@ -372,38 +372,38 @@ const expandedSpecs: ExpandedSpec[] = [
     slug: 'power-bi-looker-executive-dashboards',
     parentCategory: 'mobile-apps-software',
     title: 'Power BI, Looker Studio & Executive Analytics Dashboards',
-    shortDesc: 'Power BI consultant Dubai unifying live sales, inventory, and ad spend telemetry.',
+    shortDesc: 'Power BI consultant Dubai unifying live sales, inventory, and ad spend reporting.',
     category: 'Software Development & Automation',
     eyebrow: 'PRACTICE 04 / BUSINESS INTELLIGENCE',
     summary: 'Led by senior Power BI consultant capacity in Dubai, we architect executive analytics dashboards across Power BI and Looker Studio—reconciling marketing spend, CRM pipeline, ERP inventory, and true net margin.',
     valueProposition: 'Making commercial decisions on delayed spreadsheets or biased ad platform dashboards leaks capital. One trusted daily command view aligns leadership.',
     problemTitle: 'Conflicting Numbers Across Marketing, CRM & Finance',
     problemSolution: 'We automate clean ETL pipelines joining GA4, ad accounts, CRM, and Odoo/Zoho Books into reconciled Power BI models.',
-    deliverables: ['Custom Power BI / Looker Studio Workspace', 'Automated Marketing-to-Margin Data Model', 'Executive Mobile & Desktop Scorecards', 'Automated Trace Report Snapshot Scheduling'],
+    deliverables: ['Custom Power BI / Looker Studio Workspace', 'Automated Marketing-to-Margin Data Model', 'Executive Mobile & Desktop Scorecards', 'Automated Monthly Performance Report Scheduling'],
     technologies: ['Microsoft Power BI', 'Google Looker Studio', 'BigQuery', 'SQL / Python ETL'],
     relatedIndustries: ['Retail & Ecommerce', 'Distribution & Trading', 'Financial Services'],
     seoTitle: 'Power BI Consultant Dubai & Analytics Dashboards | OmnioEdge',
     seoDescription: 'Senior Power BI consultant in Dubai and Looker Studio dashboard engineering connecting ERP, CRM, and marketing ROI.',
     isPopular: true,
     faqQuestion: 'Can Power BI combine our Odoo or Zoho ERP data directly with Meta and Google Ads spend?',
-    faqAnswer: 'Yes. We build automated connectors that blend accounting/ERP order records with ad spend and website telemetry so you see verified net margin daily.'
+    faqAnswer: 'Yes. We build automated connectors that blend accounting/ERP order records with ad spend and website analytics so you see verified net margin daily.'
   },
   {
     slug: 'whatsapp-ai-sales-support-agents',
     parentCategory: 'mobile-apps-software',
-    title: 'AI Chatbots & Voice Qualification Agents',
-    shortDesc: 'Knowledge-grounded AI chatbots, web & WhatsApp agents, and voice qualification built into your CRM.',
+    title: 'WhatsApp Chatbot UAE',
+    shortDesc: 'Source-grounded WhatsApp and web AI chatbots with fast human handover and CRM booking.',
     category: 'Software Development & Automation',
-    eyebrow: 'PRACTICE 04 / AI CHATBOTS & VOICE AGENTS',
-    summary: 'Custom AI chatbots across web, WhatsApp Business API, and voice channels—grounded strictly on your verified price lists, capabilities, and policies to answer buyer questions in Arabic & English, qualify intent, and book calls directly into your CRM.',
-    valueProposition: 'UAE buyers expect instant, accurate replies across WhatsApp and web chat outside business hours. Disciplined AI chatbots and voice qualification agents prevent lead leakage without sounding robotic or inventing policies.',
+    eyebrow: 'PRACTICE 04 / WHATSAPP & WEB AI CHATBOTS',
+    summary: 'WhatsApp Chatbot UAE built on official WhatsApp Business API and grounded strictly in your approved price lists, FAQs, and policies — answering buyer questions in English and Arabic, qualifying intent, and handing off cleanly to your team.',
+    valueProposition: 'UAE buyers expect quick, accurate replies on WhatsApp even outside office hours. A source-grounded chatbot answers common questions cleanly, stays inside your brand voice, and hands complex or high-value enquiries straight to a human with full context.',
     problemTitle: 'Unanswered Enquiries During Evening & Weekend Peak Hours',
-    problemSolution: 'Our RAG-grounded AI chatbots and voice qualification agents resolve routine product and pricing questions rapidly in Arabic & English, capture structured details, and hand off warm leads cleanly to your sales team.',
-    deliverables: ['Website, WhatsApp & Voice AI Chatbot Architecture', 'Official WhatsApp Business API Provisioning', 'Strict RAG Knowledge Base Guardrails (Zero Hallucinations)', 'Live CRM & Calendar Booking Handover'],
+    problemSolution: 'Our WhatsApp and web chatbots respond within seconds from your approved documents only, capture key details, and route warm enquiries directly into Odoo, Zoho, HubSpot, or your sales team WhatsApp.',
+    deliverables: ['Official WhatsApp Business API & Web Chat Setup', 'Interactive Flow Preview & Brand-Voice Calibration', 'Source-Grounded RAG Guardrails (Approved Docs Only)', 'Human Handover Rules & CRM Booking Sync'],
     technologies: ['WhatsApp Business API', 'OpenAI / Claude APIs', 'Voice AI Pipelines', 'Vector RAG', 'CRM Webhooks'],
     relatedIndustries: ['Retail & Ecommerce', 'Real Estate', 'Consultants & Advisory', 'Distribution & Trading'],
-    seoTitle: 'AI Chatbots & Voice Qualification Agents UAE | OmnioEdge',
-    seoDescription: 'Custom software development for knowledge-grounded web, WhatsApp AI chatbots, and voice qualification agents connected to UAE CRMs.',
+    seoTitle: 'WhatsApp Chatbot UAE | AI Sales & Support Agents — OmnioEdge',
+    seoDescription: 'WhatsApp Chatbot UAE built on official Meta Business API. Source-grounded answers from approved docs, brand-voice tuning, and clean human handover.',
     isPopular: true,
     faqQuestion: 'Will the AI chatbot or voice agent invent pricing or policy answers?',
     faqAnswer: 'No. We enforce strict Retrieval-Augmented Generation (RAG) guardrails so your AI chatbot only references approved documents and pricing matrices, escalating edge cases smoothly to human staff.'
@@ -498,7 +498,7 @@ const expandedSpecs: ExpandedSpec[] = [
     summary: 'Structured social media marketing and executive channel governance across LinkedIn, Instagram, TikTok, and X for UAE brands—pairing clear commercial positioning with bilingual English/Arabic publishing and measurable funnel attribution.',
     valueProposition: 'Random posting chases vanity impressions without building authority. We run disciplined editorial calendars anchored to buyer education and direct inquiry capture.',
     problemTitle: 'Generic Templates & Unmeasured Social Retainers',
-    problemSolution: 'Every content pillar maps to product margin, buyer objections, and direct CRM attribution inside your monthly Trace Report.',
+    problemSolution: 'Every content pillar maps to product margin, buyer objections, and direct CRM attribution inside your Monthly Performance Report.',
     deliverables: ['Monthly Bilingual Editorial Calendar', 'Platform-Native Reels, Carousels & LinkedIn Posts', 'Community Management & DM Qualification SOPs', 'Channel-Level Inquiry & Pipeline Attribution'],
     technologies: ['Instagram & Meta Business Suite', 'LinkedIn Company & Founder Workflows', 'TikTok Creative Studio', 'Trace CRM Tagging'],
     relatedIndustries: ['Retail & Ecommerce', 'Luxury & Jewellery', 'Real Estate', 'Professional Services'],
@@ -506,7 +506,7 @@ const expandedSpecs: ExpandedSpec[] = [
     seoDescription: 'Commercial social media marketing in Dubai and the UAE connecting executive storytelling and bilingual content directly to qualified leads.',
     isPopular: true,
     faqQuestion: 'How do you connect social media activity to actual business inquiries?',
-    faqAnswer: 'Every campaign pairs platform-native storytelling with tracked landing pathways and conversational DM/WhatsApp handoffs logged inside your monthly Trace Report.'
+    faqAnswer: 'Every campaign pairs platform-native storytelling with tracked landing pathways and conversational DM/WhatsApp handoffs logged inside your Monthly Performance Report.'
   },
   {
     slug: 'product-photography-studio',

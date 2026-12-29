@@ -3,14 +3,13 @@
 import { Image } from 'astro:assets';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Hero from '../sections/Hero.astro';
-import ProcessTimeline from '../sections/ProcessTimeline.astro';
-import ComparisonMatrix from '../sections/ComparisonMatrix.astro';
 import RelatedCapabilitiesSectors from '../sections/RelatedCapabilitiesSectors.astro';
 import QuickAnswerBox from '../sections/QuickAnswerBox.astro';
 import StickyJumpNav from '../sections/StickyJumpNav.astro';
 import FAQ from '../sections/FAQ.astro';
 import ContactSection from '../sections/ContactSection.astro';
 import WhatsAppMarketingTemplate from './WhatsAppMarketingTemplate.astro';
+import WhatsAppChatbotModules from './WhatsAppChatbotModules.astro';
 import { getDivisionPhoto, generalPhotos } from '../../lib/media/photography';
 import { buildFAQSchema } from '../../lib/seo/schema';
 import type { ServiceData, SEOData } from '../../types/content';
@@ -48,12 +47,12 @@ const isSoftwareOrAiService = service.parentCategory === 'mobile-apps-software';
 const costIntentFaq = isWebOrCommerceService
   ? {
       question: 'How is website architecture scoped in the UAE at OmnioEdge?',
-      answer: 'Every website or store build is scoped in writing after our initial Edge Audit rather than billed through vague hourly retainers. Your Omni Plan specifies exact pages, integrations, and milestone dates upfront.'
+      answer: 'Every website or store build is scoped in writing after our initial Edge Audit rather than billed through vague hourly retainers. Your written scope plan specifies exact pages, integrations, and milestone dates upfront.'
     }
   : isSearchService
   ? {
-      question: 'How do you structure SEO, GEO & SXO consulting versus generic retainers?',
-      answer: 'We avoid rigid monthly link quotas. Technical fixes, bilingual search priorities, AI citation structure, and commercial content are written upfront and measured plainly in our monthly Trace Report.'
+      question: 'How do you structure Google and AI search work versus generic retainers?',
+      answer: 'We avoid rigid monthly link quotas. Technical fixes, bilingual search priorities, AI citation structure, and commercial content are written upfront and measured plainly in our Monthly Performance Report.'
     }
   : {
       question: `How is ${service.title} scoped and structured?`,
@@ -68,7 +67,7 @@ const uaeBuyerFaqs = [
   },
   {
     question: 'What expectations do you set around timelines and ROI?',
-    answer: 'Technical architecture fixes, page speed upgrades, and conversion workflows deploy within weeks. Competitive search rankings and regional AI citation traction compound over 3 to 6 months. Both are documented plainly in your monthly Trace Report.'
+    answer: 'Technical architecture fixes, page speed upgrades, and conversion workflows deploy within weeks. Competitive search rankings and regional AI citation traction compound over 3 to 6 months. Both are documented plainly in your Monthly Performance Report.'
   },
   {
     question: 'Who handles delivery and technical execution?',
@@ -85,7 +84,7 @@ const combinedSchemas = [
 const quickAnswerText = isWebOrCommerceService
   ? `${service.title} built for UAE and GCC conversion: connecting mobile checkout speed (Tabby, Tamara, Apple Pay), clean SEO structure, and CRM tracking under one team. Builds typically launch in 4–10 weeks under fixed written scope.`
   : isSearchService
-  ? `${service.title} uniting technical Google health, Generative Engine Optimisation (GEO), bilingual Arabic and English buyer intent, and landing conversion (SXO). Paid campaigns bring enquiries within 14–21 days while organic search and AI citations compound over 3–6 months.`
+  ? `${service.title} uniting technical Google health, Google and AI search visibility (SEO, AEO, and GEO), bilingual Arabic and English buyer intent, and landing conversion. Paid campaigns bring enquiries within 14–21 days while organic search and AI citations compound over 3–6 months.`
   : isHostingOrCloudService
   ? `${service.title} running strictly on isolated cloud infrastructure (never oversold shared cPanel servers). Includes Managed WordPress staging, WAF protection, UAE PDPL alignment, and daily backups so campaigns never go down under load.`
   : isBrandOrCreativeService
@@ -108,8 +107,8 @@ const jumpItems = [
   { label: 'Quick Answer', href: '#quick-answer' },
   { label: 'Commercial Scope', href: '#vendor-trap' },
   { label: 'Deliverables', href: '#deliverables-scope' },
-  { label: 'Governance Comparison', href: '#comparison' },
-  { label: 'Process & FAQ', href: '#faq' },
+  ...(service.slug === 'whatsapp-ai-sales-support-agents' ? [{ label: 'Live Demo & Use Cases', href: '#chatbot-showcase' }] : []),
+  { label: 'FAQ', href: '#faq' },
 ];
 ---
 
@@ -124,8 +123,8 @@ const jumpItems = [
     supportingText={service.summary}
     primaryCtaText={service.ctaButtonText || 'Start with an Edge Audit'}
     primaryCtaLink="#contact"
-    secondaryCtaText="Review Delivery Method"
-    secondaryCtaLink="#process"
+    secondaryCtaText="Chat on WhatsApp"
+    secondaryCtaLink="https://wa.me/971551556206"
     image={heroPhoto.image}
     imageAlt={heroPhoto.alt}
     imageEyebrow="DUBAI, ABU DHABI, SHARJAH & RIYADH"
@@ -154,7 +153,7 @@ const jumpItems = [
             The Fragmented Vendor Trap
           </p>
           <h2 class="arch-heading !text-[clamp(1.75rem,3.4vw,2.65rem)] m-0">
-            Why standalone {service.title.toLowerCase()} underperforms.
+            Why standalone {service.title.toLowerCase()} falls short.
           </h2>
         </div>
 
@@ -210,7 +209,7 @@ const jumpItems = [
             What your team receives in writing.
           </h2>
           <p class="font-sans text-[#3F434B] text-[17.5px] leading-[1.68] max-w-[54ch] m-0">
-            Technical architecture upgrades and conversion workflows ship within weeks; competitive regional search and AI citation gains compound over 3 to 6 months. Every deliverable transfers cleanly into your company ownership and connects to a monthly plain-language Trace Report.
+            Technical architecture upgrades and conversion workflows ship within weeks; competitive regional search and AI citation gains compound over 3 to 6 months. Every deliverable transfers cleanly into your company ownership and connects to a plain-language Monthly Performance Report.
           </p>
 
           {service.deliverables && service.deliverables.length > 0 && (
@@ -279,10 +278,11 @@ const jumpItems = [
     </div>
   </section>
 
-  <!-- 3. Agency vs Whole-Business Partner Matrix -->
-  <ComparisonMatrix />
+  {service.slug === 'whatsapp-ai-sales-support-agents' && (
+    <WhatsAppChatbotModules />
+  )}
 
-  <ProcessTimeline phases={service.process} />
+  <!-- 3. Comparison & Process tables live exclusively on /how-we-work/ -->
 
   <!-- 4. Buyer-Intent FAQ with FAQPage JSON-LD -->
   <FAQ eyebrow="BUYER-INTENT QUESTIONS &bull; UAE & GCC" title="Direct answers before you commit." faqs={mergedFaqs} />

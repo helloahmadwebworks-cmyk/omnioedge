@@ -11,7 +11,7 @@ export const BOOKING_TIME_SLOTS = [
 export const BOOKING_FORMATS = [
   'Google Meet Video',
   'Phone Call',
-  'Dubai Office',
+  'In-Person (Ajman / By Arrangement)',
 ] as const;
 
 export const contactFormSchema = z
@@ -37,19 +37,24 @@ export const contactFormSchema = z
     const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrim);
     const isPhoneValid = (emailTrim.length >= 6 && /[0-9]{6,}/.test(emailTrim.replace(/[^0-9]/g, ''))) || (phoneTrim.length >= 6 && /[0-9]{6,}/.test(phoneTrim.replace(/[^0-9]/g, '')));
 
-    if (val.formType === 'real-estate' || val.formType === 'advisory' || val.formType === 'ecommerce') {
+    if (
+      val.formType === 'audit' ||
+      val.formType === 'real-estate' ||
+      val.formType === 'advisory' ||
+      val.formType === 'ecommerce'
+    ) {
       if (!isEmailValid && !isPhoneValid) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ['email'],
-          message: 'Please enter a valid work email or WhatsApp number.',
+          message: 'Please enter a valid WhatsApp number or email address.',
         });
       }
     } else if (!isEmailValid) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['email'],
-        message: 'Please enter a valid institutional or business email address.',
+        message: 'Please enter a valid email address.',
       });
     }
   });

@@ -15,7 +15,7 @@ export const CORE_SERVICE_CANONICAL_PATHS = new Set<string>([
   'services/hosting-cloud-care/managed-cloud-edge-hosting',
 
   // Division 02: Search, AI Visibility & Growth (4 in /services + /ecommerce/marketplace-qcommerce)
-  'services/digital-marketing-seo/technical-seo-audit',
+  'services/seo-services-dubai',
   'services/digital-marketing-seo/google-ads-ppc',
   'services/digital-marketing-seo/whatsapp-email-lifecycle-marketing',
   'services/digital-marketing-seo/whatsapp-marketing',
@@ -54,10 +54,12 @@ const CONSOLIDATED_SERVICE_CANONICAL_MAP: Record<string, string> = {
   'continuous-digital-care': '/services/hosting-cloud-care/managed-cloud-edge-hosting/',
   'managed-hosting-uae-pdpl-compliance': '/services/hosting-cloud-care/managed-cloud-edge-hosting/',
 
-  // Merged Search (SEO, GEO, AEO, SXO, AIO) & Paid
-  'local-international-seo': '/services/digital-marketing-seo/technical-seo-audit/',
-  'geo-ai-search-optimization': '/services/digital-marketing-seo/technical-seo-audit/',
-  'bilingual-arabic-english-seo-campaigns': '/services/digital-marketing-seo/technical-seo-audit/',
+  // Merged Search (Google and AI search) & Paid
+  'technical-seo-audit': '/services/seo-services-dubai/',
+  'seo-services-dubai': '/services/seo-services-dubai/',
+  'local-international-seo': '/services/seo-services-dubai/',
+  'geo-ai-search-optimization': '/services/seo-services-dubai/',
+  'bilingual-arabic-english-seo-campaigns': '/services/seo-services-dubai/',
   'meta-tiktok-youtube-advertising': '/services/digital-marketing-seo/google-ads-ppc/',
   'abm-b2b-outbound-systems': '/services/digital-marketing-seo/',
   'app-store-optimisation-aso': '/services/digital-marketing-seo/',

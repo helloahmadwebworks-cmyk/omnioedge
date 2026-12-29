@@ -69,11 +69,11 @@ export const divisionPhotos: Record<string, { image: ImageMetadata; alt: string 
   },
   'digital-marketing-seo': {
     image: searchMarketing,
-    alt: 'Search intelligence, answer-engine visibility, and attribution telemetry',
+    alt: 'Search intelligence, answer-engine visibility, and attribution reporting',
   },
   'hosting-cloud-care': {
     image: cloudInfrastructure,
-    alt: 'Cloudflare edge infrastructure, security hardening, and telemetry monitoring',
+    alt: 'Cloudflare edge infrastructure, security hardening, and uptime monitoring',
   },
 };
 

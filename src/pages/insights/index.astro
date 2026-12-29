@@ -1,5 +1,5 @@
 ---
-// src/pages/insights/index.astro - Edge Notes Sector Teardown Hub
+// src/pages/insights/index.astro - Insights & Sector Teardown Hub
 import { Image } from 'astro:assets';
 import MarketingLayout from '../../layouts/MarketingLayout.astro';
 import Hero from '../../components/sections/Hero.astro';
@@ -9,8 +9,7 @@ import { constructMetadata } from '../../lib/seo/metadata';
 import { generalPhotos, resolvePhoto } from '../../lib/media/photography';
 
 const articles = await cmsClient.getArticles();
-const flagshipTeardowns = articles.slice(0, 4);
-const researchMonographs = articles.slice(4);
+const flagshipTeardowns = articles;
 
 const insightTabs = [
   { id: 'all', label: 'All Insights' },
@@ -23,19 +22,19 @@ const insightTabs = [
 
 const seo = constructMetadata(
   {
-    title: 'Edge Notes | UAE Commercial Growth Insights — OmnioEdge',
+    title: 'Insights | UAE Commercial Growth Analysis — OmnioEdge',
     description: 'Commercial teardowns for UAE and GCC founders covering ecommerce margin leakage, B2B distribution portals, fragmented agency costs, and GEO/AI search authority.',
   },
   'insights'
 );
 
-const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
+const breadcrumbs = [{ name: 'Insights', url: '/insights/' }];
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs}>
   <!-- Editorial Hero -->
   <Hero
-    eyebrow="EDGE NOTES • UAE & GCC SECTOR TEARDOWNS"
+    eyebrow="INSIGHTS • UAE & GCC SECTOR TEARDOWNS"
     headline="Sharp thinking on commercial growth."
     italicHeadline="Zero agency fluff."
     supportingText="Field notes and commercial teardowns written from sixteen years operating across UAE retail, ecommerce, distribution, and technology."
@@ -112,8 +111,8 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
                 </div>
               </a>
 
-              <div class="flex items-center justify-between font-mono text-[12px] text-[#5C5E63] mb-3">
-                <span>{art.readingTime}</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-sans text-[13px] text-[#202B2B]/70 mb-3">
+                <span>By <strong class="text-[#102E32] font-semibold">{art.author}</strong> &middot; {art.readingTime}</span>
                 <span>{art.publishedAt}</span>
               </div>
 
@@ -143,43 +142,6 @@ const breadcrumbs = [{ name: 'Edge Notes', url: '/insights/' }];
               )}
             </div>
           </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Technical & Architectural Monographs -->
-  <section class="py-20 lg:py-24 bg-canvas border-t border-hairline" data-insight-monographs>
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
-      <div class="max-w-[760px] mb-12">
-        <span class="arch-eyebrow block mb-3">
-          TECHNICAL &amp; DESIGN MONOGRAPHS
-        </span>
-        <h2 class="arch-heading !text-3xl sm:!text-4xl">
-          Engineering, headless commerce, and semantic search foundations.
-        </h2>
-      </div>
-
-      <div class="border-t border-b border-hairline divide-y divide-hairline">
-        {researchMonographs.map((art) => (
-          <div class="py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline group">
-            <div class="lg:col-span-3 font-mono text-xs text-ember-dot font-medium">
-              {art.essayNo} &bull; {art.readingTime}
-            </div>
-            <div class="lg:col-span-6">
-              <h3 class="font-display text-xl text-ink font-semibold tracking-[-0.02em] leading-snug group-hover:text-ember-dot transition-colors m-0">
-                <a href={`/perspectives/${art.slug}/`}>{art.title}</a>
-              </h3>
-            </div>
-            <div class="lg:col-span-3 lg:text-right">
-              <a 
-                href={`/perspectives/${art.slug}/`}
-                class="arch-link"
-              >
-                Read Study &rarr;
-              </a>
-            </div>
-          </div>
         ))}
       </div>
     </div>

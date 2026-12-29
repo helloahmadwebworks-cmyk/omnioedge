@@ -1,35 +1,38 @@
 ---
-// FaqSection.astro - Two-Column Editorial Index FAQ with + / - Typographic Toggles (1:1 synced with FAQPage JSON-LD)
+// FaqSection.astro - Plain Buyer-Friendly Q&A Accordion (1:1 synced with FAQPage JSON-LD)
 import { homeFaqs } from '../../lib/cms/home-faqs';
 ---
 
-<section id="faq" class="bg-[#F5EFE4] py-20 lg:py-28 border-b border-[#0B1215]/16 overflow-x-clip">
+<section id="faq" class="bg-[#F4F1E8] text-[#102E32] py-24 lg:py-28 border-b border-[#102E32]/14 overflow-x-clip">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-      <!-- Left Sticky Editorial Index -->
-      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4" data-reveal>
-        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
-          Governance Index
+      <!-- Left Sticky Column -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+          Questions &amp; answers
         </p>
-        <h2 class="arch-heading m-0">
-          Questions on scope, timelines, and <em class="font-serif-editorial italic font-normal text-[#D94E1F]">ownership.</em>
+        <h2
+          class="font-serif font-medium tracking-[-0.02em] text-[#102E32] m-0"
+          style="font-size: clamp(1.95rem, 3.2vw, 2.75rem); line-height: 1.1;"
+        >
+          Plain answers before you <em class="italic font-normal text-[#2A5C57]">reach out.</em>
         </h2>
-        <p class="font-sans text-[17.5px] leading-[1.68] text-[#3F434B] max-w-[40ch] m-0">
-          Direct answers to what UAE founders and managing directors examine before signing an Edge Audit or fixed-scope build.
+        <p class="font-sans text-[16.5px] leading-[1.65] text-[#202B2B]/80 max-w-[38ch] m-0">
+          Cost, timelines, who actually builds the work, and what arrives in your free 48-hour review.
         </p>
         <div class="pt-2">
           <a
             href="#contact"
-            class="arch-link"
+            class="inline-flex items-center gap-1.5 font-sans text-[15px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-[6px] hover:text-[#2A5C57] transition-colors"
           >
-            Ask a specific question directly &rarr;
+            Get my free website audit &rarr;
           </a>
         </div>
       </div>
 
-      <!-- Right Classic Hairline Index Accordion with Clean + / - Toggles -->
-      <div class="lg:col-span-8 divide-y divide-[#111315]/14 border-y border-[#111315]/16" data-faq-group>
+      <!-- Right Accordion -->
+      <div class="lg:col-span-8 divide-y divide-[#102E32]/14 border-y border-[#102E32]/16" data-faq-group>
         {homeFaqs.map((item, idx) => {
           const isFirst = idx === 0;
           return (
@@ -38,20 +41,20 @@ import { homeFaqs } from '../../lib/cms/home-faqs';
                 type="button"
                 data-faq-trigger
                 aria-expanded={isFirst ? 'true' : 'false'}
-                class="w-full min-h-[60px] py-6 flex items-baseline justify-between gap-6 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F]"
+                class="w-full min-h-[60px] py-6 flex items-baseline justify-between gap-6 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102E32]"
               >
                 <span class="flex items-baseline gap-4 min-w-0">
-                  <span class="font-mono text-[13px] text-[#5C5E63] tabular-figures shrink-0">
+                  <span class="font-sans text-[13px] font-semibold text-[#2A5C57] tabular-figures shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span class="font-display text-[18px] md:text-[20px] font-semibold leading-[1.4] text-[#111315] group-hover:text-[#D94E1F] transition-colors">
+                  <span class="font-serif text-[20px] md:text-[22px] font-medium leading-[1.35] text-[#102E32] group-hover:text-[#2A5C57] transition-colors">
                     {item.q}
                   </span>
                 </span>
 
                 <span
                   aria-hidden="true"
-                  class="shrink-0 w-6 h-6 flex items-center justify-center relative text-[#111315] group-hover:text-[#D94E1F] transition-colors"
+                  class="shrink-0 w-6 h-6 flex items-center justify-center relative text-[#102E32] group-hover:text-[#2A5C57] transition-colors"
                 >
                   <span class="block w-3.5 h-[1.5px] bg-current"></span>
                   <span
@@ -67,15 +70,15 @@ import { homeFaqs } from '../../lib/cms/home-faqs';
                 style={isFirst ? 'height: auto; opacity: 1;' : 'height: 0px; opacity: 0; overflow: hidden;'}
               >
                 {isFirst ? (
-                  <div class="pb-7 pl-9 sm:pl-10 pr-2 md:pr-12">
-                    <p class="font-sans text-[17px] leading-[1.7] text-[#3F434B] m-0">
+                  <div class="pb-7 pl-9 sm:pl-10 pr-2 md:pr-10">
+                    <p class="font-sans text-[16.5px] leading-[1.7] text-[#202B2B]/84 m-0">
                       {item.a}
                     </p>
                   </div>
                 ) : (
                   <template data-faq-tpl>
-                    <div class="pb-7 pl-9 sm:pl-10 pr-2 md:pr-12">
-                      <p class="font-sans text-[17px] leading-[1.7] text-[#3F434B] m-0">
+                    <div class="pb-7 pl-9 sm:pl-10 pr-2 md:pr-10">
+                      <p class="font-sans text-[16.5px] leading-[1.7] text-[#202B2B]/84 m-0">
                         {item.a}
                       </p>
                     </div>

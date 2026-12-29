@@ -70,15 +70,16 @@ export function getFourPillars(): FourPillarDivision[] {
       number: '02',
       id: 'search-marketing',
       slug: 'digital-marketing-seo',
-      shortTitle: 'SEO, GEO, AEO, SXO, AIO · Ads · Marketplaces',
+      shortTitle: 'SEO, AEO & GEO · Ads · Marketplaces',
       title: 'Search, AI Visibility & Growth',
       overviewHref: '/services/digital-marketing-seo/',
-      lead: 'Unified SEO, GEO, AEO, SXO & AIO visibility alongside targeted Google/Meta acquisition, Amazon & Noon marketplace growth, and WhatsApp/email retention.',
+      lead: 'Unified SEO, AEO & GEO visibility alongside targeted Google/Meta acquisition, Amazon & Noon marketplace growth, and WhatsApp/email retention.',
       image: getDivisionPhoto('digital-marketing-seo').image,
       imageAlt: getDivisionPhoto('digital-marketing-seo').alt,
       services: [
-        pickService('digital-marketing-seo', 'technical-seo-audit', {
-          name: 'SEO, GEO, AEO, SXO & AIO (Search & AI Visibility)',
+        pickService('digital-marketing-seo', 'seo-services-dubai', {
+          name: 'SEO Services Dubai (Google & AI Search)',
+          customHref: '/services/seo-services-dubai/',
         }),
         pickService('digital-marketing-seo', 'google-ads-ppc', {
           name: 'Paid Search & Social Advertising',

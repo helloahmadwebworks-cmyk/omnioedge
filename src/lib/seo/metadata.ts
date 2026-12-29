@@ -11,7 +11,7 @@ export function constructMetadata(customSeo: Partial<SEOData>, defaultPath: stri
     description: customSeo.description || 'Whole-business growth partner in Dubai and the UAE uniting commercial strategy, corporate web, technical SEO, and applied AI. Start with an Edge Audit.',
     canonical: canonicalUrl,
     ogType: customSeo.ogType || 'website',
-    ogImage: customSeo.ogImage || `${siteUrl}/images/editorial-fallback.jpg`,
+    ogImage: customSeo.ogImage || `${siteUrl}/images/omnioedge-og.png`,
     noindex: customSeo.noindex || false,
   };
 }
