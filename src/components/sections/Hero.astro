@@ -1,5 +1,5 @@
 ---
-// Hero.astro - Calm Split-Curtain Comparison Hero (#F4F1E8 Warm Porcelain vs #102E32 Obsidian Teal) + Inner Hero
+// Hero.astro - Sculpted Brushed-Brass & Obsidian-Teal Mechanical Watch Comparison Matrix + Inner Hero
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { generalPhotos, resolvePhoto } from '../../lib/media/photography';
@@ -43,50 +43,146 @@ const resolvedImage: ImageMetadata = typeof image === 'string' ? resolvePhoto(im
 const comparisonRows = [
   {
     num: '01',
-    leftTitle: 'Word-of-mouth & sporadic leads',
-    leftDesc: 'Growth depends on luck rather than a system.',
-    leftTag: 'Random pipeline',
-    rightTag: 'Steady demand',
-    rightTitle: 'Consistent enquiries from search & ads',
-    rightDesc: 'Google, AI answers, ads, and pages working together.',
+    alignedTitle: 'Consistent enquiries from search & ads',
+    alignedDesc: 'Google, AI answers, campaigns, and landing pages working together.',
+    disconnectedTitle: 'Word-of-mouth & sporadic leads',
+    disconnectedDesc: 'Growth depends on luck rather than a repeatable system.',
   },
   {
     num: '02',
-    leftTitle: 'Blurred positioning & low trust',
-    leftDesc: 'Buyers struggle to see why to choose you.',
-    leftTag: 'Generic look',
-    rightTag: 'Clear trust',
-    rightTitle: 'Clear messaging & earned credibility',
-    rightDesc: 'Plain value framing and proof that reassure buyers.',
+    alignedTitle: 'Clear messaging & earned credibility',
+    alignedDesc: 'Plain value framing and verified proof that reassure serious buyers.',
+    disconnectedTitle: 'Blurred positioning & low trust',
+    disconnectedDesc: 'Buyers struggle to see why you are distinct or safe to choose.',
   },
   {
     num: '03',
-    leftTitle: 'Leaky conversion & slow follow-up',
-    leftDesc: 'Enquiries slip away before a real reply.',
-    leftTag: 'Missed enquiries',
-    rightTag: 'Fast follow-up',
-    rightTitle: 'Focused pages & quick response',
-    rightDesc: 'Fast mobile journeys, clean forms, proper routing.',
+    alignedTitle: 'Focused pages & quick response',
+    alignedDesc: 'Faster mobile journeys, clean forms, and enquiries routed properly.',
+    disconnectedTitle: 'Leaky conversion & slow follow-up',
+    disconnectedDesc: 'Traffic and enquiries slip before turning into real conversations.',
   },
   {
     num: '04',
-    leftTitle: 'Five vendors & manual handoffs',
-    leftDesc: 'Separate developers, ads, and design teams.',
-    leftTag: 'Vendor silos',
-    rightTag: 'One team',
-    rightTitle: 'One team owning the build',
-    rightDesc: 'Web, search, content, and automation in one plan.',
+    alignedTitle: 'One team owning the build',
+    alignedDesc: 'Web, search, content, and automation managed under one written plan.',
+    disconnectedTitle: 'Five vendors & manual handoffs',
+    disconnectedDesc: 'Separate developers, ad buyers, and designers who never talk.',
   },
   {
     num: '05',
-    leftTitle: 'Impressions with no clear return',
-    leftDesc: 'Monthly reports with no link to enquiries.',
-    leftTag: 'Vague reports',
-    rightTag: 'Plain numbers',
-    rightTitle: 'Straight answers on what works',
-    rightDesc: 'Clear weekly updates tied to real enquiries.',
+    alignedTitle: 'Straight answers on what works',
+    alignedDesc: 'Clear weekly updates and transparent reporting tied to real enquiries.',
+    disconnectedTitle: 'Impressions with no clear return',
+    disconnectedDesc: 'Busy monthly reports with no clear link to actual enquiries.',
   },
 ];
+
+// Build-time precision spur gear, spoke & helical spring generators (zero runtime JS)
+function buildGearPath(
+  cx: number,
+  cy: number,
+  teeth: number,
+  outerR: number,
+  rootR: number,
+  toothRatio = 0.44
+): string {
+  const step = (Math.PI * 2) / teeth;
+  const pts: string[] = [];
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step;
+    const halfTooth = step * toothRatio * 0.5;
+    const slope = step * 0.095;
+    const p1 = a - halfTooth - slope;
+    const p2 = a - halfTooth + slope * 0.24;
+    const p3 = a + halfTooth - slope * 0.24;
+    const p4 = a + halfTooth + slope;
+    const cmd = i === 0 ? 'M' : 'L';
+    pts.push(`${cmd}${(cx + rootR * Math.cos(p1)).toFixed(2)},${(cy + rootR * Math.sin(p1)).toFixed(2)}`);
+    pts.push(`L${(cx + outerR * Math.cos(p2)).toFixed(2)},${(cy + outerR * Math.sin(p2)).toFixed(2)}`);
+    pts.push(`L${(cx + outerR * Math.cos(p3)).toFixed(2)},${(cy + outerR * Math.sin(p3)).toFixed(2)}`);
+    pts.push(`L${(cx + rootR * Math.cos(p4)).toFixed(2)},${(cy + rootR * Math.sin(p4)).toFixed(2)}`);
+  }
+  return `${pts.join('')}Z`;
+}
+
+function buildSpokes(cx: number, cy: number, count: number, innerR: number, outerR: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = (i * Math.PI * 2) / count - Math.PI / 2;
+    return {
+      x1: (cx + innerR * Math.cos(angle)).toFixed(2),
+      y1: (cy + innerR * Math.sin(angle)).toFixed(2),
+      x2: (cx + outerR * Math.cos(angle)).toFixed(2),
+      y2: (cy + outerR * Math.sin(angle)).toFixed(2),
+    };
+  });
+}
+
+function buildCoilSpringPath(length: number, coils: number, amp: number, horizontal: boolean): string {
+  const seg = length / coils;
+  const parts: string[] = [];
+  if (horizontal) {
+    parts.push(`M0,${amp}`);
+    for (let i = 0; i < coils; i++) {
+      const x1 = (i * seg + seg * 0.25).toFixed(1);
+      const x2 = (i * seg + seg * 0.75).toFixed(1);
+      const xEnd = ((i + 1) * seg).toFixed(1);
+      parts.push(`L${x1},2 L${x2},${amp * 2 - 2} L${xEnd},${amp}`);
+    }
+  } else {
+    parts.push(`M${amp},0`);
+    for (let i = 0; i < coils; i++) {
+      const y1 = (i * seg + seg * 0.25).toFixed(1);
+      const y2 = (i * seg + seg * 0.75).toFixed(1);
+      const yEnd = ((i + 1) * seg).toFixed(1);
+      parts.push(`L2,${y1} L${amp * 2 - 2},${y2} L${amp},${yEnd}`);
+    }
+  }
+  return parts.join(' ');
+}
+
+function buildLinearTicks(count: number, length: number, vertical: boolean) {
+  const step = length / (count - 1);
+  return Array.from({ length: count }, (_, i) => {
+    const pos = (i * step).toFixed(1);
+    const major = i % 5 === 0;
+    if (vertical) {
+      return { pos, major };
+    }
+    return { pos, major };
+  });
+}
+
+// Gears
+const mainLeverWheel = buildGearPath(68, 68, 28, 64, 56, 0.42);
+const mainLeverSpokes = buildSpokes(68, 68, 8, 18, 49);
+const topLeftSubGear = buildGearPath(26, 26, 16, 24, 19.5, 0.44);
+const topLeftSubSpokes = buildSpokes(26, 26, 5, 7, 16);
+const topRightSmallGear = buildGearPath(19, 19, 12, 17.5, 14, 0.45);
+const bayFarLeftGear = buildGearPath(24, 24, 14, 22, 17.5, 0.46);
+const bayFarLeftSpokes = buildSpokes(24, 24, 5, 6, 14);
+const bayRightGear = buildGearPath(24, 24, 16, 22, 17.5, 0.44);
+const bayRightSpokes = buildSpokes(24, 24, 6, 6, 14);
+
+const outerBigGear = buildGearPath(68, 68, 24, 64, 55, 0.42);
+const outerBigSpokes = buildSpokes(68, 68, 6, 16, 48);
+const outerMedGear = buildGearPath(46, 46, 18, 42, 35.5, 0.44);
+const outerMedSpokes = buildSpokes(46, 46, 6, 12, 30);
+
+const rowLeftGear = buildGearPath(28, 28, 18, 26.5, 22.8, 0.44);
+const rowRightSubGear = buildGearPath(20, 20, 12, 18.5, 14.8, 0.46);
+const rowRightSubSpokes = buildSpokes(20, 20, 5, 5.5, 12);
+
+const railPeekGear = buildGearPath(22, 22, 14, 20, 16, 0.44);
+
+// Springs & calibration ticks
+const hSpringPath = buildCoilSpringPath(62, 8, 10, true);
+const vSpringPath = buildCoilSpringPath(66, 9, 9, false);
+const plaqueTicks = buildLinearTicks(16, 62, false);
+const gaugeTicks = buildLinearTicks(9, 44, true);
+
+// Rivet counts along vertical inner brass rails
+const sideRivets = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 ---
 
 {collage ? (
@@ -94,9 +190,9 @@ const comparisonRows = [
     id="top"
     class="relative w-full bg-[#F4F1E8] text-[#102E32] pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20 border-b border-[#102E32]/14 overflow-x-clip"
   >
-    <div class="max-w-[1180px] mx-auto px-5 sm:px-8 space-y-9">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-8 space-y-8 sm:space-y-10">
 
-      {/* Centered Editorial Opening Above Curtain Card */}
+      {/* Centered Editorial Opening Above Watch Assembly */}
       <div class="text-center max-w-[880px] mx-auto space-y-5">
         <p class="font-sans text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0 mx-auto">
           Got a website but no enquiries?
@@ -113,7 +209,6 @@ const comparisonRows = [
           We fix your website, help you show up on Google, Bing, and AI search, and run your social media&mdash;in one straightforward monthly plan built around real calls and WhatsApp messages.
         </p>
 
-        {/* Single Clear Primary CTA + 90-Day Secondary Link */}
         <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-6">
           <a
             href="#contact"
@@ -133,177 +228,454 @@ const comparisonRows = [
         <p class="font-sans text-[13.5px] text-[#202B2B]/75 m-0 mx-auto max-w-[58ch]">
           Free written review of your site’s speed, search visibility, and conversion leaks within 48&nbsp;hours. No call required.
         </p>
-
-        {/* Mobile Pill Toggle (Disconnected / Aligned) */}
-        <div class="flex md:hidden justify-center pt-1">
-          <div
-            class="inline-flex items-center rounded-full border border-[#102E32]/20 bg-[#EAE5D8] p-1 gap-1"
-            role="group"
-            aria-label="Toggle Disconnected vs Aligned comparison view"
-          >
-            <button
-              type="button"
-              data-curtain-toggle="disconnected"
-              aria-pressed="false"
-              class="rounded-full px-4 py-1.5 font-sans text-[13px] font-semibold text-[#102E32] bg-transparent border-0 cursor-pointer transition-colors"
-            >
-              Disconnected
-            </button>
-            <button
-              type="button"
-              data-curtain-toggle="aligned"
-              aria-pressed="true"
-              class="rounded-full px-4 py-1.5 font-sans text-[13px] font-semibold bg-[#102E32] text-[#D5F36B] border-0 cursor-pointer transition-colors"
-            >
-              Aligned
-            </button>
-          </div>
-        </div>
       </div>
 
-      {/* Interactive Split Curtain Card (CSS Grid Overlap ensures BOTH layers share exact height — zero Row 05 clipping) */}
+      {/* ===================================================================
+          SCULPTED BRUSHED-BRASS & OBSIDIAN-TEAL MECHANICAL COMPARISON MATRIX
+          =================================================================== */}
       <div
-        data-hero-split
-        data-cursor="DRAG"
-        class="relative grid grid-cols-1 w-full rounded-[16px] border border-[#102E32]/18 overflow-hidden select-none bg-[#F4F1E8]"
-        style="touch-action: pan-y;"
+        data-watch-matrix
+        data-mode="aligned"
+        class="mech-matrix relative mx-auto w-full max-w-[1040px] pt-8 sm:pt-12 pb-2"
       >
-        {/* LAYER 1 (LEFT REVEALED): WARM PORCELAIN #F4F1E8 — DISCONNECTED */}
-        <div class="col-start-1 row-start-1 relative z-10 w-full flex flex-col bg-[#F4F1E8] text-[#102E32]">
-          <div class="px-5 sm:px-8 h-[64px] shrink-0 border-b border-[#102E32]/14 flex items-center justify-between gap-4">
-            <span class="inline-flex items-center gap-2 rounded-full border border-[#102E32]/16 bg-[#EAE5D8] px-3.5 py-1.5 font-sans text-[13px] font-semibold text-[#102E32]">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-[#102E32] shrink-0">
-                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
-              <span>Disconnected &amp; Reactive</span>
-            </span>
+        {/* Shared SVG metallic gradients (tiny defs, zero external requests) */}
+        <svg width="0" height="0" class="absolute overflow-hidden pointer-events-none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mech-brass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F1E5C4" />
+              <stop offset="30%" stop-color="#CBB381" />
+              <stop offset="58%" stop-color="#EADCB6" />
+              <stop offset="85%" stop-color="#A88E5B" />
+              <stop offset="100%" stop-color="#7F693F" />
+            </linearGradient>
+            <linearGradient id="mech-bronze-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#C7AE7D" />
+              <stop offset="50%" stop-color="#9A8152" />
+              <stop offset="100%" stop-color="#6B5836" />
+            </linearGradient>
+            <linearGradient id="mech-steel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E7E4DA" />
+              <stop offset="48%" stop-color="#B9B5A8" />
+              <stop offset="100%" stop-color="#7C7A70" />
+            </linearGradient>
+            <linearGradient id="mech-lever-shaft" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7A653E" />
+              <stop offset="36%" stop-color="#F1E5C4" />
+              <stop offset="70%" stop-color="#C4AA78" />
+              <stop offset="100%" stop-color="#5E4C2B" />
+            </linearGradient>
+            <radialGradient id="mech-citrus-face" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#EAFC9D" />
+              <stop offset="58%" stop-color="#D5F36B" />
+              <stop offset="100%" stop-color="#A4C43E" />
+            </radialGradient>
+          </defs>
+        </svg>
 
-            <span class="hidden md:inline-block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#202B2B]/65">
-              Drag to compare
-            </span>
-          </div>
+        {/* 1. TOP CONTROL ASSEMBLY BAR */}
+        <div class="relative z-30 mx-auto w-full max-w-[920px] px-1 sm:px-4">
+          <div class="mech-top-bar relative rounded-[10px] p-[6px] sm:p-[8px]">
+            {/* Corner brass rivets */}
+            <span class="mech-rivet top-[4px] left-[4px]" aria-hidden="true"></span>
+            <span class="mech-rivet top-[4px] right-[4px]" aria-hidden="true"></span>
+            <span class="mech-rivet bottom-[4px] left-[4px]" aria-hidden="true"></span>
+            <span class="mech-rivet bottom-[4px] right-[4px]" aria-hidden="true"></span>
 
-          <div class="flex-1 grid grid-rows-5 divide-y divide-[#102E32]/12">
-            {comparisonRows.map((row) => (
-              <div class="px-5 sm:px-8 py-5 pb-6 md:py-5 md:pb-5 min-h-[112px] md:min-h-[96px] flex items-center">
-                <div class="w-full md:grid md:grid-cols-12 md:gap-6 md:items-center">
-                  <div class="md:col-span-7 pr-2 md:pr-4 space-y-1">
-                    <div class="flex items-baseline gap-2.5">
-                      <span class="font-sans text-[12px] font-semibold text-[#2A5C57] tabular-figures shrink-0">
-                        {row.num}
-                      </span>
-                      <div class="font-sans text-[16px] font-semibold text-[#102E32] leading-snug">
-                        {row.leftTitle}
-                      </div>
-                    </div>
-                    <p class="font-sans text-[15px] text-[#202B2B]/80 leading-relaxed m-0 pl-6">
-                      {row.leftDesc}
-                    </p>
-                  </div>
+            {/* Recessed dark Obsidian-Teal gear bay */}
+            <div class="mech-top-bay relative rounded-[6px] px-2.5 sm:px-4 py-2.5 sm:py-3">
 
-                  <div class="hidden md:flex md:col-span-5 justify-end">
-                    <span class="inline-flex items-center rounded-[4px] border border-dashed border-[#102E32]/30 bg-[#EAE5D8]/75 px-3 py-1 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#202B2B]/80">
-                      {row.leftTag}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* LAYER 2 (RIGHT REVEALED via clip-path): OBSIDIAN TEAL #102E32 */}
-        <div
-          data-hero-curtain-top
-          aria-hidden="false"
-          class="col-start-1 row-start-1 pointer-events-none relative z-20 w-full flex flex-col bg-[#102E32] text-[#F4F1E8]"
-          style="clip-path: inset(0 0 0 var(--split, 55%)); will-change: clip-path;"
-        >
-          <div class="px-5 sm:px-8 h-[64px] shrink-0 border-b border-[#729B96]/30 flex items-center justify-between gap-4">
-            <span class="hidden md:inline-block font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96]">
-              Illustrative comparison &middot; One connected team
-            </span>
-
-            <span class="inline-flex items-center gap-2 rounded-full border border-[#D5F36B]/50 bg-[#0D2529] px-3.5 py-1.5 font-sans text-[13px] font-semibold text-[#F4F1E8] md:ml-auto">
-              <span class="w-2 h-2 rounded-full bg-[#D5F36B] inline-block shrink-0" aria-hidden="true"></span>
-              <span>Aligned With OmnioEdge</span>
-            </span>
-          </div>
-
-          <div class="flex-1 grid grid-rows-5 divide-y divide-[#729B96]/25">
-            {comparisonRows.map((row) => (
-              <div class="px-5 sm:px-8 py-5 pb-6 md:py-5 md:pb-5 min-h-[112px] md:min-h-[96px] flex items-center">
-                <div class="w-full md:grid md:grid-cols-12 md:gap-6 md:items-center">
-                  <div class="hidden md:flex md:col-span-5 items-center gap-3">
-                    <span class="inline-flex items-center rounded-[4px] border border-[#729B96]/45 bg-[#0D2529] px-3 py-1 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#D5F36B] tabular-figures">
-                      {row.num} &middot; {row.rightTag}
-                    </span>
-                  </div>
-
-                  <div class="md:col-span-7 pl-0 md:pl-2 space-y-1">
-                    <div class="flex items-start gap-2.5">
-                      <span
-                        class="mt-0.5 w-4 h-4 rounded-full bg-[#D5F36B] text-[#102E32] inline-flex items-center justify-center shrink-0"
-                        aria-hidden="true"
-                      >
-                        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M3 8.5l3.5 3.5 6.5-7" />
-                        </svg>
-                      </span>
-                      <div class="font-sans text-[16px] font-semibold text-[#F4F1E8] leading-snug">
-                        {row.rightTitle}
-                      </div>
-                    </div>
-                    <p class="font-sans text-[15px] text-[#F4F1E8]/85 leading-relaxed m-0 pl-6 lg:whitespace-nowrap">
-                      {row.rightDesc}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 2px VERTICAL DIVIDER + #D5F36B DIGITAL CITRUS DRAG HANDLE */}
-        <div
-          data-hero-divider
-          class="pointer-events-none absolute inset-0 z-30"
-          style="transform: translate3d(var(--split, 55%), 0, 0); will-change: transform;"
-        >
-          <div class="relative h-full w-full">
-            <div class="absolute top-0 bottom-0 left-0 -translate-x-1/2 w-[2px] bg-[#D5F36B]"></div>
-            <div class="pointer-events-none absolute top-[50%] left-0 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 whitespace-nowrap w-max">
-              <button
-                type="button"
-                data-hero-handle
-                role="slider"
-                aria-label="Compare Disconnected and Reactive state with Aligned With OmnioEdge"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="55"
-                tabindex="0"
-                style="touch-action: none;"
-                class="pointer-events-auto w-11 h-11 rounded-full bg-[#D5F36B] border-2 border-[#102E32] text-[#102E32] cursor-ew-resize inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102E32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D5F36B] hover:scale-105 transition-transform duration-150"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9 17l-5-5 5-5" />
-                  <path d="M15 7l5 5-5 5" />
+              {/* Background decorative gears & horizontal coil spring inside top bay (desktop) */}
+              <div class="pointer-events-none hidden lg:block absolute inset-0 overflow-hidden rounded-[6px]" aria-hidden="true">
+                {/* Far-left dark-teal + brass + ruby gear beside Disconnected plate */}
+                <svg viewBox="0 0 48 48" class="mech-gear mech-g-bay-left absolute left-[10px] top-1/2 -mt-[24px] w-[48px] h-[48px]">
+                  <path d={bayFarLeftGear} fill="#0F3034" stroke="url(#mech-brass-grad)" stroke-width="1.3" />
+                  <circle cx="24" cy="24" r="15" fill="#183F44" stroke="url(#mech-brass-grad)" stroke-width="1.2" />
+                  {bayFarLeftSpokes.map((s) => (
+                    <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#A33D2B" stroke-width="2.4" />
+                  ))}
+                  <circle cx="24" cy="24" r="6" fill="url(#mech-brass-grad)" stroke="#102E32" stroke-width="1" />
+                  <circle cx="24" cy="24" r="2.5" fill="#A33D2B" />
                 </svg>
-              </button>
 
-              <span class="rounded-[3px] bg-[#102E32] border border-[#D5F36B]/55 px-2 py-1 font-sans text-[12px] font-semibold tracking-[0.1em] text-[#D5F36B] leading-none">
-                DRAG
-              </span>
+                {/* Horizontal coil tension spring between left plate and center wheel */}
+                <div class="absolute left-[29%] top-1/2 -mt-[10px] w-[62px] h-[20px] flex items-center">
+                  <svg viewBox="0 0 62 20" class="w-full h-full">
+                    <rect x="0" y="7" width="62" height="6" rx="2" fill="#081C1E" />
+                    <line x1="0" y1="10" x2="62" y2="10" stroke="#A64633" stroke-width="2" />
+                    <path d={hSpringPath} fill="none" stroke="url(#mech-steel-grad)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                {/* Right-side meshing brass gear peeking beside Aligned plate */}
+                <svg viewBox="0 0 48 48" class="mech-gear mech-g-bay-right absolute right-[28%] top-1/2 -mt-[24px] w-[48px] h-[48px] opacity-90">
+                  <path d={bayRightGear} fill="url(#mech-bronze-grad)" stroke="#102E32" stroke-width="1.1" />
+                  <circle cx="24" cy="24" r="14.5" fill="#0B2225" stroke="url(#mech-brass-grad)" stroke-width="1" />
+                  {bayRightSpokes.map((s) => (
+                    <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#C7AE7D" stroke-width="2.4" />
+                  ))}
+                  <circle cx="24" cy="24" r="5" fill="#102E32" stroke="#E6D4AA" stroke-width="1.2" />
+                </svg>
+
+                <svg viewBox="0 0 48 48" class="mech-gear mech-g-bay-far-right absolute right-[10px] top-1/2 -mt-[24px] w-[48px] h-[48px]">
+                  <path d={bayFarLeftGear} fill="#0F3034" stroke="url(#mech-brass-grad)" stroke-width="1.3" />
+                  <circle cx="24" cy="24" r="15" fill="#183F44" stroke="url(#mech-brass-grad)" stroke-width="1.2" />
+                  {bayFarLeftSpokes.map((s) => (
+                    <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#C7AE7D" stroke-width="2.3" />
+                  ))}
+                  <circle cx="24" cy="24" r="6" fill="url(#mech-brass-grad)" stroke="#102E32" stroke-width="1" />
+                  <circle cx="24" cy="24" r="2.2" fill="#D5F36B" class="mech-citrus-jewel" />
+                </svg>
+              </div>
+
+              {/* Central Large Arched Gear Train & 3D Mechanical Lever Arm (exact shared pivot center on all widths) */}
+              <div
+                data-watch-lever-trigger
+                aria-hidden="true"
+                title="Switch comparison mode"
+                class="mech-lever-cluster relative mx-auto mb-2 md:mb-0 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 z-30 w-[166px] h-[94px] md:h-[136px] cursor-pointer select-none flex items-center justify-center"
+              >
+                {/* Upper-left meshing brass gear */}
+                <svg viewBox="0 0 52 52" class="mech-gear mech-g-top-sub-l absolute left-[4px] top-[0px] md:top-[8px] w-[42px] h-[42px] md:w-[50px] md:h-[50px]">
+                  <path d={topLeftSubGear} fill="url(#mech-brass-grad)" stroke="#2F281A" stroke-width="1.1" />
+                  <circle cx="26" cy="26" r="16.5" fill="#0B2225" stroke="url(#mech-brass-grad)" stroke-width="1" />
+                  {topLeftSubSpokes.map((s) => (
+                    <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#D9C395" stroke-width="2.8" />
+                  ))}
+                  <circle cx="26" cy="26" r="6" fill="url(#mech-brass-grad)" stroke="#102E32" stroke-width="1" />
+                </svg>
+
+                {/* Upper-right small meshing gear */}
+                <svg viewBox="0 0 38 38" class="mech-gear mech-g-top-sub-r absolute right-[10px] bottom-[8px] md:bottom-[22px] w-[32px] h-[32px] md:w-[38px] md:h-[38px]">
+                  <path d={topRightSmallGear} fill="url(#mech-bronze-grad)" stroke="#1E1A11" stroke-width="1" />
+                  <circle cx="19" cy="19" r="9.5" fill="#0F2F33" stroke="#E6D4AA" stroke-width="1" />
+                  <circle cx="19" cy="19" r="3.5" fill="#C7AE7D" />
+                </svg>
+
+                {/* Shared dead-center wrapper locking wheel center, lever pivot & cap bolt */}
+                <div class="relative w-[104px] h-[104px] md:w-[136px] md:h-[136px] -mt-[14px] md:mt-0">
+                  <svg viewBox="0 0 136 136" class="mech-gear mech-g-main-wheel w-full h-full">
+                    <path d={mainLeverWheel} fill="url(#mech-brass-grad)" stroke="#2F281A" stroke-width="1.4" />
+                    <circle cx="68" cy="68" r="50" fill="#0E282B" stroke="#E8D8B2" stroke-width="1.5" />
+                    {mainLeverSpokes.map((s) => (
+                      <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="url(#mech-brass-grad)" stroke-width="5.2" />
+                    ))}
+                    <circle cx="68" cy="68" r="21" fill="url(#mech-brass-grad)" stroke="#2F281A" stroke-width="1.4" />
+                    <circle cx="68" cy="68" r="14" fill="#9E8557" stroke="#F1E5C4" stroke-width="1" />
+                    <circle cx="68" cy="68" r="6" fill="#2A2419" />
+                  </svg>
+
+                  {/* 3D Pivoting Knurled Lever Arm */}
+                  <div class="mech-lever-arm absolute left-1/2 bottom-1/2 -mb-[7px] z-30">
+                    <div class="mech-lever-shaft"></div>
+                    <div class="mech-lever-knob"></div>
+                  </div>
+                  {/* Central pivot cap bolt */}
+                  <span class="mech-pivot-cap absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-40" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              {/* Pure ARIA Tablist with ONLY the two engraved nameplate tabs */}
+              <div
+                role="tablist"
+                aria-label="Compare disconnected marketing against aligned OmnioEdge execution"
+                class="relative z-20 grid grid-cols-2 md:grid-cols-[minmax(0,224px)_minmax(0,224px)] justify-between gap-2 sm:gap-3 md:gap-[164px] lg:gap-[220px] items-stretch md:px-2 lg:px-[56px]"
+              >
+                {/* LEFT PLATE: DISCONNECTED & REACTIVE */}
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-disconnected"
+                  aria-selected="false"
+                  aria-controls="panel-disconnected"
+                  tabindex="-1"
+                  data-watch-tab="disconnected"
+                  class="mech-plate mech-plate-left relative min-h-[54px] w-full rounded-[6px] p-[3px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102E32] focus-visible:ring-offset-2"
+                >
+                  <span class="mech-plate-inner mech-plate-inner-left flex items-center justify-center w-full h-full rounded-[4px] px-2.5 sm:px-3 py-2 text-center font-sans text-[12px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.07em] leading-[1.2]">
+                    Disconnected<br />&amp; Reactive
+                  </span>
+                </button>
+
+                {/* RIGHT PLATE: ALIGNED WITH OMNIOEDGE */}
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-aligned"
+                  aria-selected="true"
+                  aria-controls="panel-aligned"
+                  tabindex="0"
+                  data-watch-tab="aligned"
+                  class="mech-plate mech-plate-right relative min-h-[54px] w-full rounded-[6px] p-[3px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5F36B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#102E32]"
+                >
+                  <span class="mech-plate-citrus-halo pointer-events-none absolute -inset-[3px] rounded-[9px]" aria-hidden="true"></span>
+                  <span class="mech-plate-inner mech-plate-inner-right relative z-10 flex items-center justify-center w-full h-full rounded-[4px] px-2.5 sm:px-3 py-2 text-center font-sans text-[12px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.07em] leading-[1.2]">
+                    Aligned With<br />OmnioEdge
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Quiet Single Trust Strip (No competing buttons, no duplicate "16 years") */}
-      <div class="pt-1 text-center font-sans text-[12.5px] font-semibold tracking-[0.1em] uppercase text-[#202B2B]/75">
-        Fixed written scope &middot; Written audit within 48 hours &middot; Full client ownership
+        {/* 2. CENTER RIVETED NAMEPLATE BRIDGE */}
+        <div class="relative z-40 mx-auto -mt-[6px] -mb-[14px] w-fit max-w-[92%] px-2">
+          <div class="mech-plaque relative rounded-[7px] px-5 sm:px-8 pt-2.5 pb-2 text-center">
+            <span class="mech-rivet top-[5px] left-[5px]" aria-hidden="true"></span>
+            <span class="mech-rivet top-[5px] right-[5px]" aria-hidden="true"></span>
+            <span class="mech-rivet bottom-[5px] left-[5px]" aria-hidden="true"></span>
+            <span class="mech-rivet bottom-[5px] right-[5px]" aria-hidden="true"></span>
+
+            <p class="font-sans text-[12px] sm:text-[13.5px] font-bold uppercase tracking-[0.09em] text-[#102E32] leading-[1.2] m-0">
+              Mechanical Comparison Matrix
+            </p>
+
+            {/* Calibration ruler flanking SYSTEM CALIBRATION */}
+            <div class="mt-1 flex items-center justify-center gap-2 sm:gap-3">
+              <svg viewBox="0 0 64 8" class="hidden sm:block w-[64px] h-[8px]" aria-hidden="true">
+                {plaqueTicks.map((t) => (
+                  <line x1={t.pos} y1={t.major ? '0' : '3'} x2={t.pos} y2="8" stroke="#102E32" stroke-opacity="0.65" stroke-width={t.major ? '1.1' : '0.8'} />
+                ))}
+              </svg>
+              <span class="font-sans text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#263638] leading-none whitespace-nowrap">
+                System Calibration
+              </span>
+              <svg viewBox="0 0 64 8" class="hidden sm:block w-[64px] h-[8px]" aria-hidden="true">
+                {plaqueTicks.map((t) => (
+                  <line x1={t.pos} y1={t.major ? '0' : '3'} x2={t.pos} y2="8" stroke="#102E32" stroke-opacity="0.65" stroke-width={t.major ? '1.1' : '0.8'} />
+                ))}
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. MAIN CHASSIS ASSEMBLY (with exterior exposed gears, coil spring, linkage rod & side crown dials) */}
+        <div class="relative mx-auto w-full max-w-[980px]">
+
+          {/* LEFT OUTER EXPOSED GEARS (desktop only) */}
+          <div class="pointer-events-none hidden lg:block absolute -left-[48px] top-[76px] w-[116px] h-[116px] z-0" aria-hidden="true">
+            <svg viewBox="0 0 136 136" class="mech-gear mech-g-outer-tl w-full h-full">
+              <path d={outerBigGear} fill="url(#mech-brass-grad)" stroke="#2F281A" stroke-width="1.3" />
+              <circle cx="68" cy="68" r="49" fill="#F4F1E8" stroke="#7F693F" stroke-width="1.2" />
+              {outerBigSpokes.map((s) => (
+                <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#B89E6E" stroke-width="6" />
+              ))}
+              <circle cx="68" cy="68" r="15" fill="url(#mech-brass-grad)" stroke="#102E32" stroke-width="1.3" />
+            </svg>
+          </div>
+          <div class="pointer-events-none hidden lg:block absolute -left-[42px] bottom-[44px] w-[104px] h-[104px] z-0" aria-hidden="true">
+            <svg viewBox="0 0 136 136" class="mech-gear mech-g-outer-bl w-full h-full">
+              <path d={outerBigGear} fill="url(#mech-bronze-grad)" stroke="#2F281A" stroke-width="1.3" />
+              <circle cx="68" cy="68" r="49" fill="#F4F1E8" stroke="#7F693F" stroke-width="1.2" />
+              {outerBigSpokes.map((s) => (
+                <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#9E8557" stroke-width="6" />
+              ))}
+              <circle cx="68" cy="68" r="15" fill="url(#mech-brass-grad)" stroke="#102E32" stroke-width="1.3" />
+            </svg>
+          </div>
+
+          {/* LEFT OUTER KNURLED CROWN DIAL + TENSION GAUGE (desktop only) */}
+          <div class="pointer-events-none hidden lg:flex items-center absolute -left-[42px] top-1/2 -translate-y-1/2 z-30" aria-hidden="true">
+            <div class="mech-crown-knob w-[24px] h-[54px] rounded-l-[6px]"></div>
+            <div class="mech-crown-neck w-[10px] h-[22px]"></div>
+            <div class="mech-crown-housing w-[28px] h-[108px] rounded-[7px] flex items-center justify-center relative">
+              <div class="mech-gauge-window w-[14px] h-[64px] rounded-[3px] relative overflow-hidden">
+                <svg viewBox="0 0 14 48" class="w-full h-full">
+                  {gaugeTicks.map((t) => (
+                    <line x1={t.major ? '1' : '4'} y1={Number(t.pos) + 2} x2="13" y2={Number(t.pos) + 2} stroke="#102E32" stroke-opacity="0.7" stroke-width={t.major ? '1.1' : '0.7'} />
+                  ))}
+                </svg>
+                <span class="mech-gauge-needle left-0 right-0 h-[3px] bg-[#A33D2B] absolute top-[24px]"></span>
+              </div>
+              <span class="mech-rivet top-[6px] left-1/2 -translate-x-1/2"></span>
+              <span class="mech-rivet bottom-[6px] left-1/2 -translate-x-1/2"></span>
+            </div>
+          </div>
+
+          {/* RIGHT OUTER COIL SPRING, LINKAGE ROD & GEARS (desktop only) */}
+          <div class="pointer-events-none hidden lg:flex flex-col items-center gap-1 absolute -right-[22px] top-[70px] z-0" aria-hidden="true">
+            <span class="w-[18px] h-[8px] rounded-[2px] bg-[#A88E5B] border border-[#2F281A]"></span>
+            <svg viewBox="0 0 18 66" class="w-[18px] h-[66px]">
+              <line x1="9" y1="0" x2="9" y2="66" stroke="#1E2829" stroke-width="2" />
+              <path d={vSpringPath} fill="none" stroke="url(#mech-steel-grad)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+            </svg>
+            <span class="w-[18px] h-[8px] rounded-[2px] bg-[#A88E5B] border border-[#2F281A]"></span>
+          </div>
+          <div class="pointer-events-none hidden lg:flex flex-col items-center absolute -right-[32px] top-[98px] bottom-[90px] z-0" aria-hidden="true">
+            <span class="w-[12px] h-[12px] rounded-full bg-[#CBB381] border border-[#2F281A]"></span>
+            <span class="w-[5px] flex-1 bg-gradient-to-r from-[#87847A] via-[#EAE6DC] to-[#636058] border-x border-[#2F281A]/60"></span>
+            <span class="w-[12px] h-[12px] rounded-full bg-[#CBB381] border border-[#2F281A]"></span>
+          </div>
+          <div class="pointer-events-none hidden lg:block absolute -right-[38px] bottom-[48px] w-[88px] h-[88px] z-0" aria-hidden="true">
+            <svg viewBox="0 0 92 92" class="mech-gear mech-g-outer-br w-full h-full">
+              <path d={outerMedGear} fill="url(#mech-brass-grad)" stroke="#2F281A" stroke-width="1.3" />
+              <circle cx="46" cy="46" r="30" fill="#F4F1E8" stroke="#7F693F" stroke-width="1" />
+              {outerMedSpokes.map((s) => (
+                <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#B89E6E" stroke-width="4.5" />
+              ))}
+              <circle cx="46" cy="46" r="10" fill="url(#mech-brass-grad)" stroke="#102E32" stroke-width="1.1" />
+            </svg>
+          </div>
+
+          {/* RIGHT OUTER KNURLED CROWN DIAL + TENSION GAUGE (desktop only) */}
+          <div class="pointer-events-none hidden lg:flex items-center absolute -right-[42px] top-1/2 -translate-y-1/2 z-30" aria-hidden="true">
+            <div class="mech-crown-housing w-[28px] h-[108px] rounded-[7px] flex items-center justify-center relative">
+              <div class="mech-gauge-window w-[14px] h-[64px] rounded-[3px] relative overflow-hidden">
+                <svg viewBox="0 0 14 48" class="w-full h-full">
+                  {gaugeTicks.map((t) => (
+                    <line x1="1" y1={Number(t.pos) + 2} x2={t.major ? '13' : '10'} y2={Number(t.pos) + 2} stroke="#102E32" stroke-opacity="0.7" stroke-width={t.major ? '1.1' : '0.7'} />
+                  ))}
+                </svg>
+                <span class="mech-gauge-needle-right left-0 right-0 h-[3px] bg-[#A33D2B] absolute top-[24px]"></span>
+              </div>
+              <span class="mech-rivet top-[6px] left-1/2 -translate-x-1/2"></span>
+              <span class="mech-rivet bottom-[6px] left-1/2 -translate-x-1/2"></span>
+            </div>
+            <div class="mech-crown-neck w-[10px] h-[22px]"></div>
+            <div class="mech-crown-knob w-[24px] h-[54px] rounded-r-[6px]"></div>
+          </div>
+
+          {/* HEAVY OUTER BRUSHED-BRASS CHASSIS FRAME */}
+          <div class="mech-outer-chassis relative z-10 rounded-[14px] p-[8px] sm:p-[14px]">
+            {/* Corner Slotted Brass Screws */}
+            <span class="mech-screw mech-screw-tl" aria-hidden="true"></span>
+            <span class="mech-screw mech-screw-tr" aria-hidden="true"></span>
+            <span class="mech-screw mech-screw-bl" aria-hidden="true"></span>
+            <span class="mech-screw mech-screw-br" aria-hidden="true"></span>
+
+            {/* Recessed dark Obsidian-Teal perimeter channel with peeking gears */}
+            <div class="mech-inner-cavity relative rounded-[9px] p-[7px] sm:p-[14px] overflow-hidden">
+              {/* Subtle peeking gears inside the chassis top/bottom perimeter gap */}
+              <svg viewBox="0 0 44 44" class="pointer-events-none hidden sm:block mech-gear mech-g-rail-1 absolute -top-[18px] left-[16%] w-[44px] h-[44px] opacity-80" aria-hidden="true">
+                <path d={railPeekGear} fill="url(#mech-bronze-grad)" stroke="#102E32" stroke-width="1" />
+                <circle cx="22" cy="22" r="8" fill="#102E32" />
+              </svg>
+              <svg viewBox="0 0 44 44" class="pointer-events-none hidden sm:block mech-gear mech-g-rail-2 absolute -top-[16px] right-[18%] w-[44px] h-[44px] opacity-80" aria-hidden="true">
+                <path d={railPeekGear} fill="url(#mech-brass-grad)" stroke="#102E32" stroke-width="1" />
+                <circle cx="22" cy="22" r="8" fill="#102E32" />
+              </svg>
+              <svg viewBox="0 0 44 44" class="pointer-events-none hidden sm:block mech-gear mech-g-rail-3 absolute -bottom-[18px] left-[14%] w-[44px] h-[44px] opacity-80" aria-hidden="true">
+                <path d={railPeekGear} fill="url(#mech-brass-grad)" stroke="#102E32" stroke-width="1" />
+                <circle cx="22" cy="22" r="8" fill="#102E32" />
+              </svg>
+              <svg viewBox="0 0 44 44" class="pointer-events-none hidden sm:block mech-gear mech-g-rail-4 absolute -bottom-[16px] right-[16%] w-[44px] h-[44px] opacity-80" aria-hidden="true">
+                <path d={railPeekGear} fill="url(#mech-bronze-grad)" stroke="#102E32" stroke-width="1" />
+                <circle cx="22" cy="22" r="8" fill="#102E32" />
+              </svg>
+
+              {/* INNER RIVETED BRASS BRACKET FRAME */}
+              <div class="mech-bracket-frame relative z-10 rounded-[8px] px-[8px] py-[8px] sm:px-[16px] sm:py-[12px]">
+                {/* Vertical left & right bracket rivets */}
+                <div class="pointer-events-none hidden sm:flex flex-col justify-between absolute left-[5px] top-[14px] bottom-[14px]" aria-hidden="true">
+                  {sideRivets.map(() => <span class="mech-rivet-inline"></span>)}
+                </div>
+                <div class="pointer-events-none hidden sm:flex flex-col justify-between absolute right-[5px] top-[14px] bottom-[14px]" aria-hidden="true">
+                  {sideRivets.map(() => <span class="mech-rivet-inline"></span>)}
+                </div>
+
+                {/* 5 INDIVIDUAL MACHINED ROW BARS */}
+                <div class="space-y-2.5 sm:space-y-3">
+                  {comparisonRows.map((row, idx) => (
+                    <div class={`mech-row relative rounded-[16px] sm:rounded-[18px] p-[2px] sm:p-[3px] ${idx % 2 === 0 ? 'mech-row-even' : 'mech-row-odd'}`}>
+                      {/* Dark Obsidian Teal recessed row track */}
+                      <div class="mech-row-slot relative rounded-[13px] sm:rounded-[15px] px-2.5 sm:px-5 py-3 sm:py-3.5 flex items-center gap-2.5 sm:gap-5">
+
+                        {/* LEFT BADGE: Detailed Brass-Rimmed Toothed Gear Dial (01–05) */}
+                        <div class="relative w-[44px] h-[44px] sm:w-[56px] sm:h-[56px] shrink-0 flex items-center justify-center">
+                          <svg viewBox="0 0 56 56" class="mech-row-gear absolute inset-0 w-full h-full" aria-hidden="true">
+                            <path d={rowLeftGear} fill="url(#mech-brass-grad)" stroke="#231D12" stroke-width="1" />
+                            <circle cx="28" cy="28" r="19" fill="#0D2629" stroke="#E8D8B2" stroke-width="1.2" />
+                            <circle cx="28" cy="28" r="15.5" fill="none" stroke="#729B96" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2 2" />
+                          </svg>
+                          <span class="mech-row-num relative z-10 font-serif text-[15px] sm:text-[18px] font-semibold tabular-nums leading-none">
+                            {row.num}
+                          </span>
+                        </div>
+
+                        {/* CENTER COPY: Both panels stacked in 1 CSS Grid cell => Exact locked height, ZERO clipping, CLS = 0 */}
+                        <div class="relative flex-1 min-w-0 grid grid-cols-1 items-center">
+                          {/* Aligned Copy */}
+                          <div
+                            class="mech-copy mech-copy-aligned col-start-1 row-start-1 space-y-0.5"
+                            data-watch-copy="aligned"
+                            aria-hidden="false"
+                          >
+                            <div class="font-sans text-[15px] sm:text-[17px] font-semibold text-[#F4F1E8] leading-[1.28] m-0">
+                              {row.alignedTitle}
+                            </div>
+                            <p class="font-sans text-[13.5px] sm:text-[15px] text-[#DCE6E3] leading-[1.45] m-0">
+                              {row.alignedDesc}
+                            </p>
+                          </div>
+
+                          {/* Disconnected Copy */}
+                          <div
+                            class="mech-copy mech-copy-disconnected col-start-1 row-start-1 space-y-0.5"
+                            data-watch-copy="disconnected"
+                            aria-hidden="true"
+                          >
+                            <div class="font-sans text-[15px] sm:text-[17px] font-semibold text-[#E8DFCB] leading-[1.28] m-0">
+                              {row.disconnectedTitle}
+                            </div>
+                            <p class="font-sans text-[13.5px] sm:text-[15px] text-[#C8D0CE] leading-[1.45] m-0">
+                              {row.disconnectedDesc}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* RIGHT DIAL: Interlocking Small Brass Gear + Checkmark / Alert Dash Dial */}
+                        <div class="relative w-[38px] h-[38px] sm:w-[74px] sm:h-[48px] shrink-0 flex items-center justify-end">
+                          {/* Secondary interlocking brass gear (visible sm+) */}
+                          <svg viewBox="0 0 40 40" class="hidden sm:block mech-right-subgear absolute right-0 top-1/2 -mt-[20px] w-[40px] h-[40px]" aria-hidden="true">
+                            <path d={rowRightSubGear} fill="url(#mech-bronze-grad)" stroke="#1E180F" stroke-width="1" />
+                            <circle cx="20" cy="20" r="12.5" fill="#0B2225" stroke="url(#mech-brass-grad)" stroke-width="1" />
+                            {rowRightSubSpokes.map((s) => (
+                              <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#D9C395" stroke-width="2" />
+                            ))}
+                            <circle cx="20" cy="20" r="4.5" fill="url(#mech-brass-grad)" />
+                          </svg>
+
+                          {/* Primary circular brass dial housing */}
+                          <div class="mech-dial-badge relative z-10 sm:mr-[24px] w-[38px] h-[38px] sm:w-[46px] sm:h-[46px] rounded-full flex items-center justify-center">
+                            <span class="mech-dial-face-aligned w-[28px] h-[28px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center">
+                              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#102E32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 8.5l3.5 3.5 6.5-7" />
+                              </svg>
+                            </span>
+                            <span class="mech-dial-face-disconnected absolute w-[28px] h-[28px] sm:w-[34px] sm:h-[34px] rounded-full flex items-center justify-center">
+                              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#E2D9C5" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                                <line x1="4" y1="8" x2="12" y2="8" />
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 4. BOTTOM RIVETED BRASS FOOTER PLATE */}
+            <div class="relative z-20 mx-auto -mb-[2px] mt-[6px] sm:mt-[8px] w-fit max-w-full">
+              <div class="mech-footer-plate relative rounded-[6px] px-5 sm:px-8 py-2 flex items-center justify-center">
+                <span class="mech-rivet-inline left-[8px] absolute" aria-hidden="true"></span>
+                <p class="font-sans text-[11px] sm:text-[12px] font-bold tracking-[0.07em] sm:tracking-[0.09em] uppercase text-[#102E32] text-center m-0 leading-[1.35] px-2 lg:whitespace-nowrap">
+                  Fixed written scope &middot; Written audit within 48 hours &middot; Full client ownership
+                </p>
+                <span class="mech-rivet-inline right-[8px] absolute" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          {/* Screen-reader accessible hidden tabpanel landmarks linked to tabs (keeps aria-controls valid without duplicating visible copy) */}
+          <div id="panel-aligned" role="tabpanel" aria-labelledby="tab-aligned" class="sr-only">
+            Showing Aligned With OmnioEdge comparison points.
+          </div>
+          <div id="panel-disconnected" role="tabpanel" aria-labelledby="tab-disconnected" hidden class="sr-only">
+            Showing Disconnected and Reactive comparison points.
+          </div>
+        </div>
       </div>
 
     </div>
@@ -386,166 +758,559 @@ const comparisonRows = [
 )}
 
 <style>
-  [data-hero-split] {
-    --split: 55%;
+  #top p { margin: 0; }
+  #top p.mx-auto { margin-left: auto; margin-right: auto; }
+
+  /* Metallic brushed-brass surfaces */
+  .mech-top-bar,
+  .mech-outer-chassis,
+  .mech-plaque,
+  .mech-footer-plate,
+  .mech-bracket-frame {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.08) 0px,
+        rgba(255, 255, 255, 0.08) 1px,
+        rgba(16, 46, 50, 0.03) 1px,
+        rgba(16, 46, 50, 0.03) 2px
+      ),
+      linear-gradient(155deg, #EADCB6 0%, #C5AE7E 32%, #DFCFA7 58%, #A58B59 88%, #856E42 100%);
+    border: 1px solid #2A2419;
   }
-  @media (max-width: 767px) {
-    [data-hero-split] {
-      --split: 0%;
+
+  .mech-top-bar {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 249, 232, 0.85),
+      inset 0 -2px 3px rgba(42, 36, 25, 0.35),
+      0 10px 22px -12px rgba(16, 46, 50, 0.5);
+  }
+
+  .mech-outer-chassis {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 249, 232, 0.78),
+      inset 0 -3px 5px rgba(42, 36, 25, 0.45),
+      0 28px 50px -24px rgba(16, 46, 50, 0.62);
+  }
+
+  .mech-bracket-frame {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.06) 0px,
+        rgba(255, 255, 255, 0.06) 1px,
+        transparent 1px,
+        transparent 2px
+      ),
+      linear-gradient(180deg, #DCCB9F 0%, #BFA676 50%, #9E8555 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 249, 232, 0.72),
+      inset 0 -2px 3px rgba(32, 26, 17, 0.42),
+      0 4px 12px rgba(5, 18, 20, 0.48);
+  }
+
+  .mech-plaque {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.14) 0px,
+        rgba(255, 255, 255, 0.14) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(180deg, #EFE3C3 0%, #CCB686 68%, #B09765 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 251, 240, 0.9),
+      inset 0 -2px 2px rgba(42, 36, 25, 0.35),
+      0 6px 14px -4px rgba(11, 28, 30, 0.55);
+  }
+
+  .mech-footer-plate {
+    background: linear-gradient(180deg, #E8DAB4 0%, #C5AE7E 70%, #A28857 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 249, 232, 0.8),
+      inset 0 -1px 2px rgba(42, 36, 25, 0.4),
+      0 3px 8px rgba(11, 28, 30, 0.38);
+  }
+
+  /* Deep recessed Obsidian-Teal bays */
+  .mech-top-bay,
+  .mech-inner-cavity {
+    background: radial-gradient(circle at 50% 45%, #163C40 0%, #102E32 62%, #081A1C 100%);
+    border: 1px solid #08181A;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.58), inset 0 -1px 0 rgba(114, 155, 150, 0.2);
+  }
+
+  /* Rivets & slotted brass screws */
+  .mech-rivet {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #FFF6DF 0%, #BFA676 58%, #5D4B2B 100%);
+    border: 1px solid rgba(32, 26, 17, 0.72);
+    pointer-events: none;
+  }
+
+  .mech-rivet-inline {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #FFF6DF 0%, #BFA676 58%, #5D4B2B 100%);
+    border: 1px solid rgba(32, 26, 17, 0.72);
+  }
+
+  .mech-screw {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #FFF6DF 0%, #C7AF7E 55%, #655231 100%);
+    border: 1px solid #2A2419;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    z-index: 25;
+    pointer-events: none;
+  }
+  .mech-screw::after {
+    content: "";
+    position: absolute;
+    left: 1.5px;
+    right: 1.5px;
+    top: 50%;
+    height: 1.3px;
+    background: #2B2418;
+  }
+  .mech-screw-tl { top: 4px; left: 4px; }
+  .mech-screw-tl::after { transform: translateY(-50%) rotate(34deg); }
+  .mech-screw-tr { top: 4px; right: 4px; }
+  .mech-screw-tr::after { transform: translateY(-50%) rotate(-24deg); }
+  .mech-screw-bl { bottom: 4px; left: 4px; }
+  .mech-screw-bl::after { transform: translateY(-50%) rotate(-40deg); }
+  .mech-screw-br { bottom: 4px; right: 4px; }
+  .mech-screw-br::after { transform: translateY(-50%) rotate(18deg); }
+
+  /* Knurled side crown dials & vertical tension gauges */
+  .mech-crown-knob {
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(38, 30, 18, 0.55) 0px,
+        rgba(38, 30, 18, 0.55) 2px,
+        rgba(248, 236, 200, 0.35) 2px,
+        rgba(248, 236, 200, 0.35) 4px
+      ),
+      linear-gradient(90deg, #8B7448 0%, #EBDDB7 45%, #8D7648 100%);
+    border: 1px solid #2A2419;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  }
+  .mech-crown-neck {
+    background: linear-gradient(180deg, #8A7346 0%, #E8D7AD 50%, #6C5835 100%);
+    border-block: 1px solid #2A2419;
+  }
+  .mech-crown-housing {
+    background: linear-gradient(90deg, #C7B07F 0%, #EFE2BF 46%, #9E8557 100%);
+    border: 1px solid #2A2419;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 234, 0.8), 0 4px 10px rgba(0, 0, 0, 0.35);
+  }
+  .mech-gauge-window {
+    background: linear-gradient(180deg, #D5D2C7 0%, #EFECE3 50%, #BEB9AA 100%);
+    border: 1px solid #2A2419;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  }
+  .mech-gauge-needle,
+  .mech-gauge-needle-right {
+    transition: transform 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .mech-matrix[data-mode="aligned"] .mech-gauge-needle { transform: translateY(-10px); }
+  .mech-matrix[data-mode="disconnected"] .mech-gauge-needle { transform: translateY(14px); }
+  .mech-matrix[data-mode="aligned"] .mech-gauge-needle-right { transform: translateY(-12px); }
+  .mech-matrix[data-mode="disconnected"] .mech-gauge-needle-right { transform: translateY(10px); }
+
+  /* 3D Pivoting Mechanical Lever Arm */
+  .mech-lever-arm {
+    width: 16px;
+    height: 58px;
+    margin-left: -8px;
+    transform-origin: 50% calc(100% - 7px);
+    transition: transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform;
+  }
+  @media (min-width: 768px) {
+    .mech-lever-arm {
+      height: 76px;
     }
-    [data-hero-split][data-hero-parked="true"] [data-hero-divider] {
-      opacity: 0;
-      pointer-events: none;
+  }
+  .mech-lever-shaft {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    transform: translateX(-50%);
+    width: 9px;
+    height: calc(100% - 14px);
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #655231 0%, #F5E9CB 38%, #C4AA78 72%, #4E3E24 100%);
+    border: 1px solid #231D12;
+  }
+  .mech-lever-knob {
+    position: absolute;
+    left: 50%;
+    top: -4px;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 28px;
+    border-radius: 5px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(38, 30, 18, 0.35) 0px,
+        rgba(38, 30, 18, 0.35) 2px,
+        rgba(255, 246, 222, 0.32) 2px,
+        rgba(255, 246, 222, 0.32) 4px
+      ),
+      linear-gradient(90deg, #7C663F 0%, #F6ECD1 38%, #C7AF7E 70%, #5A492B 100%);
+    border: 1px solid #231D12;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+  }
+  .mech-pivot-cap {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #FFF7E0 0%, #CBB381 55%, #655231 100%);
+    border: 2px solid #231D12;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+  .mech-pivot-cap::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 9999px;
+    background: #102E32;
+    border: 1px solid #EBDDB7;
+  }
+
+  .mech-matrix[data-mode="aligned"] .mech-lever-arm { transform: rotate(36deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-lever-arm { transform: rotate(-36deg); }
+
+  /* Engraved bevelled nameplate tabs */
+  .mech-plate {
+    background: linear-gradient(150deg, #EFE3C3 0%, #AE9462 55%, #6F5C38 100%);
+    border: 1px solid #231D12;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    transition: transform 160ms ease;
+  }
+  .mech-plate-inner {
+    transition:
+      background-color 280ms cubic-bezier(0.23, 1, 0.32, 1),
+      color 280ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 280ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Left Plate: brushed silver recessed nameplate */
+  .mech-plate-inner-left {
+    background: linear-gradient(180deg, #D5D2C7 0%, #B8B5AA 100%);
+    color: #1A282A;
+    border: 1px solid #4A4841;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+  .mech-matrix[data-mode="disconnected"] .mech-plate-inner-left {
+    background: linear-gradient(180deg, #F3F0E7 0%, #D9D3C3 100%);
+    color: #102E32;
+    border-color: #102E32;
+  }
+
+  /* Right Plate: illuminated #D5F36B Digital Citrus when active, silver when inactive */
+  .mech-plate-inner-right {
+    background: linear-gradient(180deg, #D5D2C7 0%, #B4B0A4 100%);
+    color: rgba(16, 46, 50, 0.72);
+    border: 1px solid #4A4841;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+  .mech-matrix[data-mode="aligned"] .mech-plate-inner-right {
+    background: radial-gradient(circle at 50% 42%, #ECFE9F 0%, #D5F36B 62%, #A6C83F 100%);
+    color: #102E32;
+    border-color: #2B3B10;
+    box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.6), inset 0 -2px 6px rgba(72, 92, 16, 0.35);
+  }
+
+  /* Composited glow halo behind active Aligned plate (opacity only) */
+  .mech-plate-citrus-halo {
+    box-shadow: 0 0 22px 2px rgba(213, 243, 107, 0.68), 0 0 8px rgba(213, 243, 107, 0.5);
+    opacity: 0;
+    transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .mech-matrix[data-mode="aligned"] .mech-plate-citrus-halo {
+    opacity: 1;
+  }
+
+  /* Individual machined brass row rail wrapping deep Obsidian Teal slot */
+  .mech-row {
+    background: linear-gradient(180deg, #EADCB6 0%, #BFA676 50%, #8C7549 100%);
+    border: 1px solid #2A2419;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 249, 232, 0.75),
+      0 3px 8px rgba(0, 0, 0, 0.38);
+  }
+  .mech-row-slot {
+    background: radial-gradient(circle at 20% 50%, #153A3E 0%, #102E32 55%, #091E21 100%);
+    border: 1px solid #08181A;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  .mech-row-num {
+    color: #F4F1E8;
+    transition: color 260ms ease;
+  }
+  .mech-matrix[data-mode="aligned"] .mech-row-num { color: #F4F1E8; }
+  .mech-matrix[data-mode="disconnected"] .mech-row-num { color: #D8CEB9; }
+
+  /* Right dial housing + state faces */
+  .mech-dial-badge {
+    background: linear-gradient(145deg, #F1E5C4 0%, #BFA676 52%, #756039 100%);
+    border: 1px solid #231D12;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 250, 235, 0.85);
+  }
+  .mech-dial-face-aligned {
+    background: radial-gradient(circle at 40% 35%, #ECFE9F 0%, #D5F36B 65%, #9DBF36 100%);
+    border: 1.5px solid #102E32;
+    transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1), transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .mech-dial-face-disconnected {
+    background: radial-gradient(circle at 40% 35%, #4A5456 0%, #2B3436 72%, #1B2223 100%);
+    border: 1.5px solid #7E786A;
+    transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1), transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .mech-matrix[data-mode="aligned"] .mech-dial-face-aligned { opacity: 1; transform: scale(1); }
+  .mech-matrix[data-mode="aligned"] .mech-dial-face-disconnected { opacity: 0; transform: scale(0.88); }
+  .mech-matrix[data-mode="disconnected"] .mech-dial-face-aligned { opacity: 0; transform: scale(0.88); }
+  .mech-matrix[data-mode="disconnected"] .mech-dial-face-disconnected { opacity: 1; transform: scale(1); }
+
+  /* Row copy crossfade inside locked grid cell (CLS = 0) */
+  .mech-copy {
+    transition:
+      opacity 260ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .mech-matrix[data-mode="aligned"] .mech-copy-aligned,
+  .mech-matrix[data-mode="disconnected"] .mech-copy-disconnected {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .mech-matrix[data-mode="aligned"] .mech-copy-disconnected,
+  .mech-matrix[data-mode="disconnected"] .mech-copy-aligned {
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+  }
+
+  /* Synchronized Counter-Rotating Spur Gears (GPU-composited transform only) */
+  .mech-gear,
+  .mech-row-gear,
+  .mech-right-subgear {
+    transform-origin: center;
+    transition: transform 680ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform;
+  }
+
+  /* Top train */
+  .mech-matrix[data-mode="disconnected"] .mech-g-main-wheel { transform: rotate(-68deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-top-sub-l { transform: rotate(90deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-top-sub-r { transform: rotate(90deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-bay-left { transform: rotate(-80deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-bay-right { transform: rotate(-72deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-bay-far-right { transform: rotate(84deg); }
+
+  /* Exterior flank train */
+  .mech-matrix[data-mode="disconnected"] .mech-g-outer-tl { transform: rotate(-75deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-outer-bl { transform: rotate(75deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-outer-br { transform: rotate(-82deg); }
+
+  /* Inner chassis peeking rail gears */
+  .mech-matrix[data-mode="disconnected"] .mech-g-rail-1 { transform: rotate(80deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-rail-2 { transform: rotate(-80deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-rail-3 { transform: rotate(-80deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-g-rail-4 { transform: rotate(80deg); }
+
+  /* Per-row gear badges & right interlocking subgears */
+  .mech-matrix[data-mode="disconnected"] .mech-row-even .mech-row-gear { transform: rotate(-64deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-row-odd .mech-row-gear { transform: rotate(64deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-row-even .mech-right-subgear { transform: rotate(88deg); }
+  .mech-matrix[data-mode="disconnected"] .mech-row-odd .mech-right-subgear { transform: rotate(-88deg); }
+
+  .mech-citrus-jewel {
+    transition: opacity 260ms ease;
+  }
+  .mech-matrix[data-mode="aligned"] .mech-citrus-jewel { opacity: 1; }
+  .mech-matrix[data-mode="disconnected"] .mech-citrus-jewel { opacity: 0.2; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mech-row:hover .mech-row-gear {
+      transform: rotate(28deg);
+    }
+    .mech-row:hover .mech-right-subgear {
+      transform: rotate(-36deg);
     }
   }
-  #top p {
-    margin: 0;
-  }
-  #top p.mx-auto {
-    margin-left: auto;
-    margin-right: auto;
+
+  /* Reduced motion: calm opacity crossfade, no auto rotation or lever snap */
+  @media (prefers-reduced-motion: reduce) {
+    .mech-gear,
+    .mech-row-gear,
+    .mech-right-subgear,
+    .mech-lever-arm,
+    .mech-gauge-needle,
+    .mech-gauge-needle-right,
+    .mech-copy,
+    .mech-dial-face-aligned,
+    .mech-dial-face-disconnected,
+    .mech-plate-inner,
+    .mech-plate-citrus-halo {
+      transition-duration: 120ms;
+      transition-timing-function: ease;
+    }
+    .mech-matrix[data-mode="disconnected"] .mech-gear,
+    .mech-matrix[data-mode="disconnected"] .mech-row-gear,
+    .mech-matrix[data-mode="disconnected"] .mech-right-subgear,
+    .mech-matrix[data-mode="disconnected"] .mech-gauge-needle,
+    .mech-matrix[data-mode="disconnected"] .mech-gauge-needle-right,
+    .mech-row:hover .mech-row-gear,
+    .mech-row:hover .mech-right-subgear {
+      transform: none !important;
+    }
+    .mech-matrix[data-mode="aligned"] .mech-copy-disconnected,
+    .mech-matrix[data-mode="disconnected"] .mech-copy-aligned {
+      transform: none;
+    }
   }
 </style>
 
 {collage && (
   <script is:inline>
     (function () {
-      function initHeroCurtain() {
-        var heroSplit = document.querySelector('[data-hero-split]');
-        if (!heroSplit || heroSplit.dataset.heroBound === 'true') return;
-        heroSplit.dataset.heroBound = 'true';
+      function initWatchMatrix() {
+        var matrix = document.querySelector('[data-watch-matrix]');
+        if (!matrix || matrix.dataset.watchBound === 'true') return;
+        matrix.dataset.watchBound = 'true';
 
-        var heroHandle = heroSplit.querySelector('[data-hero-handle]');
-        var curtainToggles = Array.from(document.querySelectorAll('[data-curtain-toggle]'));
+        var tabs = Array.from(matrix.querySelectorAll('[data-watch-tab]'));
+        var leverTrigger = matrix.querySelector('[data-watch-lever-trigger]');
+        var alignedCopies = Array.from(matrix.querySelectorAll('[data-watch-copy="aligned"]'));
+        var disconnectedCopies = Array.from(matrix.querySelectorAll('[data-watch-copy="disconnected"]'));
+        var panelAligned = document.getElementById('panel-aligned');
+        var panelDisconnected = document.getElementById('panel-disconnected');
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var currentHeroSplit = window.innerWidth < 768 ? 0 : 55;
-        var isDragging = false;
-        var pendingTouch = false;
-        var startX = 0;
-        var startY = 0;
-        var rectLeft = 0;
-        var rectWidth = 1;
-        var dragRaf = 0;
-        var sweepRaf = 0;
-        var pendingX = 0;
 
-        var syncPills = function (pct) {
-          var aligned = pct <= 50;
-          curtainToggles.forEach(function (btn) {
-            var mode = btn.dataset.curtainToggle;
-            var active = (mode === 'aligned' && aligned) || (mode === 'disconnected' && !aligned);
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            btn.classList.toggle('bg-[#102E32]', active);
-            btn.classList.toggle('text-[#D5F36B]', active);
-            btn.classList.toggle('bg-transparent', !active);
-            btn.classList.toggle('text-[#102E32]', !active);
+        var autoTimer = null;
+        var pausedByHover = false;
+        var pausedByFocus = false;
+
+        var setMode = function (mode, focusTab) {
+          var nextMode = mode === 'disconnected' ? 'disconnected' : 'aligned';
+          matrix.setAttribute('data-mode', nextMode);
+
+          tabs.forEach(function (tab) {
+            var active = tab.getAttribute('data-watch-tab') === nextMode;
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            tab.setAttribute('tabindex', active ? '0' : '-1');
+            if (active && focusTab) tab.focus();
           });
+
+          alignedCopies.forEach(function (el) {
+            el.setAttribute('aria-hidden', nextMode === 'aligned' ? 'false' : 'true');
+          });
+          disconnectedCopies.forEach(function (el) {
+            el.setAttribute('aria-hidden', nextMode === 'disconnected' ? 'false' : 'true');
+          });
+          if (panelAligned) panelAligned.hidden = nextMode !== 'aligned';
+          if (panelDisconnected) panelDisconnected.hidden = nextMode !== 'disconnected';
         };
 
-        var applySplit = function (pct) {
-          var clamped = Math.max(0, Math.min(100, pct));
-          currentHeroSplit = clamped <= 2 ? 0 : clamped >= 98 ? 100 : clamped;
-          heroSplit.style.setProperty('--split', currentHeroSplit.toFixed(2) + '%');
-          if (currentHeroSplit === 0 || currentHeroSplit === 100) {
-            heroSplit.setAttribute('data-hero-parked', 'true');
-          } else {
-            heroSplit.removeAttribute('data-hero-parked');
+        var stopAuto = function () {
+          if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
           }
-          if (heroHandle) heroHandle.setAttribute('aria-valuenow', String(Math.round(currentHeroSplit)));
-          syncPills(currentHeroSplit);
         };
 
-        applySplit(currentHeroSplit);
-
-        var animateTo = function (targetPct) {
-          if (sweepRaf) cancelAnimationFrame(sweepRaf);
-          if (reducedMotion) { applySplit(targetPct); return; }
-          var start = currentHeroSplit;
-          var delta = targetPct - start;
-          var t0 = performance.now();
-          var tick = function (now) {
-            if (!heroSplit.isConnected) return;
-            var p = Math.min(1, (now - t0) / 380);
-            applySplit(start + delta * (1 - Math.pow(1 - p, 3)));
-            sweepRaf = p < 1 ? requestAnimationFrame(tick) : 0;
-          };
-          sweepRaf = requestAnimationFrame(tick);
+        var startAuto = function () {
+          stopAuto();
+          if (reducedMotion || pausedByHover || pausedByFocus || document.hidden) return;
+          autoTimer = setInterval(function () {
+            if (!matrix.isConnected) {
+              stopAuto();
+              return;
+            }
+            var cur = matrix.getAttribute('data-mode') || 'aligned';
+            setMode(cur === 'aligned' ? 'disconnected' : 'aligned', false);
+          }, 3000);
         };
 
-        curtainToggles.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            animateTo(btn.dataset.curtainToggle === 'disconnected' ? 100 : 0);
+        tabs.forEach(function (tab, index) {
+          tab.addEventListener('click', function () {
+            setMode(tab.getAttribute('data-watch-tab'), false);
+            startAuto();
+          });
+
+          tab.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              var step = e.key === 'ArrowRight' ? 1 : -1;
+              var nextIdx = (index + step + tabs.length) % tabs.length;
+              setMode(tabs[nextIdx].getAttribute('data-watch-tab'), true);
+              startAuto();
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              setMode(tabs[0].getAttribute('data-watch-tab'), true);
+              startAuto();
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              setMode(tabs[tabs.length - 1].getAttribute('data-watch-tab'), true);
+              startAuto();
+            }
           });
         });
 
-        var flushDrag = function () {
-          dragRaf = 0;
-          applySplit(((pendingX - rectLeft) / Math.max(rectWidth, 1)) * 100);
-        };
-
-        heroSplit.addEventListener('pointerdown', function (e) {
-          if (e.target && e.target.closest && e.target.closest('a, button:not([data-hero-handle])')) return;
-          if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
-          var r = heroSplit.getBoundingClientRect();
-          rectLeft = r.left;
-          rectWidth = r.width || 1;
-          var startedOnHandle = Boolean(e.target && e.target.closest && e.target.closest('[data-hero-handle]'));
-          if (e.pointerType === 'touch' && !startedOnHandle) {
-            pendingTouch = true;
-            isDragging = false;
-            startX = e.clientX;
-            startY = e.clientY;
-            return;
-          }
-          pendingTouch = false;
-          isDragging = true;
-          pendingX = e.clientX;
-          try { (e.target.closest('[data-hero-handle]') || heroSplit).setPointerCapture(e.pointerId); } catch (_) {}
-          if (!dragRaf) dragRaf = requestAnimationFrame(flushDrag);
-        }, { passive: true });
-
-        heroSplit.addEventListener('pointermove', function (e) {
-          if (pendingTouch) {
-            var dx = Math.abs(e.clientX - startX);
-            var dy = Math.abs(e.clientY - startY);
-            if (dy > 8 && dy >= dx) { pendingTouch = false; return; }
-            if (dx > 10 && dx > dy * 1.25) { pendingTouch = false; isDragging = true; }
-            else return;
-          }
-          if (!isDragging) return;
-          pendingX = e.clientX;
-          if (!dragRaf) dragRaf = requestAnimationFrame(flushDrag);
-        }, { passive: true });
-
-        var stopDrag = function (e) {
-          pendingTouch = false;
-          if (!isDragging) return;
-          isDragging = false;
-          try {
-            if (heroSplit.hasPointerCapture(e.pointerId)) heroSplit.releasePointerCapture(e.pointerId);
-            if (heroHandle && heroHandle.hasPointerCapture(e.pointerId)) heroHandle.releasePointerCapture(e.pointerId);
-          } catch (_) {}
-        };
-        heroSplit.addEventListener('pointerup', stopDrag, { passive: true });
-        heroSplit.addEventListener('pointercancel', stopDrag, { passive: true });
-
-        if (heroHandle) {
-          heroHandle.addEventListener('keydown', function (e) {
-            if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
-            if (e.key === 'ArrowLeft') { e.preventDefault(); applySplit(currentHeroSplit - 5); }
-            else if (e.key === 'ArrowRight') { e.preventDefault(); applySplit(currentHeroSplit + 5); }
-            else if (e.key === 'Home') { e.preventDefault(); applySplit(0); }
-            else if (e.key === 'End') { e.preventDefault(); applySplit(100); }
+        if (leverTrigger) {
+          leverTrigger.addEventListener('click', function () {
+            var cur = matrix.getAttribute('data-mode') || 'aligned';
+            setMode(cur === 'aligned' ? 'disconnected' : 'aligned', false);
+            startAuto();
           });
         }
+
+        matrix.addEventListener('mouseenter', function () {
+          pausedByHover = true;
+          stopAuto();
+        });
+        matrix.addEventListener('mouseleave', function () {
+          pausedByHover = false;
+          startAuto();
+        });
+        matrix.addEventListener('focusin', function () {
+          pausedByFocus = true;
+          stopAuto();
+        });
+        matrix.addEventListener('focusout', function (e) {
+          if (!matrix.contains(e.relatedTarget)) {
+            pausedByFocus = false;
+            startAuto();
+          }
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) stopAuto();
+          else startAuto();
+        });
+
+        startAuto();
       }
 
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initHeroCurtain, { once: true });
+        document.addEventListener('DOMContentLoaded', initWatchMatrix, { once: true });
       } else {
-        initHeroCurtain();
+        initWatchMatrix();
       }
-      document.addEventListener('astro:page-load', initHeroCurtain);
+      document.addEventListener('astro:page-load', initWatchMatrix);
     })();
   </script>
 )}
