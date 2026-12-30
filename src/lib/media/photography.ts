@@ -12,6 +12,7 @@ import retailSpace from '../../assets/editorial/retail-space.jpg';
 import logisticsPort from '../../assets/editorial/logistics-port.jpg';
 import professionalServices from '../../assets/editorial/professional-services.jpg';
 import founderPortrait from '../../assets/editorial/founder-portrait.jpg';
+import zeeshanPortrait from '../../assets/editorial/zeeshan-anjum.jpg';
 import mohdAhmadPortrait from '../../assets/editorial/mohd-ahmad.jpg';
 import upendraPortrait from '../../assets/editorial/upendra-kumar.jpg';
 import satwikPortrait from '../../assets/editorial/satwik-bhattacharji.jpg';
@@ -30,6 +31,7 @@ export const generalPhotos = {
   executiveLeadership: boardroom,
   strategyTeam,
   founderPortrait,
+  zeeshanPortrait,
   mohdAhmadPortrait,
   upendraPortrait,
   satwikPortrait,
