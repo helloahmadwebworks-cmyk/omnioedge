@@ -74,7 +74,7 @@ const caseStudiesSchemas = [
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={caseStudiesSchemas}>
   <!-- Hero Header: Warm Porcelain #F4F1E8 + Obsidian Teal #102E32 + Newsreader -->
-  <section class="bg-[#F4F1E8] text-[#102E32] pt-14 pb-12 sm:pt-18 sm:pb-14 border-b border-[#102E32]/16 overflow-x-clip">
+  <section class="bg-[#F4F1E8] text-[#102E32] pt-14 pb-12 sm:pt-18 sm:pb-14 border-b border-[#0D2427]/16 overflow-x-clip oe-brass-seam">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div class="lg:col-span-8 space-y-4">
@@ -97,9 +97,9 @@ const caseStudiesSchemas = [
           </p>
         </div>
 
-        <div class="lg:col-span-4 lg:text-right border-t lg:border-t-0 pt-5 lg:pt-0 border-[#102E32]/14">
-          <div class="inline-flex flex-col lg:items-end gap-1.5 bg-[#102E32] text-[#F4F1E8] px-5 py-4 rounded-[4px] w-full lg:w-auto">
-            <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96]">
+        <div class="lg:col-span-4 lg:text-right border-t lg:border-t-0 pt-5 lg:pt-0 border-[#0D2427]/14">
+          <div class="inline-flex flex-col lg:items-end gap-1.5 bg-[#0D2C31] text-[#F4F1E8] px-5 py-4 rounded-[4px] w-full lg:w-auto">
+            <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8FC0BA]">
               Archive Ledger
             </span>
             <div class="font-serif italic text-[32px] leading-none text-[#D5F36B] tabular-figures">
@@ -119,7 +119,7 @@ const caseStudiesSchemas = [
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
 
       <!-- Sticky Filter & Search Toolbar -->
-      <div class="bg-[#FFFFFF] border border-[#102E32]/16 rounded-[4px] p-4 sm:p-5 space-y-4">
+      <div class="bg-[#FFFFFF] border border-[#0D2427]/16 rounded-[4px] p-4 sm:p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <!-- Industry Filter Tabs (horizontally scrollable on small phones, wraps cleanly on larger screens) -->
           <div
@@ -132,10 +132,10 @@ const caseStudiesSchemas = [
               role="tab"
               aria-selected="true"
               data-industry-tab="All"
-              class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[13.5px] font-semibold transition-colors cursor-pointer bg-[#102E32] text-[#F4F1E8] border border-[#102E32]"
+              class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[13.5px] font-semibold transition-colors cursor-pointer bg-[#0D2C31] text-[#F4F1E8] border border-[#0D2427]"
             >
               <span>All Industries</span>
-              <span class="cs-tab-count font-sans text-[12px] font-semibold px-1.5 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#102E32] tabular-figures">
+              <span class="cs-tab-count font-sans text-[12px] font-semibold px-1.5 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#06181B] tabular-figures">
                 {caseStudies.length}
               </span>
             </button>
@@ -146,10 +146,10 @@ const caseStudiesSchemas = [
                 role="tab"
                 aria-selected="false"
                 data-industry-tab={tab.name}
-                class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[14px] font-medium transition-colors cursor-pointer bg-[#F4F1E8] text-[#102E32] border border-[#102E32]/18 hover:border-[#102E32]"
+                class="cs-tab shrink-0 min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] font-sans text-[14px] font-medium transition-colors cursor-pointer bg-[#F4F1E8] text-[#102E32] border border-[#0D2427]/18 hover:border-[#0D2427]"
               >
                 <span>{tab.name}</span>
-                <span class="cs-tab-count font-sans text-[12px] font-semibold px-1.5 py-0.5 rounded-[2px] bg-[#102E32]/10 text-[#102E32] tabular-figures">
+                <span class="cs-tab-count font-sans text-[12px] font-semibold px-1.5 py-0.5 rounded-[2px] bg-[#0D2C31]/10 text-[#102E32] tabular-figures">
                   {tab.count}
                 </span>
               </button>
@@ -164,13 +164,13 @@ const caseStudiesSchemas = [
                 id="caseStudySearch"
                 type="search"
                 placeholder="Search client, market, or metric..."
-                class="w-full rounded-[3px] border border-[#102E32]/22 bg-[#F4F1E8]/60 px-3.5 py-2 font-sans text-[14px] text-[#102E32] placeholder:text-[#102E32]/50 focus:outline-none focus:border-[#102E32] focus:bg-white"
+                class="w-full rounded-[3px] border border-[#0D2427]/22 bg-[#F4F1E8]/60 px-3.5 py-2 font-sans text-[14px] text-[#102E32] placeholder:text-[#102E32]/50 focus:outline-none focus:border-[#0D2427] focus:bg-white"
               />
             </div>
             <button
               type="button"
               id="resetCaseStudyFilters"
-              class="hidden shrink-0 rounded-[3px] border border-[#102E32]/24 bg-[#F4F1E8] px-3 py-2 font-mono text-[12px] uppercase tracking-[0.04em] text-[#102E32] hover:bg-[#D5F36B] transition-colors cursor-pointer"
+              class="hidden shrink-0 rounded-[3px] border border-[#0D2427]/24 bg-[#F4F1E8] px-3 py-2 font-mono text-[12px] uppercase tracking-[0.04em] text-[#102E32] hover:bg-[#D5F36B] transition-colors cursor-pointer"
             >
               Reset
             </button>
@@ -178,11 +178,11 @@ const caseStudiesSchemas = [
         </div>
 
         <!-- Live Result Status -->
-        <div class="flex items-center justify-between gap-4 pt-3 border-t border-[#102E32]/10 text-[13px] font-mono text-[#102E32]/70">
+        <div class="flex items-center justify-between gap-4 pt-3 border-t border-[#0D2427]/10 text-[13px] font-mono text-[#102E32]/70">
           <span id="caseStudyCountLabel">
             Showing {caseStudies.length} of {caseStudies.length} verified case studies
           </span>
-          <span class="hidden sm:inline text-[#729B96]">
+          <span class="hidden sm:inline text-[#23524D] font-medium">
             Click any card to open full breakdown
           </span>
         </div>
@@ -196,11 +196,11 @@ const caseStudiesSchemas = [
             data-id={cs.id}
             data-industry={cs.industry}
             data-search={`${cs.client} ${cs.title} ${cs.industry} ${cs.location} ${cs.headlineMetric} ${cs.summary} ${cs.tags.join(' ')}`.toLowerCase()}
-            class="group flex flex-col justify-between bg-[#FFFFFF] border border-[#102E32]/16 rounded-[4px] p-6 transition-colors hover:border-[#102E32]"
+            class="group flex flex-col justify-between bg-[#FFFFFF] border border-[#0D2427]/16 rounded-[4px] p-6 transition-colors hover:border-[#0D2427]"
           >
             <div class="space-y-4">
               <!-- Card Header Meta -->
-              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#102E32]/12">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#0D2427]/12">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#729B96] shrink-0" aria-hidden="true"></span>
                   <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#102E32]/75 truncate">
@@ -209,7 +209,7 @@ const caseStudiesSchemas = [
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   {cs.featured && (
-                    <span class="font-sans text-[12px] uppercase tracking-[0.08em] font-semibold px-2 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#102E32]">
+                    <span class="font-sans text-[12px] uppercase tracking-[0.08em] font-semibold px-2 py-0.5 rounded-[2px] bg-[#D5F36B] text-[#06181B]">
                       Featured
                     </span>
                   )}
@@ -239,9 +239,9 @@ const caseStudiesSchemas = [
               </div>
 
               <!-- Obsidian Teal Metric Banner -->
-              <div class="bg-[#102E32] text-[#F4F1E8] rounded-[3px] p-4 space-y-1.5">
+              <div class="bg-[#0D2C31] text-[#F4F1E8] rounded-[3px] p-4 space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#729B96]">
+                  <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8FC0BA]">
                     {cs.location}
                   </span>
                   {cs.timeframe && (
@@ -261,7 +261,7 @@ const caseStudiesSchemas = [
                   <button
                     type="button"
                     data-open-study={cs.id}
-                    class="text-left cursor-pointer bg-transparent border-0 p-0 font-serif text-[23px] font-normal leading-[1.2] text-[#102E32] hover:underline decoration-[#729B96] underline-offset-4"
+                    class="text-left cursor-pointer bg-transparent border-0 p-0 font-serif text-[23px] font-normal leading-[1.2] text-[#102E32] hover:underline decoration-[#D4B370] underline-offset-4"
                   >
                     {cs.client}
                   </button>
@@ -277,7 +277,7 @@ const caseStudiesSchemas = [
               <!-- Tags -->
               <div class="flex flex-wrap gap-1.5 pt-1">
                 {cs.tags.slice(0, 3).map((tag) => (
-                  <span class="font-sans text-[12px] font-medium px-2.5 py-1 rounded-[2px] bg-[#F4F1E8] text-[#102E32]/85 border border-[#102E32]/12">
+                  <span class="font-sans text-[12px] font-medium px-2.5 py-1 rounded-[2px] bg-[#F4F1E8] text-[#102E32]/85 border border-[#0D2427]/12">
                     {tag}
                   </span>
                 ))}
@@ -285,7 +285,7 @@ const caseStudiesSchemas = [
             </div>
 
             <!-- Open Drawer Action -->
-            <div class="pt-5 mt-5 border-t border-[#102E32]/12">
+            <div class="pt-5 mt-5 border-t border-[#0D2427]/12">
               <button
                 type="button"
                 data-open-study={cs.id}
@@ -304,7 +304,7 @@ const caseStudiesSchemas = [
       <!-- Empty State -->
       <div
         id="caseStudiesEmptyState"
-        class="hidden bg-[#FFFFFF] border border-[#102E32]/18 rounded-[4px] p-10 text-center space-y-4"
+        class="hidden bg-[#FFFFFF] border border-[#0D2427]/18 rounded-[4px] p-10 text-center space-y-4"
       >
         <p class="font-serif text-[26px] text-[#102E32] m-0">
           No matching case studies found.
@@ -315,16 +315,16 @@ const caseStudiesSchemas = [
         <button
           type="button"
           id="emptyResetBtn"
-          class="inline-flex items-center gap-2 rounded-[3px] bg-[#102E32] text-[#F4F1E8] px-4 py-2.5 font-sans text-[14px] font-semibold hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors cursor-pointer border border-[#102E32]"
+          class="inline-flex items-center gap-2 rounded-[3px] bg-[#0D2C31] text-[#F4F1E8] px-4 py-2.5 font-sans text-[14px] font-semibold hover:bg-[#D5F36B] hover:text-[#06181B] transition-colors cursor-pointer border border-[#0D2427]"
         >
           Show All {caseStudies.length} Case Studies
         </button>
       </div>
 
       <!-- Bottom Callout to Consult with Seemant -->
-      <div class="mt-10 bg-[#102E32] text-[#F4F1E8] rounded-[4px] p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="mt-10 bg-[#0D2C31] text-[#F4F1E8] rounded-[4px] p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="max-w-[62ch] space-y-2">
-          <span class="font-mono text-[12px] uppercase tracking-[0.06em] text-[#729B96] block">
+          <span class="font-mono text-[12px] uppercase tracking-[0.06em] text-[#8FC0BA] block">
             Fixed Written Scope &middot; Commercial Attribution
           </span>
           <h2 class="font-serif text-[28px] sm:text-[34px] font-normal leading-[1.15] text-[#F4F1E8] m-0">
@@ -336,7 +336,7 @@ const caseStudiesSchemas = [
         </div>
         <a
           href="/#contact"
-          class="inline-flex items-center justify-center gap-2.5 shrink-0 rounded-[3px] bg-[#D5F36B] text-[#102E32] px-6 py-3.5 font-sans text-[14.5px] font-semibold hover:bg-[#F4F1E8] transition-colors"
+          class="inline-flex items-center justify-center gap-2.5 shrink-0 rounded-[3px] bg-[#D5F36B] text-[#06181B] px-6 py-3.5 font-sans text-[14.5px] font-semibold hover:bg-[#F4F1E8] transition-colors"
         >
           <span>Get my free website audit</span>
           <span aria-hidden="true">&rarr;</span>
@@ -357,17 +357,17 @@ const caseStudiesSchemas = [
     <!-- Backdrop -->
     <div
       id="drawerBackdrop"
-      class="fixed inset-0 bg-[#102E32]/65 opacity-0 transition-opacity duration-300"
+      class="fixed inset-0 bg-[#0D2C31]/65 opacity-0 transition-opacity duration-300"
     ></div>
 
     <!-- Drawer Panel -->
     <aside
       id="drawerPanel"
       data-lenis-prevent
-      class="fixed top-0 right-0 h-full w-full max-w-[680px] bg-[#F4F1E8] text-[#102E32] border-l border-[#102E32]/20 shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)]"
+      class="fixed top-0 right-0 h-full w-full max-w-[680px] bg-[#F4F1E8] text-[#102E32] border-l border-[#0D2427]/20 shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)]"
     >
       <!-- Drawer Top Bar -->
-      <div class="shrink-0 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 bg-[#FFFFFF] border-b border-[#102E32]/14">
+      <div class="shrink-0 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 bg-[#FFFFFF] border-b border-[#0D2427]/14">
         <div class="flex flex-wrap items-center gap-3.5 min-w-0">
           <div id="drawerLogoWrap" class="h-[52px] flex items-center shrink-0">
             <img
@@ -384,10 +384,10 @@ const caseStudiesSchemas = [
           <span class="hidden sm:inline text-[#102E32]/20" aria-hidden="true">|</span>
           <div class="flex flex-wrap items-center gap-2 min-w-0">
             <span id="drawerIndustry" class="font-sans text-[12px] uppercase tracking-[0.1em] text-[#102E32] font-semibold"></span>
-            <span class="text-[#729B96]" aria-hidden="true">&middot;</span>
+            <span class="text-[#7A5B22]" aria-hidden="true">&middot;</span>
             <span id="drawerLocation" class="font-sans text-[12px] font-medium text-[#102E32]/75"></span>
             <span id="drawerTimeframeWrap" class="hidden items-center gap-2">
-              <span class="text-[#729B96]" aria-hidden="true">&middot;</span>
+              <span class="text-[#7A5B22]" aria-hidden="true">&middot;</span>
               <span id="drawerTimeframe" class="font-sans text-[12px] font-medium text-[#102E32]/75 tabular-figures"></span>
             </span>
           </div>
@@ -397,7 +397,7 @@ const caseStudiesSchemas = [
           type="button"
           id="drawerCloseBtn"
           aria-label="Close case study drawer"
-          class="shrink-0 w-11 h-11 rounded-[3px] border border-[#102E32]/20 bg-[#F4F1E8] text-[#102E32] hover:bg-[#D5F36B] inline-flex items-center justify-center font-sans text-[22px] leading-none cursor-pointer transition-colors"
+          class="shrink-0 w-11 h-11 rounded-[3px] border border-[#0D2427]/20 bg-[#F4F1E8] text-[#102E32] hover:bg-[#D5F36B] inline-flex items-center justify-center font-sans text-[22px] leading-none cursor-pointer transition-colors"
         >
           &times;
         </button>
@@ -408,7 +408,7 @@ const caseStudiesSchemas = [
         <!-- Client & Title -->
         <div class="space-y-2.5">
           <div id="drawerFeaturedBadge" class="hidden">
-            <span class="inline-block font-sans text-[12px] uppercase tracking-[0.1em] font-semibold px-2.5 py-1 rounded-[2px] bg-[#D5F36B] text-[#102E32]">
+            <span class="inline-block font-sans text-[12px] uppercase tracking-[0.1em] font-semibold px-2.5 py-1 rounded-[2px] bg-[#D5F36B] text-[#06181B]">
               Featured Case Study
             </span>
           </div>
@@ -417,8 +417,8 @@ const caseStudiesSchemas = [
         </div>
 
         <!-- Headline Metric Hero Block -->
-        <div class="bg-[#102E32] text-[#F4F1E8] rounded-[4px] p-5 sm:p-6 space-y-3">
-          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96] block">
+        <div class="bg-[#0D2C31] text-[#F4F1E8] rounded-[4px] p-5 sm:p-6 space-y-3">
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8FC0BA] block">
             Headline Verified Outcome
           </span>
           <div id="drawerHeadlineMetric" class="font-serif font-medium text-[28px] sm:text-[34px] leading-[1.15] text-[#D5F36B] tabular-figures"></div>
@@ -435,15 +435,15 @@ const caseStudiesSchemas = [
 
         <!-- Challenge & Strategy -->
         <div class="grid grid-cols-1 gap-5">
-          <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-2">
-            <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96] m-0">
+          <div class="bg-[#FFFFFF] border border-[#0D2427]/14 rounded-[4px] p-5 space-y-2">
+            <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8FC0BA] m-0">
               01 &middot; The Challenge
             </h3>
             <p id="drawerChallenge" class="font-sans text-[15.5px] leading-[1.65] text-[#102E32]/85 m-0"></p>
           </div>
 
-          <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-2">
-            <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#729B96] m-0">
+          <div class="bg-[#FFFFFF] border border-[#0D2427]/14 rounded-[4px] p-5 space-y-2">
+            <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#8FC0BA] m-0">
               02 &middot; Strategy &amp; Execution
             </h3>
             <p id="drawerStrategy" class="font-sans text-[15.5px] leading-[1.65] text-[#102E32]/85 m-0"></p>
@@ -451,7 +451,7 @@ const caseStudiesSchemas = [
         </div>
 
         <!-- Verified Results List -->
-        <div class="bg-[#FFFFFF] border border-[#102E32]/14 rounded-[4px] p-5 space-y-3">
+        <div class="bg-[#FFFFFF] border border-[#0D2427]/14 rounded-[4px] p-5 space-y-3">
           <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#102E32] m-0">
             03 &middot; Verified Results &amp; Audit Notes
           </h3>
@@ -468,11 +468,11 @@ const caseStudiesSchemas = [
       </div>
 
       <!-- Sticky Bottom Prev / Next Navigation -->
-      <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-8 py-4 bg-[#FFFFFF] border-t border-[#102E32]/14">
+      <div class="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-8 py-4 bg-[#FFFFFF] border-t border-[#0D2427]/14">
         <button
           type="button"
           id="drawerPrevBtn"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] border border-[#102E32]/22 bg-[#F4F1E8] text-[#102E32] font-sans text-[13.5px] font-semibold hover:bg-[#D5F36B] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] border border-[#0D2427]/22 bg-[#F4F1E8] text-[#102E32] font-sans text-[13.5px] font-semibold hover:bg-[#D5F36B] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <span aria-hidden="true">&larr;</span>
           <span>Previous</span>
@@ -483,7 +483,7 @@ const caseStudiesSchemas = [
         <button
           type="button"
           id="drawerNextBtn"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] border border-[#102E32] bg-[#102E32] text-[#F4F1E8] font-sans text-[13.5px] font-semibold hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] border border-[#0D2427] bg-[#0D2C31] text-[#F4F1E8] font-sans text-[13.5px] font-semibold hover:bg-[#D5F36B] hover:text-[#06181B] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <span>Next</span>
           <span aria-hidden="true">&rarr;</span>
@@ -563,19 +563,19 @@ const caseStudiesSchemas = [
             var tabInd = tab.getAttribute('data-industry-tab');
             var isActive = tabInd === activeIndustry;
             tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-            tab.classList.toggle('bg-[#102E32]', isActive);
+            tab.classList.toggle('bg-[#0D2C31]', isActive);
             tab.classList.toggle('text-[#F4F1E8]', isActive);
-            tab.classList.toggle('border-[#102E32]', isActive);
+            tab.classList.toggle('border-[#0D2427]', isActive);
             tab.classList.toggle('font-semibold', isActive);
             tab.classList.toggle('bg-[#F4F1E8]', !isActive);
             tab.classList.toggle('text-[#102E32]', !isActive);
-            tab.classList.toggle('border-[#102E32]/18', !isActive);
+            tab.classList.toggle('border-[#0D2427]/18', !isActive);
             tab.classList.toggle('font-medium', !isActive);
 
             var badge = tab.querySelector('.cs-tab-count');
             if (badge) {
               badge.classList.toggle('bg-[#D5F36B]', isActive);
-              badge.classList.toggle('bg-[#102E32]/10', !isActive);
+              badge.classList.toggle('bg-[#0D2C31]/10', !isActive);
             }
           });
 
@@ -657,7 +657,7 @@ const caseStudiesSchemas = [
           secContainer.innerHTML = '';
           (study.secondaryMetrics || []).forEach(function (metric) {
             var box = document.createElement('div');
-            box.className = 'bg-[#FFFFFF] border border-[#102E32]/14 rounded-[3px] px-3.5 py-2.5 font-mono text-[12.5px] text-[#102E32] font-medium';
+            box.className = 'bg-[#FFFFFF] border border-[#0D2427]/14 rounded-[3px] px-3.5 py-2.5 font-mono text-[12.5px] text-[#06181B] font-medium';
             box.textContent = metric;
             secContainer.appendChild(box);
           });
@@ -681,7 +681,7 @@ const caseStudiesSchemas = [
           tagsEl.innerHTML = '';
           (study.tags || []).forEach(function (tag) {
             var span = document.createElement('span');
-            span.className = 'font-sans text-[12px] font-medium px-2.5 py-1 rounded-[2px] bg-[#FFFFFF] text-[#102E32] border border-[#102E32]/16';
+            span.className = 'font-sans text-[12px] font-medium px-2.5 py-1 rounded-[2px] bg-[#FFFFFF] text-[#102E32] border border-[#0D2427]/16';
             span.textContent = tag;
             tagsEl.appendChild(span);
           });

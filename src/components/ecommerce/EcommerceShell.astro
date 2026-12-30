@@ -35,9 +35,9 @@ const googleFontsUrl =
 <BaseLayout seo={seo} customSchema={customSchema}>
   <link rel="stylesheet" href={googleFontsUrl} />
 
-  <div class="ec-shell bg-[#F4F1E8] text-[#202B2B] min-h-screen flex flex-col justify-between overflow-x-clip">
+  <div class="ec-shell bg-[#F4F1E8] text-[#1D3235] min-h-screen flex flex-col justify-between overflow-x-clip">
     <!-- Sticky Navigation Bar -->
-    <header class="sticky top-0 z-40 border-b border-[#102E32]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
+    <header class="sticky top-0 z-40 border-b border-[#0D2427]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 shrink-0">
           <a
@@ -47,13 +47,13 @@ const googleFontsUrl =
           >
             OmnioEdge
           </a>
-          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#102E32]/20" aria-hidden="true"></span>
+          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#0D2C31]/20" aria-hidden="true"></span>
           <a href="/ecommerce/" class="hidden xl:inline-block ec-mono text-[12px] text-[#102E32] no-underline hover:underline underline-offset-4">
             E-Commerce Practice
           </a>
         </div>
 
-        <nav class="hidden lg:flex items-center gap-3 xl:gap-5 text-[13.5px] xl:text-[14px] font-medium text-[#202B2B] whitespace-nowrap" aria-label="E-commerce pages">
+        <nav class="hidden lg:flex items-center gap-3 xl:gap-5 text-[13.5px] xl:text-[14px] font-medium text-[#1D3235] whitespace-nowrap" aria-label="E-commerce pages">
           {ecommerceNav.map((item) => {
             const isActive = currentPath === item.href;
             return (
@@ -61,8 +61,8 @@ const googleFontsUrl =
                 href={item.href}
                 class={`py-1.5 px-2.5 rounded-[3px] whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'bg-[#102E32] text-[#F4F1E8] font-semibold'
-                    : 'text-[#202B2B] hover:text-[#102E32] hover:bg-[#102E32]/06'
+                    ? 'bg-[#0D2C31] text-[#F4F1E8] font-semibold'
+                    : 'text-[#1D3235] hover:text-[#06181B] hover:bg-[#0D2C31]/06'
                 }`}
               >
                 {item.label}
@@ -73,14 +73,14 @@ const googleFontsUrl =
 
         <a
           href="#ecommerce-intake"
-          class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 py-2 text-[13.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors shrink-0 whitespace-nowrap"
+          class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 py-2 text-[13.5px] font-semibold text-[#06181B] hover:bg-[#E3FA8A] transition-colors shrink-0 whitespace-nowrap"
         >
           {ctaLabel}
         </a>
       </div>
 
       <!-- Mobile Horizontal Sub-Nav -->
-      <div class="lg:hidden border-t border-[#102E32]/10 bg-[#F4F1E8]">
+      <div class="lg:hidden border-t border-[#0D2427]/10 bg-[#F4F1E8]">
         <div class="max-w-[1320px] mx-auto px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-[13px] font-medium whitespace-nowrap">
           {ecommerceNav.map((item) => {
             const isActive = currentPath === item.href;
@@ -89,8 +89,8 @@ const googleFontsUrl =
                 href={item.href}
                 class={`py-1.5 px-3 rounded-[3px] shrink-0 ${
                   isActive
-                    ? 'bg-[#102E32] text-[#F4F1E8] font-semibold'
-                    : 'border border-[#102E32]/14 bg-white text-[#102E32]'
+                    ? 'bg-[#0D2C31] text-[#F4F1E8] font-semibold'
+                    : 'border border-[#0D2427]/14 bg-white text-[#102E32]'
                 }`}
               >
                 {item.label}
@@ -106,9 +106,9 @@ const googleFontsUrl =
     </main>
 
     <!-- Scoped Obsidian Teal Footer -->
-    <footer class="bg-[#0B2225] text-[#F4F1E8] border-t border-[#729B96]/25 py-12">
+    <footer class="bg-[#06181B] text-[#F4F1E8] border-t border-[#D4B370]/25 py-12">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#729B96]/25 pb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D4B370]/25 pb-6">
           <div class="flex flex-wrap items-center gap-5 text-[14px]">
             <a href="/" class="hover:text-[#D5F36B] transition-colors">Home</a>
             <a href="/ecommerce/" class="hover:text-[#D5F36B] transition-colors">E-Commerce Hub</a>
@@ -117,7 +117,7 @@ const googleFontsUrl =
             <a href="/industries/real-estate/" class="hover:text-[#D5F36B] transition-colors">Real Estate</a>
             <a href="/ideology/" class="hover:text-[#D5F36B] transition-colors">Ideology</a>
           </div>
-          <span class="ec-mono text-[12.5px] text-[#729B96]">
+          <span class="ec-mono text-[12.5px] text-[#8FC0BA]">
             {siteConfig.legalName} &middot; Everything considered. One edge.
           </span>
         </div>

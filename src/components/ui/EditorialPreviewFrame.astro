@@ -25,27 +25,27 @@ const {
   data-preview-frame
   data-curtain-reveal={curtainReveal ? 'true' : undefined}
   data-preview-tilt={tiltEnabled ? 'true' : undefined}
-  class={`relative rounded-[4px] border border-[#111315]/16 bg-white overflow-hidden transition-colors duration-200 hover:border-[#D94E1F] ${frameClass}`}
+  class={`relative rounded-[4px] border border-[#06181B]/16 bg-white overflow-hidden transition-colors duration-200 hover:border-[#D4B370] ${frameClass}`}
 >
   {(chromeLabelLeft || chromeLabelCenter || chromeLabelRight) && (
-    <div class="h-[38px] px-3.5 border-b border-[#111315]/12 bg-[#FAF8F5] flex items-center justify-between gap-2">
+    <div class="h-[38px] px-3.5 border-b border-[#06181B]/12 bg-[#FDFCF9] flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0 shrink-0">
         <span class="preview-dots shrink-0" aria-hidden="true"></span>
         {chromeLabelLeft && (
-          <span class="font-sans text-[12px] font-medium text-[#5C5E63] hidden sm:inline">
+          <span class="font-sans text-[12px] font-medium text-[#45575A] hidden sm:inline">
             {chromeLabelLeft}
           </span>
         )}
       </div>
 
       {chromeLabelCenter && (
-        <span class="font-mono text-[12px] text-[#5C5E63] truncate">
+        <span class="font-mono text-[12px] text-[#45575A] truncate">
           {chromeLabelCenter}
         </span>
       )}
 
       {chromeLabelRight && (
-        <span class="font-mono text-[12px] font-medium text-[#111315]/75 tabular-figures shrink-0">
+        <span class="font-mono text-[12px] font-medium text-[#0D2427]/75 tabular-figures shrink-0">
           {chromeLabelRight}
         </span>
       )}
@@ -56,7 +56,7 @@ const {
     <slot />
     {hintText && (
       <span
-        class="pointer-events-none absolute bottom-2.5 right-3 z-10 rounded-[2px] bg-[#111315]/86 px-2.5 py-1 font-sans text-[12px] font-medium text-[#FAF8F5] opacity-90 group-hover:opacity-0 transition-opacity duration-300"
+        class="pointer-events-none absolute bottom-2.5 right-3 z-10 rounded-[2px] bg-[#06181B]/86 px-2.5 py-1 font-sans text-[12px] font-medium text-[#FDFCF9] opacity-90 group-hover:opacity-0 transition-opacity duration-300"
         aria-hidden="true"
       >
         {hintText}

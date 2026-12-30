@@ -3,29 +3,29 @@ import Container from '../ui/Container.astro';
 import { siteConfig } from '../../lib/site-config';
 ---
 
-<section class="py-20 lg:py-26 bg-[#FAF8F5] border-b border-hairline relative" id="audit-tool">
+<section class="py-20 lg:py-26 bg-[#FDFCF9] border-b border-hairline relative oe-brass-seam" id="audit-tool">
   <Container>
-    <div class="p-8 sm:p-12 lg:p-14 rounded-[4px] bg-[#111315] text-[#FAF8F5] border border-[#111315] relative overflow-hidden">
+    <div class="p-8 sm:p-12 lg:p-14 rounded-[4px] bg-[#06181B] text-[#FDFCF9] border border-[#06181B] relative overflow-hidden">
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         
         <!-- Left 6 Cols: Strategic Assessment Value -->
         <div class="lg:col-span-6 space-y-5">
-          <p class="font-mono text-[13px] font-medium text-[#FF7A4D] m-0">
+          <p class="font-mono text-[13px] font-medium text-[#E8CFA0] m-0">
             Diagnostic Benchmark &middot; Direct Review
           </p>
 
-          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.025em] !text-[#FAF8F5] leading-[1.1] m-0">
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.025em] !text-[#FDFCF9] leading-[1.1] m-0">
             How does your current platform score?
           </h2>
 
-          <p class="text-[#FAF8F5]/80 text-[17.5px] leading-[1.68] max-w-xl m-0">
+          <p class="text-[#FDFCF9]/80 text-[17.5px] leading-[1.68] max-w-xl m-0">
             Most digital platforms lose up to 40% of potential buyers through hidden latency, fragile mobile checkout, and weak search indexation. Submit your website for a manual review by our senior partners.
           </p>
 
           <!-- 3 Concrete Checklist Items -->
-          <div class="space-y-3 pt-2 text-[15.5px] text-[#FAF8F5]/85 border-t border-white/14">
+          <div class="space-y-3 pt-2 text-[15.5px] text-[#FDFCF9]/85 border-t border-white/14">
             <div class="flex items-baseline gap-3 pt-2">
-              <span class="font-mono text-[12px] text-[#FF7A4D] shrink-0">01</span>
+              <span class="font-mono text-[12px] text-[#E8CFA0] shrink-0">01</span>
               <span><strong class="text-white">Sub-Second Speed Audit:</strong> Core Web Vitals, Edge TTFB &amp; payload bottlenecks.</span>
             </div>
             <div class="flex items-baseline gap-3">
@@ -33,28 +33,28 @@ import { siteConfig } from '../../lib/site-config';
               <span><strong class="text-white">Conversion Friction Mapping:</strong> UX drop-offs, checkout barriers &amp; navigation leaks.</span>
             </div>
             <div class="flex items-baseline gap-3">
-              <span class="font-mono text-[12px] text-[#FF7A4D] shrink-0">03</span>
+              <span class="font-mono text-[12px] text-[#E8CFA0] shrink-0">03</span>
               <span><strong class="text-white">AEO &amp; Search Authority:</strong> AI answer engines, Google indexation &amp; schema accuracy.</span>
             </div>
           </div>
         </div>
 
         <!-- Right 6 Cols: Interactive Assessment Card -->
-        <div class="lg:col-span-6 bg-white text-[#111315] p-7 sm:p-9 rounded-[4px] border border-white/15">
+        <div class="lg:col-span-6 bg-white text-[#0D2427] p-7 sm:p-9 rounded-[4px] border border-white/15">
           
-          <div class="flex items-center justify-between border-b border-[#111315]/12 pb-4 mb-6">
+          <div class="flex items-center justify-between border-b border-[#06181B]/12 pb-4 mb-6">
             <div>
-              <span class="font-mono text-[12px] text-[#B53B12] font-medium block">Diagnostic Intake</span>
-              <h3 class="font-display text-xl font-semibold text-[#111315] m-0">Request Platform Review</h3>
+              <span class="font-mono text-[12px] text-[#7A5B22] font-medium block">Diagnostic Intake</span>
+              <h3 class="font-display text-xl font-semibold text-[#0D2427] m-0">Request Platform Review</h3>
             </div>
-            <span class="font-mono text-[12.5px] px-2.5 py-1 rounded-[2px] bg-[#FAF8F5] border border-[#111315]/14 text-[#111315] font-medium">1 Working Day</span>
+            <span class="font-mono text-[12.5px] px-2.5 py-1 rounded-[2px] bg-[#FDFCF9] border border-[#06181B]/14 text-[#0D2427] font-medium">1 Working Day</span>
           </div>
 
           <form id="instantAuditToolForm" class="space-y-4">
             <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
             <input type="hidden" name="subject" value="New Platform Audit Request — OmnioEdge" />
             <div>
-              <label for="auditUrlInput" class="block text-[13.5px] font-semibold text-[#111315] mb-1.5">
+              <label for="auditUrlInput" class="block text-[13.5px] font-semibold text-[#0D2427] mb-1.5">
                 Your Website URL *
               </label>
               <input 
@@ -63,13 +63,13 @@ import { siteConfig } from '../../lib/site-config';
                 id="auditUrlInput"
                 required 
                 placeholder="https://yourcompany.com" 
-                class="w-full min-h-[46px] px-4 py-2.5 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/18 text-[15.5px] text-[#111315] placeholder:text-[#5C5E63] font-mono"
+                class="w-full min-h-[46px] px-4 py-2.5 rounded-[4px] bg-[#FDFCF9] border border-[#06181B]/18 text-[15.5px] text-[#0D2427] placeholder:text-[#45575A] font-mono"
               />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="auditNameInput" class="block text-[13.5px] font-semibold text-[#111315] mb-1.5">
+                <label for="auditNameInput" class="block text-[13.5px] font-semibold text-[#0D2427] mb-1.5">
                   Your Full Name *
                 </label>
                 <input 
@@ -78,11 +78,11 @@ import { siteConfig } from '../../lib/site-config';
                   id="auditNameInput"
                   required 
                   placeholder="Managing Director" 
-                  class="w-full min-h-[46px] px-4 py-2.5 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/18 text-[15.5px] text-[#111315] placeholder:text-[#5C5E63]"
+                  class="w-full min-h-[46px] px-4 py-2.5 rounded-[4px] bg-[#FDFCF9] border border-[#06181B]/18 text-[15.5px] text-[#0D2427] placeholder:text-[#45575A]"
                 />
               </div>
               <div>
-                <label for="auditEmailInput" class="block text-[13.5px] font-semibold text-[#111315] mb-1.5">
+                <label for="auditEmailInput" class="block text-[13.5px] font-semibold text-[#0D2427] mb-1.5">
                   Work Email *
                 </label>
                 <input 
@@ -91,31 +91,31 @@ import { siteConfig } from '../../lib/site-config';
                   id="auditEmailInput"
                   required 
                   placeholder="executive@company.com" 
-                  class="w-full min-h-[46px] px-4 py-2.5 rounded-[4px] bg-[#FAF8F5] border border-[#111315]/18 text-[15.5px] text-[#111315] placeholder:text-[#5C5E63]"
+                  class="w-full min-h-[46px] px-4 py-2.5 rounded-[4px] bg-[#FDFCF9] border border-[#06181B]/18 text-[15.5px] text-[#0D2427] placeholder:text-[#45575A]"
                 />
               </div>
             </div>
 
             <div>
-              <span class="block text-[13.5px] font-semibold text-[#111315] mb-1.5">
+              <span class="block text-[13.5px] font-semibold text-[#0D2427] mb-1.5">
                 Primary Diagnostic Priority *
               </span>
               <div class="grid grid-cols-2 gap-2 text-[13.5px]">
-                <label class="p-2.5 rounded-[4px] border border-[#111315]/14 bg-[#FAF8F5] hover:border-[#111315] cursor-pointer flex items-center gap-2 transition-colors">
-                  <input type="radio" name="priority" value="Speed & Core Web Vitals" checked class="accent-[#D94E1F]" />
-                  <span class="font-medium text-[#111315]">Speed &amp; Latency</span>
+                <label class="p-2.5 rounded-[4px] border border-[#06181B]/14 bg-[#FDFCF9] hover:border-[#06181B] cursor-pointer flex items-center gap-2 transition-colors">
+                  <input type="radio" name="priority" value="Speed & Core Web Vitals" checked class="accent-[#0D2C31]" />
+                  <span class="font-medium text-[#0D2427]">Speed &amp; Latency</span>
                 </label>
-                <label class="p-2.5 rounded-[4px] border border-[#111315]/14 bg-[#FAF8F5] hover:border-[#111315] cursor-pointer flex items-center gap-2 transition-colors">
-                  <input type="radio" name="priority" value="Conversion & Checkout" class="accent-[#D94E1F]" />
-                  <span class="font-medium text-[#111315]">Conversion &amp; CRO</span>
+                <label class="p-2.5 rounded-[4px] border border-[#06181B]/14 bg-[#FDFCF9] hover:border-[#06181B] cursor-pointer flex items-center gap-2 transition-colors">
+                  <input type="radio" name="priority" value="Conversion & Checkout" class="accent-[#0D2C31]" />
+                  <span class="font-medium text-[#0D2427]">Conversion &amp; CRO</span>
                 </label>
-                <label class="p-2.5 rounded-[4px] border border-[#111315]/14 bg-[#FAF8F5] hover:border-[#111315] cursor-pointer flex items-center gap-2 transition-colors">
-                  <input type="radio" name="priority" value="Search & AI Visibility" class="accent-[#D94E1F]" />
-                  <span class="font-medium text-[#111315]">Search &amp; AI Visibility</span>
+                <label class="p-2.5 rounded-[4px] border border-[#06181B]/14 bg-[#FDFCF9] hover:border-[#06181B] cursor-pointer flex items-center gap-2 transition-colors">
+                  <input type="radio" name="priority" value="Search & AI Visibility" class="accent-[#0D2C31]" />
+                  <span class="font-medium text-[#0D2427]">Search &amp; AI Visibility</span>
                 </label>
-                <label class="p-2.5 rounded-[4px] border border-[#111315]/14 bg-[#FAF8F5] hover:border-[#111315] cursor-pointer flex items-center gap-2 transition-colors">
-                  <input type="radio" name="priority" value="Full Multi-Practice Audit" class="accent-[#D94E1F]" />
-                  <span class="font-medium text-[#111315]">Full 360° Review</span>
+                <label class="p-2.5 rounded-[4px] border border-[#06181B]/14 bg-[#FDFCF9] hover:border-[#06181B] cursor-pointer flex items-center gap-2 transition-colors">
+                  <input type="radio" name="priority" value="Full Multi-Practice Audit" class="accent-[#0D2C31]" />
+                  <span class="font-medium text-[#0D2427]">Full 360° Review</span>
                 </label>
               </div>
             </div>
@@ -134,7 +134,7 @@ import { siteConfig } from '../../lib/site-config';
 
             <div id="auditToolFeedback" class="hidden p-3 rounded-[4px] text-center text-[13.5px] font-medium"></div>
 
-            <p class="text-[12.5px] text-center text-[#5C5E63] leading-normal m-0">
+            <p class="text-[12.5px] text-center text-[#45575A] leading-normal m-0">
               100% human partner analysis. Mutual NDA applied automatically. Zero spam or automated sales funnels.
             </p>
           </form>

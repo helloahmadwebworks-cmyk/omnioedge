@@ -53,12 +53,12 @@ const sectorLinks = [
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
 
     <!-- Next Logical Step + Edge Audit CTA Spotlight -->
-    <div class="rounded-[4px] bg-[#111315] text-[#FAF8F5] p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-[#111315]">
+    <div class="rounded-[4px] bg-[#06181B] text-[#FDFCF9] p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-[#06181B]">
       <div class="space-y-2 max-w-[68ch]">
-        <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block">
+        <span class="font-mono text-[13px] font-medium text-[#E8CFA0] block">
           Next logical step &middot; Single accountable team
         </span>
-        <h2 class="font-display text-[22px] sm:text-[27px] font-semibold !text-[#FAF8F5] m-0">
+        <h2 class="font-display text-[22px] sm:text-[27px] font-semibold !text-[#FDFCF9] m-0">
           {spotlightTitle}
         </h2>
         <p class="font-sans text-[16px] text-white/80 leading-relaxed m-0">
@@ -84,14 +84,14 @@ const sectorLinks = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-2">
       
       <div class="lg:col-span-6 space-y-4">
-        <span class="font-mono text-[12.5px] font-medium text-[#5C5E63] uppercase tracking-[0.04em] block">
+        <span class="font-mono text-[12.5px] font-medium text-[#45575A] uppercase tracking-[0.04em] block">
           Complementary capabilities
         </span>
         <div class="flex flex-wrap gap-2.5">
           {displayCapabilities.map((link) => (
             <a 
               href={link.href}
-              class="inline-flex min-h-[44px] items-center font-sans text-[14.5px] font-medium px-4 py-2 rounded-[4px] bg-white border border-[#111315]/16 text-[#111315] hover:border-[#111315] hover:bg-[#111315] hover:text-[#FAF8F5] transition-colors"
+              class="inline-flex min-h-[44px] items-center font-sans text-[14.5px] font-medium px-4 py-2 rounded-[4px] bg-white border border-[#06181B]/16 text-[#0D2427] hover:border-[#06181B] hover:bg-[#06181B] hover:text-[#FDFCF9] transition-colors"
             >
               {link.label} &rarr;
             </a>
@@ -100,14 +100,14 @@ const sectorLinks = [
       </div>
 
       <div class="lg:col-span-4 space-y-4">
-        <span class="font-mono text-[12.5px] font-medium text-[#5C5E63] uppercase tracking-[0.04em] block">
+        <span class="font-mono text-[12.5px] font-medium text-[#45575A] uppercase tracking-[0.04em] block">
           Core UAE sectors
         </span>
         <div class="flex flex-wrap gap-2.5">
           {sectorLinks.map((link) => (
             <a 
               href={link.href}
-              class="inline-flex min-h-[44px] items-center font-sans text-[14.5px] font-medium px-4 py-2 rounded-[4px] bg-white border border-[#111315]/16 text-[#111315] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+              class="inline-flex min-h-[44px] items-center font-sans text-[14.5px] font-medium px-4 py-2 rounded-[4px] bg-white border border-[#06181B]/16 text-[#0D2427] hover:border-[#D4B370] hover:text-[#7A5B22] transition-colors"
             >
               {link.label} &rarr;
             </a>
@@ -116,7 +116,7 @@ const sectorLinks = [
       </div>
 
       <div class="lg:col-span-2 space-y-4">
-        <span class="font-mono text-[12.5px] font-medium text-[#5C5E63] uppercase tracking-[0.04em] block">
+        <span class="font-mono text-[12.5px] font-medium text-[#45575A] uppercase tracking-[0.04em] block">
           Teardowns
         </span>
         <a 

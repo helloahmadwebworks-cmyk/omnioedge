@@ -26,22 +26,22 @@ const steps = [
 
 <section
   id="how-it-works"
-  class="bg-[#102E32] text-[#F4F1E8] py-24 lg:py-32 border-b border-[#729B96]/25 overflow-x-clip"
+  class="oe-matte-teal oe-brass-seam text-[#FDFCF9] py-24 lg:py-32 overflow-x-clip"
 >
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
 
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#729B96]/30">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#C5A467]/28">
       <div class="max-w-[740px] space-y-4">
-        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D5F36B] m-0">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#E0C48D] m-0">
           How the free audit works
         </p>
         <h2
-          class="font-serif font-medium tracking-[-0.02em] !text-[#F4F1E8] m-0"
+          class="font-serif font-medium tracking-[-0.02em] !text-[#FAF7F0] m-0"
           style="font-size: clamp(1.95rem, 3.4vw, 2.95rem); line-height: 1.1;"
         >
           Start small. <em class="italic font-normal text-[#D5F36B]">Earn the next step.</em>
         </h2>
-        <p class="font-sans text-[17.5px] leading-[1.65] text-[#F4F1E8]/84 max-w-[58ch] m-0">
+        <p class="font-sans text-[17.5px] leading-[1.65] text-[#FAF7F0]/84 max-w-[58ch] m-0">
           Before asking you to sign a website build or monthly retainer, we show you clearly what is slowing enquiries down today.
         </p>
       </div>
@@ -51,40 +51,68 @@ const steps = [
       </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#729B96]/30 border border-[#729B96]/30 rounded-[4px] overflow-hidden">
-      {steps.map((step) => (
-        <article class="bg-[#102E32] p-8 sm:p-10 flex flex-col justify-between gap-8">
-          <div class="space-y-5">
-            <div class="flex items-baseline justify-between gap-4 border-b border-[#729B96]/25 pb-4">
-              <span class="font-serif italic text-[42px] leading-none text-[#D5F36B] tabular-figures">
-                {step.num}
-              </span>
-              <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#729B96]">
-                {step.meta}
+    <!-- Illuminated Brass -> Electric Citrus Progress Track + 3 Dark-Glass Cards -->
+    <div class="relative">
+      {/* Desktop horizontal illuminated progress track */}
+      <div
+        aria-hidden="true"
+        class="hidden md:block absolute left-[12%] right-[12%] top-[20px] h-[2px] rounded-full"
+        style="background: linear-gradient(90deg, #D4B370 0%, #E8CFA0 38%, #8FC0BA 68%, #D5F36B 100%); box-shadow: 0 0 14px rgba(213,243,107,0.34);"
+      ></div>
+      {/* Mobile vertical illuminated progress track */}
+      <div
+        aria-hidden="true"
+        class="md:hidden absolute left-[19px] top-[24px] bottom-[24px] w-[2px] rounded-full"
+        style="background: linear-gradient(180deg, #D4B370 0%, #E8CFA0 42%, #8FC0BA 72%, #D5F36B 100%);"
+      ></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+        {steps.map((step, idx) => (
+          <div class="pl-11 md:pl-0 flex flex-col gap-5 relative">
+            {/* Step progress node */}
+            <div class="flex items-center md:justify-start absolute left-[9px] top-[22px] md:static md:h-[40px]">
+              <span
+                aria-hidden="true"
+                class={`inline-flex items-center justify-center w-[22px] h-[22px] rounded-full border-2 ${idx === 2 ? 'bg-[#D5F36B] border-[#071C1F] shadow-[0_0_14px_rgba(213,243,107,0.65)]' : 'bg-[#0A2226] border-[#E0C48D]'}`}
+              >
+                <span class={`w-[6px] h-[6px] rounded-full ${idx === 2 ? 'bg-[#071C1F]' : 'bg-[#E0C48D]'}`}></span>
               </span>
             </div>
 
-            <h3 class="font-serif text-[25px] font-medium leading-[1.2] !text-[#F4F1E8] m-0">
-              {step.title}
-            </h3>
+            <article class="oe-card-glass rounded-[8px] p-7 sm:p-9 flex flex-col justify-between gap-8 flex-1">
+              <div class="space-y-5">
+                <div class="flex items-baseline justify-between gap-4 border-b border-[#D4B370]/28 pb-4">
+                  <span class="font-serif italic text-[42px] leading-none text-[#E8CFA0] tabular-figures">
+                    {step.num}
+                  </span>
+                  <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#8FC0BA]">
+                    {step.meta}
+                  </span>
+                </div>
 
-            <p class="font-sans text-[16px] leading-[1.68] text-[#F4F1E8]/84 m-0">
-              {step.detail}
-            </p>
+                <h3 class="font-serif text-[25px] font-medium leading-[1.2] !text-[#FAF7F0] m-0">
+                  {step.title}
+                </h3>
+
+                <p class="font-sans text-[16px] leading-[1.68] text-[#FAF7F0]/84 m-0">
+                  {step.detail}
+                </p>
+              </div>
+            </article>
           </div>
-        </article>
-      ))}
+        ))}
+      </div>
     </div>
 
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-2">
-      <p class="font-sans text-[15.5px] text-[#F4F1E8]/80 m-0 max-w-[56ch]">
+      <p class="font-sans text-[15.5px] text-[#FAF7F0]/82 m-0 max-w-[56ch]">
         What you get: a short written review of your site’s speed, search visibility, and conversion leaks within 48 hours.
       </p>
 
       <div class="flex flex-wrap items-center gap-4 shrink-0">
         <a
           href="#contact"
-          class="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#D5F36B] text-[#102E32] border border-[#D5F36B] px-6 py-3 font-sans text-[15px] font-semibold hover:bg-[#E4FA94] transition-colors whitespace-nowrap"
+          class="oe-btn-citrus inline-flex min-h-[48px] items-center justify-center rounded-[4px] px-6 py-3 font-sans text-[15px] font-semibold whitespace-nowrap"
         >
           Get my free website audit &rarr;
         </a>
@@ -92,7 +120,7 @@ const steps = [
           href={siteConfig.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-[#729B96] text-[#F4F1E8] px-5 py-3 font-sans text-[15px] font-semibold hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors whitespace-nowrap"
+          class="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-[#C5A467]/50 text-[#FAF7F0] px-5 py-3 font-sans text-[15px] font-semibold hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors whitespace-nowrap"
         >
           Chat on WhatsApp
         </a>

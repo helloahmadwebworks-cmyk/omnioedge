@@ -1,6 +1,8 @@
 ---
 // src/pages/ecommerce/index.astro — Page 0: E-Commerce & Marketplaces Hub (/ecommerce/)
 import EcommerceShell from '../../components/ecommerce/EcommerceShell.astro';
+import { Image } from 'astro:assets';
+import { generalPhotos } from '../../lib/media/photography';
 import EcommerceIntakeSection from '../../components/ecommerce/EcommerceIntakeSection.astro';
 import { constructMetadata } from '../../lib/seo/metadata';
 import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
@@ -109,15 +111,15 @@ const hubSchemas = [
   customSchema={hubSchemas}
 >
   <!-- Hero (#102E32 Obsidian Teal Anchor) -->
-  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+  <section class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#D4B370]/25 oe-brass-seam">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
       <div class="lg:col-span-8 space-y-6">
-        <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+        <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#06181B] px-3 py-1.5 rounded-[2px]">
           E-COMMERCE &amp; MARKETPLACES &middot; OMNIOEDGE
         </span>
 
         <h1
-          class="ec-serif font-normal tracking-[-0.025em] text-[#D94E1F] m-0"
+          class="ec-serif font-normal tracking-[-0.025em] text-[#E8CFA0] m-0"
           style="font-size: clamp(2.5rem, 4.9vw, 4.4rem); line-height: 1.07;"
         >
           Build, run, and scale online sales without juggling disconnected vendors.
@@ -130,7 +132,7 @@ const hubSchemas = [
         <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
           <a
             href="#ecommerce-intake"
-            class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+            class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#06181B] hover:bg-[#E3FA8A] transition-colors"
           >
             Book an E-commerce Audit
           </a>
@@ -143,20 +145,36 @@ const hubSchemas = [
         </div>
       </div>
 
-      <div
-        class="lg:col-span-4 rounded-[4px] bg-[#0B2225] p-6 sm:p-7 space-y-4"
-        style="border: 1px solid rgba(114, 155, 150, 0.3);"
-      >
-        <span class="ec-mono text-[12px] font-semibold text-[#D5F36B] block">6 SPECIALISED PRACTICES</span>
-        <p class="text-[15px] leading-[1.6] text-[#F4F1E8]/85 m-0">
-          D2C Store Builds &middot; Marketplaces &amp; Q-Commerce &middot; Daily Account Ops &middot; Catalogue &amp; A+ Content &middot; Ads, CRO &amp; Analytics &middot; Cross-Border Expansion.
-        </p>
+      <div class="lg:col-span-4 space-y-4">
+        <figure class="oe-photo-frame m-0 aspect-[16/10] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.5)]">
+          <Image
+            src={generalPhotos.ecommercePackaging}
+            alt="Minimalist luxury unbranded D2C packaging and amber glass bottle on emerald tray"
+            widths={[640, 1000]}
+            formats={['avif', 'webp']}
+            sizes="(max-width: 1024px) 100vw, 32vw"
+            loading="eager"
+            decoding="async"
+            class="w-full h-full object-cover object-center"
+          />
+          <figcaption class="oe-photo-scrim-bottom absolute inset-x-0 bottom-0 px-4 py-2.5 text-[12px] font-sans font-medium text-[#FDFCF9]">
+            D2C studio &amp; packaging direction
+          </figcaption>
+        </figure>
+        <div
+          class="rounded-[6px] bg-[#06181B] p-6 sm:p-7 space-y-4 border border-[#D4B370]/35 border-t-[#E8CFA0]/45"
+        >
+          <span class="ec-mono text-[12px] font-semibold text-[#D5F36B] block">6 SPECIALISED PRACTICES</span>
+          <p class="text-[15px] leading-[1.6] text-[#F4F1E8]/85 m-0">
+            D2C Store Builds &middot; Marketplaces &amp; Q-Commerce &middot; Daily Account Ops &middot; Catalogue &amp; A+ Content &middot; Ads, CRO &amp; Analytics &middot; Cross-Border Expansion.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Core Pillars (6 Links to Dedicated Service Pages on #F4F1E8 Warm Porcelain) -->
-  <section id="ecommerce-pillars" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26 border-b border-[#102E32]/14">
+  <section id="ecommerce-pillars" class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-26 border-b border-[#0D2427]/14 oe-brass-seam">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
       <div class="max-w-[760px] space-y-3">
         <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
@@ -170,11 +188,11 @@ const hubSchemas = [
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#0D2427]/16 bg-white rounded-[4px] overflow-hidden">
         {corePillars.map((pillar, idx) => (
           <a
             href={pillar.href}
-            class={`group p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:bg-[#F4F1E8]/55 transition-colors border-[#102E32]/12 ${idx % 3 !== 0 ? 'lg:border-l' : ''} ${idx % 2 === 1 ? 'md:border-l lg:border-l-0' : ''} ${idx % 3 !== 0 && idx % 2 === 1 ? 'lg:border-l' : ''} ${idx < 3 ? 'lg:border-b' : ''} ${idx < 4 ? 'md:border-b lg:border-b-0' : ''} ${idx < 3 ? 'lg:border-b' : ''} border-b last:border-b-0`}
+            class={`group p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:bg-[#F4F1E8]/55 transition-colors border-[#0D2427]/12 ${idx % 3 !== 0 ? 'lg:border-l' : ''} ${idx % 2 === 1 ? 'md:border-l lg:border-l-0' : ''} ${idx % 3 !== 0 && idx % 2 === 1 ? 'lg:border-l' : ''} ${idx < 3 ? 'lg:border-b' : ''} ${idx < 4 ? 'md:border-b lg:border-b-0' : ''} ${idx < 3 ? 'lg:border-b' : ''} border-b last:border-b-0`}
           >
             <div class="space-y-3">
               <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">
@@ -183,7 +201,7 @@ const hubSchemas = [
               <h3 class="ec-serif text-[25px] font-normal text-[#102E32] leading-snug m-0 group-hover:underline underline-offset-4">
                 {pillar.title}
               </h3>
-              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+              <p class="text-[15.5px] leading-[1.65] text-[#1D3235] m-0">
                 {pillar.body}
               </p>
             </div>
@@ -199,7 +217,7 @@ const hubSchemas = [
   </section>
 
   <!-- By Stage & Engagement + Key Metrics Tracked -->
-  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24">
+  <section class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-24">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-4 space-y-3">
@@ -211,20 +229,20 @@ const hubSchemas = [
           </h2>
         </div>
 
-        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 border-y border-[#102E32]/16 divide-y md:divide-y-0 md:divide-x divide-[#102E32]/14">
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 border-y border-[#0D2427]/16 divide-y md:divide-y-0 md:divide-x divide-[#0D2427]/14">
           {stages.map((item, idx) => (
             <div class={`py-7 md:px-6 ${idx === 0 ? 'md:pl-0' : ''} ${idx === 2 ? 'md:pr-0' : ''} space-y-2.5`}>
               <span class="ec-mono text-[12px] font-semibold text-[#102E32] block">{item.stage}</span>
               <h3 class="ec-serif text-[24px] font-normal text-[#102E32] m-0">{item.name}</h3>
-              <p class="text-[15.5px] leading-[1.62] text-[#202B2B] m-0">{item.desc}</p>
+              <p class="text-[15.5px] leading-[1.62] text-[#1D3235] m-0">{item.desc}</p>
             </div>
           ))}
         </div>
       </div>
 
       <!-- Key Metrics Panel (Dark Obsidian Teal contrast block so #D5F36B stays on dark only) -->
-      <div class="rounded-[4px] bg-[#102E32] text-[#F4F1E8] p-8 sm:p-10 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#729B96]/25 pb-5">
+      <div class="rounded-[4px] bg-[#0D2C31] text-[#F4F1E8] p-8 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#D4B370]/25 pb-5">
           <span class="ec-mono text-[12.5px] font-semibold text-[#D5F36B]">KEY METRICS WE TRACK</span>
           <span class="text-[14.5px] text-[#F4F1E8]/80">Measured cleanly across D2C and regional marketplaces</span>
         </div>
@@ -232,7 +250,7 @@ const hubSchemas = [
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {trackedMetrics.map((metric) => (
             <div
-              class="rounded-[4px] bg-[#0B2225] p-4"
+              class="rounded-[4px] bg-[#06181B] p-4"
               style="border: 1px solid rgba(114, 155, 150, 0.28);"
             >
               <span class="text-[15px] font-medium text-[#F4F1E8] leading-snug block">

@@ -23,15 +23,15 @@ const principles = [
 ];
 ---
 
-<section class="bg-[#F4F1E8] text-[#102E32] border-b border-[#102E32]/14 py-24 lg:py-32 overflow-x-clip" id="about">
+<section class="oe-brass-seam bg-[#FDFCF9] text-[#06181B] py-24 lg:py-32 overflow-x-clip" id="about">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
       <!-- Left 5 Cols: Seemant Portrait + LinkedIn & 60s Video Slots -->
       <div class="lg:col-span-5 space-y-5">
-        <div class="bg-[#FAF8F2] border border-[#102E32]/14 rounded-[4px] p-4 sm:p-5 space-y-4">
-          <div class="rounded-[3px] overflow-hidden aspect-[4/4.6] bg-[#EAE5D8] border border-[#102E32]/10">
+        <div class="oe-portrait-card bg-[#F4F1E8] rounded-[6px] p-4 sm:p-5 space-y-4">
+          <div class="rounded-[4px] overflow-hidden aspect-[4/4.6] bg-[#EAE5D8] border border-[#C5A467]/30 shadow-inner">
             <Image
               src={generalPhotos.founderPortrait}
               alt={`${siteConfig.founder} Prakash, Founder of OmnioEdge`}
@@ -44,24 +44,24 @@ const principles = [
             />
           </div>
 
-          <div class="flex items-baseline justify-between gap-4 pt-1 border-t border-[#102E32]/12">
+          <div class="flex items-baseline justify-between gap-4 pt-2 border-t border-[#C5A467]/30">
             <div>
-              <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#2A5C57] block">
+              <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#7A5B22] block">
                 Founder &amp; Principal
               </span>
-              <span class="font-serif text-[26px] font-medium text-[#102E32] block leading-tight mt-0.5">
+              <span class="font-serif text-[26px] font-medium text-[#0D2427] block leading-tight mt-0.5">
                 {siteConfig.founder} Prakash
               </span>
             </div>
-            <span class="font-sans text-[12.5px] font-medium text-[#202B2B]/70">
+            <span class="font-sans text-[12.5px] font-medium text-[#1D3235]/75">
               UAE &amp; GCC
             </span>
           </div>
 
           <!-- Seemant Prakash LinkedIn Profile -->
-          <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#102E32]/12 text-[14px] font-sans">
-            <span class="inline-flex items-center gap-2 font-medium text-[#102E32]">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="text-[#2A5C57] shrink-0">
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#0D2427]/10 text-[14px] font-sans">
+            <span class="inline-flex items-center gap-2 font-medium text-[#0D2427]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="text-[#7A5B22] shrink-0">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
               </svg>
               <span>LinkedIn</span>
@@ -70,7 +70,7 @@ const principles = [
               href={siteConfig.founderLinkedIn}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-[13.5px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-4 hover:text-[#2A5C57] transition-colors"
+              class="text-[13.5px] font-semibold text-[#0D2427] underline decoration-[#C5A467] underline-offset-4 hover:text-[#7A5B22] transition-colors"
             >
               Connect on LinkedIn &#8599;
             </a>
@@ -79,10 +79,10 @@ const principles = [
 
         <!-- 60-second Intro Video Slot -->
         <div
-          class="bg-[#102E32] text-[#F4F1E8] border border-[#729B96]/35 rounded-[4px] p-5 flex items-center gap-4"
+          class="bg-[#06181B] text-[#FDFCF9] border border-[#D4B370]/35 border-t-[#E8CFA0]/55 rounded-[6px] p-5 flex items-center gap-4 shadow-[0_18px_40px_-22px_rgba(6,24,27,0.58)]"
           data-intro-video-slot
         >
-          <div class="w-12 h-12 rounded-full bg-[#0D2529] border border-[#D5F36B]/50 flex items-center justify-center shrink-0" aria-hidden="true">
+          <div class="w-12 h-12 rounded-full bg-[#0D292D] border border-[#D5F36B]/55 flex items-center justify-center shrink-0" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-[#D5F36B] ml-0.5">
               <path d="M8 5v14l11-7z" />
             </svg>
@@ -91,7 +91,7 @@ const principles = [
             <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#D5F36B] block">
               60-second intro video
             </span>
-            <p class="font-sans text-[14.5px] text-[#F4F1E8]/85 leading-snug m-0">
+            <p class="font-sans text-[14.5px] text-[#FAF7F0]/86 leading-snug m-0">
               Recording in progress. Short walkthrough on how I review sites and work with founders.
             </p>
           </div>
@@ -101,18 +101,18 @@ const principles = [
       <!-- Right 7 Cols: Warm, Human Founder Story ("16 years" mentioned ONCE here on /) -->
       <div class="lg:col-span-7 space-y-8">
         <div class="space-y-4">
-          <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+          <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#7A5B22] m-0">
             Who you&rsquo;re working with
           </p>
           <h2
-            class="font-serif font-medium tracking-[-0.02em] text-[#102E32] m-0"
+            class="font-serif font-medium tracking-[-0.02em] text-[#0D2427] m-0"
             style="font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08;"
           >
             Why I started OmnioEdge
           </h2>
         </div>
 
-        <div class="space-y-5 font-sans text-[17.5px] leading-[1.7] text-[#202B2B] max-w-[60ch]">
+        <div class="space-y-5 font-sans text-[17.5px] leading-[1.7] text-[#172C2F] max-w-[60ch]">
           <p class="m-0">
             Before starting OmnioEdge, I sat on the client side. I hired agencies, signed big retainers, and watched simple jobs drag on for months while everyone pointed at someone else. Monthly reports looked impressive, yet sales stayed flat and nobody wanted to take ownership of the number that actually mattered.
           </p>
@@ -124,21 +124,21 @@ const principles = [
           </p>
         </div>
 
-        <blockquote class="font-serif italic text-[22px] sm:text-[25px] text-[#102E32] leading-[1.35] border-l-2 border-[#729B96] pl-5 m-0 max-w-[46ch]">
+        <blockquote class="font-serif italic text-[22px] sm:text-[25px] text-[#0D2427] leading-[1.35] border-l-2 border-[#C5A467] pl-5 m-0 max-w-[46ch]">
           &ldquo;We look at the whole business before recommending a single change. If a fix will not move enquiries or margin, we tell you not to buy it.&rdquo;
         </blockquote>
 
-        <div class="border-t border-[#102E32]/14 divide-y divide-[#102E32]/12">
+        <div class="border-t border-[#C5A467]/32 divide-y divide-[#0D2427]/10">
           {principles.map((item) => (
             <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-              <span class="sm:col-span-2 font-sans text-[13px] font-semibold text-[#2A5C57] tabular-figures">
+              <span class="sm:col-span-2 font-sans text-[13px] font-semibold text-[#7A5B22] tabular-figures">
                 {item.num}
               </span>
               <div class="sm:col-span-10 space-y-1">
-                <h3 class="font-serif text-[21px] font-medium text-[#102E32] m-0">
+                <h3 class="font-serif text-[21px] font-medium text-[#0D2427] m-0">
                   {item.title}
                 </h3>
-                <p class="font-sans text-[15.5px] leading-[1.6] text-[#202B2B]/82 m-0">
+                <p class="font-sans text-[15.5px] leading-[1.6] text-[#1D3235]/84 m-0">
                   {item.desc}
                 </p>
               </div>
@@ -149,7 +149,7 @@ const principles = [
         <div class="flex flex-wrap items-center gap-4 pt-2">
           <a
             href="#contact"
-            class="inline-flex min-h-[48px] items-center justify-center rounded-[4px] bg-[#D5F36B] text-[#102E32] border border-[#102E32] px-6 py-3 font-sans text-[15px] font-semibold hover:bg-[#102E32] hover:text-[#F4F1E8] transition-colors whitespace-nowrap"
+            class="oe-btn-citrus inline-flex min-h-[48px] items-center justify-center rounded-[4px] px-6 py-3 font-sans text-[15px] font-semibold whitespace-nowrap"
           >
             Get my free website audit &rarr;
           </a>
@@ -157,7 +157,7 @@ const principles = [
             href={siteConfig.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[48px] items-center justify-center font-sans text-[15px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-[6px] hover:text-[#2A5C57] transition-colors"
+            class="inline-flex min-h-[48px] items-center justify-center font-sans text-[15px] font-semibold text-[#0D2427] underline decoration-[#C5A467] underline-offset-[6px] hover:text-[#7A5B22] transition-colors"
           >
             Chat on WhatsApp
           </a>

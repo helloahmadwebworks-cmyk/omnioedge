@@ -23,6 +23,11 @@ import cloudInfrastructure from '../../assets/editorial/cloud-infrastructure.jpg
 import clinicalPrecision from '../../assets/editorial/clinical-precision.jpg';
 import luxuryArchitecture from '../../assets/editorial/luxury-architecture.jpg';
 import luxuryCraft from '../../assets/editorial/luxury-craft.jpg';
+import dubaiVillaDusk from '../../assets/editorial/dubai-villa-dusk.jpg';
+import advisoryBoardroomCalm from '../../assets/editorial/advisory-boardroom-calm.jpg';
+import ecommercePackaging from '../../assets/editorial/ecommerce-packaging-studio.jpg';
+import dubaiStorefrontCafe from '../../assets/editorial/dubai-storefront-cafe.jpg';
+import editorialStudioDesk from '../../assets/editorial/editorial-studio-desk.jpg';
 
 export const generalPhotos = {
   dubaiSkyline,
@@ -48,6 +53,11 @@ export const generalPhotos = {
   clinicalPrecision,
   luxuryArchitecture,
   luxuryCraft,
+  dubaiVillaDusk,
+  advisoryBoardroomCalm,
+  ecommercePackaging,
+  dubaiStorefrontCafe,
+  editorialStudioDesk,
 } as const;
 
 export type PhotoKey = keyof typeof generalPhotos;
@@ -62,8 +72,8 @@ export const divisionPhotos: Record<string, { image: ImageMetadata; alt: string 
     alt: 'High-performance digital architecture and web engineering platform',
   },
   'ecommerce-development': {
-    image: retailSpace,
-    alt: 'Modern flagship luxury commerce and retail storefront architecture',
+    image: ecommercePackaging,
+    alt: 'Minimalist luxury D2C product packaging on warm limestone in morning light',
   },
   'mobile-apps-software': {
     image: dataTechnology,
@@ -97,12 +107,12 @@ export const industryPhotos: Record<string, { image: ImageMetadata; alt: string 
     alt: 'Advanced clinical environment and healthcare precision engineering',
   },
   'real-estate': {
-    image: luxuryArchitecture,
-    alt: 'Contemporary luxury residential and commercial architecture',
+    image: dubaiVillaDusk,
+    alt: 'Contemporary Dubai luxury villa courtyard and emerald infinity pool at dusk',
   },
   legal: {
-    image: professionalServices,
-    alt: 'Executive boardroom and modern advisory suite',
+    image: advisoryBoardroomCalm,
+    alt: 'Sunlit executive advisory boardroom with linen strategy notebook and Dubai skyline',
   },
   'jewellery-luxury': {
     image: luxuryCraft,

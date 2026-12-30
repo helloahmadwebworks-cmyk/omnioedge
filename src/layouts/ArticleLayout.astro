@@ -50,11 +50,11 @@ const articleSchemas = [
   
   <main id="main-content" class="flex-grow bg-canvas">
     <!-- Monograph Header & Architectural Media Sheet -->
-    <section class="pt-14 pb-16 lg:pt-20 lg:pb-20 overflow-x-clip">
+    <section class="oe-brass-seam bg-[#FDFCF9] pt-14 pb-16 lg:pt-20 lg:pb-20 overflow-x-clip">
       <div class="max-w-[960px] mx-auto px-5 sm:px-8">
         <div class="mb-6">
           <span class="arch-pill-tag">
-            <span class="w-1.5 h-1.5 rounded-full bg-ember-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#7A5B22]"></span>
             <span>{article.essayNo} &bull; {article.category} &bull; {article.readingTime}</span>
           </span>
         </div>
@@ -63,14 +63,14 @@ const articleSchemas = [
           {article.title}
         </h1>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 text-[13px] font-mono uppercase tracking-[0.06em] text-ink-muted pb-8 border-b border-hairline">
+        <div class="flex flex-wrap items-center justify-between gap-4 text-[13px] font-sans uppercase tracking-[0.06em] text-[#45575A] pb-8 border-b border-[#D4B370]/35">
           <span>
             By{' '}
             <a
               href={siteConfig.founderLinkedIn}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-ink font-semibold underline decoration-[#729B96] underline-offset-4 hover:text-[#102E32]"
+              class="text-[#0D2427] font-semibold underline decoration-[#D4B370] underline-offset-4 hover:text-[#7A5B22]"
             >
               {article.author}
             </a>
@@ -79,7 +79,7 @@ const articleSchemas = [
         </div>
 
         <div class="mt-8 arch-bento !p-3">
-          <div class="parallax-wrap rounded-[14px] overflow-hidden aspect-[16/9] bg-canvas border border-hairline">
+          <div class="parallax-wrap rounded-[6px] overflow-hidden aspect-[16/9] bg-[#F4F1E8] border border-[#D4B370]/30">
             <Image 
               src={resolvePhoto(article.featuredImage)}
               alt={article.title}
@@ -99,32 +99,32 @@ const articleSchemas = [
     <StickyJumpNav items={jumpItems} title="Article Sections" />
 
     <!-- Monograph Content -->
-    <section class="py-16 lg:py-24 overflow-x-clip">
+    <section class="oe-brass-seam bg-[#FDFCF9] py-16 lg:py-24 overflow-x-clip">
       <div class="max-w-[780px] mx-auto px-5 sm:px-8">
-        <h2 id="abstract" class="arch-eyebrow mb-4 !text-[#B53B12]">Executive Abstract</h2>
-        <p class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink leading-snug border-l-2 border-ember-dot pl-6 py-1 mb-10">
+        <h2 id="abstract" class="arch-eyebrow mb-4 !text-[#7A5B22]">Executive Abstract</h2>
+        <p class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#0D2427] leading-snug border-l-2 border-[#D4B370] pl-6 py-1 mb-10">
           {article.excerpt}
         </p>
 
-        <div id="essay-body" class="space-y-6 text-ink-secondary text-[17px] sm:text-[18px] leading-[1.7] font-sans whitespace-pre-line">
+        <div id="essay-body" class="space-y-6 text-[#1D3235] text-[17px] sm:text-[18px] leading-[1.7] font-sans whitespace-pre-line">
           {article.content}
         </div>
 
         {article.sources && article.sources.length > 0 && (
-          <div class="mt-12 pt-8 border-t border-hairline space-y-3" id="sources">
-            <h2 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+          <div class="mt-12 pt-8 border-t border-[#D4B370]/35 space-y-3" id="sources">
+            <h2 class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#7A5B22] m-0">
               Sources &amp; Primary References
             </h2>
-            <ul class="space-y-2 list-none pl-0 m-0 text-[15px] font-sans text-[#202B2B]/84">
+            <ul class="space-y-2 list-none pl-0 m-0 text-[15px] font-sans text-[#1D3235]/86">
               {article.sources.map((src) => (
                 <li class="flex items-start gap-2.5">
-                  <span class="text-[#729B96] shrink-0" aria-hidden="true">&bull;</span>
+                  <span class="text-[#7A5B22] shrink-0" aria-hidden="true">&bull;</span>
                   {src.url ? (
                     <a
                       href={src.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="underline decoration-[#729B96] underline-offset-4 hover:text-[#102E32]"
+                      class="underline decoration-[#D4B370] underline-offset-4 hover:text-[#7A5B22]"
                     >
                       {src.label} &#8599;
                     </a>

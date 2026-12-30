@@ -52,11 +52,11 @@ const pillars = getFourPillars();
       {pillars.map((division, idx) => {
         const isReversed = idx % 2 === 1;
         return (
-          <article class="rounded-[4px] border border-[#111315]/15 bg-white p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <article class="rounded-[4px] border border-[#06181B]/15 bg-white p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             <!-- Visual Photography Block -->
             <div class={`lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}`}>
-              <a href={division.overviewHref} class="block group parallax-wrap rounded-[4px] overflow-hidden aspect-[4/5] relative bg-canvas border border-[#111315]/14">
+              <a href={division.overviewHref} class="block group parallax-wrap rounded-[4px] overflow-hidden aspect-[4/5] relative bg-canvas border border-[#06181B]/14">
                 <Image 
                   src={division.image} 
                   alt={division.imageAlt}
@@ -67,11 +67,11 @@ const pillars = getFourPillars();
                   loading="lazy"
                   decoding="async"
                 />
-                <div class="bg-[#111315] text-[#FAF8F5] px-5 py-4 border-t border-[#111315]/14">
-                  <span class="font-mono text-[12px] uppercase tracking-[0.04em] text-[#FF7A4D] block mb-1">
+                <div class="bg-[#06181B] text-[#FDFCF9] px-5 py-4 border-t border-[#06181B]/14">
+                  <span class="font-mono text-[12px] uppercase tracking-[0.04em] text-[#E8CFA0] block mb-1">
                     Practice {division.number}
                   </span>
-                  <span class="font-serif-editorial italic text-[19px] text-[#FAF8F5] block leading-snug">
+                  <span class="font-serif-editorial italic text-[19px] text-[#FDFCF9] block leading-snug">
                     &ldquo;{division.shortTitle}&rdquo;
                   </span>
                 </div>
@@ -81,18 +81,18 @@ const pillars = getFourPillars();
             <!-- Open Typography & Capability Links -->
             <div class={`lg:col-span-7 ${isReversed ? 'lg:order-1' : ''}`}>
               <div class="flex items-center gap-3 mb-4">
-                <span class="font-mono text-[13px] font-medium text-[#B53B12]">
+                <span class="font-mono text-[13px] font-medium text-[#7A5B22]">
                   {division.number} &middot; Practice Overview
                 </span>
               </div>
 
               <h2 class="arch-heading !text-3xl sm:!text-4xl mb-4">
-                <a href={division.overviewHref} class="hover:text-[#D94E1F] transition-colors">
+                <a href={division.overviewHref} class="hover:text-[#7A5B22] transition-colors">
                   {division.title}
                 </a>
               </h2>
 
-              <p class="font-sans text-[#3F434B] text-[17.5px] leading-[1.68] mb-7 max-w-[56ch]">
+              <p class="font-sans text-[#1D3235] text-[17.5px] leading-[1.68] mb-7 max-w-[56ch]">
                 {division.lead}
               </p>
 
@@ -101,7 +101,7 @@ const pillars = getFourPillars();
                 {division.services.map((srv) => (
                   <a 
                     href={srv.href}
-                    class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#111315]/14 bg-[#FAF8F5] px-3.5 py-2 text-[14px] font-sans font-medium text-[#111315] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+                    class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#06181B]/14 bg-[#FDFCF9] px-3.5 py-2 text-[14px] font-sans font-medium text-[#0D2427] hover:border-[#D4B370] hover:text-[#7A5B22] transition-colors"
                   >
                     <span>{srv.name}</span>
                     <span class="font-mono text-[13px]" aria-hidden="true">&rarr;</span>

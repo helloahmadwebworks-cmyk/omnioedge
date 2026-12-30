@@ -41,7 +41,7 @@ const {
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
       <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
-        <p class="font-mono text-[13px] font-medium text-[#B53B12] m-0">
+        <p class="font-mono text-[13px] font-medium text-[#7A5B22] m-0">
           {eyebrow}
         </p>
         <h2 class="arch-heading m-0">
@@ -49,21 +49,21 @@ const {
         </h2>
       </div>
 
-      <div class="lg:col-span-8 border-y border-[#111315]/16 divide-y divide-[#111315]/14">
+      <div class="lg:col-span-8 border-y border-[#06181B]/16 divide-y divide-[#06181B]/14">
         {faqs.map((faq, index) => (
           <details class="py-6 group cursor-pointer" open={index === 0}>
-            <summary class="flex items-baseline justify-between gap-6 font-display text-[19px] sm:text-[21px] tracking-[-0.02em] text-[#111315] font-semibold list-none select-none group-hover:text-[#D94E1F] transition-colors">
+            <summary class="flex items-baseline justify-between gap-6 font-display text-[19px] sm:text-[21px] tracking-[-0.02em] text-[#0D2427] font-semibold list-none select-none group-hover:text-[#7A5B22] transition-colors">
               <span class="flex items-baseline gap-4 min-w-0">
-                <span class="font-mono text-[13px] text-[#5C5E63] tabular-figures shrink-0">
+                <span class="font-mono text-[13px] text-[#45575A] tabular-figures shrink-0">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span>{faq.question}</span>
               </span>
-              <span class="text-[#111315] group-open:text-[#D94E1F] group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none shrink-0" aria-hidden="true">
+              <span class="text-[#0D2427] group-open:text-[#7A5B22] group-open:rotate-45 transition-transform duration-300 text-2xl font-light leading-none shrink-0" aria-hidden="true">
                 +
               </span>
             </summary>
-            <div class="pt-4 pl-9 sm:pl-10 text-[#3F434B] text-[16.5px] leading-[1.7] max-w-[65ch] font-sans">
+            <div class="pt-4 pl-9 sm:pl-10 text-[#1D3235] text-[16.5px] leading-[1.7] max-w-[65ch] font-sans">
               <p class="m-0">{faq.answer}</p>
             </div>
           </details>

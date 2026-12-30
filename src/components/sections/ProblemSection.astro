@@ -25,49 +25,49 @@ const issues = [
 ];
 ---
 
-<section class="w-full bg-[#102E32] text-[#F4F1E8] py-24 lg:py-32 border-b border-[#729B96]/25 overflow-x-clip" id="reality">
+<section class="oe-matte-dark oe-brass-seam w-full text-[#FDFCF9] py-24 lg:py-32 overflow-x-clip" id="reality">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
       <!-- Left 4 Cols: Sticky Honest Headline -->
       <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D5F36B] m-0">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#E8CFA0] m-0">
           The problem
         </p>
         <h2
-          class="font-serif font-medium tracking-[-0.02em] leading-[1.08] !text-[#F4F1E8] m-0"
+          class="font-serif font-medium tracking-[-0.02em] leading-[1.08] !text-[#FDFCF9] m-0"
           style="font-size: clamp(2.1rem, 3.6vw, 3.1rem);"
         >
           Five vendors. <em class="italic font-normal text-[#D5F36B]">Nobody owns the result.</em>
         </h2>
-        <p class="font-sans text-[17.5px] leading-[1.65] text-[#F4F1E8]/82 m-0">
+        <p class="font-sans text-[17.5px] leading-[1.65] text-[#FDFCF9]/86 m-0">
           Most UAE businesses do not need more agencies. They need one team that actually sees the whole picture and answers for it.
         </p>
       </div>
 
       <!-- Right 8 Cols: 3 Plain, Honest Rows -->
       <div class="lg:col-span-8">
-        <div class="h-[1px] w-full bg-[#729B96]/35" aria-hidden="true"></div>
+        <div class="h-[1px] w-full oe-brass-rule" aria-hidden="true"></div>
         {issues.map((issue) => (
-          <article class="py-10 sm:py-12 border-b border-[#729B96]/30 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-start">
+          <article class="py-10 sm:py-12 border-b border-[#D4B370]/28 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-start">
             <div class="md:col-span-2">
-              <span class="font-serif italic font-normal text-[52px] sm:text-[62px] leading-[0.88] text-[#D5F36B] block tabular-figures">
+              <span class="font-serif italic font-normal text-[52px] sm:text-[62px] leading-[0.88] text-[#E8CFA0] block tabular-figures">
                 {issue.num}
               </span>
             </div>
 
             <div class="md:col-span-10 space-y-4">
-              <h3 class="font-serif text-[28px] sm:text-[34px] font-medium tracking-[-0.02em] leading-[1.12] !text-[#F4F1E8] m-0">
+              <h3 class="font-serif text-[28px] sm:text-[34px] font-medium tracking-[-0.02em] leading-[1.12] !text-[#FDFCF9] m-0">
                 {issue.title}
               </h3>
 
-              <p class="font-sans text-[17px] leading-[1.68] text-[#F4F1E8]/84 max-w-[56ch] m-0">
+              <p class="font-sans text-[17px] leading-[1.68] text-[#FDFCF9]/84 max-w-[56ch] m-0">
                 {issue.body}
               </p>
 
               <div class="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14.5px] font-sans">
-                <span class="text-[#F4F1E8]/62 line-through">{issue.splitLeft}</span>
-                <span class="text-[#729B96]" aria-hidden="true">&rarr;</span>
+                <span class="text-[#8FC0BA]/85 line-through">{issue.splitLeft}</span>
+                <span class="text-[#D4B370]" aria-hidden="true">&rarr;</span>
                 <span class="font-semibold text-[#D5F36B]">{issue.splitRight}</span>
               </div>
             </div>

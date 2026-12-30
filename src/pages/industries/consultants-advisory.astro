@@ -1,6 +1,8 @@
 ---
 // src/pages/industries/consultants-advisory.astro — Consultants & Advisory Firms Extended Growth Arm Page
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { generalPhotos } from '../../lib/media/photography';
 import { constructMetadata } from '../../lib/seo/metadata';
 import { buildBreadcrumbsSchema, buildFAQSchema, buildServiceSchema } from '../../lib/seo/schema';
 import { siteConfig } from '../../lib/site-config';
@@ -232,9 +234,9 @@ const googleFontsUrl =
 <BaseLayout seo={seo} customSchema={advisorySchemas}>
   <link rel="stylesheet" href={googleFontsUrl} />
 
-  <div class="ad-shell bg-[#F4F1E8] text-[#202B2B] min-h-screen flex flex-col justify-between overflow-x-clip">
+  <div class="ad-shell bg-[#F4F1E8] text-[#1D3235] min-h-screen flex flex-col justify-between overflow-x-clip">
     <!-- 1. Sticky Navigation Bar -->
-    <header class="sticky top-0 z-40 border-b border-[#102E32]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
+    <header class="sticky top-0 z-40 border-b border-[#0D2427]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-5">
         <div class="flex items-center gap-4 min-w-0">
           <a
@@ -244,20 +246,20 @@ const googleFontsUrl =
           >
             OmnioEdge
           </a>
-          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#102E32]/20" aria-hidden="true"></span>
-          <span class="hidden md:inline-block ad-mono text-[12px] text-[#202B2B]/75 truncate">
+          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#0D2C31]/20" aria-hidden="true"></span>
+          <span class="hidden md:inline-block ad-mono text-[12px] text-[#1D3235]/75 truncate">
             Consultants &amp; Advisory Practice
           </span>
         </div>
 
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[14px] font-medium text-[#202B2B] whitespace-nowrap" aria-label="Consultants page sections">
-          <a href="#overview" class="hover:text-[#102E32] transition-colors">Overview</a>
-          <a href="#who-we-serve" class="hover:text-[#102E32] transition-colors">Who We Serve</a>
-          <a href="#services" class="hover:text-[#102E32] transition-colors">Services</a>
-          <a href="#client-work" class="hover:text-[#102E32] transition-colors">Client Work</a>
-          <a href="#process" class="hover:text-[#102E32] transition-colors">Process</a>
-          <a href="#faqs" class="hover:text-[#102E32] transition-colors">FAQs</a>
-          <a href="#start" class="hover:text-[#102E32] transition-colors">Start</a>
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[14px] font-medium text-[#1D3235] whitespace-nowrap" aria-label="Consultants page sections">
+          <a href="#overview" class="hover:text-[#06181B] transition-colors">Overview</a>
+          <a href="#who-we-serve" class="hover:text-[#06181B] transition-colors">Who We Serve</a>
+          <a href="#services" class="hover:text-[#06181B] transition-colors">Services</a>
+          <a href="#client-work" class="hover:text-[#06181B] transition-colors">Client Work</a>
+          <a href="#process" class="hover:text-[#06181B] transition-colors">Process</a>
+          <a href="#faqs" class="hover:text-[#06181B] transition-colors">FAQs</a>
+          <a href="#start" class="hover:text-[#06181B] transition-colors">Start</a>
         </nav>
 
         <div class="flex items-center gap-3 shrink-0">
@@ -269,7 +271,7 @@ const googleFontsUrl =
           </a>
           <a
             href="#start"
-            class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 sm:px-5 py-2 text-[14px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors whitespace-nowrap shrink-0"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 sm:px-5 py-2 text-[14px] font-semibold text-[#06181B] hover:bg-[#E3FA8A] transition-colors whitespace-nowrap shrink-0"
           >
             Start with an Edge Audit
           </a>
@@ -279,10 +281,10 @@ const googleFontsUrl =
 
     <main id="main-content" class="flex-grow">
       <!-- 2. Hero Section (Obsidian Teal #102E32 Anchor) -->
-      <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+      <section class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#D4B370]/25 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div class="lg:col-span-7 space-y-6">
-            <span class="inline-block ad-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+            <span class="inline-block ad-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#06181B] px-3 py-1.5 rounded-[2px]">
               CONSULTANTS &amp; ADVISORY FIRMS &middot; EXTENDED MARKETING &amp; GROWTH ARM
             </span>
 
@@ -305,7 +307,7 @@ const googleFontsUrl =
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
               <a
                 href="#start"
-                class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors text-center"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#06181B] hover:bg-[#E3FA8A] transition-colors text-center"
               >
                 Book a Practice Edge Audit
               </a>
@@ -319,18 +321,32 @@ const googleFontsUrl =
           </div>
 
           <!-- Right-Side Summary Card -->
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-5 space-y-5">
+            <figure class="oe-photo-frame m-0 aspect-[16/10] shadow-[0_20px_48px_-20px_rgba(0,0,0,0.5)]">
+              <Image
+                src={generalPhotos.advisoryBoardroomCalm}
+                alt="Sunlit executive advisory boardroom overlooking Dubai skyline with linen notebook and brass pen"
+                widths={[640, 1100]}
+                formats={['avif', 'webp']}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover object-center"
+              />
+              <figcaption class="oe-photo-scrim-bottom absolute inset-x-0 bottom-0 px-4 py-3 text-[12px] font-sans font-medium text-[#FDFCF9]">
+                Editorial atmosphere — executive advisory &amp; boardroom positioning
+              </figcaption>
+            </figure>
             <aside
-              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-9 space-y-6"
-              style="border: 1px solid rgba(114, 155, 150, 0.3);"
+              class="rounded-[6px] bg-[#06181B] p-7 sm:p-9 space-y-6 border border-[#D4B370]/35 border-t-[#E8CFA0]/45"
             >
-              <div class="border-b border-[#729B96]/25 pb-4">
+              <div class="border-b border-[#D4B370]/25 pb-4">
                 <span class="ad-mono text-[12px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
                   BUILT FOR TRUST-DRIVEN PRACTICES
                 </span>
               </div>
 
-              <div class="divide-y divide-[#729B96]/20 space-y-5">
+              <div class="divide-y divide-[#D4B370]/20 space-y-5">
                 <div class="pt-1 space-y-1.5">
                   <h2 class="ad-serif text-[22px] font-normal text-[#D5F36B] m-0">
                     Partner-led visibility
@@ -364,7 +380,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 3. Consulting & Advisory Sectors We Serve (#F4F1E8 Warm Porcelain Canvas) -->
-      <section id="who-we-serve" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+      <section id="who-we-serve" class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-24 border-b border-[#0D2427]/14 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-7 space-y-3">
@@ -380,16 +396,16 @@ const googleFontsUrl =
             </div>
 
             <div class="lg:col-span-5">
-              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+              <p class="text-[17px] leading-[1.68] text-[#1D3235] m-0">
                 Different mandates, same commercial rule: buyers shortlist the firm that explains the problem clearest.
               </p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#0D2427]/16 bg-white rounded-[4px] overflow-hidden">
             {sectorsServed.map((sector, idx) => (
               <article
-                class={`p-7 space-y-3 border-[#102E32]/12 ${idx % 4 !== 0 ? 'lg:border-l' : ''} ${idx % 2 === 1 ? 'md:border-l lg:border-l' : ''} ${idx < 4 ? 'lg:border-b' : ''} ${idx < 6 ? 'md:border-b lg:border-b-0' : ''} ${idx < 4 ? 'lg:border-b' : ''} ${idx < 7 ? 'border-b md:border-b' : ''} last:border-b-0`}
+                class={`p-7 space-y-3 border-[#0D2427]/12 ${idx % 4 !== 0 ? 'lg:border-l' : ''} ${idx % 2 === 1 ? 'md:border-l lg:border-l' : ''} ${idx < 4 ? 'lg:border-b' : ''} ${idx < 6 ? 'md:border-b lg:border-b-0' : ''} ${idx < 4 ? 'lg:border-b' : ''} ${idx < 7 ? 'border-b md:border-b' : ''} last:border-b-0`}
               >
                 <span class="ad-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">
                   {sector.num}
@@ -397,7 +413,7 @@ const googleFontsUrl =
                 <h3 class="ad-serif text-[21px] font-normal text-[#102E32] leading-snug m-0">
                   {sector.title}
                 </h3>
-                <p class="text-[15px] leading-[1.62] text-[#202B2B] m-0">
+                <p class="text-[15px] leading-[1.62] text-[#1D3235] m-0">
                   {sector.body}
                 </p>
               </article>
@@ -407,7 +423,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 4. Why Generic Agencies Fail Consulting Firms (#102E32 Obsidian Teal Band) -->
-      <section id="overview" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#729B96]/25">
+      <section id="overview" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#D4B370]/25 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-7 space-y-3">
@@ -432,7 +448,7 @@ const googleFontsUrl =
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             {bottlenecks.map((item) => (
               <article
-                class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 space-y-3"
+                class="rounded-[4px] bg-[#06181B] p-7 sm:p-8 space-y-3"
                 style="border: 1px solid rgba(114, 155, 150, 0.3);"
               >
                 <span class="ad-mono text-[12.5px] text-[#D5F36B] block tabular-figures">
@@ -451,7 +467,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 5. Recommended Services for Consulting & Advisory Firms (#F4F1E8 Warm Porcelain Canvas) -->
-      <section id="services" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26 border-b border-[#102E32]/14">
+      <section id="services" class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-26 border-b border-[#0D2427]/14 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-7 space-y-3">
@@ -467,7 +483,7 @@ const googleFontsUrl =
             </div>
 
             <div class="lg:col-span-5">
-              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+              <p class="text-[17px] leading-[1.68] text-[#1D3235] m-0">
                 Engage OmnioEdge as your extended marketing arm—or start with the specific foundation your practice needs first.
               </p>
             </div>
@@ -475,7 +491,7 @@ const googleFontsUrl =
 
           <div class="space-y-10">
             {pillars.map((pillar) => (
-              <div class="border-t border-[#102E32]/16 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="border-t border-[#0D2427]/16 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-4 space-y-2.5">
                   <span class="ad-mono text-[12.5px] font-semibold text-[#102E32] block">
                     {pillar.num}
@@ -483,18 +499,18 @@ const googleFontsUrl =
                   <h3 class="ad-serif text-[26px] sm:text-[29px] font-normal text-[#102E32] leading-snug m-0">
                     {pillar.title}
                   </h3>
-                  <p class="ad-serif italic text-[18.5px] text-[#202B2B]/85 m-0">
+                  <p class="ad-serif italic text-[18.5px] text-[#1D3235]/85 m-0">
                     {pillar.microLine}
                   </p>
                 </div>
 
                 <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-5">
                   {pillar.items.map((srv) => (
-                    <div class="rounded-[4px] border border-[#102E32]/16 bg-white p-6 space-y-2.5">
+                    <div class="rounded-[4px] border border-[#0D2427]/16 bg-white p-6 space-y-2.5">
                       <h4 class="text-[17px] font-semibold text-[#102E32] leading-snug m-0">
                         {srv.name}
                       </h4>
-                      <p class="text-[15px] leading-[1.62] text-[#202B2B] m-0">
+                      <p class="text-[15px] leading-[1.62] text-[#1D3235] m-0">
                         {srv.desc}
                       </p>
                     </div>
@@ -507,7 +523,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 6. Selected Advisory & Corporate Engagements (#102E32 Obsidian Teal Band) -->
-      <section id="client-work" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#729B96]/25">
+      <section id="client-work" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#D4B370]/25 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-7 space-y-3">
@@ -532,11 +548,11 @@ const googleFontsUrl =
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Engagement 01 -->
             <article
-              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              class="rounded-[4px] bg-[#06181B] p-7 sm:p-8 flex flex-col justify-between space-y-6"
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
               <div class="space-y-4">
-                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#D4B370]/25 pb-3">
                   <span class="ad-mono text-[12px] text-[#D5F36B]">ENGAGEMENT 01</span>
                   <a
                     href="https://aureviaconsultant.com/"
@@ -550,7 +566,7 @@ const googleFontsUrl =
                 <h3 class="ad-serif text-[24px] font-normal text-[#F4F1E8] leading-snug m-0">
                   Engagement 01 — Aurevia Consultants LLC
                 </h3>
-                <p class="ad-mono text-[12px] text-[#729B96] m-0">
+                <p class="ad-mono text-[12px] text-[#8FC0BA] m-0">
                   Tax, Corporate Banking, Investment &amp; Management Advisory &middot; Dubai
                 </p>
                 <p class="text-[14.5px] font-semibold text-[#D5F36B] m-0">
@@ -560,7 +576,7 @@ const googleFontsUrl =
                   Translated three decades of institutional banking and financial advisory experience into a clear four-discipline structure, executive partner profiles, and a 4-panel corporate brochure built for SMEs, family offices, and cross-border corporates.
                 </p>
               </div>
-              <div class="pt-4 border-t border-[#729B96]/20">
+              <div class="pt-4 border-t border-[#D4B370]/20">
                 <a
                   href="https://aureviaconsultant.com/"
                   target="_blank"
@@ -575,18 +591,18 @@ const googleFontsUrl =
 
             <!-- Engagement 02 -->
             <article
-              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              class="rounded-[4px] bg-[#06181B] p-7 sm:p-8 flex flex-col justify-between space-y-6"
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
               <div class="space-y-4">
-                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#D4B370]/25 pb-3">
                   <span class="ad-mono text-[12px] text-[#D5F36B]">ENGAGEMENT 02</span>
                   <span class="ad-mono text-[12px] text-[#F4F1E8]/70">BENCHMARK</span>
                 </div>
                 <h3 class="ad-serif text-[24px] font-normal text-[#F4F1E8] leading-snug m-0">
                   Engagement 02 — Tax, Audit &amp; Compliance Advisory (taxconnect.ae / haluae.com Benchmark)
                 </h3>
-                <p class="ad-mono text-[12px] text-[#729B96] m-0">
+                <p class="ad-mono text-[12px] text-[#8FC0BA] m-0">
                   UAE Corporate Tax, VAT, Audit &amp; Fractional CFO Practices
                 </p>
                 <p class="text-[14.5px] font-semibold text-[#D5F36B] m-0">
@@ -596,7 +612,7 @@ const googleFontsUrl =
                   Structured clear regulatory guidance, threshold explainers, and service pathways that turn deadline-driven searches into booked advisory consultations.
                 </p>
               </div>
-              <div class="pt-4 border-t border-[#729B96]/20">
+              <div class="pt-4 border-t border-[#D4B370]/20">
                 <a
                   href="/portfolio/"
                   class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
@@ -609,18 +625,18 @@ const googleFontsUrl =
 
             <!-- Engagement 03 -->
             <article
-              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              class="rounded-[4px] bg-[#06181B] p-7 sm:p-8 flex flex-col justify-between space-y-6"
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
               <div class="space-y-4">
-                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#D4B370]/25 pb-3">
                   <span class="ad-mono text-[12px] text-[#D5F36B]">ENGAGEMENT 03</span>
                   <span class="ad-mono text-[12px] text-[#F4F1E8]/70">B2B PRACTICE</span>
                 </div>
                 <h3 class="ad-serif text-[24px] font-normal text-[#F4F1E8] leading-snug m-0">
                   Engagement 03 — Specialist B2B &amp; Executive Consulting Practice
                 </h3>
-                <p class="ad-mono text-[12px] text-[#729B96] m-0">
+                <p class="ad-mono text-[12px] text-[#8FC0BA] m-0">
                   Management, HR, IT or Health Advisory
                 </p>
                 <p class="text-[14.5px] font-semibold text-[#D5F36B] m-0">
@@ -630,7 +646,7 @@ const googleFontsUrl =
                   Aligned partner thought leadership with targeted decision-maker outreach and clean calendar routing to build steady monthly discovery calls.
                 </p>
               </div>
-              <div class="pt-4 border-t border-[#729B96]/20">
+              <div class="pt-4 border-t border-[#D4B370]/20">
                 <a
                   href="#start"
                   class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
@@ -645,7 +661,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 7. How We Work With Consulting Practices (#F4F1E8 Warm Porcelain Canvas) -->
-      <section id="process" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+      <section id="process" class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-24 border-b border-[#0D2427]/14 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-7 space-y-3">
@@ -661,49 +677,49 @@ const googleFontsUrl =
             </div>
 
             <div class="lg:col-span-5">
-              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+              <p class="text-[17px] leading-[1.68] text-[#1D3235] m-0">
                 Senior consultants bill by expertise, not marketing admin. Our process protects your calendar.
               </p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-y border-[#102E32]/16 divide-y md:divide-y-0 lg:divide-x divide-[#102E32]/14">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-y border-[#0D2427]/16 divide-y md:divide-y-0 lg:divide-x divide-[#0D2427]/14">
             <article class="py-8 lg:pr-7 space-y-3">
               <span class="ad-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">01</span>
               <h3 class="ad-serif text-[23px] font-normal text-[#102E32] m-0">
                 Practice Edge Audit
               </h3>
-              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+              <p class="text-[15.5px] leading-[1.65] text-[#1D3235] m-0">
                 We review your current positioning, partner LinkedIn presence, website, collaterals, and client acquisition gaps, delivering a written diagnostic summary and three ranked moves.
               </p>
             </article>
 
-            <article class="py-8 md:border-l lg:border-l-0 lg:px-7 border-[#102E32]/14 space-y-3">
+            <article class="py-8 md:border-l lg:border-l-0 lg:px-7 border-[#0D2427]/14 space-y-3">
               <span class="ad-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">02</span>
               <h3 class="ad-serif text-[23px] font-normal text-[#102E32] m-0">
                 Written Scope Plan
               </h3>
-              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+              <p class="text-[15.5px] leading-[1.65] text-[#1D3235] m-0">
                 Fixed deliverables, timeline, clear commercial governance, and named contributors agreed in writing before execution starts.
               </p>
             </article>
 
-            <article class="py-8 md:border-t lg:border-t-0 lg:px-7 border-[#102E32]/14 space-y-3">
+            <article class="py-8 md:border-t lg:border-t-0 lg:px-7 border-[#0D2427]/14 space-y-3">
               <span class="ad-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">03</span>
               <h3 class="ad-serif text-[23px] font-normal text-[#102E32] m-0">
                 Prototype, Content &amp; System Build
               </h3>
-              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+              <p class="text-[15.5px] leading-[1.65] text-[#1D3235] m-0">
                 We build interactive web prototypes before visual design, interview partners briefly to draft authentic thought leadership and collaterals, and configure CRM, outreach, and ad workflows.
               </p>
             </article>
 
-            <article class="py-8 md:border-t md:border-l lg:border-t-0 lg:pl-7 border-[#102E32]/14 space-y-3">
+            <article class="py-8 md:border-t md:border-l lg:border-t-0 lg:pl-7 border-[#0D2427]/14 space-y-3">
               <span class="ad-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">04</span>
               <h3 class="ad-serif text-[23px] font-normal text-[#102E32] m-0">
                 Monthly Report &amp; Refinement
               </h3>
-              <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+              <p class="text-[15.5px] leading-[1.65] text-[#1D3235] m-0">
                 Plain-language monthly reporting connecting content, search, outreach, and ad spend directly to qualified consultations and mandates.
               </p>
             </article>
@@ -712,7 +728,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 8. Frequently Asked Questions (#102E32 Obsidian Teal Band) -->
-      <section id="faqs" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#729B96]/25">
+      <section id="faqs" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#D4B370]/25 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
             <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
@@ -726,7 +742,7 @@ const googleFontsUrl =
             </h2>
           </div>
 
-          <div class="lg:col-span-8 border-y border-[#729B96]/30 divide-y divide-[#729B96]/25">
+          <div class="lg:col-span-8 border-y border-[#D4B370]/30 divide-y divide-[#D4B370]/25">
             {advisoryFaqs.map((faq, idx) => (
               <article class="py-7 space-y-2.5">
                 <span class="ad-mono text-[12px] text-[#D5F36B] tabular-figures block">
@@ -745,7 +761,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 9. Closing Call to Action & Consultation Intake -->
-      <section id="start" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26">
+      <section id="start" class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-26">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div class="lg:col-span-5 space-y-6">
             <span class="ad-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
@@ -757,11 +773,11 @@ const googleFontsUrl =
             >
               Your expertise is proven. Make it unmistakable.
             </h2>
-            <p class="text-[17.5px] leading-[1.68] text-[#202B2B] m-0">
+            <p class="text-[17.5px] leading-[1.68] text-[#1D3235] m-0">
               Share your firm&apos;s website, practice areas, and whether your priority is partner branding, a new website and collaterals, or qualified lead generation. You will hear directly from the founder within one working day.
             </p>
 
-            <div class="pt-4 border-t border-[#102E32]/16 space-y-2 text-[14.5px] text-[#202B2B]/85">
+            <div class="pt-4 border-t border-[#0D2427]/16 space-y-2 text-[14.5px] text-[#1D3235]/85">
               <div class="font-semibold text-[#102E32]">{siteConfig.legalName}</div>
               <div>UAE: {siteConfig.uaeAddress}</div>
               <div>India: {siteConfig.indiaAddress}</div>
@@ -769,7 +785,7 @@ const googleFontsUrl =
           </div>
 
           <div class="lg:col-span-7">
-            <div class="rounded-[4px] bg-[#102E32] text-[#F4F1E8] p-6 sm:p-10">
+            <div class="rounded-[4px] bg-[#0D2C31] text-[#F4F1E8] p-6 sm:p-10">
               <form id="advisoryIntakeForm" class="space-y-5" novalidate>
                 <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
                 <input type="hidden" name="subject" value="New Advisory Practice Edge Audit Request — OmnioEdge" />
@@ -786,7 +802,7 @@ const googleFontsUrl =
                       type="text"
                       required
                       placeholder="Partner or founder name"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#06181B] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
                     />
                   </div>
 
@@ -800,7 +816,7 @@ const googleFontsUrl =
                       type="text"
                       required
                       placeholder="Advisory LLP / Practice"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#06181B] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
                     />
                   </div>
                 </div>
@@ -813,7 +829,7 @@ const googleFontsUrl =
                     <select
                       id="advArea"
                       name="objective"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] text-[16px] focus:border-[#D5F36B]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#06181B] border border-[#D4B370]/40 text-[#F4F1E8] text-[16px] focus:border-[#D5F36B]"
                     >
                       {practiceAreas.map((area) => (
                         <option value={`Advisory: ${area}`}>{area}</option>
@@ -831,7 +847,7 @@ const googleFontsUrl =
                       type="text"
                       required
                       placeholder="partner@firm.ae or +971 50 000 0000"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#06181B] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
                     />
                   </div>
                 </div>
@@ -845,27 +861,27 @@ const googleFontsUrl =
                     name="message"
                     rows="3"
                     placeholder="Current website, and whether the priority is partner branding, website and collaterals, or qualified lead generation..."
-                    class="w-full min-h-[104px] px-4 py-3 rounded-[4px] bg-[#0B2225] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B] resize-none"
+                    class="w-full min-h-[104px] px-4 py-3 rounded-[4px] bg-[#06181B] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B] resize-none"
                   ></textarea>
                 </div>
 
                 <div
                   id="advFormError"
-                  class="hidden p-4 rounded-[4px] border border-[#D5F36B] bg-[#0B2225] text-[#D5F36B] text-[15px]"
+                  class="hidden p-4 rounded-[4px] border border-[#D5F36B] bg-[#06181B] text-[#D5F36B] text-[15px]"
                   role="alert"
                 ></div>
 
                 <button
                   id="advSubmitBtn"
                   type="submit"
-                  class="w-full min-h-[54px] rounded-[4px] bg-[#D5F36B] text-[#102E32] text-[16px] font-semibold cursor-pointer border-0 hover:bg-[#e0fa85] transition-colors disabled:opacity-60 disabled:cursor-wait"
+                  class="w-full min-h-[54px] rounded-[4px] bg-[#D5F36B] text-[#06181B] text-[16px] font-semibold cursor-pointer border-0 hover:bg-[#E3FA8A] transition-colors disabled:opacity-60 disabled:cursor-wait"
                 >
                   Request a Practice Edge Audit
                 </button>
               </form>
 
               <div id="advFormSuccess" class="hidden space-y-5 py-4" aria-live="polite">
-                <span class="ad-mono text-[12.5px] font-semibold bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px] inline-block">
+                <span class="ad-mono text-[12.5px] font-semibold bg-[#D5F36B] text-[#06181B] px-3 py-1.5 rounded-[2px] inline-block">
                   REQUEST RECEIVED
                 </span>
                 <h3 class="ad-serif text-[28px] font-normal text-[#F4F1E8] m-0">
@@ -879,14 +895,14 @@ const googleFontsUrl =
                     href={siteConfig.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#102E32]"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#06181B]"
                   >
                     Continue on WhatsApp
                   </a>
                   <button
                     id="advResetBtn"
                     type="button"
-                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#729B96]/45 px-5 py-2.5 text-[14.5px] font-medium text-[#F4F1E8] bg-transparent cursor-pointer"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#D4B370]/45 px-5 py-2.5 text-[14.5px] font-medium text-[#F4F1E8] bg-transparent cursor-pointer"
                   >
                     Submit another request
                   </button>
@@ -899,9 +915,9 @@ const googleFontsUrl =
     </main>
 
     <!-- Scoped Obsidian Teal Footer -->
-    <footer class="bg-[#0B2225] text-[#F4F1E8] border-t border-[#729B96]/25 py-12">
+    <footer class="bg-[#06181B] text-[#F4F1E8] border-t border-[#D4B370]/25 py-12">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#729B96]/25 pb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D4B370]/25 pb-6">
           <div class="flex flex-wrap items-center gap-6 text-[14.5px]">
             <a href="/" class="hover:text-[#D5F36B] transition-colors">Home</a>
             <a href="/portfolio/" class="hover:text-[#D5F36B] transition-colors">Portfolio</a>
@@ -911,7 +927,7 @@ const googleFontsUrl =
             <a href="/ideology/" class="hover:text-[#D5F36B] transition-colors">Ideology</a>
             <a href="/partnerships/" class="hover:text-[#D5F36B] transition-colors">Partnerships</a>
           </div>
-          <span class="ad-mono text-[13px] text-[#729B96]">
+          <span class="ad-mono text-[13px] text-[#8FC0BA]">
             {siteConfig.legalName} &middot; Everything considered. One edge.
           </span>
         </div>

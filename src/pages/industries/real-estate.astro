@@ -1,6 +1,8 @@
 ---
 // src/pages/industries/real-estate.astro — Dedicated Real Estate & Property Marketing Extended Arm Page
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { generalPhotos } from '../../lib/media/photography';
 import InteractiveHotspotImage, { type HotspotItem } from '../../components/ui/InteractiveHotspotImage.astro';
 import { constructMetadata } from '../../lib/seo/metadata';
 import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
@@ -185,9 +187,9 @@ const googleFontsUrl =
 <BaseLayout seo={seo} customSchema={realEstateSchemas}>
   <link rel="stylesheet" href={googleFontsUrl} />
 
-  <div class="re-shell bg-[#F4F1E8] text-[#202B2B] min-h-screen flex flex-col justify-between overflow-x-clip">
+  <div class="re-shell bg-[#F4F1E8] text-[#1D3235] min-h-screen flex flex-col justify-between overflow-x-clip">
     <!-- 1. Sticky In-Page Navigation Bar -->
-    <header class="sticky top-0 z-40 border-b border-[#102E32]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
+    <header class="sticky top-0 z-40 border-b border-[#0D2427]/14 bg-[#F4F1E8]/95 backdrop-blur-md">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-5">
         <div class="flex items-center gap-4 min-w-0">
           <a
@@ -197,19 +199,19 @@ const googleFontsUrl =
           >
             OmnioEdge
           </a>
-          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#102E32]/20" aria-hidden="true"></span>
-          <span class="hidden md:inline-block re-mono text-[12px] text-[#202B2B]/75 truncate">
+          <span class="hidden sm:inline-block h-4 w-[1px] bg-[#0D2C31]/20" aria-hidden="true"></span>
+          <span class="hidden md:inline-block re-mono text-[12px] text-[#1D3235]/75 truncate">
             Real Estate Sector Practice
           </span>
         </div>
 
-        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[14.5px] font-medium text-[#202B2B] whitespace-nowrap" aria-label="Real estate sections">
-          <a href="#overview" class="hover:text-[#102E32] transition-colors">Overview</a>
-          <a href="#capabilities" class="hover:text-[#102E32] transition-colors">Capabilities</a>
-          <a href="#platforms" class="hover:text-[#102E32] transition-colors">Platforms</a>
-          <a href="#case-studies" class="hover:text-[#102E32] transition-colors">Case Studies</a>
-          <a href="#case-studies" class="hover:text-[#102E32] transition-colors">Work</a>
-          <a href="#partner-with-us" class="hover:text-[#102E32] transition-colors">Partner With Us</a>
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[14.5px] font-medium text-[#1D3235] whitespace-nowrap" aria-label="Real estate sections">
+          <a href="#overview" class="hover:text-[#06181B] transition-colors">Overview</a>
+          <a href="#capabilities" class="hover:text-[#06181B] transition-colors">Capabilities</a>
+          <a href="#platforms" class="hover:text-[#06181B] transition-colors">Platforms</a>
+          <a href="#case-studies" class="hover:text-[#06181B] transition-colors">Case Studies</a>
+          <a href="#case-studies" class="hover:text-[#06181B] transition-colors">Work</a>
+          <a href="#partner-with-us" class="hover:text-[#06181B] transition-colors">Partner With Us</a>
         </nav>
 
         <div class="flex items-center gap-3 shrink-0">
@@ -221,7 +223,7 @@ const googleFontsUrl =
           </a>
           <a
             href="#partner-with-us"
-            class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 sm:px-5 py-2 text-[14px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors whitespace-nowrap shrink-0"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 sm:px-5 py-2 text-[14px] font-semibold text-[#06181B] hover:bg-[#E3FA8A] transition-colors whitespace-nowrap shrink-0"
           >
             Partner With Us
           </a>
@@ -231,10 +233,10 @@ const googleFontsUrl =
 
     <main id="main-content" class="flex-grow">
       <!-- 2. Hero Section (Obsidian Teal #102E32 Anchor) -->
-      <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
+      <section class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#D4B370]/25 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div class="lg:col-span-7 space-y-6">
-            <span class="inline-block re-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
+            <span class="inline-block re-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#06181B] px-3 py-1.5 rounded-[2px]">
               REAL ESTATE &amp; PROPERTY MARKETING &middot; EXTENDED MARKETING ARM
             </span>
 
@@ -253,7 +255,7 @@ const googleFontsUrl =
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
               <a
                 href="#partner-with-us"
-                class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors text-center"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#06181B] hover:bg-[#E3FA8A] transition-colors text-center"
               >
                 Start an Edge Audit for Your Brokerage
               </a>
@@ -269,16 +271,16 @@ const googleFontsUrl =
           <!-- Right-Side Summary Card (#0B2225 with Mineral Sage hairline) -->
           <div class="lg:col-span-5">
             <aside
-              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-9 space-y-6"
+              class="rounded-[4px] bg-[#06181B] p-7 sm:p-9 space-y-6"
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
-              <div class="border-b border-[#729B96]/25 pb-4">
+              <div class="border-b border-[#D4B370]/25 pb-4">
                 <span class="re-mono text-[12px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
                   WHY BROKERAGES PLUG IN OMNIOEDGE
                 </span>
               </div>
 
-              <div class="divide-y divide-[#729B96]/20 space-y-5">
+              <div class="divide-y divide-[#D4B370]/20 space-y-5">
                 <div class="pt-1 space-y-1.5">
                   <h2 class="re-serif text-[22px] font-normal !text-[#D5F36B] m-0">
                     One commercial view
@@ -312,7 +314,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 3. Why Partner as an Extended Marketing Arm (#F4F1E8 Warm Porcelain Canvas) -->
-      <section id="overview" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+      <section id="overview" class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-24 border-b border-[#0D2427]/14 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-7 space-y-3">
@@ -328,17 +330,34 @@ const googleFontsUrl =
             </div>
 
             <div class="lg:col-span-5">
-              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+              <p class="text-[17px] leading-[1.68] text-[#1D3235] m-0">
                 Brokerage leaders need consistent campaigns, sharp visual assets, and fast lead capture—without managing five disconnected freelancers and agencies.
               </p>
             </div>
           </div>
 
+          <figure class="oe-photo-frame m-0 aspect-[16/9] lg:aspect-[21/9] shadow-[0_20px_50px_-20px_rgba(6,24,27,0.18)]">
+            <Image
+              src={generalPhotos.dubaiVillaDusk}
+              alt="Contemporary Dubai luxury villa courtyard and deep emerald infinity pool at dusk"
+              widths={[720, 1400]}
+              formats={['avif', 'webp']}
+              sizes="(max-width: 1024px) 100vw, 1260px"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center"
+            />
+            <figcaption class="oe-photo-scrim-bottom absolute inset-x-0 bottom-0 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-2 text-[12.5px] font-sans font-medium text-[#FDFCF9]">
+              <span>Architectural direction — Dubai &amp; GCC luxury residential &amp; off-plan launches</span>
+              <span class="text-[#E8CFA0]">Editorial visual · swap with real client project shoot</span>
+            </figcaption>
+          </figure>
+
           <!-- Clean 1px Architectural 4-Column Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-y border-[#102E32]/16 divide-y md:divide-y-0 lg:divide-x divide-[#102E32]/14">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-y border-[#0D2427]/16 divide-y md:divide-y-0 lg:divide-x divide-[#0D2427]/14">
             {advantages.map((adv, idx) => (
               <article
-                class={`py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 space-y-4 ${idx === 1 ? 'md:border-l md:border-[#102E32]/14 lg:border-l-0' : ''} ${idx === 2 ? 'md:border-t md:border-[#102E32]/14 lg:border-t-0' : ''} ${idx === 3 ? 'md:border-t md:border-l md:border-[#102E32]/14 lg:border-t-0' : ''}`}
+                class={`py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 space-y-4 ${idx === 1 ? 'md:border-l md:border-[#0D2427]/14 lg:border-l-0' : ''} ${idx === 2 ? 'md:border-t md:border-[#0D2427]/14 lg:border-t-0' : ''} ${idx === 3 ? 'md:border-t md:border-l md:border-[#0D2427]/14 lg:border-t-0' : ''}`}
               >
                 <span class="re-mono text-[13px] font-semibold text-[#102E32] block tabular-figures">
                   {adv.num}
@@ -346,7 +365,7 @@ const googleFontsUrl =
                 <h3 class="re-serif text-[24px] font-normal !text-[#102E32] leading-snug m-0">
                   {adv.title}
                 </h3>
-                <p class="text-[16px] leading-[1.65] text-[#202B2B] m-0">
+                <p class="text-[16px] leading-[1.65] text-[#1D3235] m-0">
                   {adv.body}
                 </p>
               </article>
@@ -356,7 +375,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 4. Full Real Estate Marketing & Digital Capabilities (#102E32 Obsidian Teal Band) -->
-      <section id="capabilities" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-26 border-b border-[#729B96]/25">
+      <section id="capabilities" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-20 lg:py-26 border-b border-[#D4B370]/25 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
           <div class="max-w-[780px] space-y-4">
             <span class="re-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
@@ -372,7 +391,7 @@ const googleFontsUrl =
 
           <div class="space-y-12">
             {capabilityGroups.map((group) => (
-              <div class="border-t border-[#729B96]/30 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="border-t border-[#D4B370]/30 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-4 space-y-2">
                   <span class="re-mono text-[12.5px] font-medium text-[#D5F36B] block">
                     {group.groupNum}
@@ -385,7 +404,7 @@ const googleFontsUrl =
                 <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {group.items.map((item) => (
                     <div
-                      class="rounded-[4px] bg-[#0B2225] p-6 space-y-2.5"
+                      class="rounded-[4px] bg-[#06181B] p-6 space-y-2.5"
                       style="border: 1px solid rgba(114, 155, 150, 0.28);"
                     >
                       <h4 class="text-[17.5px] font-semibold !text-[#D5F36B] leading-snug m-0">
@@ -404,7 +423,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 5. Platforms, Intelligence & Interactive Experiences (#F4F1E8 Warm Porcelain Canvas) -->
-      <section id="platforms" class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-24 border-b border-[#102E32]/14">
+      <section id="platforms" class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-24 border-b border-[#0D2427]/14 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-7 space-y-3">
@@ -419,7 +438,7 @@ const googleFontsUrl =
               </h2>
             </div>
             <div class="lg:col-span-5">
-              <p class="text-[17px] leading-[1.68] text-[#202B2B] m-0">
+              <p class="text-[17px] leading-[1.68] text-[#1D3235] m-0">
                 Beyond standard websites and campaigns, we build and work with tools that give buyers and brokerages a clearer view of the market.
               </p>
             </div>
@@ -472,9 +491,9 @@ const googleFontsUrl =
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
             <!-- Platform 01 -->
-            <article class="rounded-[4px] border border-[#102E32]/16 bg-white flex flex-col justify-between overflow-hidden">
+            <article class="rounded-[4px] border border-[#0D2427]/16 bg-white flex flex-col justify-between overflow-hidden">
               <div>
-                <div class="bg-[#102E32] p-6 border-b border-[#102E32]/14">
+                <div class="bg-[#0D2C31] p-6 border-b border-[#0D2427]/14">
                   <svg viewBox="0 0 320 150" class="w-full h-36" aria-hidden="true">
                     <rect x="10" y="12" width="300" height="126" fill="#0B2225" stroke="#729B96" stroke-width="1" />
                     <line x1="10" y1="38" x2="310" y2="38" stroke="#729B96" stroke-opacity="0.35" stroke-width="1" />
@@ -491,7 +510,7 @@ const googleFontsUrl =
                   <h3 class="re-serif text-[23px] font-normal !text-[#102E32] leading-snug m-0">
                     Market Intelligence Platform (BelowMarket-style Intelligence)
                   </h3>
-                  <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                  <p class="text-[15.5px] leading-[1.65] text-[#1D3235] m-0">
                     Data-driven property intelligence interfaces designed around community signals, pricing and yield context, and structured buyer insights rather than static listing pages alone.
                   </p>
                 </div>
@@ -499,9 +518,9 @@ const googleFontsUrl =
             </article>
 
             <!-- Platform 02 -->
-            <article class="rounded-[4px] border border-[#102E32]/16 bg-white flex flex-col justify-between overflow-hidden">
+            <article class="rounded-[4px] border border-[#0D2427]/16 bg-white flex flex-col justify-between overflow-hidden">
               <div>
-                <div class="bg-[#102E32] p-6 border-b border-[#102E32]/14">
+                <div class="bg-[#0D2C31] p-6 border-b border-[#0D2427]/14">
                   <svg viewBox="0 0 320 150" class="w-full h-36" aria-hidden="true">
                     <rect x="10" y="12" width="300" height="126" fill="#0B2225" stroke="#729B96" stroke-width="1" />
                     <path d="M10 60 H310 M10 100 H310 M110 12 V138 M210 12 V138" stroke="#729B96" stroke-opacity="0.25" stroke-width="1" />
@@ -518,7 +537,7 @@ const googleFontsUrl =
                   <h3 class="re-serif text-[23px] font-normal !text-[#102E32] leading-snug m-0">
                     Interactive City &amp; Area Map Experiences (LEAP-style Map Discovery)
                   </h3>
-                  <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                  <p class="text-[15.5px] leading-[1.65] text-[#1D3235] m-0">
                     Visual, map-led property and neighbourhood exploration that helps prospects compare locations, surrounding context, and opportunities intuitively.
                   </p>
                 </div>
@@ -526,9 +545,9 @@ const googleFontsUrl =
             </article>
 
             <!-- Platform 03 -->
-            <article class="rounded-[4px] border border-[#102E32]/16 bg-white flex flex-col justify-between overflow-hidden">
+            <article class="rounded-[4px] border border-[#0D2427]/16 bg-white flex flex-col justify-between overflow-hidden">
               <div>
-                <div class="bg-[#102E32] p-6 border-b border-[#102E32]/14">
+                <div class="bg-[#0D2C31] p-6 border-b border-[#0D2427]/14">
                   <svg viewBox="0 0 320 150" class="w-full h-36" aria-hidden="true">
                     <rect x="18" y="28" width="76" height="40" fill="#102E32" stroke="#729B96" />
                     <text x="56" y="52" text-anchor="middle" fill="#F4F1E8" font-size="12" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">LANDING</text>
@@ -545,7 +564,7 @@ const googleFontsUrl =
                   <h3 class="re-serif text-[23px] font-normal !text-[#102E32] leading-snug m-0">
                     CRM, Chat &amp; Marketing Stack
                   </h3>
-                  <p class="text-[15.5px] leading-[1.65] text-[#202B2B] m-0">
+                  <p class="text-[15.5px] leading-[1.65] text-[#1D3235] m-0">
                     Integrated workflows linking landing pages, AI chat agents, analytics, and CRM pipelines so sales teams receive organised, actionable leads.
                   </p>
                 </div>
@@ -556,7 +575,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 6. Selected Case Studies & Client Work (#102E32 Obsidian Teal Band) -->
-      <section id="case-studies" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#729B96]/25">
+      <section id="case-studies" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-20 lg:py-24 border-b border-[#D4B370]/25 oe-brass-seam">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-7 space-y-3">
@@ -580,11 +599,11 @@ const googleFontsUrl =
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Case Study 01 -->
             <article
-              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              class="rounded-[4px] bg-[#06181B] p-7 sm:p-8 flex flex-col justify-between space-y-6"
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
               <div class="space-y-4">
-                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#D4B370]/25 pb-3">
                   <span class="re-mono text-[12px] text-[#D5F36B]">CASE STUDY 01</span>
                   <a
                     href="https://mineola-uae.com/"
@@ -598,14 +617,14 @@ const googleFontsUrl =
                 <h3 class="re-serif text-[25px] font-normal !text-[#F4F1E8] leading-snug m-0">
                   Mineola UAE &mdash; Brand &amp; Commercial Web Presence
                 </h3>
-                <p class="re-mono text-[12.5px] text-[#729B96] m-0">
+                <p class="re-mono text-[12.5px] text-[#8FC0BA] m-0">
                   Brand &amp; Digital Presence &middot; Commercial Positioning &middot; Web &amp; Search Structure
                 </p>
                 <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
                   Built a clean, investor-facing digital presence around Mineola’s UAE identity, pairing structured commercial positioning with search-ready page architecture for regional buyer trust.
                 </p>
               </div>
-              <div class="pt-4 border-t border-[#729B96]/20">
+              <div class="pt-4 border-t border-[#D4B370]/20">
                 <a
                   href="https://mineola-uae.com/"
                   target="_blank"
@@ -620,25 +639,25 @@ const googleFontsUrl =
 
             <!-- Case Study 02 -->
             <article
-              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              class="rounded-[4px] bg-[#06181B] p-7 sm:p-8 flex flex-col justify-between space-y-6"
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
               <div class="space-y-4">
-                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#D4B370]/25 pb-3">
                   <span class="re-mono text-[12px] text-[#D5F36B]">CASE STUDY 02</span>
                   <span class="re-mono text-[12px] text-[#F4F1E8]/70">UAE / MENA PORTALS</span>
                 </div>
                 <h3 class="re-serif text-[25px] font-normal !text-[#F4F1E8] leading-snug m-0">
                   Regional Brokerage &amp; Property Advisories
                 </h3>
-                <p class="re-mono text-[12.5px] text-[#729B96] m-0">
+                <p class="re-mono text-[12.5px] text-[#8FC0BA] m-0">
                   Listing Architecture &middot; Mobile Inquiry Flow &middot; Search Structure
                 </p>
                 <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
                   Structured fast-loading property listing portals (including ProRealtor, Classic Link Realtors, and RD Brothers) so community search pages convert mobile buyers directly into booked calls.
                 </p>
               </div>
-              <div class="pt-4 border-t border-[#729B96]/20">
+              <div class="pt-4 border-t border-[#D4B370]/20">
                 <a
                   href="/portfolio/"
                   class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
@@ -651,25 +670,25 @@ const googleFontsUrl =
 
             <!-- Case Study 03 -->
             <article
-              class="rounded-[4px] bg-[#0B2225] p-7 sm:p-8 flex flex-col justify-between space-y-6"
+              class="rounded-[4px] bg-[#06181B] p-7 sm:p-8 flex flex-col justify-between space-y-6"
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
               <div class="space-y-4">
-                <div class="flex items-baseline justify-between gap-3 border-b border-[#729B96]/25 pb-3">
+                <div class="flex items-baseline justify-between gap-3 border-b border-[#D4B370]/25 pb-3">
                   <span class="re-mono text-[12px] text-[#D5F36B]">CASE STUDY 03</span>
                   <span class="re-mono text-[12px] text-[#F4F1E8]/70">DISCOVERY &amp; CRM</span>
                 </div>
                 <h3 class="re-serif text-[25px] font-normal !text-[#F4F1E8] leading-snug m-0">
                   Map Intelligence &amp; Automated Lead Triage
                 </h3>
-                <p class="re-mono text-[12.5px] text-[#729B96] m-0">
+                <p class="re-mono text-[12.5px] text-[#8FC0BA] m-0">
                   Interactive Area Maps &middot; AI Chat &middot; CRM Routing
                 </p>
                 <p class="text-[15.5px] leading-[1.65] text-[#F4F1E8]/85 m-0">
                   Pairing area-level pricing context with bilingual WhatsApp and web qualification so brokerages respond immediately to off-plan and secondary buyer enquiries without manual spreadsheet chasing.
                 </p>
               </div>
-              <div class="pt-4 border-t border-[#729B96]/20">
+              <div class="pt-4 border-t border-[#D4B370]/20">
                 <a
                   href="#platforms"
                   class="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#F4F1E8] hover:text-[#D5F36B] transition-colors"
@@ -684,7 +703,7 @@ const googleFontsUrl =
       </section>
 
       <!-- 7. Partnership & Inquiry Block (#102E32 Obsidian Teal Anchor, #partner-with-us) -->
-      <section id="partner-with-us" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-26">
+      <section id="partner-with-us" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-20 lg:py-26">
         <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div class="lg:col-span-5 space-y-6">
             <span class="re-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
@@ -702,7 +721,7 @@ const googleFontsUrl =
               Share your brokerage focus (off-plan, secondary, luxury, commercial, or mixed), current marketing bottlenecks, and what you want to build next. You will hear directly from the founder within one working day.
             </p>
 
-            <div class="pt-4 border-t border-[#729B96]/30 space-y-2 text-[14.5px] text-[#F4F1E8]/80">
+            <div class="pt-4 border-t border-[#D4B370]/30 space-y-2 text-[14.5px] text-[#F4F1E8]/80">
               <div class="font-semibold text-[#F4F1E8]">{siteConfig.legalName}</div>
               <div>UAE: {siteConfig.uaeAddress}</div>
               <div>India: {siteConfig.indiaAddress}</div>
@@ -710,7 +729,7 @@ const googleFontsUrl =
                 <a href={`mailto:${siteConfig.email}`} class="text-[#D5F36B] underline underline-offset-4">
                   {siteConfig.email}
                 </a>
-                <span class="mx-2 text-[#729B96]">|</span>
+                <span class="mx-2 text-[#8FC0BA]">|</span>
                 <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-[#F4F1E8] underline underline-offset-4">
                   {siteConfig.whatsappDisplay}
                 </a>
@@ -720,7 +739,7 @@ const googleFontsUrl =
 
           <div class="lg:col-span-7">
             <div
-              class="rounded-[4px] bg-[#0B2225] p-6 sm:p-10"
+              class="rounded-[4px] bg-[#06181B] p-6 sm:p-10"
               style="border: 1px solid rgba(114, 155, 150, 0.3);"
             >
               <form id="realEstateBrokerageForm" class="space-y-6" novalidate>
@@ -739,7 +758,7 @@ const googleFontsUrl =
                       type="text"
                       required
                       placeholder="e.g. Tariq Al Mansoori"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0D2C31] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
                     />
                   </div>
 
@@ -753,7 +772,7 @@ const googleFontsUrl =
                       type="text"
                       required
                       placeholder="Emirates Estates LLC"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0D2C31] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
                     />
                   </div>
                 </div>
@@ -768,7 +787,7 @@ const googleFontsUrl =
                     type="text"
                     required
                     placeholder="director@brokerage.ae or +971 50 000 0000"
-                    class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                    class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0D2C31] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
                   />
                 </div>
 
@@ -783,7 +802,7 @@ const googleFontsUrl =
                         type="button"
                         data-re-interest={area}
                         aria-pressed="false"
-                        class="min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#729B96]/45 bg-[#102E32] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]"
+                        class="min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#D4B370]/45 bg-[#0D2C31] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]"
                       >
                         {area}
                       </button>
@@ -800,27 +819,27 @@ const googleFontsUrl =
                     name="message"
                     rows="4"
                     placeholder="Off-plan, secondary, luxury or commercial focus, active bottlenecks, and immediate goals..."
-                    class="w-full min-h-[112px] px-4 py-3 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B] resize-none"
+                    class="w-full min-h-[112px] px-4 py-3 rounded-[4px] bg-[#0D2C31] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B] resize-none"
                   ></textarea>
                 </div>
 
                 <div
                   id="reFormError"
-                  class="hidden p-4 rounded-[4px] border border-[#D5F36B] bg-[#102E32] text-[#D5F36B] text-[15px]"
+                  class="hidden p-4 rounded-[4px] border border-[#D5F36B] bg-[#0D2C31] text-[#D5F36B] text-[15px]"
                   role="alert"
                 ></div>
 
                 <button
                   id="reFormSubmitBtn"
                   type="submit"
-                  class="w-full min-h-[54px] rounded-[4px] bg-[#D5F36B] text-[#102E32] text-[16px] font-semibold cursor-pointer border-0 hover:bg-[#e0fa85] transition-colors disabled:opacity-60 disabled:cursor-wait"
+                  class="w-full min-h-[54px] rounded-[4px] bg-[#D5F36B] text-[#06181B] text-[16px] font-semibold cursor-pointer border-0 hover:bg-[#E3FA8A] transition-colors disabled:opacity-60 disabled:cursor-wait"
                 >
                   Request a Brokerage Edge Audit
                 </button>
               </form>
 
               <div id="reFormSuccess" class="hidden space-y-5 py-4" aria-live="polite">
-                <span class="re-mono text-[12.5px] font-semibold bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px] inline-block">
+                <span class="re-mono text-[12.5px] font-semibold bg-[#D5F36B] text-[#06181B] px-3 py-1.5 rounded-[2px] inline-block">
                   REQUEST RECEIVED
                 </span>
                 <h3 class="re-serif text-[28px] font-normal !text-[#F4F1E8] m-0">
@@ -834,14 +853,14 @@ const googleFontsUrl =
                     href={siteConfig.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#102E32]"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#06181B]"
                   >
                     Continue on WhatsApp
                   </a>
                   <button
                     id="reFormResetBtn"
                     type="button"
-                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#729B96]/45 px-5 py-2.5 text-[14.5px] font-medium text-[#F4F1E8] bg-transparent cursor-pointer"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#D4B370]/45 px-5 py-2.5 text-[14.5px] font-medium text-[#F4F1E8] bg-transparent cursor-pointer"
                   >
                     Submit another request
                   </button>
@@ -854,9 +873,9 @@ const googleFontsUrl =
     </main>
 
     <!-- Scoped Obsidian Teal Footer -->
-    <footer class="bg-[#0B2225] text-[#F4F1E8] border-t border-[#729B96]/25 py-12">
+    <footer class="bg-[#06181B] text-[#F4F1E8] border-t border-[#D4B370]/25 py-12">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#729B96]/25 pb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D4B370]/25 pb-6">
           <div class="flex flex-wrap items-center gap-6 text-[14.5px]">
             <a href="/" class="hover:text-[#D5F36B] transition-colors">Home</a>
             <a href="/portfolio/" class="hover:text-[#D5F36B] transition-colors">Portfolio</a>
@@ -865,7 +884,7 @@ const googleFontsUrl =
             <a href="/services/" class="hover:text-[#D5F36B] transition-colors">Services</a>
             <a href="/privacy-policy/" class="hover:text-[#D5F36B] transition-colors">Privacy Policy</a>
           </div>
-          <span class="re-mono text-[13px] text-[#729B96]">
+          <span class="re-mono text-[13px] text-[#8FC0BA]">
             {siteConfig.legalName} &middot; Everything considered. One edge.
           </span>
         </div>
@@ -916,12 +935,12 @@ const googleFontsUrl =
               selectedInterests.delete(val);
               btn.setAttribute('aria-pressed', 'false');
               btn.className =
-                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#729B96]/45 bg-[#102E32] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]';
+                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#D4B370]/45 bg-[#0D2C31] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]';
             } else {
               selectedInterests.add(val);
               btn.setAttribute('aria-pressed', 'true');
               btn.className =
-                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#D5F36B] bg-[#D5F36B] text-[#102E32] text-[14px] font-semibold cursor-pointer transition-colors';
+                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#D5F36B] bg-[#D5F36B] text-[#06181B] text-[14px] font-semibold cursor-pointer transition-colors';
             }
           });
         });
@@ -951,7 +970,7 @@ const googleFontsUrl =
             interestBtns.forEach(function (btn) {
               btn.setAttribute('aria-pressed', 'false');
               btn.className =
-                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#729B96]/45 bg-[#102E32] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]';
+                'min-h-[42px] px-3.5 py-2 rounded-[4px] border border-[#D4B370]/45 bg-[#0D2C31] text-[#F4F1E8] text-[14px] font-medium cursor-pointer transition-colors hover:border-[#D5F36B]';
             });
             clearErr();
             if (successPanel) successPanel.classList.add('hidden');

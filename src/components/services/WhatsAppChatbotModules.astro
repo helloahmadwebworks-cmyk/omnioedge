@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { generalPhotos } from '../../lib/media/photography';
 // WhatsAppChatbotModules.astro - Interactive Demo Preview, Brand-Voice Examples, Human Handover Flow & 2 Use Cases
 const demoScenarios = [
   {
@@ -81,33 +83,49 @@ const useCases = [
 ];
 ---
 
-<section id="chatbot-showcase" class="bg-[#F4F1E8] text-[#102E32] py-20 lg:py-26 border-t border-[#102E32]/14 overflow-x-clip">
+<section id="chatbot-showcase" class="bg-[#F4F1E8] text-[#102E32] py-20 lg:py-26 border-t border-[#0D2427]/14 overflow-x-clip">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-20">
 
     <!-- 1. Interactive Demo Preview Slot -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
       <div class="lg:col-span-5 space-y-4">
-        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#23524D] m-0">
           Interactive flow preview
         </p>
         <h2 class="font-serif text-[clamp(1.85rem,3.2vw,2.75rem)] font-medium tracking-[-0.02em] leading-[1.12] text-[#102E32] m-0">
           See how a source-grounded WhatsApp reply works.
         </h2>
-        <p class="font-sans text-[16.5px] leading-[1.68] text-[#202B2B]/84 m-0">
+        <p class="font-sans text-[16.5px] leading-[1.68] text-[#1D3235]/84 m-0">
           Click any sample buyer prompt to preview how answers stay anchored to approved company documents and escalate cleanly to a real person.
         </p>
-        <p class="font-sans text-[13px] font-medium text-[#2A5C57] m-0 pt-1">
+        <p class="font-sans text-[13px] font-medium text-[#23524D] m-0 pt-1">
           Interactive demo preview — live client bots connect to your approved docs and official WhatsApp Business API.
         </p>
+
+        <figure class="oe-photo-frame m-0 mt-5 aspect-[16/10] shadow-[0_18px_40px_-22px_rgba(6,24,27,0.22)]">
+          <Image
+            src={generalPhotos.dubaiStorefrontCafe}
+            alt="Calm independent Dubai cafe and boutique storefront at golden hour representing local UAE enquiries"
+            widths={[640, 1100]}
+            formats={['avif', 'webp']}
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover"
+          />
+          <figcaption class="oe-photo-scrim-bottom absolute inset-x-0 bottom-0 px-4 py-3 text-[12px] font-sans font-medium text-[#FDFCF9]">
+            Editorial atmosphere — swap with real client venue photography when ready
+          </figcaption>
+        </figure>
       </div>
 
-      <div class="lg:col-span-7 bg-[#102E32] text-[#F4F1E8] border border-[#729B96]/35 rounded-[6px] p-6 sm:p-8 space-y-6" data-wa-demo>
-        <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#729B96]/30">
+      <div class="lg:col-span-7 bg-[#0D2C31] text-[#F4F1E8] border border-[#D4B370]/35 rounded-[6px] p-6 sm:p-8 space-y-6" data-wa-demo>
+        <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#D4B370]/30">
           <div class="flex items-center gap-3">
             <span class="w-2.5 h-2.5 rounded-full bg-[#D5F36B]" aria-hidden="true"></span>
             <span class="font-sans text-[14px] font-semibold text-[#F4F1E8]">OmnioEdge Assistant Preview</span>
           </div>
-          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#729B96]">Approved Docs Only</span>
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8FC0BA]">Approved Docs Only</span>
         </div>
 
         <div class="flex flex-wrap gap-2" role="group" aria-label="Sample WhatsApp buyer questions">
@@ -118,8 +136,8 @@ const useCases = [
               aria-pressed={idx === 0 ? 'true' : 'false'}
               class={`rounded-full px-4 py-2 font-sans text-[13.5px] font-semibold border cursor-pointer transition-colors ${
                 idx === 0
-                  ? 'bg-[#D5F36B] text-[#102E32] border-[#D5F36B]'
-                  : 'bg-[#0D2529] text-[#F4F1E8] border-[#729B96]/45 hover:border-[#D5F36B]'
+                  ? 'bg-[#D5F36B] text-[#06181B] border-[#D5F36B]'
+                  : 'bg-[#06181B] text-[#F4F1E8] border-[#D4B370]/45 hover:border-[#D5F36B]'
               }`}
             >
               {sc.prompt}
@@ -129,7 +147,7 @@ const useCases = [
 
         <div class="space-y-4 pt-2">
           <div class="flex justify-end">
-            <div data-wa-user class="max-w-[85%] rounded-[6px] bg-[#0D2529] border border-[#729B96]/35 px-4 py-3 font-sans text-[15px] text-[#F4F1E8]">
+            <div data-wa-user class="max-w-[85%] rounded-[6px] bg-[#06181B] border border-[#D4B370]/35 px-4 py-3 font-sans text-[15px] text-[#F4F1E8]">
               {demoScenarios[0].prompt}
             </div>
           </div>
@@ -139,7 +157,7 @@ const useCases = [
               <p data-wa-reply class="font-sans text-[15.5px] leading-[1.6] m-0">
                 {demoScenarios[0].reply}
               </p>
-              <div class="pt-2 border-t border-[#102E32]/12 flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] font-medium text-[#2A5C57]">
+              <div class="pt-2 border-t border-[#0D2427]/12 flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] font-medium text-[#23524D]">
                 <span data-wa-source>{demoScenarios[0].source}</span>
                 <span data-wa-action class="font-semibold">{demoScenarios[0].action}</span>
               </div>
@@ -152,9 +170,9 @@ const useCases = [
     </div>
 
     <!-- 2. Brand-Voice Examples -->
-    <div class="space-y-8 pt-12 border-t border-[#102E32]/14">
+    <div class="space-y-8 pt-12 border-t border-[#0D2427]/14">
       <div class="max-w-[680px] space-y-3">
-        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#23524D] m-0">
           Brand-voice calibration
         </p>
         <h3 class="font-serif text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium text-[#102E32] m-0">
@@ -164,14 +182,14 @@ const useCases = [
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {voiceExamples.map((ex) => (
-          <article class="bg-white border border-[#102E32]/14 rounded-[4px] p-6 space-y-3">
-            <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#2A5C57] block">
+          <article class="bg-white border border-[#0D2427]/14 rounded-[4px] p-6 space-y-3">
+            <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#23524D] block">
               {ex.label}
             </span>
             <h4 class="font-serif text-[20px] font-medium text-[#102E32] m-0">
               {ex.audience}
             </h4>
-            <p class="font-sans text-[15px] italic leading-[1.65] text-[#202B2B]/84 m-0 pt-2 border-t border-[#102E32]/10">
+            <p class="font-sans text-[15px] italic leading-[1.65] text-[#1D3235]/84 m-0 pt-2 border-t border-[#0D2427]/10">
               &ldquo;{ex.sample}&rdquo;
             </p>
           </article>
@@ -180,9 +198,9 @@ const useCases = [
     </div>
 
     <!-- 3. Human Handover Flow -->
-    <div class="space-y-8 pt-12 border-t border-[#102E32]/14">
+    <div class="space-y-8 pt-12 border-t border-[#0D2427]/14">
       <div class="max-w-[680px] space-y-3">
-        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#23524D] m-0">
           Human handover flow
         </p>
         <h3 class="font-serif text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium text-[#102E32] m-0">
@@ -190,16 +208,16 @@ const useCases = [
         </h3>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#102E32]/14 border border-[#102E32]/14 rounded-[4px] overflow-hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#0D2C31]/14 border border-[#0D2427]/14 rounded-[4px] overflow-hidden">
         {handoverSteps.map((st) => (
-          <div class="bg-[#FAF8F2] p-6 space-y-3">
-            <span class="font-serif italic text-[32px] leading-none text-[#2A5C57] block tabular-figures">
+          <div class="bg-[#FDFCF9] p-6 space-y-3">
+            <span class="font-serif italic text-[32px] leading-none text-[#23524D] block tabular-figures">
               {st.num}
             </span>
             <h4 class="font-serif text-[20px] font-medium text-[#102E32] m-0">
               {st.title}
             </h4>
-            <p class="font-sans text-[14.5px] leading-[1.6] text-[#202B2B]/82 m-0">
+            <p class="font-sans text-[14.5px] leading-[1.6] text-[#1D3235]/82 m-0">
               {st.detail}
             </p>
           </div>
@@ -208,9 +226,9 @@ const useCases = [
     </div>
 
     <!-- 4. Two Practical Use Cases -->
-    <div class="space-y-8 pt-12 border-t border-[#102E32]/14">
+    <div class="space-y-8 pt-12 border-t border-[#0D2427]/14">
       <div class="max-w-[680px] space-y-3">
-        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#23524D] m-0">
           Practical UAE use cases
         </p>
         <h3 class="font-serif text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium text-[#102E32] m-0">
@@ -220,12 +238,12 @@ const useCases = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {useCases.map((uc) => (
-          <article class="bg-[#102E32] text-[#F4F1E8] border border-[#729B96]/35 rounded-[4px] p-7 space-y-3">
-            <div class="flex items-center justify-between gap-4 border-b border-[#729B96]/25 pb-3">
+          <article class="bg-[#0D2C31] text-[#F4F1E8] border border-[#D4B370]/35 rounded-[4px] p-7 space-y-3">
+            <div class="flex items-center justify-between gap-4 border-b border-[#D4B370]/25 pb-3">
               <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#D5F36B]">
                 {uc.num}
               </span>
-              <span class="font-sans text-[13px] text-[#729B96]">
+              <span class="font-sans text-[13px] text-[#8FC0BA]">
                 {uc.sector}
               </span>
             </div>
@@ -271,11 +289,11 @@ const useCases = [
             var active = b === btn;
             b.setAttribute('aria-pressed', active ? 'true' : 'false');
             b.classList.toggle('bg-[#D5F36B]', active);
-            b.classList.toggle('text-[#102E32]', active);
+            b.classList.toggle('text-[#06181B]', active);
             b.classList.toggle('border-[#D5F36B]', active);
-            b.classList.toggle('bg-[#0D2529]', !active);
+            b.classList.toggle('bg-[#06181B]', !active);
             b.classList.toggle('text-[#F4F1E8]', !active);
-            b.classList.toggle('border-[#729B96]/45', !active);
+            b.classList.toggle('border-[#D4B370]/45', !active);
           });
         });
       });

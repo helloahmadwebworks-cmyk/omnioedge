@@ -9,16 +9,16 @@ const featuredProjects = featuredNames
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 ---
 
-<section class="bg-[#EFE6D8] text-[#0B1215] py-28 lg:py-36 border-b border-[#0B1215]/16 overflow-x-clip" id="selected-work">
+<section class="bg-[#F4F1E8] text-[#0D2427] py-28 lg:py-36 border-b border-[#06181B]/16 overflow-x-clip oe-brass-seam" id="selected-work">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-14">
 
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#0B1215]/16">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#06181B]/16">
       <div class="max-w-[780px] space-y-3">
-        <p class="font-mono text-[13px] font-medium text-[#B5320C] m-0">
+        <p class="font-mono text-[13px] font-medium text-[#7A5B22] m-0">
           Selected Client Platforms &middot; Live Deployments
         </p>
         <h2 data-reveal-lines class="arch-heading m-0">
-          Production websites, storefronts &amp; <em class="font-serif-editorial italic font-normal text-[#E04515]">sector portals.</em>
+          Production websites, storefronts &amp; <em class="font-serif-editorial italic font-normal text-[#7A5B22]">sector portals.</em>
         </h2>
       </div>
 
@@ -65,7 +65,7 @@ const featuredProjects = featuredNames
                     class="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div class="w-full h-full p-5 flex items-center justify-center font-mono text-[13px] text-[#5C5E63]">
+                  <div class="w-full h-full p-5 flex items-center justify-center font-mono text-[13px] text-[#45575A]">
                     {project.domain}
                   </div>
                 )}
@@ -73,31 +73,31 @@ const featuredProjects = featuredNames
             </EditorialPreviewFrame>
 
             <div class="space-y-1.5">
-              <div class="font-mono text-[12px] text-[#B53B12]">
+              <div class="font-mono text-[12px] text-[#7A5B22]">
                 {project.category}
               </div>
-              <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-[#111315] m-0">
+              <h3 class="font-display text-[22px] font-semibold tracking-[-0.02em] text-[#0D2427] m-0">
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hover:text-[#D94E1F] transition-colors"
+                  class="hover:text-[#7A5B22] transition-colors"
                 >
                   {project.name}
                 </a>
               </h3>
-              <p class="font-sans text-[15px] leading-[1.55] text-[#3F434B] m-0">
+              <p class="font-sans text-[15px] leading-[1.55] text-[#1D3235] m-0">
                 {project.deliverable}
               </p>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-[#111315]/12">
+          <div class="pt-3 border-t border-[#06181B]/12">
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-between w-full font-sans text-[14.5px] font-semibold text-[#111315] hover:text-[#D94E1F] transition-colors"
+              class="inline-flex items-center justify-between w-full font-sans text-[14.5px] font-semibold text-[#0D2427] hover:text-[#7A5B22] transition-colors"
             >
               <span>Visit Live Website</span>
               <span aria-hidden="true">&#8599;</span>
@@ -108,8 +108,8 @@ const featuredProjects = featuredNames
     </div>
 
     <!-- Bottom Archive Callout Strip -->
-    <div class="pt-6 border-t border-[#111315]/14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <span class="font-sans text-[16px] text-[#3F434B]">
+    <div class="pt-6 border-t border-[#06181B]/14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <span class="font-sans text-[16px] text-[#1D3235]">
         Includes builds across Real Estate, D2C Ecommerce, Education Staffing, Travel, Legal, and Enterprise Tech.
       </span>
       <a href="/portfolio/" class="arch-link shrink-0">

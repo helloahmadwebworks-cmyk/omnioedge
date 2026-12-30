@@ -19,14 +19,14 @@ const {
 } = Astro.props;
 ---
 
-<section id="ecommerce-intake" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24 border-t border-[#729B96]/25">
+<section id="ecommerce-intake" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-20 lg:py-24 border-t border-[#D4B370]/25">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
     <div class="lg:col-span-5 space-y-5">
       <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#D5F36B] block">
         {eyebrow}
       </span>
       <h2
-        class="ec-serif font-normal tracking-[-0.02em] text-[#D94E1F] m-0"
+        class="ec-serif font-normal tracking-[-0.02em] text-[#E8CFA0] m-0"
         style="font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.09;"
       >
         {headline}
@@ -35,14 +35,14 @@ const {
         {subcopy}
       </p>
 
-      <div class="pt-4 border-t border-[#729B96]/30 space-y-2 text-[14.5px] text-[#F4F1E8]/80">
+      <div class="pt-4 border-t border-[#D4B370]/30 space-y-2 text-[14.5px] text-[#F4F1E8]/80">
         <div class="font-semibold text-[#F4F1E8]">{siteConfig.legalName}</div>
         <div>{siteConfig.uaeAddress}</div>
         <div class="pt-1">
           <a href={`mailto:${siteConfig.email}`} class="text-[#D5F36B] underline underline-offset-4">
             {siteConfig.email}
           </a>
-          <span class="mx-2 text-[#729B96]">|</span>
+          <span class="mx-2 text-[#8FC0BA]">|</span>
           <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-[#F4F1E8] underline underline-offset-4">
             {siteConfig.whatsappDisplay}
           </a>
@@ -52,7 +52,7 @@ const {
 
     <div class="lg:col-span-7">
       <div
-        class="rounded-[4px] bg-[#0B2225] p-6 sm:p-10"
+        class="rounded-[4px] bg-[#06181B] p-6 sm:p-10"
         style="border: 1px solid rgba(114, 155, 150, 0.3);"
       >
         <form data-ec-form data-ec-context={contextTag} class="space-y-5" novalidate>
@@ -71,7 +71,7 @@ const {
                 type="text"
                 required
                 placeholder="Full name"
-                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0D2C31] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
               />
             </div>
 
@@ -85,7 +85,7 @@ const {
                 type="text"
                 required
                 placeholder="Brand LLC · store.ae"
-                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0D2C31] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
               />
             </div>
           </div>
@@ -100,7 +100,7 @@ const {
               type="text"
               required
               placeholder="founder@brand.ae or +971 50 000 0000"
-              class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
+              class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#0D2C31] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B]"
             />
           </div>
 
@@ -113,13 +113,13 @@ const {
               name="message"
               rows="3"
               placeholder="Platform, SKU count, marketplaces (Amazon, Noon, Q-commerce), or conversion bottlenecks..."
-              class="w-full min-h-[104px] px-4 py-3 rounded-[4px] bg-[#102E32] border border-[#729B96]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B] resize-none"
+              class="w-full min-h-[104px] px-4 py-3 rounded-[4px] bg-[#0D2C31] border border-[#D4B370]/40 text-[#F4F1E8] placeholder-[#F4F1E8]/45 text-[16px] focus:border-[#D5F36B] resize-none"
             ></textarea>
           </div>
 
           <div
             data-ec-error
-            class="hidden p-4 rounded-[4px] border border-[#D5F36B] bg-[#102E32] text-[#D5F36B] text-[15px]"
+            class="hidden p-4 rounded-[4px] border border-[#D5F36B] bg-[#0D2C31] text-[#D5F36B] text-[15px]"
             role="alert"
           ></div>
 
@@ -127,14 +127,14 @@ const {
             type="submit"
             data-ec-submit
             data-default-label={buttonText}
-            class="w-full min-h-[54px] rounded-[4px] bg-[#D5F36B] text-[#102E32] text-[16px] font-semibold cursor-pointer border-0 hover:bg-[#e0fa85] transition-colors disabled:opacity-60 disabled:cursor-wait"
+            class="w-full min-h-[54px] rounded-[4px] bg-[#D5F36B] text-[#06181B] text-[16px] font-semibold cursor-pointer border-0 hover:bg-[#E3FA8A] transition-colors disabled:opacity-60 disabled:cursor-wait"
           >
             {buttonText}
           </button>
         </form>
 
         <div data-ec-success class="hidden space-y-5 py-4" aria-live="polite">
-          <span class="ec-mono text-[12.5px] font-semibold bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px] inline-block">
+          <span class="ec-mono text-[12.5px] font-semibold bg-[#D5F36B] text-[#06181B] px-3 py-1.5 rounded-[2px] inline-block">
             REQUEST RECEIVED
           </span>
           <h3 class="ec-serif text-[28px] font-normal text-[#F4F1E8] m-0">
@@ -148,14 +148,14 @@ const {
               href={siteConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#102E32]"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#06181B]"
             >
               Continue on WhatsApp
             </a>
             <button
               type="button"
               data-ec-reset
-              class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#729B96]/45 px-5 py-2.5 text-[14.5px] font-medium text-[#F4F1E8] bg-transparent cursor-pointer"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#D4B370]/45 px-5 py-2.5 text-[14.5px] font-medium text-[#F4F1E8] bg-transparent cursor-pointer"
             >
               Submit another request
             </button>

@@ -55,37 +55,36 @@ const plainServiceCopy: Record<
 };
 ---
 
-<section class="bg-[#F4F1E8] text-[#102E32] py-24 lg:py-32 border-b border-[#102E32]/14 overflow-x-clip relative" id="capabilities">
+<section class="oe-matte-dark oe-brass-seam text-[#FDFCF9] py-24 lg:py-32 overflow-x-clip" id="capabilities">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <!-- Left-Aligned Editorial Header -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
       <div class="max-w-[760px] space-y-4">
-        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0">
+        <p class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#E0C48D] m-0">
           Four core services
         </p>
         <h2
-          class="font-serif font-medium tracking-[-0.02em] text-[#102E32] m-0"
+          class="font-serif font-medium tracking-[-0.02em] !text-[#FAF7F0] m-0"
           style="font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08;"
         >
-          Everything your website needs to <em class="italic font-normal text-[#2A5C57]">bring in enquiries.</em>
+          Everything your website needs to <em class="italic font-normal text-[#D5F36B]">bring in enquiries.</em>
         </h2>
-        <p class="font-sans text-[16.5px] text-[#202B2B]/80 m-0 max-w-[58ch]">
+        <p class="font-sans text-[16.5px] text-[#FAF7F0]/82 m-0 max-w-[58ch]">
           Fixed-scope quotes before work begins — no surprise retainers. Start with one priority, then add more only when it pays for itself.
         </p>
       </div>
 
       <a
         href="/services/"
-        class="inline-flex items-center gap-2 font-sans text-[15px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-[6px] hover:text-[#2A5C57] transition-colors shrink-0 self-start lg:self-end"
+        class="inline-flex items-center gap-2 font-sans text-[15px] font-semibold text-[#FAF7F0] underline decoration-[#C5A467] underline-offset-[6px] hover:text-[#D5F36B] transition-colors shrink-0 self-start lg:self-end"
       >
         <span>Browse all services &rarr;</span>
       </a>
     </div>
 
-    <!-- Clean Expandable Service Rows -->
-    <div class="h-[1px] w-full bg-[#102E32]/18" aria-hidden="true"></div>
-    <div class="divide-y divide-[#102E32]/14 border-b border-[#102E32]/18" data-cap-ledger>
+    <!-- Clean Expandable Translucent Dark-Glass Service Cards -->
+    <div class="space-y-4" data-cap-ledger>
       {divisions.map((div, idx) => {
         const isFirst = idx === 0;
         const copy = plainServiceCopy[div.slug] || {
@@ -101,33 +100,33 @@ const plainServiceCopy: Record<
           <article
             data-cap-row={idx}
             data-preview-index={idx}
-            class={`cap-row relative transition-colors duration-200 ${isFirst ? 'is-open bg-[#EAE5D8]/75' : 'hover:bg-[#EAE5D8]/45'}`}
+            class={`cap-row oe-card-glass relative rounded-[8px] overflow-hidden ${isFirst ? 'is-open' : ''}`}
           >
             <button
               type="button"
               data-cap-trigger
               aria-expanded={isFirst ? 'true' : 'false'}
-              class="w-full py-7 sm:py-9 px-3 sm:px-5 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-baseline text-left bg-transparent border-0 cursor-pointer group"
+              class="w-full py-7 sm:py-8 px-4 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-baseline text-left bg-transparent border-0 cursor-pointer group"
             >
               <div class="lg:col-span-1">
-                <span class="font-sans text-[13px] font-semibold text-[#2A5C57] tabular-figures">
+                <span class="font-sans text-[13px] font-semibold text-[#E0C48D] tabular-figures">
                   {div.number}
                 </span>
               </div>
 
               <div class="lg:col-span-6">
-                <h3 class="font-serif text-[26px] sm:text-[34px] font-medium tracking-[-0.02em] leading-[1.1] text-[#102E32] group-hover:text-[#2A5C57] transition-colors m-0">
+                <h3 class="font-serif text-[26px] sm:text-[34px] font-medium tracking-[-0.02em] leading-[1.1] !text-[#FAF7F0] group-hover:text-[#D5F36B] transition-colors m-0">
                   {copy.title}
                 </h3>
               </div>
 
               <div class="lg:col-span-5 flex items-center justify-between lg:justify-end gap-4">
-                <span class="font-sans text-[15px] text-[#202B2B]/75">
+                <span class="font-sans text-[15px] text-[#8FC0BA]">
                   {copy.short}
                 </span>
                 <span
                   aria-hidden="true"
-                  class="cap-plus font-sans text-[22px] leading-none text-[#102E32] transition-transform duration-300 shrink-0"
+                  class="cap-plus font-sans text-[22px] leading-none text-[#E8CFA0] transition-transform duration-300 shrink-0"
                 >
                   +
                 </span>
@@ -139,27 +138,27 @@ const plainServiceCopy: Record<
               style={isFirst ? 'height: auto; opacity: 1;' : 'height: 0px; opacity: 0; overflow: hidden;'}
             >
               {isFirst ? (
-                <div class="pb-9 px-3 sm:px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="pb-9 px-4 sm:px-7 pt-2 border-t border-[#C5A467]/18 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   <div class="lg:col-span-6 lg:col-start-2 space-y-5">
-                    <p class="font-sans text-[17px] leading-[1.68] text-[#202B2B]/86 m-0 max-w-[54ch]">
+                    <p class="font-sans text-[17px] leading-[1.68] text-[#FAF7F0]/86 m-0 max-w-[54ch]">
                       {copy.lead}
                     </p>
 
                     <div class="flex flex-wrap gap-2 pt-1">
                       {copy.chips.map((chip) => (
-                        <span class="font-sans text-[12.5px] font-medium px-3 py-1 rounded-[2px] border border-[#102E32]/14 bg-white text-[#102E32]">
+                        <span class="font-sans text-[12.5px] font-medium px-3 py-1 rounded-[3px] border border-[#C5A467]/30 bg-[#071C1F]/65 text-[#FAF7F0]">
                           {chip}
                         </span>
                       ))}
                     </div>
 
-                    <p class="font-sans text-[13.5px] font-semibold text-[#2A5C57] m-0 pt-1">
+                    <p class="font-sans text-[13.5px] font-semibold text-[#D5F36B] m-0 pt-1">
                       Pricing: {copy.priceNote}
                     </p>
                   </div>
 
                   <div class="lg:col-span-5 space-y-3">
-                    <div class="font-sans text-[12px] font-semibold text-[#202B2B]/65 uppercase tracking-[0.08em]">
+                    <div class="font-sans text-[12px] font-semibold text-[#8FC0BA] uppercase tracking-[0.08em]">
                       Included work
                     </div>
                     <ul class="space-y-1.5 list-none p-0 m-0">
@@ -167,7 +166,7 @@ const plainServiceCopy: Record<
                         <li>
                           <a
                             href={srv.href}
-                            class="cap-service-link inline-flex items-center justify-between w-full py-2 font-sans text-[15px] font-medium text-[#102E32] border-b border-[#102E32]/12 hover:text-[#2A5C57] hover:border-[#2A5C57] transition-colors"
+                            class="cap-service-link inline-flex items-center justify-between w-full py-2 font-sans text-[15px] font-medium text-[#FAF7F0] border-b border-[#C5A467]/22 hover:text-[#D5F36B] hover:border-[#D5F36B]/55 transition-colors"
                           >
                             {srv.name}
                           </a>
@@ -175,7 +174,7 @@ const plainServiceCopy: Record<
                       ))}
                     </ul>
                     <div class="pt-2">
-                      <a href={div.overviewHref} class="inline-flex items-center gap-1.5 font-sans text-[14.5px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-4">
+                      <a href={div.overviewHref} class="inline-flex items-center gap-1.5 font-sans text-[14.5px] font-semibold text-[#D5F36B] underline decoration-[#C5A467]/60 underline-offset-4 hover:text-[#FAF7F0] transition-colors">
                         <span>See details &rarr;</span>
                       </a>
                     </div>
@@ -183,27 +182,27 @@ const plainServiceCopy: Record<
                 </div>
               ) : (
                 <template data-cap-tpl>
-                  <div class="pb-9 px-3 sm:px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div class="pb-9 px-4 sm:px-7 pt-2 border-t border-[#C5A467]/18 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-6 lg:col-start-2 space-y-5">
-                      <p class="font-sans text-[17px] leading-[1.68] text-[#202B2B]/86 m-0 max-w-[54ch]">
+                      <p class="font-sans text-[17px] leading-[1.68] text-[#FAF7F0]/86 m-0 max-w-[54ch]">
                         {copy.lead}
                       </p>
 
                       <div class="flex flex-wrap gap-2 pt-1">
                         {copy.chips.map((chip) => (
-                          <span class="font-sans text-[12.5px] font-medium px-3 py-1 rounded-[2px] border border-[#102E32]/14 bg-white text-[#102E32]">
+                          <span class="font-sans text-[12.5px] font-medium px-3 py-1 rounded-[3px] border border-[#C5A467]/30 bg-[#071C1F]/65 text-[#FAF7F0]">
                             {chip}
                           </span>
                         ))}
                       </div>
 
-                      <p class="font-sans text-[13.5px] font-semibold text-[#2A5C57] m-0 pt-1">
+                      <p class="font-sans text-[13.5px] font-semibold text-[#D5F36B] m-0 pt-1">
                         Pricing: {copy.priceNote}
                       </p>
                     </div>
 
                     <div class="lg:col-span-5 space-y-3">
-                      <div class="font-sans text-[12px] font-semibold text-[#202B2B]/65 uppercase tracking-[0.08em]">
+                      <div class="font-sans text-[12px] font-semibold text-[#8FC0BA] uppercase tracking-[0.08em]">
                         Included work
                       </div>
                       <ul class="space-y-1.5 list-none p-0 m-0">
@@ -211,7 +210,7 @@ const plainServiceCopy: Record<
                           <li>
                             <a
                               href={srv.href}
-                              class="cap-service-link inline-flex items-center justify-between w-full py-2 font-sans text-[15px] font-medium text-[#102E32] border-b border-[#102E32]/12 hover:text-[#2A5C57] hover:border-[#2A5C57] transition-colors"
+                              class="cap-service-link inline-flex items-center justify-between w-full py-2 font-sans text-[15px] font-medium text-[#FAF7F0] border-b border-[#C5A467]/22 hover:text-[#D5F36B] hover:border-[#D5F36B]/55 transition-colors"
                             >
                               {srv.name}
                             </a>
@@ -219,7 +218,7 @@ const plainServiceCopy: Record<
                         ))}
                       </ul>
                       <div class="pt-2">
-                        <a href={div.overviewHref} class="inline-flex items-center gap-1.5 font-sans text-[14.5px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-4">
+                        <a href={div.overviewHref} class="inline-flex items-center gap-1.5 font-sans text-[14.5px] font-semibold text-[#D5F36B] underline decoration-[#C5A467]/60 underline-offset-4 hover:text-[#FAF7F0] transition-colors">
                           <span>See details &rarr;</span>
                         </a>
                       </div>
@@ -240,9 +239,9 @@ const plainServiceCopy: Record<
     id="capabilitiesCursorPreview"
     data-cursor-preview
     aria-hidden="true"
-    class="hidden lg:block cursor-float-preview rounded-[4px] bg-[#102E32] text-[#F4F1E8] border border-[#729B96]/40 overflow-hidden"
+    class="hidden lg:block cursor-float-preview rounded-[6px] bg-[#071C1F] text-[#FAF7F0] border border-[#C5A467]/45 overflow-hidden"
   >
-    <div class="relative aspect-[16/11] bg-[#102E32]" data-cursor-preview-screen></div>
+    <div class="relative aspect-[16/11] bg-[#071C1F]" data-cursor-preview-screen></div>
   </div>
   <template id="capabilitiesCursorTpl">
     {divisions.map((div, idx) => {
@@ -252,7 +251,7 @@ const plainServiceCopy: Record<
           data-cursor-slide={idx}
           class={`absolute inset-0 p-5 flex flex-col justify-between transition-opacity duration-200 ${idx === 0 ? 'opacity-100' : 'opacity-0'}`}
         >
-          <div class="flex items-center justify-between border-b border-[#729B96]/30 pb-2.5 font-sans text-[12px] font-semibold tracking-[0.06em] text-[#729B96]">
+          <div class="flex items-center justify-between border-b border-[#C5A467]/28 pb-2.5 font-sans text-[12px] font-semibold tracking-[0.06em] text-[#E0C48D]">
             <span>{div.number} &middot; SERVICE</span>
             <span class="text-[#D5F36B]">OMNIOEDGE</span>
           </div>
@@ -261,12 +260,12 @@ const plainServiceCopy: Record<
             <div class="font-serif italic text-[26px] leading-[1.08] text-[#D5F36B]">
               {copy.previewStat}
             </div>
-            <div class="font-sans text-[13.5px] text-[#F4F1E8]/85">
+            <div class="font-sans text-[13.5px] text-[#FAF7F0]/86">
               {copy.previewSub}
             </div>
           </div>
 
-          <div class="border-t border-[#729B96]/30 pt-2.5 flex items-center justify-between font-sans text-[12px] font-semibold text-[#F4F1E8]/75">
+          <div class="border-t border-[#C5A467]/28 pt-2.5 flex items-center justify-between font-sans text-[12px] font-semibold text-[#FAF7F0]/78">
             <span>FIXED-SCOPE QUOTE</span>
             <span class="text-[#D5F36B]">OPEN &rarr;</span>
           </div>
@@ -283,10 +282,12 @@ const plainServiceCopy: Record<
     flex-shrink: 0;
   }
   .cap-row.is-open {
-    border-left: 3px solid #102E32;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(213, 243, 107, 0.42);
+    border-left: 3px solid #D5F36B;
   }
   .cap-row.is-open .cap-plus {
     transform: rotate(45deg);
-    color: #2A5C57;
+    color: #D5F36B;
   }
 </style>

@@ -20,7 +20,7 @@ const romanNumerals = ['I', 'II', 'III', 'IV'];
 
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
       <div class="max-w-[780px]">
-        <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
+        <p class="font-mono text-[13px] font-medium text-[#7A5B22] mb-3">
           {eyebrow}
         </p>
         <h2 data-reveal-lines class="arch-heading m-0">
@@ -38,35 +38,35 @@ const romanNumerals = ['I', 'II', 'III', 'IV'];
     </div>
 
     <!-- Swiss 2x2 Architectural Grid with Crisp Shared 1px Rules (Zero Floating Cards) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 border border-[#111315]/18 bg-white rounded-none overflow-hidden">
+    <div class="grid grid-cols-1 md:grid-cols-2 border border-[#06181B]/18 bg-white rounded-none overflow-hidden">
       {flagshipProgrammes.map((prog, idx) => (
         <article
           data-reveal
-          class={`p-7 sm:p-10 flex flex-col justify-between space-y-8 border-[#111315]/12 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} ${idx === 2 ? 'md:border-b-0' : ''} last:border-b-0`}
+          class={`p-7 sm:p-10 flex flex-col justify-between space-y-8 border-[#06181B]/12 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} ${idx === 2 ? 'md:border-b-0' : ''} last:border-b-0`}
         >
           <div>
-            <div class="flex items-baseline justify-between gap-4 pb-5 border-b border-[#111315]/12 mb-6">
-              <span data-parallax-depth={idx % 2 === 0 ? '4' : '-4'} class="font-serif-editorial italic font-normal text-5xl leading-none text-[#D94E1F]">
+            <div class="flex items-baseline justify-between gap-4 pb-5 border-b border-[#06181B]/12 mb-6">
+              <span data-parallax-depth={idx % 2 === 0 ? '4' : '-4'} class="font-serif-editorial italic font-normal text-5xl leading-none text-[#7A5B22]">
                 {romanNumerals[idx] || prog.number}
               </span>
-              <span class="font-mono text-[12.5px] font-medium text-[#0D6E5B]">
+              <span class="font-mono text-[12.5px] font-medium text-[#23524D]">
                 Fixed Scope
               </span>
             </div>
 
-            <h3 class="font-display text-[25px] sm:text-[28px] font-semibold tracking-[-0.02em] text-[#111315] mb-3">
+            <h3 class="font-display text-[25px] sm:text-[28px] font-semibold tracking-[-0.02em] text-[#0D2427] mb-3">
               {prog.title}
             </h3>
 
-            <p class="font-sans text-[17px] leading-[1.65] text-[#3F434B] mb-6">
+            <p class="font-sans text-[17px] leading-[1.65] text-[#1D3235] mb-6">
               {prog.stackSummary}
             </p>
 
             {prog.serviceData.deliverables && (
-              <ul class="space-y-2.5 border-t border-[#111315]/10 pt-5 text-[16px] font-sans text-[#3F434B] m-0 list-none pl-0">
+              <ul class="space-y-2.5 border-t border-[#06181B]/10 pt-5 text-[16px] font-sans text-[#1D3235] m-0 list-none pl-0">
                 {prog.serviceData.deliverables.slice(0, 4).map((item) => (
                   <li class="flex items-baseline gap-3">
-                    <span class="font-mono text-[12px] text-[#D94E1F] shrink-0">&mdash;</span>
+                    <span class="font-mono text-[12px] text-[#7A5B22] shrink-0">&mdash;</span>
                     <span class="leading-[1.55]">{item}</span>
                   </li>
                 ))}
@@ -74,8 +74,8 @@ const romanNumerals = ['I', 'II', 'III', 'IV'];
             )}
           </div>
 
-          <div class="pt-6 border-t border-[#111315]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span class="font-sans text-[14.5px] font-medium text-[#5C5E63] leading-snug max-w-[30ch]">
+          <div class="pt-6 border-t border-[#06181B]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span class="font-sans text-[14.5px] font-medium text-[#45575A] leading-snug max-w-[30ch]">
               {prog.outcome}
             </span>
             <a

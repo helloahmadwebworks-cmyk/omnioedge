@@ -4,20 +4,20 @@ import { BOOKING_TIME_SLOTS, BOOKING_FORMATS } from '../../lib/validation/forms'
 import { siteConfig } from '../../lib/site-config';
 ---
 
-<section id="book" class="bg-[#EFE6D8] py-28 lg:py-36 border-b border-[#0B1215]/16 overflow-x-clip">
+<section id="book" class="bg-[#F4F1E8] py-28 lg:py-36 border-b border-[#06181B]/16 overflow-x-clip oe-brass-seam">
   <div id="booking" class="sr-only" aria-hidden="true"></div>
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
       <div class="max-w-[780px] space-y-3">
-        <p class="font-mono text-[13px] font-medium text-[#B5320C] m-0">
+        <p class="font-mono text-[13px] font-medium text-[#7A5B22] m-0">
           Direct Consultation Calendar &middot; Dubai Time (GST)
         </p>
         <h2 data-reveal-lines class="arch-heading m-0">
-          Book 20–30 minutes with <em class="font-serif-editorial italic font-normal text-[#E04515]">{siteConfig.founder}.</em>
+          Book 20–30 minutes with <em class="font-serif-editorial italic font-normal text-[#7A5B22]">{siteConfig.founder}.</em>
         </h2>
       </div>
-      <p class="font-sans text-[17.5px] leading-[1.65] text-[#171C1E] max-w-[46ch] m-0">
+      <p class="font-sans text-[17.5px] leading-[1.65] text-[#1D3235] max-w-[46ch] m-0">
         No sales deck, just a straight look at your site and priorities in Dubai Time (GST). You’ll receive a calendar invite and Google Meet link right away.
       </p>
     </div>
@@ -25,7 +25,7 @@ import { siteConfig } from '../../lib/site-config';
     <!-- Sharp Architectural #0B1215 Midnight Ink Scheduler Plate -->
     <div
       data-booking-calendar
-      class="rounded-[2px] bg-[#0B1215] text-[#F5EFE4] border border-[#0B1215] overflow-hidden"
+      class="rounded-[2px] bg-[#06181B] text-[#FDFCF9] border border-[#06181B] overflow-hidden"
     >
       <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/14 items-start">
 
@@ -39,12 +39,12 @@ import { siteConfig } from '../../lib/site-config';
                 type="button"
                 data-cal-prev
                 aria-label="Previous month"
-                class="min-w-[42px] min-h-[42px] rounded-[4px] border border-white/18 bg-[#171A1E] text-[#FAF8F5] hover:border-[#FF7A4D] hover:text-[#FF7A4D] inline-flex items-center justify-center cursor-pointer transition-colors"
+                class="min-w-[42px] min-h-[42px] rounded-[4px] border border-white/18 bg-[#0D2C31] text-[#FDFCF9] hover:border-[#D4B370] hover:text-[#E8CFA0] inline-flex items-center justify-center cursor-pointer transition-colors"
               >
                 <span aria-hidden="true">&larr;</span>
               </button>
 
-              <h3 data-cal-month-label class="font-display text-[19px] sm:text-[21px] font-semibold !text-[#FAF8F5] m-0 text-center">
+              <h3 data-cal-month-label class="font-display text-[19px] sm:text-[21px] font-semibold !text-[#FDFCF9] m-0 text-center">
                 Checking Dubai weekdays...
               </h3>
 
@@ -52,7 +52,7 @@ import { siteConfig } from '../../lib/site-config';
                 type="button"
                 data-cal-next
                 aria-label="Next month"
-                class="min-w-[42px] min-h-[42px] rounded-[4px] border border-white/18 bg-[#171A1E] text-[#FAF8F5] hover:border-[#FF7A4D] hover:text-[#FF7A4D] inline-flex items-center justify-center cursor-pointer transition-colors"
+                class="min-w-[42px] min-h-[42px] rounded-[4px] border border-white/18 bg-[#0D2C31] text-[#FDFCF9] hover:border-[#D4B370] hover:text-[#E8CFA0] inline-flex items-center justify-center cursor-pointer transition-colors"
               >
                 <span aria-hidden="true">&rarr;</span>
               </button>
@@ -72,7 +72,7 @@ import { siteConfig } from '../../lib/site-config';
             <!-- Calendar Day Grid -->
             <div data-cal-grid class="grid grid-cols-7 gap-1.5 sm:gap-2 tabular-figures" role="group" aria-label="Available appointment dates"></div>
             <p class="font-sans text-[13.5px] text-white/75 m-0">
-              Sundays and past dates are closed. All sessions run in Dubai Time (<strong class="text-[#FAF8F5] font-medium">GST / UTC+4</strong>).
+              Sundays and past dates are closed. All sessions run in Dubai Time (<strong class="text-[#FDFCF9] font-medium">GST / UTC+4</strong>).
             </p>
           </div>
 
@@ -89,8 +89,8 @@ import { siteConfig } from '../../lib/site-config';
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class={`min-h-[44px] px-3 py-2 rounded-[4px] font-mono text-[13px] font-medium border transition-colors cursor-pointer tabular-figures ${
                     idx === 0
-                      ? 'bg-[#C4380E] text-white border-[#C4380E]'
-                      : 'bg-[#121B1F] text-[#F5EFE4] border-white/14 hover:border-[#C99A45]'
+                      ? 'bg-[#D5F36B] text-[#06181B] border-[#06181B]'
+                      : 'bg-[#0D2C31] text-[#FDFCF9] border-white/14 hover:border-[#D4B370]'
                   }`}
                 >
                   {slot}
@@ -112,8 +112,8 @@ import { siteConfig } from '../../lib/site-config';
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   class={`min-h-[44px] px-3 py-2 rounded-[4px] font-sans text-[14px] font-semibold border transition-colors cursor-pointer ${
                     idx === 0
-                      ? 'bg-[#FAF8F5] text-[#111315] border-[#FAF8F5]'
-                      : 'bg-[#171A1E] text-[#FAF8F5] border-white/14 hover:border-[#FF7A4D]'
+                      ? 'bg-[#FDFCF9] text-[#0D2427] border-[#FDFCF9]'
+                      : 'bg-[#0D2C31] text-[#FDFCF9] border-white/14 hover:border-[#D4B370]'
                   }`}
                 >
                   {fmt}
@@ -125,7 +125,7 @@ import { siteConfig } from '../../lib/site-config';
         </div>
 
         <!-- Right Column: Client Booking Inputs & Confirmation State -->
-        <div class="lg:col-span-6 p-6 sm:p-9 lg:p-10 bg-[#121B1F]">
+        <div class="lg:col-span-6 p-6 sm:p-9 lg:p-10 bg-[#0D2C31]">
 
           <form data-cal-form class="space-y-5" novalidate>
             <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
@@ -135,8 +135,8 @@ import { siteConfig } from '../../lib/site-config';
             <!-- Selected Slot Summary Ledger -->
             <div class="border-b border-white/14 pb-4 flex flex-wrap items-baseline justify-between gap-3">
               <div>
-                <span class="font-mono text-[12px] font-medium text-[#FF7A4D] block">SELECTED CONSULTATION SLOT</span>
-                <span data-cal-summary class="font-sans text-[16px] font-semibold text-[#FAF8F5] block mt-1 tabular-figures">
+                <span class="font-mono text-[12px] font-medium text-[#E8CFA0] block">SELECTED CONSULTATION SLOT</span>
+                <span data-cal-summary class="font-sans text-[16px] font-semibold text-[#FDFCF9] block mt-1 tabular-figures">
                   Selecting earliest available weekday...
                 </span>
               </div>
@@ -146,8 +146,8 @@ import { siteConfig } from '../../lib/site-config';
             </div>
 
             <div>
-              <label for="bookName" class="block font-sans text-[14px] font-semibold text-[#FAF8F5] mb-2">
-                Full Name <span class="text-[#FF7A4D]">*</span>
+              <label for="bookName" class="block font-sans text-[14px] font-semibold text-[#FDFCF9] mb-2">
+                Full Name <span class="text-[#E8CFA0]">*</span>
               </label>
               <input
                 id="bookName"
@@ -155,14 +155,14 @@ import { siteConfig } from '../../lib/site-config';
                 type="text"
                 required
                 placeholder="e.g. Tariq Al Mansoori"
-                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#111315] border border-white/16 text-[#FAF8F5] placeholder-white/40 font-sans text-[16px] focus:border-[#FF7A4D] transition-colors"
+                class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#06181B] border border-white/16 text-[#FDFCF9] placeholder-white/40 font-sans text-[16px] focus:border-[#D4B370] transition-colors"
               />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="bookEmail" class="block font-sans text-[14px] font-semibold text-[#FAF8F5] mb-2">
-                  Work Email <span class="text-[#FF7A4D]">*</span>
+                <label for="bookEmail" class="block font-sans text-[14px] font-semibold text-[#FDFCF9] mb-2">
+                  Work Email <span class="text-[#E8CFA0]">*</span>
                 </label>
                 <input
                   id="bookEmail"
@@ -170,13 +170,13 @@ import { siteConfig } from '../../lib/site-config';
                   type="email"
                   required
                   placeholder="tariq@company.ae"
-                  class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#111315] border border-white/16 text-[#FAF8F5] placeholder-white/40 font-sans text-[16px] focus:border-[#FF7A4D] transition-colors"
+                  class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#06181B] border border-white/16 text-[#FDFCF9] placeholder-white/40 font-sans text-[16px] focus:border-[#D4B370] transition-colors"
                 />
               </div>
 
               <div>
-                <label for="bookPhone" class="block font-sans text-[14px] font-semibold text-[#FAF8F5] mb-2">
-                  Phone / WhatsApp <span class="text-[#FF7A4D]">*</span>
+                <label for="bookPhone" class="block font-sans text-[14px] font-semibold text-[#FDFCF9] mb-2">
+                  Phone / WhatsApp <span class="text-[#E8CFA0]">*</span>
                 </label>
                 <input
                   id="bookPhone"
@@ -184,13 +184,13 @@ import { siteConfig } from '../../lib/site-config';
                   type="tel"
                   required
                   placeholder="+971 50 123 4567"
-                  class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#111315] border border-white/16 text-[#FAF8F5] placeholder-white/40 font-sans text-[16px] focus:border-[#FF7A4D] transition-colors"
+                  class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#06181B] border border-white/16 text-[#FDFCF9] placeholder-white/40 font-sans text-[16px] focus:border-[#D4B370] transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label for="bookTopic" class="block font-sans text-[14px] font-semibold text-[#FAF8F5] mb-2">
+              <label for="bookTopic" class="block font-sans text-[14px] font-semibold text-[#FDFCF9] mb-2">
                 Short Topic / Goal
               </label>
               <textarea
@@ -198,11 +198,11 @@ import { siteConfig } from '../../lib/site-config';
                 name="topic"
                 rows="3"
                 placeholder="e.g. Shopify Plus checkout speed, UAE SEO/GEO audit, or Odoo B2B portal scope..."
-                class="w-full min-h-[96px] px-4 py-2.5 rounded-[4px] bg-[#111315] border border-white/16 text-[#FAF8F5] placeholder-white/40 font-sans text-[16px] focus:border-[#FF7A4D] transition-colors resize-none"
+                class="w-full min-h-[96px] px-4 py-2.5 rounded-[4px] bg-[#06181B] border border-white/16 text-[#FDFCF9] placeholder-white/40 font-sans text-[16px] focus:border-[#D4B370] transition-colors resize-none"
               ></textarea>
             </div>
 
-            <div data-cal-error class="hidden p-4 rounded-[4px] bg-[#D94E1F]/15 border border-[#FF7A4D] text-[#FAF8F5] text-[15px] font-sans" role="alert"></div>
+            <div data-cal-error class="hidden p-4 rounded-[4px] bg-[#0D2C31] border border-[#E8CFA0] text-[#E8CFA0] text-[15px] font-sans" role="alert"></div>
 
             <button
               type="submit"
@@ -224,7 +224,7 @@ import { siteConfig } from '../../lib/site-config';
             </span>
 
             <div class="space-y-2">
-              <h3 class="font-display text-[25px] font-semibold !text-[#FAF8F5] leading-snug m-0">
+              <h3 class="font-display text-[25px] font-semibold !text-[#FDFCF9] leading-snug m-0">
                 You’re booked with {siteConfig.founder}.
               </h3>
               <p data-cal-confirm-text class="font-sans text-[16px] text-white/80 leading-relaxed m-0">
@@ -235,11 +235,11 @@ import { siteConfig } from '../../lib/site-config';
             <dl class="border-y border-white/14 divide-y divide-white/12 text-[15px] m-0">
               <div class="flex justify-between gap-4 py-3">
                 <dt class="text-white/60">Date</dt>
-                <dd data-cal-confirm-date class="font-semibold text-[#FAF8F5] m-0">—</dd>
+                <dd data-cal-confirm-date class="font-semibold text-[#FDFCF9] m-0">—</dd>
               </div>
               <div class="flex justify-between gap-4 py-3">
                 <dt class="text-white/60">Dubai Time</dt>
-                <dd data-cal-confirm-time class="font-semibold text-[#FF7A4D] m-0">—</dd>
+                <dd data-cal-confirm-time class="font-semibold text-[#E8CFA0] m-0">—</dd>
               </div>
               <div class="flex justify-between gap-4 py-3">
                 <dt class="text-white/60">Format</dt>
@@ -279,7 +279,7 @@ import { siteConfig } from '../../lib/site-config';
                   data-cal-ics-btn
                   href="#"
                   download="omnioedge-consultation.ics"
-                  class="font-mono text-[13px] font-medium text-white/80 hover:text-[#FF7A4D] underline underline-offset-4 min-h-[44px] inline-flex items-center"
+                  class="font-mono text-[13px] font-medium text-white/80 hover:text-[#E8CFA0] underline underline-offset-4 min-h-[44px] inline-flex items-center"
                 >
                   Download .ics Calendar File
                 </a>
@@ -402,15 +402,15 @@ import { siteConfig } from '../../lib/site-config';
 
           if (isDisabled) {
             cells.push(
-              `<button type="button" disabled class="min-h-[44px] rounded-[4px] font-mono text-[13.5px] text-white/35 bg-[#171A1E]/40 border border-transparent cursor-not-allowed">${day}</button>`
+              `<button type="button" disabled class="min-h-[44px] rounded-[4px] font-mono text-[13.5px] text-white/35 bg-[#0D2C31]/40 border border-transparent cursor-not-allowed">${day}</button>`
             );
           } else if (isSelected) {
             cells.push(
-              `<button type="button" data-cal-day="${iso}" aria-pressed="true" class="min-h-[44px] rounded-[4px] font-mono text-[13.5px] font-semibold bg-[#C4380E] text-white border border-[#C4380E] cursor-pointer transition-colors">${day}</button>`
+              `<button type="button" data-cal-day="${iso}" aria-pressed="true" class="min-h-[44px] rounded-[4px] font-mono text-[13.5px] font-semibold bg-[#D5F36B] text-[#06181B] border border-[#06181B] cursor-pointer transition-colors">${day}</button>`
             );
           } else {
             cells.push(
-              `<button type="button" data-cal-day="${iso}" aria-pressed="false" class="min-h-[44px] rounded-[4px] font-mono text-[13.5px] font-medium bg-[#121B1F] text-[#F5EFE4] border border-white/14 hover:border-[#C99A45] cursor-pointer transition-colors">${day}</button>`
+              `<button type="button" data-cal-day="${iso}" aria-pressed="false" class="min-h-[44px] rounded-[4px] font-mono text-[13.5px] font-medium bg-[#0D2C31] text-[#FDFCF9] border border-white/14 hover:border-[#D4B370] cursor-pointer transition-colors">${day}</button>`
             );
           }
         }
@@ -464,8 +464,8 @@ import { siteConfig } from '../../lib/site-config';
             const active = b === btn;
             b.setAttribute('aria-pressed', active ? 'true' : 'false');
             b.className = active
-              ? 'min-h-[44px] px-3 py-2 rounded-[4px] font-mono text-[13px] font-medium border transition-colors cursor-pointer bg-[#D94E1F] text-white border-[#D94E1F]'
-              : 'min-h-[44px] px-3 py-2 rounded-[4px] font-mono text-[13px] font-medium border transition-colors cursor-pointer bg-[#171A1E] text-[#FAF8F5] border-white/14 hover:border-[#FF7A4D]';
+              ? 'min-h-[44px] px-3 py-2 rounded-[4px] font-mono text-[13px] font-medium border transition-colors cursor-pointer bg-[#D5F36B] text-[#06181B] border-[#06181B]'
+              : 'min-h-[44px] px-3 py-2 rounded-[4px] font-mono text-[13px] font-medium border transition-colors cursor-pointer bg-[#0D2C31] text-[#FDFCF9] border-white/14 hover:border-[#D4B370]';
           });
           updateSummary();
         });
@@ -478,8 +478,8 @@ import { siteConfig } from '../../lib/site-config';
             const active = b === btn;
             b.setAttribute('aria-pressed', active ? 'true' : 'false');
             b.className = active
-              ? 'min-h-[44px] px-3 py-2 rounded-[4px] font-sans text-[14px] font-semibold border transition-colors cursor-pointer bg-[#FAF8F5] text-[#111315] border-[#FAF8F5]'
-              : 'min-h-[44px] px-3 py-2 rounded-[4px] font-sans text-[14px] font-semibold border transition-colors cursor-pointer bg-[#171A1E] text-[#FAF8F5] border-white/14 hover:border-[#FF7A4D]';
+              ? 'min-h-[44px] px-3 py-2 rounded-[4px] font-sans text-[14px] font-semibold border transition-colors cursor-pointer bg-[#FDFCF9] text-[#0D2427] border-[#FDFCF9]'
+              : 'min-h-[44px] px-3 py-2 rounded-[4px] font-sans text-[14px] font-semibold border transition-colors cursor-pointer bg-[#0D2C31] text-[#FDFCF9] border-white/14 hover:border-[#D4B370]';
           });
           updateSummary();
         });

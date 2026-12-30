@@ -1,6 +1,8 @@
 ---
 // src/pages/ecommerce/catalogue-content.astro — Page 4: Catalogue & Product Content
 import EcommerceShell from '../../components/ecommerce/EcommerceShell.astro';
+import { Image } from 'astro:assets';
+import { generalPhotos } from '../../lib/media/photography';
 import EcommerceIntakeSection from '../../components/ecommerce/EcommerceIntakeSection.astro';
 import { constructMetadata } from '../../lib/seo/metadata';
 import { buildBreadcrumbsSchema, buildServiceSchema } from '../../lib/seo/schema';
@@ -55,32 +57,39 @@ const deliverables = [
   ctaLabel="Review Your Catalogue"
   customSchema={schemas}
 >
-  <section class="bg-[#102E32] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#729B96]/25">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-6">
-      <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#102E32] px-3 py-1.5 rounded-[2px]">
-        CATALOGUE &amp; PRODUCT CONTENT
-      </span>
-      <h1
-        class="ec-serif font-normal tracking-[-0.025em] text-[#D94E1F] max-w-[19ch] m-0"
-        style="font-size: clamp(2.5rem, 4.7vw, 4.25rem); line-height: 1.07;"
-      >
-        Turn raw product data and visuals into listings that earn clicks and trust.
-      </h1>
-      <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[54ch] m-0">
-        Clear titles, accurate specifications, structured attributes, and purposeful visuals reduce buyer hesitation and avoidable returns.
-      </p>
-      <div class="pt-2">
-        <a
-          href="#ecommerce-intake"
-          class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#102E32] hover:bg-[#e0fa85] transition-colors"
+  <section class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-[#D4B370]/25 oe-brass-seam">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-block ec-mono text-[12px] font-semibold tracking-[0.06em] bg-[#D5F36B] text-[#06181B] px-3 py-1.5 rounded-[2px]">
+          CATALOGUE &amp; PRODUCT CONTENT
+        </span>
+        <h1
+          class="ec-serif font-normal tracking-[-0.025em] text-[#E8CFA0] max-w-[19ch] m-0"
+          style="font-size: clamp(2.5rem, 4.7vw, 4.25rem); line-height: 1.07;"
         >
-          Review Your Catalogue
-        </a>
+          Turn raw product data and visuals into listings that earn clicks and trust.
+        </h1>
+        <p class="text-[18px] leading-[1.68] text-[#F4F1E8]/90 max-w-[54ch] m-0">
+          Clear titles, accurate specifications, structured attributes, and purposeful visuals reduce buyer hesitation and avoidable returns.
+        </p>
+        <div class="pt-2">
+          <a
+            href="#ecommerce-intake"
+            class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#D5F36B] px-6 py-3.5 text-[15.5px] font-semibold text-[#06181B] hover:bg-[#E3FA8A] transition-colors"
+          >
+            Review Your Catalogue
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <figure class="oe-photo-frame m-0 aspect-[16/10] shadow-[0_20px_48px_-20px_rgba(0,0,0,0.5)]">
+          <Image src={generalPhotos.ecommercePackaging} alt="Minimalist luxury product box and frosted amber bottle on warm limestone" widths={[640, 1100]} formats={['avif', 'webp']} sizes="(max-width: 1024px) 100vw, 40vw" loading="eager" decoding="async" class="w-full h-full object-cover object-center" />
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="bg-[#F4F1E8] text-[#202B2B] py-20 lg:py-26">
+  <section class="bg-[#F4F1E8] text-[#1D3235] py-20 lg:py-26">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
       <div class="max-w-[700px] space-y-3">
         <span class="ec-mono text-[12.5px] font-semibold tracking-[0.06em] text-[#102E32] block">
@@ -91,12 +100,12 @@ const deliverables = [
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 border border-[#102E32]/16 bg-white rounded-[4px] overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-[#102E32]/12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 border border-[#0D2427]/16 bg-white rounded-[4px] overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-[#0D2427]/12">
         {deliverables.map((item) => (
           <article class="p-8 sm:p-10 space-y-3">
             <span class="ec-mono text-[12.5px] font-semibold text-[#102E32] block tabular-figures">{item.num}</span>
             <h3 class="ec-serif text-[26px] font-normal text-[#102E32] m-0">{item.title}</h3>
-            <p class="text-[16px] leading-[1.68] text-[#202B2B] m-0">{item.body}</p>
+            <p class="text-[16px] leading-[1.68] text-[#1D3235] m-0">{item.body}</p>
           </article>
         ))}
       </div>

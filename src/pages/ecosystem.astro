@@ -1,6 +1,8 @@
 ---
 // src/pages/ecosystem.astro — Technology & Platform Stack (Phase 1 Editorial Architecture)
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { generalPhotos } from '../lib/media/photography';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
 import MobileQuickBar from '../components/global/MobileQuickBar.astro';
@@ -123,73 +125,90 @@ const stackPillars = [
 
   <main id="main-content" class="bg-[#F4F1E8] text-[#102E32]">
     <!-- Editorial Hero Section -->
-    <section class="border-b border-[#E4DFD3] bg-[#F4F1E8] pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+    <section class="border-b border-[#E4DFD3] bg-[#F4F1E8] pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 oe-brass-seam">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div class="max-w-[820px] space-y-6">
-          <div class="inline-flex items-center gap-3">
-            <span class="inline-block h-[1px] w-7 bg-[#B8935A]" aria-hidden="true"></span>
-            <p class="font-mono text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#7D6133] m-0">
-              TECHNOLOGY &amp; PLATFORM STACK
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-3">
+              <span class="inline-block h-[1px] w-7 bg-[#D4B370]" aria-hidden="true"></span>
+              <p class="font-mono text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#7D6133] m-0">
+                TECHNOLOGY &amp; PLATFORM STACK
+              </p>
+            </div>
+
+            <h1
+              class="font-serif font-medium tracking-[-0.025em] text-[#102E32] m-0"
+              style="font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.06; font-optical-sizing: auto;"
+            >
+              Platforms &amp; Stacks We Build On
+            </h1>
+
+            <p class="type-lead font-sans font-normal leading-[1.55] text-[#102E32]/80 max-w-[62ch] m-0">
+              From storefront and ERP to conversational AI and regional marketplaces—every layer connects. We stay strictly platform-agnostic, selecting software around your margins, buyer habits, and operating team rather than licensing commissions.
             </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-5">
+              <a
+                href="/team/"
+                class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#0D2C31] px-6 py-3 font-sans text-[15px] font-semibold text-[#FDFCF9] hover:bg-[#D5F36B] hover:text-[#06181B] transition-colors"
+              >
+                Meet the Leadership Principals &rarr;
+              </a>
+              <a
+                href="/#contact"
+                class="inline-flex min-h-[46px] items-center font-sans text-[15.5px] font-semibold text-[#0D2427] underline decoration-[#D4B370] underline-offset-[6px] hover:text-[#7A5B22] transition-colors"
+              >
+                Start with an Edge Audit
+              </a>
+            </div>
           </div>
 
-          <h1
-            class="font-serif font-medium tracking-[-0.025em] text-[#102E32] m-0"
-            style="font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.06; font-optical-sizing: auto;"
-          >
-            Platforms &amp; Stacks We Build On
-          </h1>
-
-          <p class="type-lead font-sans font-normal leading-[1.55] text-[#102E32]/80 max-w-[62ch] m-0">
-            From storefront and ERP to conversational AI and regional marketplaces—every layer connects. We stay strictly platform-agnostic, selecting software around your margins, buyer habits, and operating team rather than licensing commissions.
-          </p>
-
-          <div class="pt-2 flex flex-wrap items-center gap-5">
-            <a
-              href="/team/"
-              class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#102E32] px-6 py-3 font-sans text-[15px] font-semibold text-[#F4F1E8] hover:bg-[#B8935A] hover:text-[#102E32] transition-colors"
-            >
-              Meet the Leadership Principals &rarr;
-            </a>
-            <a
-              href="/#contact"
-              class="inline-flex min-h-[46px] items-center font-sans text-[15.5px] font-semibold text-[#102E32] underline decoration-[#B8935A] underline-offset-[6px] hover:text-[#7D6133] transition-colors"
-            >
-              Start with an Edge Audit
-            </a>
+          <div class="lg:col-span-5">
+            <figure class="oe-photo-frame m-0 aspect-[16/10] shadow-[0_20px_50px_-20px_rgba(6,24,27,0.16)]">
+              <Image
+                src={generalPhotos.editorialStudioDesk}
+                alt="Minimalist architectural studio workspace with laptop and deep emerald notebook"
+                widths={[640, 1100]}
+                formats={['avif', 'webp']}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover object-center"
+              />
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
     {/* 3 Clean Monochrome Stack Pillars — Phase 2 (Algoscale, Power BI, Looker Studio, ETL pipelines) deferred */}
-    <section class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-28 border-b border-[#1B4348]">
+    <section class="oe-matte-dark bg-[#0D2C31] text-[#FDFCF9] py-20 lg:py-28 border-b border-[#1B4348] oe-brass-seam">
       <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
         {stackPillars.map((pillar) => (
           <div class="border-t border-[#1B4348] pt-12 first:border-t-0 first:pt-0 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div class="lg:col-span-4 space-y-4">
-              <span class="font-mono text-[13px] font-medium text-[#B8935A] tracking-[0.12em] block">
+              <span class="font-mono text-[13px] font-medium text-[#E8CFA0] tracking-[0.12em] block">
                 PILLAR {pillar.index}
               </span>
-              <h2 class="font-serif font-normal text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.12] !text-[#F4F1E8] m-0">
+              <h2 class="font-serif font-normal text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.12] !text-[#FDFCF9] m-0">
                 {pillar.title}
               </h2>
-              <p class="font-sans text-[16px] leading-[1.65] text-[#F4F1E8]/75 m-0">
+              <p class="font-sans text-[16px] leading-[1.65] text-[#FDFCF9]/75 m-0">
                 {pillar.summary}
               </p>
             </div>
 
-            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#1B4348] border border-[#1B4348]">
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#144046] border border-[#1B4348]">
               {pillar.items.map((item) => (
-                <article class="bg-[#102E32] p-7 sm:p-8 flex flex-col justify-between gap-4 hover:bg-[#14373C] transition-colors">
+                <article class="bg-[#0D2C31] p-7 sm:p-8 flex flex-col justify-between gap-4 hover:bg-[#14373C] transition-colors">
                   <div class="space-y-2.5">
-                    <div class="font-mono text-[12px] uppercase tracking-[0.1em] text-[#B8935A]">
+                    <div class="font-mono text-[12px] uppercase tracking-[0.1em] text-[#E8CFA0]">
                       {item.role}
                     </div>
-                    <h3 class="font-serif text-[23px] font-normal !text-[#F4F1E8] m-0">
+                    <h3 class="font-serif text-[23px] font-normal !text-[#FDFCF9] m-0">
                       {item.name}
                     </h3>
-                    <p class="font-sans text-[15px] leading-[1.65] text-[#F4F1E8]/75 m-0">
+                    <p class="font-sans text-[15px] leading-[1.65] text-[#FDFCF9]/75 m-0">
                       {item.note}
                     </p>
                   </div>
@@ -219,7 +238,7 @@ const stackPillars = [
         <div class="lg:col-span-5 lg:text-right flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-4">
           <a
             href="/#contact"
-            class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#102E32] px-7 py-3.5 font-sans text-[15.5px] font-semibold text-[#F4F1E8] hover:bg-[#B8935A] hover:text-[#102E32] transition-colors"
+            class="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#0D2C31] px-7 py-3.5 font-sans text-[15.5px] font-semibold text-[#FDFCF9] hover:bg-[#D5F36B] hover:text-[#06181B] transition-colors"
           >
             Start with an Edge Audit &rarr;
           </a>
@@ -227,7 +246,7 @@ const stackPillars = [
             href={siteConfig.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-sans text-[14.5px] font-medium text-[#102E32]/75 hover:text-[#102E32] underline decoration-[#E4DFD3] underline-offset-4 transition-colors"
+            class="font-sans text-[14.5px] font-medium text-[#102E32]/75 hover:text-[#06181B] underline decoration-[#E4DFD3] underline-offset-4 transition-colors"
           >
             Or message {siteConfig.founder} via WhatsApp ({siteConfig.whatsappDisplay})
           </a>

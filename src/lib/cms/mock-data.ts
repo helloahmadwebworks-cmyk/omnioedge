@@ -919,7 +919,7 @@ export const articlesData: Record<string, ArticleData> = {
     publishedAt: '2026-03-01',
     readingTime: '7 MIN READ',
     category: 'UAE Retail & Ecommerce',
-    featuredImage: 'retailSpace',
+    featuredImage: 'ecommercePackaging',
     relatedDivisionSlug: 'ecommerce-development',
     relatedDivisionTitle: 'E-Commerce Development & Growth Programme',
     sources: [
@@ -984,7 +984,7 @@ export const articlesData: Record<string, ArticleData> = {
     publishedAt: '2026-03-14',
     readingTime: '6 MIN READ',
     category: 'Commercial Governance',
-    featuredImage: 'architecture',
+    featuredImage: 'editorialStudioDesk',
     relatedDivisionSlug: 'web-design-development',
     relatedDivisionTitle: 'Web Design & Corporate Flagship Development',
     sources: [

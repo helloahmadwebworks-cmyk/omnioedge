@@ -37,12 +37,12 @@ const isCaseStudiesActive = currentPath === '/case-studies' || currentPath === '
 const isTeamActive = currentPath === '/team' || currentPath === '/team/' || currentPath.startsWith('/team/');
 ---
 
-<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#F4F1E8]/95 backdrop-blur-md border-b border-[#102E32]/14">
+<header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#FDFCF9]/95 backdrop-blur-md border-b border-[#D4B370]/35">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-3 xl:gap-6">
 
     <!-- Left: OmnioEdge. Wordmark (Standard ASCII i for clean search/copy-paste) -->
-    <a href="/" class="wm !text-[#102E32] shrink-0" aria-label="OmnioEdge home">
-      Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#729B96]">.</span>
+    <a href="/" class="wm !text-[#0D2427] shrink-0" aria-label="OmnioEdge home">
+      Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#7A5B22]">.</span>
     </a>
 
     <!-- Centre: 7 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
@@ -60,7 +60,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
         aria-current={isPortfolioActive ? 'page' : undefined}
         class={`py-2 transition-colors whitespace-nowrap ${
           isPortfolioActive
-            ? 'text-ink font-semibold underline decoration-[#D94E1F] underline-offset-[6px]'
+            ? 'text-ink font-semibold underline decoration-[#D4B370] underline-offset-[6px]'
             : 'text-ink-secondary hover:text-ink'
         }`}
       >
@@ -72,7 +72,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
         aria-current={isCaseStudiesActive ? 'page' : undefined}
         class={`py-2 transition-colors whitespace-nowrap ${
           isCaseStudiesActive
-            ? 'text-ink font-semibold underline decoration-[#D94E1F] underline-offset-[6px]'
+            ? 'text-ink font-semibold underline decoration-[#D4B370] underline-offset-[6px]'
             : 'text-ink-secondary hover:text-ink'
         }`}
       >
@@ -84,7 +84,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
         aria-current={isTeamActive ? 'page' : undefined}
         class={`py-2 transition-colors whitespace-nowrap ${
           isTeamActive
-            ? 'text-ink font-semibold underline decoration-[#D94E1F] underline-offset-[6px]'
+            ? 'text-ink font-semibold underline decoration-[#D4B370] underline-offset-[6px]'
             : 'text-ink-secondary hover:text-ink'
         }`}
       >
@@ -110,16 +110,16 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           data-dropdown-panel
           class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-72 z-50"
         >
-          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
+          <div class="rounded-[6px] bg-[#FDFCF9] border border-[#D4B370]/40 shadow-[0_20px_50px_-20px_rgba(6,24,27,0.18)] divide-y divide-[#06181B]/8 overflow-hidden">
             {sectorMenuItems.map((item) => (
               <a
                 href={item.href}
-                class="block px-4 py-3 hover:bg-[#FAF8F5] transition-colors group/item"
+                class="block px-4 py-3 hover:bg-[#F4F1E8] transition-colors group/item"
               >
-                <span class="block text-[14px] font-semibold text-[#111315] group-hover/item:text-[#D94E1F] transition-colors">
+                <span class="block text-[14px] font-semibold text-[#0D2427] group-hover/item:text-[#7A5B22] transition-colors">
                   {item.label}
                 </span>
-                <span class="block text-[12.5px] font-normal text-[#5C5E63] mt-0.5 whitespace-normal">
+                <span class="block text-[12.5px] font-normal text-[#45575A] mt-0.5 whitespace-normal">
                   {item.desc}
                 </span>
               </a>
@@ -147,12 +147,12 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           data-dropdown-panel
           class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-56 z-50"
         >
-          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
+          <div class="rounded-[6px] bg-[#FDFCF9] border border-[#D4B370]/40 shadow-[0_20px_50px_-20px_rgba(6,24,27,0.18)] divide-y divide-[#06181B]/8 overflow-hidden">
             {insightsMenuItems.map((item, idx) => (
               <a
                 href={item.href}
-                class={`block px-4 py-2.5 text-[14px] font-sans hover:bg-[#FAF8F5] hover:text-[#D94E1F] transition-colors ${
-                  idx === 0 ? 'font-semibold text-[#111315] bg-[#FAF8F5]/60' : 'font-normal text-[#3F434B]'
+                class={`block px-4 py-2.5 text-[14px] font-sans hover:bg-[#F4F1E8] hover:text-[#7A5B22] transition-colors ${
+                  idx === 0 ? 'font-semibold text-[#0D2427] bg-[#F4F1E8]/70' : 'font-normal text-[#1D3235]'
                 }`}
               >
                 {item.label}
@@ -181,11 +181,11 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           data-dropdown-panel
           class="hidden group-hover:block group-focus-within:block absolute right-0 top-full pt-2 w-64 z-50"
         >
-          <div class="rounded-[4px] bg-white border border-[#111315]/16 divide-y divide-[#111315]/10 overflow-hidden">
+          <div class="rounded-[6px] bg-[#FDFCF9] border border-[#D4B370]/40 shadow-[0_20px_50px_-20px_rgba(6,24,27,0.18)] divide-y divide-[#06181B]/8 overflow-hidden">
             {practiceMenuItems.map((item) => (
               <a
                 href={item.href}
-                class="block px-4 py-2.5 text-[14px] font-sans font-medium text-[#3F434B] hover:bg-[#FAF8F5] hover:text-[#D94E1F] transition-colors"
+                class="block px-4 py-2.5 text-[14px] font-sans font-medium text-[#1D3235] hover:bg-[#F4F1E8] hover:text-[#7A5B22] transition-colors"
               >
                 {item.label}
               </a>
@@ -199,7 +199,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
       <a
         href="/#contact"
-        class="hidden sm:inline-flex items-center justify-center min-h-[42px] py-2 px-3.5 xl:px-4 rounded-[4px] bg-[#D5F36B] text-[#102E32] border border-[#102E32] hover:bg-[#102E32] hover:text-[#F4F1E8] font-sans text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0"
+        class="oe-btn-citrus hidden sm:inline-flex items-center justify-center min-h-[42px] py-2 px-3.5 xl:px-4 rounded-[4px] font-sans text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap shrink-0"
       >
         Get my free website audit
       </a>
@@ -207,13 +207,13 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       <button
         id="archMenuToggle"
         type="button"
-        class="min-h-[42px] px-3 sm:px-3.5 rounded-[4px] border border-[#102E32]/22 bg-[#FAF8F2] text-[#102E32] hover:border-[#102E32] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+        class="min-h-[42px] px-3 sm:px-3.5 rounded-[4px] border border-[#D4B370]/45 bg-[#F4F1E8] text-[#0D2427] hover:border-[#0D2427] hover:bg-[#FDFCF9] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
         aria-label="Index — Open Complete Services Directory"
         aria-expanded="false"
       >
         <span class="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
           <span class="h-[1.5px] w-full bg-current block"></span>
-          <span class="h-[1.5px] w-2.5 bg-[#729B96] block"></span>
+          <span class="h-[1.5px] w-2.5 bg-[#7A5B22] block"></span>
         </span>
         <span class="font-sans text-[13.5px] font-semibold">Index</span>
       </button>
@@ -228,7 +228,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
   data-lenis-prevent
   data-lenis-prevent-wheel
   data-lenis-prevent-touch
-  class="fixed inset-0 z-50 h-[100dvh] w-full bg-[#102E32] text-[#F4F1E8] hidden overflow-y-auto overscroll-contain touch-pan-y"
+  class="oe-matte-dark fixed inset-0 z-50 h-[100dvh] w-full text-[#FDFCF9] hidden overflow-y-auto overscroll-contain touch-pan-y"
   role="dialog"
   aria-modal="true"
   aria-label="OmnioEdge Complete Services Directory"
@@ -238,12 +238,12 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 min-h-screen flex flex-col justify-between py-6 lg:py-10">
 
     <!-- Drawer Header -->
-    <div class="flex items-center justify-between border-b border-white/14 pb-5 mb-8">
+    <div class="flex items-center justify-between border-b border-[#D4B370]/30 pb-5 mb-8">
       <div class="flex items-center gap-6">
-        <a href="/" class="wm !text-[#F5EFE4] drawer-close-link" aria-label="OmnioEdge home">
-          Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#E04515]">.</span>
+        <a href="/" class="wm !text-[#FDFCF9] drawer-close-link" aria-label="OmnioEdge home">
+          Omn<span class="d"><span class="d-stem">i</span><b aria-hidden="true"></b></span>o<i>Edge</i><span class="text-[#D5F36B]">.</span>
         </a>
-        <span class="hidden sm:inline-block font-mono text-[13px] text-white/60">
+        <span class="hidden sm:inline-block font-sans text-[13px] text-[#8FC0BA]">
           Services &amp; Capabilities Directory
         </span>
       </div>
@@ -251,7 +251,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       <button
         id="archMenuClose"
         type="button"
-        class="min-h-[44px] px-5 rounded-[4px] border border-white/22 bg-[#171A1E] text-[#FAF8F5] hover:border-[#D94E1F] font-sans text-[14px] font-semibold cursor-pointer transition-colors"
+        class="min-h-[44px] px-5 rounded-[4px] border border-[#D4B370]/45 bg-white/5 text-[#FDFCF9] hover:border-[#D5F36B] hover:text-[#D5F36B] font-sans text-[14px] font-semibold cursor-pointer transition-colors"
         aria-label="Close Directory"
       >
         Close &times;
@@ -263,21 +263,21 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
 
       <div class="lg:col-span-4 space-y-7">
         <!-- Group 1: Dedicated Practices & Hubs -->
-        <div class="rounded-[4px] border border-[#729B96]/30 bg-[#0D2529] p-5 sm:p-6">
-          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#D5F36B] block mb-3">
+        <div class="oe-card-glass rounded-[6px] p-5 sm:p-6">
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#E8CFA0] block mb-3">
             Dedicated Practices &amp; Hubs
           </span>
-          <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/industries/real-estate/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors">
+          <nav class="divide-y divide-[#D4B370]/20 border-t border-b border-[#D4B370]/20">
+            <a href="/industries/real-estate/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Real Estate Marketing
             </a>
-            <a href="/industries/consultants-advisory/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors">
+            <a href="/industries/consultants-advisory/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Consultants &amp; Advisory
             </a>
-            <a href="/ecommerce/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors">
+            <a href="/ecommerce/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               E-Commerce &amp; Marketplaces Hub
             </a>
-            <a href="/partnerships/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#F4F1E8] hover:text-[#D5F36B] transition-colors">
+            <a href="/partnerships/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Partnerships &amp; Referrals
             </a>
           </nav>
@@ -285,44 +285,44 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
 
         <!-- Group 2: Proof & Thinking -->
         <div>
-          <span class="font-mono text-[13px] font-medium text-[#FF7A4D] block mb-3">
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#8FC0BA] block mb-3">
             Proof &amp; Thinking
           </span>
-          <nav class="divide-y divide-white/12 border-t border-b border-white/12">
-            <a href="/portfolio/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+          <nav class="divide-y divide-[#D4B370]/18 border-t border-b border-[#D4B370]/22">
+            <a href="/portfolio/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Portfolio (Web &amp; Content)
             </a>
-            <a href="/case-studies/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/case-studies/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Case Studies
             </a>
-            <a href="/services/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/services/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               All Services &amp; Capabilities
             </a>
-            <a href="/insights/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/insights/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Insights &amp; Guides
             </a>
-            <a href="/ideology/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/ideology/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Our Ideology &amp; 4-Step Method
             </a>
-            <a href="/team/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/team/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Leadership &amp; Team
             </a>
-            <a href="/subscribe/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/subscribe/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               Subscribe to Insights
             </a>
-            <a href="/about/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FAF8F5] hover:text-[#FF7A4D] transition-colors">
+            <a href="/about/" class="drawer-nav-link drawer-close-link min-h-[44px] flex items-center justify-between py-2.5 text-[15.5px] font-medium text-[#FDFCF9] hover:text-[#D5F36B] transition-colors">
               About OmnioEdge
             </a>
           </nav>
 
           <!-- Insights Categories -->
           <div class="mt-5">
-            <span class="font-mono text-[12.5px] text-white/55 block mb-2.5">Insights Categories</span>
+            <span class="font-sans text-[12.5px] text-[#8FC0BA] block mb-2.5">Insights Categories</span>
             <div class="flex flex-wrap gap-2">
               {insightsMenuItems.slice(1).map((item) => (
                 <a
                   href={item.href}
-                  class="drawer-close-link rounded-[4px] border border-white/14 bg-[#171A1E] px-3 py-1.5 text-[13px] text-[#FAF8F5]/85 hover:border-[#FF7A4D] hover:text-white transition-colors"
+                  class="drawer-close-link rounded-[4px] border border-[#D4B370]/28 bg-white/5 px-3 py-1.5 text-[13px] text-[#FDFCF9]/88 hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors"
                 >
                   {item.label}
                 </a>
@@ -333,31 +333,31 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       </div>
 
       <div class="lg:col-span-8">
-        <span class="font-mono text-[13px] font-medium text-white/60 block mb-4">
+        <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#8FC0BA] block mb-4">
           Capabilities &amp; Services
         </span>
-        <div class="grid grid-cols-1 md:grid-cols-2 border border-white/14 bg-[#171A1E] rounded-[4px] overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 border border-[#D4B370]/30 border-t-[#E8CFA0]/45 bg-white/[0.03] rounded-[6px] overflow-hidden">
           {divisions.map((div, idx) => (
-            <div class={`p-6 space-y-4 border-white/12 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} last:border-b-0`}>
+            <div class={`p-6 space-y-4 border-[#D4B370]/22 ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx < 2 ? 'border-b' : 'border-b md:border-b-0'} last:border-b-0`}>
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[13px] font-medium text-[#FF7A4D]">
+                <span class="font-sans text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#E8CFA0]">
                   {div.number} &middot; Practice
                 </span>
-                <a href={div.overviewHref} class="drawer-close-link font-sans text-[13.5px] font-medium text-white/75 hover:text-white">
+                <a href={div.overviewHref} class="drawer-close-link font-sans text-[13.5px] font-medium text-[#8FC0BA] hover:text-[#D5F36B] transition-colors">
                   View Division &rarr;
                 </a>
               </div>
 
-              <h3 class="font-display text-[22px] font-semibold !text-[#FAF8F5] m-0">
-                <a href={div.overviewHref} class="drawer-close-link hover:text-[#FF7A4D] transition-colors">{div.title}</a>
+              <h3 class="font-display text-[22px] font-semibold !text-[#FDFCF9] m-0">
+                <a href={div.overviewHref} class="drawer-close-link hover:text-[#D5F36B] transition-colors">{div.title}</a>
               </h3>
 
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-white/12 pt-4 list-none pl-0 m-0">
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-[#D4B370]/18 pt-4 list-none pl-0 m-0">
                 {div.services.map((srv) => (
                   <li>
                     <a
                       href={srv.href}
-                      class="drawer-srv-link drawer-close-link text-[14.5px] text-white/80 hover:text-white hover:underline underline-offset-4 flex items-baseline justify-between gap-1.5 py-1"
+                      class="drawer-srv-link drawer-close-link text-[14.5px] text-[#FDFCF9]/84 hover:text-[#D5F36B] hover:underline underline-offset-4 flex items-baseline justify-between gap-1.5 py-1 transition-colors"
                     >
                       {srv.name}
                     </a>
@@ -372,15 +372,15 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     </div>
 
     <!-- Drawer Bottom Strip -->
-    <div class="mt-10 pt-6 border-t border-white/14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="font-sans text-[13.5px] text-white/70">
+    <div class="mt-10 pt-6 border-t border-[#D4B370]/28 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="font-sans text-[13.5px] text-[#FDFCF9]/72">
         {siteConfig.legalName} &middot; {siteConfig.uaeAddress} &middot; {siteConfig.indiaAddress}
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a href="/#contact" class="drawer-close-link inline-flex min-h-[46px] items-center justify-center rounded-[4px] bg-[#D5F36B] text-[#102E32] border border-[#D5F36B] px-5 py-2.5 font-sans text-[14.5px] font-semibold hover:bg-[#E4FA94] transition-colors whitespace-nowrap">
+        <a href="/#contact" class="drawer-close-link oe-btn-citrus inline-flex min-h-[46px] items-center justify-center rounded-[4px] px-5 py-2.5 font-sans text-[14.5px] font-semibold whitespace-nowrap">
           Get my free website audit &rarr;
         </a>
-        <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#729B96] text-[#F4F1E8] px-5 py-2.5 font-sans text-[14.5px] font-semibold hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors whitespace-nowrap">
+        <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[46px] items-center justify-center rounded-[4px] border border-[#D4B370]/45 text-[#FDFCF9] px-5 py-2.5 font-sans text-[14.5px] font-semibold hover:border-[#D5F36B] hover:text-[#D5F36B] transition-colors whitespace-nowrap">
           Chat on WhatsApp
         </a>
       </div>
@@ -394,12 +394,13 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
   .drawer-nav-link::after {
     content: "\2192";
     font-size: 15px;
+    color: #8FC0BA;
     flex-shrink: 0;
   }
   .drawer-srv-link::after {
     content: "\2192";
     font-size: 13px;
-    color: #E04515;
+    color: #D4B370;
     flex-shrink: 0;
   }
 </style>

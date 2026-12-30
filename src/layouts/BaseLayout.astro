@@ -21,17 +21,17 @@ const globalGraphSchema = buildKnowledgeGraphSchema(extraNodes);
 <!DOCTYPE html>
 <html lang="en-AE">
   <SEOHead seo={seo} />
-  <body class="bg-canvas text-ink-secondary font-sans antialiased selection:bg-[#D94E1F] selection:text-white relative min-h-screen flex flex-col justify-between">
+  <body class="bg-canvas text-ink-secondary font-sans antialiased selection:bg-[#D5F36B] selection:text-[#06181B] relative min-h-screen flex flex-col justify-between">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[250] focus:px-5 focus:py-2.5 focus:rounded-[4px] focus:bg-[#111315] focus:text-[#FAF8F5] focus:text-[14px] focus:font-semibold"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[250] focus:px-5 focus:py-2.5 focus:rounded-[4px] focus:bg-[#06181B] focus:text-[#D5F36B] focus:border focus:border-[#D4B370] focus:text-[14px] focus:font-semibold"
     >
       Skip to main content
     </a>
     <div
       id="routeProgressBar"
       aria-hidden="true"
-      class="fixed top-0 left-0 z-[200] h-[2px] w-0 bg-[#D94E1F] opacity-0 pointer-events-none transition-[width,opacity] duration-300 ease-out"
+      class="fixed top-0 left-0 z-[200] h-[2px] w-0 bg-[#D4B370] opacity-0 pointer-events-none transition-[width,opacity] duration-300 ease-out"
     ></div>
     <SchemaMarkup schema={globalGraphSchema} />
     <EditorialCursor />

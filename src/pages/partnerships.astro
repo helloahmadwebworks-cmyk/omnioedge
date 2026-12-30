@@ -1,6 +1,8 @@
 ---
 // src/pages/partnerships.astro — OmnioEdge Partnerships & Referrals Page
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { generalPhotos } from '../lib/media/photography';
 import { constructMetadata } from '../lib/seo/metadata';
 import { siteConfig } from '../lib/site-config';
 import {
@@ -78,11 +80,11 @@ const processSteps = [
 
 <BaseLayout seo={seo}>
   <div
-    class="bg-[#F4F1E8] text-[#202B2B] min-h-screen flex flex-col justify-between"
+    class="bg-[#F4F1E8] text-[#1D3235] min-h-screen flex flex-col justify-between"
     style="font-family: var(--font-sans);"
   >
     <!-- 1. Navigation Bar (Obsidian Teal #102E32 on Warm Porcelain #F4F1E8) -->
-    <header class="sticky top-0 z-40 border-b border-[#102E32]/12 bg-[#F4F1E8]/95 backdrop-blur-md">
+    <header class="sticky top-0 z-40 border-b border-[#0D2427]/12 bg-[#F4F1E8]/95 backdrop-blur-md">
       <div class="max-w-[1280px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
         <div class="flex items-center gap-4">
           <a
@@ -93,23 +95,23 @@ const processSteps = [
           >
             Omnio<em class="italic font-normal">Edge</em>.
           </a>
-          <span class="hidden sm:inline-block h-4 w-px bg-[#102E32]/20" aria-hidden="true"></span>
-          <a href="/" class="hidden sm:inline-block text-[13.5px] font-medium text-[#102E32]/75 hover:text-[#102E32] transition-colors">
+          <span class="hidden sm:inline-block h-4 w-px bg-[#0D2C31]/20" aria-hidden="true"></span>
+          <a href="/" class="hidden sm:inline-block text-[13.5px] font-medium text-[#102E32]/75 hover:text-[#06181B] transition-colors">
             &larr; Main Site
           </a>
         </div>
 
-        <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-[#202B2B]" aria-label="Partnerships Navigation">
-          <a href="#overview" class="hover:text-[#102E32] transition-colors">Overview</a>
-          <a href="#who-we-partner-with" class="hover:text-[#102E32] transition-colors">Who We Partner With</a>
-          <a href="#how-it-works" class="hover:text-[#102E32] transition-colors">How It Works</a>
-          <a href="#refer-a-business" class="hover:text-[#102E32] transition-colors">Refer a Business</a>
-          <a href="#partner-contact" class="hover:text-[#102E32] transition-colors">Contact</a>
+        <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-[#1D3235]" aria-label="Partnerships Navigation">
+          <a href="#overview" class="hover:text-[#06181B] transition-colors">Overview</a>
+          <a href="#who-we-partner-with" class="hover:text-[#06181B] transition-colors">Who We Partner With</a>
+          <a href="#how-it-works" class="hover:text-[#06181B] transition-colors">How It Works</a>
+          <a href="#refer-a-business" class="hover:text-[#06181B] transition-colors">Refer a Business</a>
+          <a href="#partner-contact" class="hover:text-[#06181B] transition-colors">Contact</a>
         </nav>
 
         <a
           href="#refer-a-business"
-          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#102E32] hover:brightness-95 transition-all shrink-0"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#D5F36B] px-5 py-2.5 text-[14.5px] font-semibold text-[#06181B] hover:brightness-95 transition-all shrink-0"
         >
           Submit a Referral
         </a>
@@ -118,7 +120,7 @@ const processSteps = [
 
     <main id="main-content">
       <!-- 2. Hero Section (Obsidian Teal #102E32 Anchor) -->
-      <section id="overview" class="bg-[#102E32] text-[#F4F1E8] py-16 sm:py-22 lg:py-24 overflow-x-clip">
+      <section id="overview" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-16 sm:py-22 lg:py-24 overflow-x-clip">
         <div class="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-7 space-y-6">
             <span
@@ -142,13 +144,13 @@ const processSteps = [
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
               <a
                 href="#refer-a-business"
-                class="inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#D5F36B] px-7 py-3 text-[15.5px] font-semibold text-[#102E32] hover:brightness-95 transition-all"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#D5F36B] px-7 py-3 text-[15.5px] font-semibold text-[#06181B] hover:brightness-95 transition-all"
               >
                 Submit a Referral
               </a>
               <a
                 href="#how-it-works"
-                class="inline-flex min-h-[50px] items-center justify-center rounded-full border border-[#F4F1E8]/45 px-7 py-3 text-[15.5px] font-medium text-[#F4F1E8] hover:bg-[#F4F1E8] hover:text-[#102E32] transition-colors"
+                class="inline-flex min-h-[50px] items-center justify-center rounded-full border border-[#F4F1E8]/45 px-7 py-3 text-[15.5px] font-medium text-[#F4F1E8] hover:bg-[#F4F1E8] hover:text-[#06181B] transition-colors"
               >
                 How Partner Terms Work
               </a>
@@ -157,8 +159,8 @@ const processSteps = [
 
           <!-- Right-Side Summary Card (Subtle dark surface with Mineral Sage #729B96 & Digital Citrus #D5F36B accents) -->
           <div class="lg:col-span-5">
-            <div class="rounded-[4px] bg-[#0B2225] border border-[#729B96]/35 p-7 sm:p-9 space-y-6">
-              <div class="flex items-center justify-between gap-3 border-b border-[#729B96]/25 pb-4">
+            <div class="rounded-[4px] bg-[#06181B] border border-[#D4B370]/35 p-7 sm:p-9 space-y-6">
+              <div class="flex items-center justify-between gap-3 border-b border-[#D4B370]/25 pb-4">
                 <span
                   class="text-[12.5px] font-medium tracking-[0.08em] text-[#D5F36B]"
                   style="font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums lining-nums;"
@@ -170,7 +172,7 @@ const processSteps = [
 
               <ul class="space-y-5 m-0 p-0 list-none">
                 <li class="flex items-start gap-3.5">
-                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#102E32] border border-[#729B96]/40 text-[#D5F36B]">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0D2C31] border border-[#D4B370]/40 text-[#D5F36B]">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     </svg>
@@ -182,7 +184,7 @@ const processSteps = [
                 </li>
 
                 <li class="flex items-start gap-3.5">
-                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#102E32] border border-[#729B96]/40 text-[#D5F36B]">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0D2C31] border border-[#D4B370]/40 text-[#D5F36B]">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
                     </svg>
@@ -194,7 +196,7 @@ const processSteps = [
                 </li>
 
                 <li class="flex items-start gap-3.5">
-                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#102E32] border border-[#729B96]/40 text-[#D5F36B]">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0D2C31] border border-[#D4B370]/40 text-[#D5F36B]">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="9" />
                       <path d="M8 12h8M12 8v8" />
@@ -212,32 +214,49 @@ const processSteps = [
       </section>
 
       <!-- 3. Who We Partner With (Warm Porcelain #F4F1E8 Canvas) -->
-      <section id="who-we-partner-with" class="bg-[#F4F1E8] py-20 lg:py-24 border-b border-[#102E32]/12">
+      <section id="who-we-partner-with" class="bg-[#F4F1E8] py-20 lg:py-24 border-b border-[#0D2427]/12 oe-brass-seam">
         <div class="max-w-[1280px] mx-auto px-5 sm:px-8">
-          <div class="max-w-[820px] space-y-4 mb-12 lg:mb-14">
-            <span
-              class="block text-[13px] font-medium tracking-[0.08em] text-[#102E32]"
-              style="font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums lining-nums;"
-            >
-              WHO WE PARTNER WITH
-            </span>
-            <h2
-              class="!text-[#102E32] font-normal leading-[1.12] tracking-[-0.02em] m-0"
-              style="font-family: var(--font-display); font-size: clamp(1.95rem, 3.6vw, 3rem);"
-            >
-              Built for advisors, operators, and service providers who see businesses at key inflection points.
-            </h2>
-            <p class="text-[17.5px] leading-[1.65] text-[#202B2B] max-w-[60ch] m-0">
-              You often hear about growth, launch, or operational bottlenecks before a marketing or technology supplier ever enters the room.
-            </p>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 lg:mb-14">
+            <div class="lg:col-span-7 space-y-4">
+              <span
+                class="block text-[13px] font-medium tracking-[0.08em] text-[#7A5B22]"
+                style="font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums lining-nums;"
+              >
+                WHO WE PARTNER WITH
+              </span>
+              <h2
+                class="!text-[#0D2427] font-normal leading-[1.12] tracking-[-0.02em] m-0"
+                style="font-family: var(--font-display); font-size: clamp(1.95rem, 3.6vw, 3rem);"
+              >
+                Built for advisors, operators, and service providers who see businesses at key inflection points.
+              </h2>
+              <p class="text-[17.5px] leading-[1.65] text-[#1D3235] max-w-[60ch] m-0">
+                You often hear about growth, launch, or operational bottlenecks before a marketing or technology supplier ever enters the room.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <figure class="oe-photo-frame m-0 aspect-[16/10] shadow-[0_20px_50px_-20px_rgba(6,24,27,0.14)]">
+                <Image
+                  src={generalPhotos.advisoryBoardroomCalm}
+                  alt="Calm executive advisory boardroom overlooking Dubai skyline"
+                  widths={[640, 1000]}
+                  formats={['avif', 'webp']}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center"
+                />
+              </figure>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {partnerCards.map((card) => (
-              <article class="rounded-[18px] bg-[#FFFFFF] border border-[#102E32]/12 p-7 flex flex-col justify-between space-y-5 shadow-[4px_4px_0_rgba(16,46,50,0.06)]">
+              <article class="rounded-[18px] bg-[#FFFFFF] border border-[#0D2427]/12 p-7 flex flex-col justify-between space-y-5 shadow-[4px_4px_0_rgba(16,46,50,0.06)]">
                 <div class="space-y-4">
                   <!-- Crisp Icon Container using #102E32 & #D5F36B strictly on dark chip -->
-                  <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#102E32] text-[#D5F36B]">
+                  <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0D2C31] text-[#D5F36B]">
                     {card.icon === 'building' && (
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -285,7 +304,7 @@ const processSteps = [
                   >
                     {card.title}
                   </h3>
-                  <p class="text-[15.5px] leading-[1.62] text-[#202B2B] m-0">
+                  <p class="text-[15.5px] leading-[1.62] text-[#1D3235] m-0">
                     {card.desc}
                   </p>
                 </div>
@@ -296,7 +315,7 @@ const processSteps = [
       </section>
 
       <!-- 4. How Referrals Work (Obsidian Teal #102E32 Band) -->
-      <section id="how-it-works" class="bg-[#102E32] text-[#F4F1E8] py-20 lg:py-24">
+      <section id="how-it-works" class="oe-matte-dark bg-[#0D2C31] text-[#F4F1E8] py-20 lg:py-24">
         <div class="max-w-[1280px] mx-auto px-5 sm:px-8">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
             <div class="max-w-[740px] space-y-3">
@@ -320,7 +339,7 @@ const processSteps = [
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {processSteps.map((st) => (
-              <article class="rounded-[18px] bg-[#163A3F] border border-[#729B96]/35 p-7 space-y-4">
+              <article class="rounded-[18px] bg-[#163A3F] border border-[#D4B370]/35 p-7 space-y-4">
                 <span
                   class="inline-block text-[14px] font-medium text-[#D5F36B] tabular-figures"
                   style="font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums lining-nums;"
@@ -343,7 +362,7 @@ const processSteps = [
       </section>
 
       <!-- 5. Referral Submission Form (Warm Porcelain #F4F1E8 Canvas) -->
-      <section id="refer-a-business" class="bg-[#F4F1E8] py-20 lg:py-24 border-b border-[#102E32]/12">
+      <section id="refer-a-business" class="bg-[#F4F1E8] py-20 lg:py-24 border-b border-[#0D2427]/12 oe-brass-seam">
         <div class="max-w-[820px] mx-auto px-5 sm:px-8">
           <div class="space-y-3 mb-10">
             <span
@@ -358,12 +377,12 @@ const processSteps = [
             >
               Submit a referral in under a minute.
             </h2>
-            <p class="text-[17px] leading-[1.65] text-[#202B2B] m-0">
+            <p class="text-[17px] leading-[1.65] text-[#1D3235] m-0">
               Share your details, the prospect's details, and how you prefer to structure the partnership. We reply within one working day.
             </p>
           </div>
 
-          <div class="rounded-[4px] bg-[#FFFFFF] border border-[#102E32]/16 p-6 sm:p-10">
+          <div class="rounded-[4px] bg-[#FFFFFF] border border-[#0D2427]/16 p-6 sm:p-10">
             <form id="referralSubmissionForm" class="space-y-8" novalidate>
               <input type="hidden" name="access_key" value={siteConfig.web3formsAccessKey} />
               <input type="hidden" name="subject" value="New Partner Referral — OmnioEdge" />
@@ -372,7 +391,7 @@ const processSteps = [
               <!-- Part 1 — Your Details (Referrer) -->
               <fieldset class="space-y-4 border-0 p-0 m-0">
                 <legend
-                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#102E32]/12 w-full mb-2"
+                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#0D2427]/12 w-full mb-2"
                   style="font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums lining-nums;"
                 >
                   Part 1 &mdash; Your Details (Referrer)
@@ -381,7 +400,7 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="referrerName" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Your Full Name <span class="text-[#D94E1F]">*</span>
+                      Your Full Name <span class="text-[#7A5B22]">*</span>
                     </label>
                     <input
                       id="referrerName"
@@ -389,12 +408,12 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="Your full name"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     />
                   </div>
                   <div>
                     <label for="referrerCompany" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Your Company Name <span class="text-[#D94E1F]">*</span>
+                      Your Company Name <span class="text-[#7A5B22]">*</span>
                     </label>
                     <input
                       id="referrerCompany"
@@ -402,7 +421,7 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="Advisory, free zone, bank, or firm"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     />
                   </div>
                 </div>
@@ -410,13 +429,13 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="partnerCategory" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Your Partner Category <span class="text-[#D94E1F]">*</span>
+                      Your Partner Category <span class="text-[#7A5B22]">*</span>
                     </label>
                     <select
                       id="partnerCategory"
                       name="partnerCategory"
                       required
-                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     >
                       {PARTNER_CATEGORIES.map((cat) => (
                         <option value={cat}>{cat}</option>
@@ -425,7 +444,7 @@ const processSteps = [
                   </div>
                   <div>
                     <label for="referrerContact" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Your Email or WhatsApp Number <span class="text-[#D94E1F]">*</span>
+                      Your Email or WhatsApp Number <span class="text-[#7A5B22]">*</span>
                     </label>
                     <input
                       id="referrerContact"
@@ -433,7 +452,7 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="name@company.ae or +971 50 ..."
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     />
                   </div>
                 </div>
@@ -442,7 +461,7 @@ const processSteps = [
               <!-- Part 2 — Prospect Details -->
               <fieldset class="space-y-4 border-0 p-0 m-0">
                 <legend
-                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#102E32]/12 w-full mb-2"
+                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#0D2427]/12 w-full mb-2"
                   style="font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums lining-nums;"
                 >
                   Part 2 &mdash; Prospect Details
@@ -451,7 +470,7 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="prospectCompany" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Prospect Company Name <span class="text-[#D94E1F]">*</span>
+                      Prospect Company Name <span class="text-[#7A5B22]">*</span>
                     </label>
                     <input
                       id="prospectCompany"
@@ -459,12 +478,12 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="Prospect business name"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     />
                   </div>
                   <div>
                     <label for="prospectContactName" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Prospect Contact Name &amp; Role <span class="text-[#D94E1F]">*</span>
+                      Prospect Contact Name &amp; Role <span class="text-[#7A5B22]">*</span>
                     </label>
                     <input
                       id="prospectContactName"
@@ -472,7 +491,7 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="e.g. Tariq Al Mansoori, Managing Director"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     />
                   </div>
                 </div>
@@ -480,7 +499,7 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="prospectContact" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Prospect Email or Phone / WhatsApp <span class="text-[#D94E1F]">*</span>
+                      Prospect Email or Phone / WhatsApp <span class="text-[#7A5B22]">*</span>
                     </label>
                     <input
                       id="prospectContact"
@@ -488,7 +507,7 @@ const processSteps = [
                       type="text"
                       required
                       placeholder="prospect@company.ae or +971 ..."
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     />
                   </div>
                   <div>
@@ -500,7 +519,7 @@ const processSteps = [
                       name="prospectWebsite"
                       type="text"
                       placeholder="https://example.ae"
-                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-4 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     />
                   </div>
                 </div>
@@ -509,7 +528,7 @@ const processSteps = [
               <!-- Part 3 — Opportunity & Partnership Preference -->
               <fieldset class="space-y-4 border-0 p-0 m-0">
                 <legend
-                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#102E32]/12 w-full mb-2"
+                  class="text-[13.5px] font-semibold tracking-[0.06em] text-[#102E32] pb-2 border-b border-[#0D2427]/12 w-full mb-2"
                   style="font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums lining-nums;"
                 >
                   Part 3 &mdash; Opportunity &amp; Partnership Preference
@@ -518,13 +537,13 @@ const processSteps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="primaryNeed" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Primary Need <span class="text-[#D94E1F]">*</span>
+                      Primary Need <span class="text-[#7A5B22]">*</span>
                     </label>
                     <select
                       id="primaryNeed"
                       name="primaryNeed"
                       required
-                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     >
                       {REFERRAL_PRIMARY_NEEDS.map((need) => (
                         <option value={need}>{need}</option>
@@ -534,13 +553,13 @@ const processSteps = [
 
                   <div>
                     <label for="introductionStyle" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                      Introduction Style <span class="text-[#D94E1F]">*</span>
+                      Introduction Style <span class="text-[#7A5B22]">*</span>
                     </label>
                     <select
                       id="introductionStyle"
                       name="introductionStyle"
                       required
-                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                      class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                     >
                       {INTRODUCTION_STYLES.map((style) => (
                         <option value={style}>{style}</option>
@@ -551,13 +570,13 @@ const processSteps = [
 
                 <div>
                   <label for="partnershipStructure" class="block text-[14px] font-semibold text-[#102E32] mb-1.5">
-                    Preferred Partnership Structure <span class="text-[#D94E1F]">*</span>
+                    Preferred Partnership Structure <span class="text-[#7A5B22]">*</span>
                   </label>
                   <select
                     id="partnershipStructure"
                     name="partnershipStructure"
                     required
-                    class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px]"
+                    class="w-full min-h-[48px] px-3.5 py-2.5 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px]"
                   >
                     {PARTNERSHIP_STRUCTURES.map((str) => (
                       <option value={str}>{str}</option>
@@ -574,24 +593,24 @@ const processSteps = [
                     name="notes"
                     rows="3"
                     placeholder="Timing, business stage, or specific challenges..."
-                    class="w-full min-h-[96px] px-4 py-3 rounded-[4px] bg-[#F4F1E8]/60 border border-[#102E32]/18 text-[#202B2B] text-[16px] resize-y"
+                    class="w-full min-h-[96px] px-4 py-3 rounded-[4px] bg-[#F4F1E8]/60 border border-[#0D2427]/18 text-[#1D3235] text-[16px] resize-y"
                   ></textarea>
                 </div>
               </fieldset>
 
-              <div id="referralError" class="hidden rounded-[4px] border border-[#D94E1F] bg-[#D94E1F]/10 p-4 text-[14.5px] font-medium text-[#B53B12]" role="alert"></div>
+              <div id="referralError" class="hidden rounded-[4px] border border-[#D4B370] bg-[#F4F1E8] p-4 text-[14.5px] font-medium text-[#7A5B22]" role="alert"></div>
 
               <button
                 id="referralSubmitBtn"
                 type="submit"
-                class="inline-flex w-full min-h-[52px] items-center justify-center rounded-full bg-[#D5F36B] px-7 py-3.5 text-[16px] font-semibold text-[#102E32] border border-[#102E32]/15 hover:brightness-95 transition-all cursor-pointer"
+                class="inline-flex w-full min-h-[52px] items-center justify-center rounded-full bg-[#D5F36B] px-7 py-3.5 text-[16px] font-semibold text-[#06181B] border border-[#0D2427]/15 hover:brightness-95 transition-all cursor-pointer"
               >
                 Submit Referral
               </button>
             </form>
 
             <div id="referralSuccess" class="hidden space-y-4 py-4" aria-live="polite">
-              <span class="inline-flex items-center gap-2 rounded-full bg-[#102E32] px-4 py-1.5 text-[13px] font-medium text-[#D5F36B]">
+              <span class="inline-flex items-center gap-2 rounded-full bg-[#0D2C31] px-4 py-1.5 text-[13px] font-medium text-[#D5F36B]">
                 Referral Logged
               </span>
               <h3
@@ -600,13 +619,13 @@ const processSteps = [
               >
                 Thank you. Your referral has been received.
               </h3>
-              <p class="text-[16px] text-[#202B2B] m-0">
+              <p class="text-[16px] text-[#1D3235] m-0">
                 Founder Seemant will review the brief and follow up using your chosen introduction style within one working day.
               </p>
               <button
                 type="button"
                 id="referralResetBtn"
-                class="inline-flex min-h-[44px] items-center rounded-full border border-[#102E32]/25 px-5 py-2 text-[14px] font-semibold text-[#102E32] hover:bg-[#102E32] hover:text-[#F4F1E8] transition-colors cursor-pointer"
+                class="inline-flex min-h-[44px] items-center rounded-full border border-[#0D2427]/25 px-5 py-2 text-[14px] font-semibold text-[#102E32] hover:bg-[#0D2C31] hover:text-[#FDFCF9] transition-colors cursor-pointer"
               >
                 Submit another referral
               </button>
@@ -617,9 +636,9 @@ const processSteps = [
     </main>
 
     <!-- 6. Direct Partner Note & Footer (Obsidian Teal #102E32 Anchor) -->
-    <footer id="partner-contact" class="bg-[#102E32] text-[#F4F1E8] py-16 lg:py-20">
+    <footer id="partner-contact" class="bg-[#0D2C31] text-[#F4F1E8] py-16 lg:py-20">
       <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 border-b border-[#729B96]/30">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 border-b border-[#D4B370]/30">
           <div class="lg:col-span-8 space-y-3">
             <span
               class="block text-[13px] font-medium tracking-[0.08em] text-[#D5F36B]"
@@ -643,7 +662,7 @@ const processSteps = [
               href={siteConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#D5F36B] px-6 py-3 text-[15px] font-semibold text-[#102E32] hover:brightness-95 transition-all"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#D5F36B] px-6 py-3 text-[15px] font-semibold text-[#06181B] hover:brightness-95 transition-all"
             >
               Message via WhatsApp
             </a>

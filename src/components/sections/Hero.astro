@@ -188,44 +188,44 @@ const sideRivets = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 {collage ? (
   <section
     id="top"
-    class="relative w-full bg-[#F4F1E8] text-[#102E32] pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20 border-b border-[#102E32]/14 overflow-x-clip"
+    class="oe-hero-stage oe-brass-seam relative w-full text-[#06181B] pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20 overflow-x-clip"
   >
     <div class="max-w-[1240px] mx-auto px-4 sm:px-8 space-y-8 sm:space-y-10">
 
       {/* Centered Editorial Opening Above Watch Assembly */}
       <div class="text-center max-w-[880px] mx-auto space-y-5">
-        <p class="font-sans text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] m-0 mx-auto">
+        <p class="font-sans text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#7A5B22] m-0 mx-auto">
           Got a website but no enquiries?
         </p>
 
         <h1
-          class="font-serif font-medium tracking-[-0.025em] text-[#102E32] m-0 mx-auto max-w-[820px]"
+          class="font-serif font-medium tracking-[-0.025em] text-[#0D2427] m-0 mx-auto max-w-[820px]"
           style="font-size: clamp(2.15rem, 4.3vw, 3.75rem); line-height: 1.08; font-optical-sizing: auto; text-wrap: balance;"
         >
           Websites, SEO &amp; Digital Marketing for UAE Businesses.
         </h1>
 
-        <p class="type-lead font-sans font-normal leading-[1.58] text-[#202B2B] max-w-[62ch] mx-auto m-0">
+        <p class="type-lead font-sans font-normal leading-[1.58] text-[#172C2F] max-w-[62ch] mx-auto m-0">
           We fix your website, help you show up on Google, Bing, and AI search, and run your social media&mdash;in one straightforward monthly plan built around real calls and WhatsApp messages.
         </p>
 
         <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-6">
           <a
             href="#contact"
-            class="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center rounded-[4px] bg-[#D5F36B] text-[#102E32] border border-[#102E32] px-6 py-3 font-sans text-[15px] font-semibold hover:bg-[#102E32] hover:text-[#F4F1E8] transition-colors whitespace-nowrap"
+            class="oe-btn-citrus inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center rounded-[4px] px-6 py-3 font-sans text-[15px] font-semibold whitespace-nowrap"
           >
             Get my free website audit
           </a>
 
           <a
             href="#how-it-works"
-            class="inline-flex min-h-[46px] items-center justify-center gap-1.5 font-sans text-[15px] font-semibold text-[#102E32] underline decoration-[#729B96] underline-offset-[6px] hover:text-[#2A5C57] transition-colors whitespace-nowrap"
+            class="inline-flex min-h-[46px] items-center justify-center gap-1.5 font-sans text-[15px] font-semibold text-[#0D2427] underline decoration-[#C5A467] underline-offset-[6px] hover:text-[#7A5B22] transition-colors whitespace-nowrap"
           >
             <span>See how the first 90 days work &darr;</span>
           </a>
         </div>
 
-        <p class="font-sans text-[13.5px] text-[#202B2B]/75 m-0 mx-auto max-w-[58ch]">
+        <p class="font-sans text-[13.5px] text-[#263C3F]/80 m-0 mx-auto max-w-[58ch]">
           Free written review of your site’s speed, search visibility, and conversion leaks within 48&nbsp;hours. No call required.
         </p>
       </div>
@@ -1104,39 +1104,53 @@ const sideRivets = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     pointer-events: none;
   }
 
-  /* Synchronized Counter-Rotating Spur Gears (GPU-composited transform only) */
+  /* Continuous mechanical gear clockwork (GPU-composited transform only) */
+  @keyframes mech-spin-cw {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes mech-spin-ccw {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
   .mech-gear,
   .mech-row-gear,
   .mech-right-subgear {
     transform-origin: center;
-    transition: transform 680ms cubic-bezier(0.34, 1.56, 0.64, 1);
     will-change: transform;
   }
 
-  /* Top train */
+  /* ONLY the main wheel (carrying the lever) toggles left/right every 3 seconds */
+  .mech-g-main-wheel {
+    transition: transform 680ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .mech-matrix[data-mode="aligned"] .mech-g-main-wheel { transform: rotate(0deg); }
   .mech-matrix[data-mode="disconnected"] .mech-g-main-wheel { transform: rotate(-68deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-top-sub-l { transform: rotate(90deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-top-sub-r { transform: rotate(90deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-bay-left { transform: rotate(-80deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-bay-right { transform: rotate(-72deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-bay-far-right { transform: rotate(84deg); }
+
+  /* All other gears spin continuously on their own like a live machine (counter-rotating, speed matched to size) */
+  .mech-g-top-sub-l { animation: mech-spin-cw 11s linear infinite; }
+  .mech-g-top-sub-r { animation: mech-spin-ccw 8s linear infinite; }
+  .mech-g-bay-left { animation: mech-spin-cw 9.5s linear infinite; }
+  .mech-g-bay-right { animation: mech-spin-ccw 11.5s linear infinite; }
+  .mech-g-bay-far-right { animation: mech-spin-cw 9s linear infinite; }
 
   /* Exterior flank train */
-  .mech-matrix[data-mode="disconnected"] .mech-g-outer-tl { transform: rotate(-75deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-outer-bl { transform: rotate(75deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-outer-br { transform: rotate(-82deg); }
+  .mech-g-outer-tl { animation: mech-spin-cw 18s linear infinite; }
+  .mech-g-outer-bl { animation: mech-spin-ccw 16s linear infinite; }
+  .mech-g-outer-br { animation: mech-spin-cw 12.5s linear infinite; }
 
   /* Inner chassis peeking rail gears */
-  .mech-matrix[data-mode="disconnected"] .mech-g-rail-1 { transform: rotate(80deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-rail-2 { transform: rotate(-80deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-rail-3 { transform: rotate(-80deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-g-rail-4 { transform: rotate(80deg); }
+  .mech-g-rail-1 { animation: mech-spin-cw 10s linear infinite; }
+  .mech-g-rail-2 { animation: mech-spin-ccw 10s linear infinite; }
+  .mech-g-rail-3 { animation: mech-spin-ccw 9.5s linear infinite; }
+  .mech-g-rail-4 { animation: mech-spin-cw 9.5s linear infinite; }
 
-  /* Per-row gear badges & right interlocking subgears */
-  .mech-matrix[data-mode="disconnected"] .mech-row-even .mech-row-gear { transform: rotate(-64deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-row-odd .mech-row-gear { transform: rotate(64deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-row-even .mech-right-subgear { transform: rotate(88deg); }
-  .mech-matrix[data-mode="disconnected"] .mech-row-odd .mech-right-subgear { transform: rotate(-88deg); }
+  /* Per-row toothed gear rings (numbers stay upright) & right interlocking subgears */
+  .mech-row-even .mech-row-gear { animation: mech-spin-cw 14s linear infinite; }
+  .mech-row-odd .mech-row-gear { animation: mech-spin-ccw 14s linear infinite; }
+  .mech-row-even .mech-right-subgear { animation: mech-spin-ccw 9s linear infinite; }
+  .mech-row-odd .mech-right-subgear { animation: mech-spin-cw 9s linear infinite; }
 
   .mech-citrus-jewel {
     transition: opacity 260ms ease;
@@ -1144,20 +1158,15 @@ const sideRivets = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   .mech-matrix[data-mode="aligned"] .mech-citrus-jewel { opacity: 1; }
   .mech-matrix[data-mode="disconnected"] .mech-citrus-jewel { opacity: 0.2; }
 
-  @media (hover: hover) and (pointer: fine) {
-    .mech-row:hover .mech-row-gear {
-      transform: rotate(28deg);
-    }
-    .mech-row:hover .mech-right-subgear {
-      transform: rotate(-36deg);
-    }
-  }
-
-  /* Reduced motion: calm opacity crossfade, no auto rotation or lever snap */
+  /* Reduced motion: stop continuous spinning, calm opacity crossfade */
   @media (prefers-reduced-motion: reduce) {
     .mech-gear,
     .mech-row-gear,
-    .mech-right-subgear,
+    .mech-right-subgear {
+      animation: none !important;
+      transform: none !important;
+    }
+    .mech-g-main-wheel,
     .mech-lever-arm,
     .mech-gauge-needle,
     .mech-gauge-needle-right,
@@ -1169,13 +1178,9 @@ const sideRivets = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
       transition-duration: 120ms;
       transition-timing-function: ease;
     }
-    .mech-matrix[data-mode="disconnected"] .mech-gear,
-    .mech-matrix[data-mode="disconnected"] .mech-row-gear,
-    .mech-matrix[data-mode="disconnected"] .mech-right-subgear,
+    .mech-matrix[data-mode="disconnected"] .mech-g-main-wheel,
     .mech-matrix[data-mode="disconnected"] .mech-gauge-needle,
-    .mech-matrix[data-mode="disconnected"] .mech-gauge-needle-right,
-    .mech-row:hover .mech-row-gear,
-    .mech-row:hover .mech-right-subgear {
+    .mech-matrix[data-mode="disconnected"] .mech-gauge-needle-right {
       transform: none !important;
     }
     .mech-matrix[data-mode="aligned"] .mech-copy-disconnected,

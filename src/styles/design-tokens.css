@@ -1,38 +1,48 @@
 /* =========================================================================
- * OmnioEdge Design Tokens — Option A Rich Editorial & Architectural System
- * Rich Linen (#F5EFE4), Warm Parchment (#EFE6D8), Midnight Ink (#0B1215),
- * Deep Jewel Emerald (#0A4A3E), Vermilion Ember (#E04515), Champagne Brass (#C99A45)
+ * OmnioEdge Design Tokens — Emerald-Obsidian, Sunlit Ivory & Champagne Brass
+ * Emerald-Obsidian (#06181B -> #0D2C31 -> #144046), Sunlit Ivory (#FDFCF9),
+ * Warm Secondary (#F4F1E8), Specular Brass (#D4B370 -> #E8CFA0),
+ * Fresh Mint-Sage (#8FC0BA), Electric Citrus (#D5F36B / #06181B)
  * ========================================================================= */
 :root {
   /* Core Surfaces & Architectural Paper Hierarchy */
-  --color-canvas: #F5EFE4;
-  --color-parchment: #EFE6D8;
+  --color-canvas: #FDFCF9;
+  --color-parchment: #F4F1E8;
   --color-surface: #FFFFFF;
   --color-vellum: #FFFFFF;
-  --color-obsidian: #0B1215;
-  --color-obsidian-surface: #121B1F;
-  --color-jewel-emerald: #0A4A3E;
+  --color-obsidian: #06181B;
+  --color-obsidian-surface: #0D2C31;
+  --color-emerald-teal: #144046;
+  --color-jewel-emerald: #0D2C31;
 
   /* Ink & Architectural Hairline Rules */
-  --color-ink: #0B1215;
-  --color-ink-secondary: #171C1E;
-  --color-ink-muted: #4A5255;
-  --color-hairline: rgba(11, 18, 21, 0.16);
-  --color-hairline-dark: rgba(245, 239, 228, 0.16);
+  --color-ink: #0D2427;
+  --color-ink-secondary: #1D3235;
+  --color-ink-muted: #45575A;
+  --color-hairline: rgba(6, 24, 27, 0.11);
+  --color-hairline-brass: rgba(212, 179, 112, 0.34);
+  --color-hairline-dark: rgba(232, 207, 160, 0.28);
 
   /* Semantic & Metal Accents */
-  --color-terracotta: #E04515;
-  --color-terracotta-deep: #C4380E;
-  --color-terracotta-bright: #FF7A4D;
-  --color-seaglass: #0A4A3E;
-  --color-seaglass-tint: rgba(10, 74, 62, 0.08);
-  --color-seaglass-bright: #34D399;
-  --color-ember-dot: #E04515;
-  --color-ember-ink: #C4380E;
-  --color-emerald-studio: #0A4A3E;
-  --color-status-green: #0A4A3E;
-  --color-brass: #C99A45;
-  --color-antique-bronze: #8E671F;
+  --color-citrus: #D5F36B;
+  --color-citrus-ink: #06181B;
+  --color-mint-sage: #8FC0BA;
+  --color-mineral-teal: #23524D;
+  --color-brass: #D4B370;
+  --color-brass-bright: #E8CFA0;
+  --color-antique-bronze: #7A5B22;
+
+  /* Compatibility Semantic Aliases */
+  --color-terracotta: #7A5B22;
+  --color-terracotta-deep: #06181B;
+  --color-terracotta-bright: #D5F36B;
+  --color-seaglass: #23524D;
+  --color-seaglass-tint: rgba(114, 155, 150, 0.14);
+  --color-seaglass-bright: #8FC0BA;
+  --color-ember-dot: #D4B370;
+  --color-ember-ink: #7A5B22;
+  --color-emerald-studio: #0D2C31;
+  --color-status-green: #23524D;
 
   /* Typography Families */
   --font-display: 'Fraunces Variable', 'Fraunces', 'Fraunces Fallback', Georgia, serif;
@@ -40,14 +50,14 @@
   --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
   --font-mono: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
 
-  /* Flat Architectural Precision */
-  --shadow-folio: none;
-  --shadow-folio-dark: none;
+  /* Editorial Print Depth */
+  --shadow-folio: 0 20px 50px -20px rgba(6, 24, 27, 0.12), 0 4px 12px -4px rgba(6, 24, 27, 0.05);
+  --shadow-folio-dark: 0 18px 42px -22px rgba(0, 0, 0, 0.6);
 
   /* Motion System — Weighted Architectural Easing */
-  --motion-duration-fast: 240ms;
-  --motion-duration-folio: 620ms;
-  --motion-ease-folio: cubic-bezier(0.19, 1, 0.22, 1);
+  --motion-duration-fast: 220ms;
+  --motion-duration-folio: 580ms;
+  --motion-ease-folio: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

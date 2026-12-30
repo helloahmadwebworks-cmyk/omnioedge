@@ -34,17 +34,17 @@ const sectors = [
 ];
 ---
 
-<section class="bg-[#F5EFE4] py-28 lg:py-36 border-b border-[#0B1215]/16 overflow-x-clip" id="sectors">
+<section class="bg-[#FDFCF9] py-28 lg:py-36 border-b border-[#06181B]/16 overflow-x-clip oe-brass-seam" id="sectors">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
 
     <!-- Left-Aligned Editorial Header -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
       <div class="max-w-[780px]">
-        <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-3">
+        <p class="font-mono text-[13px] font-medium text-[#7A5B22] mb-3">
           05 &middot; Priority UAE Sectors
         </p>
         <h2 data-reveal-lines class="arch-heading m-0">
-          Built for <em class="font-serif-editorial italic font-normal text-[#D94E1F]">UAE industries</em> with commercial stakes.
+          Built for <em class="font-serif-editorial italic font-normal text-[#7A5B22]">UAE industries</em> with commercial stakes.
         </h2>
       </div>
       <div class="flex flex-wrap items-center gap-6 shrink-0">
@@ -64,16 +64,16 @@ const sectors = [
     </div>
 
     <!-- 3 Tall Clean Editorial Lookbook Frames with Shared 1px Vertical Rules -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-y border-[#111315]/16 divide-y md:divide-y-0 lg:divide-x divide-[#111315]/14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-y border-[#06181B]/16 divide-y md:divide-y-0 lg:divide-x divide-[#06181B]/14">
       {sectors.map((sec, idx) => (
         <a
           href={sec.href}
           data-reveal
           data-cursor="SECTOR →"
-          class={`group flex flex-col justify-between py-8 lg:py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 hover:bg-white/60 transition-colors ${idx === 1 ? 'md:border-l md:border-[#111315]/14 lg:border-l-0' : ''} ${idx === 2 ? 'md:col-span-2 lg:col-span-1 md:border-t md:border-[#111315]/14 lg:border-t-0' : ''}`}
+          class={`group flex flex-col justify-between py-8 lg:py-10 lg:px-8 first:lg:pl-0 last:lg:pr-0 hover:bg-white/60 transition-colors ${idx === 1 ? 'md:border-l md:border-[#06181B]/14 lg:border-l-0' : ''} ${idx === 2 ? 'md:col-span-2 lg:col-span-1 md:border-t md:border-[#06181B]/14 lg:border-t-0' : ''}`}
         >
           <div>
-            <div class="aspect-[4/5] overflow-hidden rounded-[2px] border border-[#0B1215]/16 bg-[#EFE6D8] mb-6">
+            <div class="aspect-[4/5] overflow-hidden rounded-[2px] border border-[#06181B]/16 bg-[#F4F1E8] mb-6">
               <Image
                 src={sec.image}
                 alt={sec.imageAlt}
@@ -87,22 +87,22 @@ const sectors = [
             </div>
 
             <div class="flex items-baseline justify-between gap-3 mb-2">
-              <span class="font-mono text-[12.5px] font-medium text-[#B53B12]">
+              <span class="font-mono text-[12.5px] font-medium text-[#7A5B22]">
                 {sec.num} &middot; {sec.tag}
               </span>
             </div>
 
-            <h3 class="font-display text-[25px] sm:text-[27px] font-semibold tracking-[-0.02em] text-[#111315] mb-2.5 group-hover:text-[#D94E1F] transition-colors">
+            <h3 class="font-display text-[25px] sm:text-[27px] font-semibold tracking-[-0.02em] text-[#0D2427] mb-2.5 group-hover:text-[#7A5B22] transition-colors">
               {sec.name}
             </h3>
 
-            <p class="font-sans text-[16.5px] leading-[1.65] text-[#3F434B] m-0">
+            <p class="font-sans text-[16.5px] leading-[1.65] text-[#1D3235] m-0">
               {sec.tradeOff}
             </p>
           </div>
 
           <div class="pt-5">
-            <span class="font-sans text-[15px] font-semibold text-[#111315] group-hover:text-[#D94E1F] transition-colors inline-flex items-center gap-1.5">
+            <span class="font-sans text-[15px] font-semibold text-[#0D2427] group-hover:text-[#7A5B22] transition-colors inline-flex items-center gap-1.5">
               <span>Explore sector solutions</span>
               <span aria-hidden="true">&rarr;</span>
             </span>

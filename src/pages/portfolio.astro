@@ -71,63 +71,63 @@ function cleanFaviconDomain(domain: string): string {
 }
 
 const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
-  'real-estate': '#D94E1F',
+  'real-estate': '#7A5B22',
   ecommerce: '#0D6E5B',
-  education: '#111315',
-  travel: '#D94E1F',
-  architecture: '#111315',
+  education: '#0D2427',
+  travel: '#7A5B22',
+  architecture: '#0D2427',
   legal: '#0D6E5B',
-  corporate: '#111315',
+  corporate: '#0D2427',
 };
 ---
 
 <MarketingLayout seo={seo} breadcrumbs={breadcrumbs} customSchema={portfolioSchemas}>
   <!-- Editorial Header -->
-  <section class="bg-[#FAF8F5] text-[#111315] pt-14 pb-12 sm:pt-18 sm:pb-14 border-b border-[#111315]/14 overflow-x-clip">
+  <section class="bg-[#FDFCF9] text-[#0D2427] pt-14 pb-12 sm:pt-18 sm:pb-14 border-b border-[#06181B]/14 overflow-x-clip oe-brass-seam">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div class="lg:col-span-8">
-          <p class="font-mono text-[13px] font-medium text-[#B53B12] mb-4 m-0">
+          <p class="font-mono text-[13px] font-medium text-[#7A5B22] mb-4 m-0">
             CLIENT ARCHIVE &middot; 01–39 LIVE DEPLOYMENTS
           </p>
           <h1
-            class="font-serif font-medium tracking-[-0.025em] text-[#111315] m-0"
+            class="font-serif font-medium tracking-[-0.025em] text-[#0D2427] m-0"
             style="font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.06; font-optical-sizing: auto;"
           >
             Selected web platforms, storefronts &amp;{' '}
-            <em class="italic font-normal text-[#D94E1F]">digital systems.</em>
+            <em class="italic font-normal text-[#7A5B22]">digital systems.</em>
           </h1>
-          <p class="mt-5 type-lead font-sans font-normal leading-[1.55] text-[#3F434B] m-0">
+          <p class="mt-5 type-lead font-sans font-normal leading-[1.55] text-[#1D3235] m-0">
             An index of 39+ live client websites built by our team alongside commercial video and content creation. Hover or scroll inside any preview frame to inspect the live build, or jump directly to Content Creation below.
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="#web-portfolio"
-              class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] bg-[#111315] px-4 py-2 font-sans text-[13.5px] font-semibold text-[#FAF8F5] hover:bg-[#D94E1F] transition-colors"
+              class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] bg-[#06181B] px-4 py-2 font-sans text-[13.5px] font-semibold text-[#FDFCF9] hover:bg-[#D5F36B] hover:text-[#06181B] transition-colors"
             >
               <span>01 &middot; Web ({portfolioProjects.length})</span>
             </a>
             <a
               href="#content-creation"
-              class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#111315]/20 bg-white px-4 py-2 font-sans text-[13.5px] font-semibold text-[#111315] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+              class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#06181B]/20 bg-white px-4 py-2 font-sans text-[13.5px] font-semibold text-[#0D2427] hover:border-[#D4B370] hover:text-[#7A5B22] transition-colors"
             >
               <span>02 &middot; Content Creation ({contentCreationReels.length} Videos)</span>
             </a>
             <a
               href="#seo-portfolio"
-              class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#111315]/20 bg-white px-4 py-2 font-sans text-[13.5px] font-semibold text-[#111315] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+              class="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#06181B]/20 bg-white px-4 py-2 font-sans text-[13.5px] font-semibold text-[#0D2427] hover:border-[#D4B370] hover:text-[#7A5B22] transition-colors"
             >
               <span>03 &middot; SEO &amp; Case Studies ({caseStudiesRaw.length})</span>
             </a>
           </div>
         </div>
 
-        <div class="lg:col-span-4 lg:text-right border-t lg:border-t-0 pt-5 lg:pt-0 border-[#111315]/12">
-          <div class="font-mono text-[12.5px] text-[#5C5E63] uppercase tracking-[0.04em]">
+        <div class="lg:col-span-4 lg:text-right border-t lg:border-t-0 pt-5 lg:pt-0 border-[#06181B]/12">
+          <div class="font-mono text-[12.5px] text-[#45575A] uppercase tracking-[0.04em]">
             PORTFOLIO DISCIPLINES
           </div>
-          <div class="font-serif italic text-[32px] leading-tight text-[#111315] tabular-figures mt-1">
+          <div class="font-serif italic text-[32px] leading-tight text-[#0D2427] tabular-figures mt-1">
             Web, Content &amp; SEO
           </div>
         </div>
@@ -139,7 +139,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
   <section
     id="web-portfolio"
     aria-label="Filter client web portfolio"
-    class="sticky top-18 lg:top-20 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-y border-[#111315]/15"
+    class="sticky top-18 lg:top-20 z-30 bg-[#FDFCF9]/95 backdrop-blur-md border-y border-[#06181B]/15"
   >
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-4 space-y-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -153,7 +153,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
             role="tab"
             aria-selected="true"
             data-portfolio-filter="All"
-            class="shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#111315] bg-[#111315] text-[#FAF8F5] font-sans text-[13.5px] font-semibold cursor-pointer transition-colors"
+            class="shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#06181B] bg-[#06181B] text-[#FDFCF9] font-sans text-[13.5px] font-semibold cursor-pointer transition-colors"
           >
             All <span class="font-mono text-[12px] opacity-80 tabular-figures">({counts.All})</span>
           </button>
@@ -164,10 +164,10 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
               role="tab"
               aria-selected="false"
               data-portfolio-filter={category}
-              class="shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#111315]/16 bg-white text-[#111315] hover:border-[#D94E1F] font-sans text-[13.5px] font-medium cursor-pointer transition-colors"
+              class="shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#06181B]/16 bg-white text-[#0D2427] hover:border-[#D4B370] font-sans text-[13.5px] font-medium cursor-pointer transition-colors"
             >
               {category}{' '}
-              <span class="font-mono text-[12px] text-[#5C5E63] tabular-figures">
+              <span class="font-mono text-[12px] text-[#45575A] tabular-figures">
                 ({counts[category]})
               </span>
             </button>
@@ -182,12 +182,12 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
               data-portfolio-search
               type="search"
               placeholder="Filter by brand or industry..."
-              class="w-full min-h-[40px] pl-3.5 pr-3 py-1.5 rounded-[4px] border border-[#111315]/18 bg-white text-[#111315] placeholder-[#5C5E63] font-sans text-[14px] focus:border-[#111315]"
+              class="w-full min-h-[40px] pl-3.5 pr-3 py-1.5 rounded-[4px] border border-[#06181B]/18 bg-white text-[#0D2427] placeholder-[#5C5E63] font-sans text-[14px] focus:border-[#06181B]"
             />
           </div>
           <span
             data-portfolio-visible-count
-            class="font-mono text-[12.5px] text-[#5C5E63] tabular-figures whitespace-nowrap hidden sm:inline"
+            class="font-mono text-[12.5px] text-[#45575A] tabular-figures whitespace-nowrap hidden sm:inline"
           >
             Showing 39 of 39
           </span>
@@ -197,18 +197,18 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
   </section>
 
   <!-- Scrollable Real Website Mockup Grid (01 · Web) -->
-  <section class="bg-[#FAF8F5] py-14 sm:py-18 lg:py-20 overflow-x-clip">
+  <section class="bg-[#FDFCF9] py-14 sm:py-18 lg:py-20 overflow-x-clip">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-[#111315]/12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-[#06181B]/12">
         <div class="space-y-1.5">
-          <span class="font-mono text-[13px] font-medium text-[#B53B12] uppercase tracking-[0.06em] block">
+          <span class="font-mono text-[13px] font-medium text-[#7A5B22] uppercase tracking-[0.06em] block">
             01 &middot; WEB PLATFORMS &amp; STOREFRONTS
           </span>
-          <h2 class="font-display text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] text-[#111315] m-0">
+          <h2 class="font-display text-[28px] sm:text-[34px] font-semibold tracking-[-0.025em] text-[#0D2427] m-0">
             Live Client Websites &amp; Sector Portals
           </h2>
         </div>
-        <span class="font-mono text-[13px] text-[#5C5E63] tabular-figures">
+        <span class="font-mono text-[13px] text-[#45575A] tabular-figures">
           39 Websites &middot; Hover or scroll inside any preview
         </span>
       </div>
@@ -227,7 +227,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
               data-portfolio-card
               data-category={project.category}
               data-search-text={`${project.name} ${project.category} ${project.deliverable} ${project.domain}`.toLowerCase()}
-              class="group rounded-[4px] border border-[#111315]/16 bg-white flex flex-col justify-between overflow-hidden transition-colors duration-200 hover:border-[#D94E1F]"
+              class="group rounded-[4px] border border-[#06181B]/16 bg-white flex flex-col justify-between overflow-hidden transition-colors duration-200 hover:border-[#D4B370]"
             >
               <div>
                 <EditorialPreviewFrame
@@ -236,7 +236,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                   hintText={hasShot ? 'Scroll ↕' : undefined}
                   curtainReveal={true}
                   tiltEnabled={true}
-                  frameClass="!border-0 !border-b !border-[#111315]/12 !rounded-none"
+                  frameClass="!border-0 !border-b !border-[#06181B]/12 !rounded-none"
                 >
                   <div
                     data-mockup-viewport
@@ -245,7 +245,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                     data-lenis-prevent-touch
                     tabindex="0"
                     aria-label={`Scrollable website preview for ${project.name}`}
-                    class="portfolio-screen-viewport h-[270px] sm:h-[290px] w-full overflow-y-auto overflow-x-hidden overscroll-contain bg-[#EFECE3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94E1F]"
+                    class="portfolio-screen-viewport h-[270px] sm:h-[290px] w-full overflow-y-auto overflow-x-hidden overscroll-contain bg-[#EFECE3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B370]"
                   >
                     {hasShot ? (
                       <img
@@ -258,16 +258,16 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                         class="w-full h-auto block select-none"
                       />
                     ) : (
-                      <div class="min-h-[440px] bg-[#FAF8F5] p-5 flex flex-col justify-between relative">
+                      <div class="min-h-[440px] bg-[#FDFCF9] p-5 flex flex-col justify-between relative">
                         <div
                           class="absolute inset-0 pointer-events-none opacity-45"
                           style="background-image: linear-gradient(to right, rgba(17,19,21,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,19,21,0.04) 1px, transparent 1px); background-size: 28px 28px;"
                           aria-hidden="true"
                         ></div>
 
-                        <div class="relative z-10 flex items-center justify-between gap-3 border-b border-[#111315]/12 pb-3">
+                        <div class="relative z-10 flex items-center justify-between gap-3 border-b border-[#06181B]/12 pb-3">
                           <div class="inline-flex items-center gap-2.5">
-                            <span class="relative w-6 h-6 rounded-[2px] bg-[#111315] text-[#FAF8F5] font-sans text-[12px] font-semibold flex items-center justify-center overflow-hidden shrink-0">
+                            <span class="relative w-6 h-6 rounded-[2px] bg-[#06181B] text-[#FDFCF9] font-sans text-[12px] font-semibold flex items-center justify-center overflow-hidden shrink-0">
                               <span>{initials}</span>
                               <img
                                 src={`https://www.google.com/s2/favicons?domain=${favDomain}&sz=64`}
@@ -281,34 +281,34 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                                 class="absolute inset-0 w-full h-full object-contain bg-white"
                               />
                             </span>
-                            <span class="font-display text-[15px] font-semibold text-[#111315]">
+                            <span class="font-display text-[15px] font-semibold text-[#0D2427]">
                               {project.name}
                             </span>
                           </div>
-                          <span class="font-sans text-[12px] font-semibold px-2 py-0.5 border border-[#111315]/14 bg-white text-[#5C5E63]">
+                          <span class="font-sans text-[12px] font-semibold px-2 py-0.5 border border-[#06181B]/14 bg-white text-[#45575A]">
                             LIVE SITE
                           </span>
                         </div>
 
-                        <div class="relative z-10 my-6 border border-[#111315]/14 bg-white p-4 space-y-2.5">
-                          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#B53B12] block">
+                        <div class="relative z-10 my-6 border border-[#06181B]/14 bg-white p-4 space-y-2.5">
+                          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#7A5B22] block">
                             {project.category}
                           </span>
-                          <div class="font-serif font-medium text-[19px] text-[#111315] leading-snug">
+                          <div class="font-serif font-medium text-[19px] text-[#0D2427] leading-snug">
                             {project.deliverable}
                           </div>
-                          <p class="font-sans text-[12px] font-medium text-[#5C5E63] m-0">
+                          <p class="font-sans text-[12px] font-medium text-[#45575A] m-0">
                             {project.url}
                           </p>
                         </div>
 
-                        <div class="relative z-10 border border-[#111315]/14 bg-[#111315] text-[#FAF8F5] p-4 flex items-center justify-between">
+                        <div class="relative z-10 border border-[#06181B]/14 bg-[#06181B] text-[#FDFCF9] p-4 flex items-center justify-between">
                           <span class="font-sans text-[12px] font-semibold tracking-[0.08em] text-white/80">LIVE CLIENT DEPLOYMENT</span>
                           <a
                             href={project.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="font-sans text-[12.5px] font-semibold text-[#FF7A4D] underline underline-offset-4"
+                            class="font-sans text-[12.5px] font-semibold text-[#E8CFA0] underline underline-offset-4"
                           >
                             Open Live Site &#8599;
                           </a>
@@ -322,7 +322,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
               <!-- Card Body & Footer -->
               <div class="p-6 flex flex-col justify-between flex-grow space-y-5">
                 <div class="flex items-start gap-3">
-                  <span class="relative w-7 h-7 mt-0.5 rounded-[3px] bg-[#111315] text-[#FAF8F5] font-sans text-[12px] font-semibold flex items-center justify-center overflow-hidden border border-[#111315]/14 shrink-0">
+                  <span class="relative w-7 h-7 mt-0.5 rounded-[3px] bg-[#06181B] text-[#FDFCF9] font-sans text-[12px] font-semibold flex items-center justify-center overflow-hidden border border-[#06181B]/14 shrink-0">
                     <span>{initials}</span>
                     <img
                       src={`https://www.google.com/s2/favicons?domain=${favDomain}&sz=64`}
@@ -340,25 +340,25 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                   <div class="min-w-0">
                     <span
                       class="font-mono text-[12.5px] font-medium block mb-1"
-                      style={`color: ${accent === '#111315' ? '#5C5E63' : accent};`}
+                      style={`color: ${accent === '#0D2427' ? '#45575A' : accent};`}
                     >
                       {project.category}
                     </span>
-                    <h2 class="font-display text-[20px] font-semibold tracking-[-0.02em] text-[#111315] m-0 mb-1.5 leading-snug group-hover:text-[#D94E1F] transition-colors">
+                    <h2 class="font-display text-[20px] font-semibold tracking-[-0.02em] text-[#0D2427] m-0 mb-1.5 leading-snug group-hover:text-[#7A5B22] transition-colors">
                       {project.name}
                     </h2>
-                    <p class="font-sans text-[15px] leading-[1.55] text-[#3F434B] m-0">
+                    <p class="font-sans text-[15px] leading-[1.55] text-[#1D3235] m-0">
                       {project.deliverable}
                     </p>
                   </div>
                 </div>
 
-                <div class="pt-4 border-t border-[#111315]/10">
+                <div class="pt-4 border-t border-[#06181B]/10">
                   <a
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[38px] items-center justify-between w-full font-sans text-[14.5px] font-semibold text-[#111315] hover:text-[#D94E1F] transition-colors"
+                    class="inline-flex min-h-[38px] items-center justify-between w-full font-sans text-[14.5px] font-semibold text-[#0D2427] hover:text-[#7A5B22] transition-colors"
                   >
                     <span>Visit Live Website</span>
                     <span aria-hidden="true">&#8599;</span>
@@ -373,12 +373,12 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
       <!-- Empty Filter State -->
       <div
         data-portfolio-empty
-        class="hidden border border-[#111315]/15 bg-white rounded-[4px] p-12 text-center space-y-4 mt-4"
+        class="hidden border border-[#06181B]/15 bg-white rounded-[4px] p-12 text-center space-y-4 mt-4"
       >
-        <p class="font-display text-[22px] font-semibold text-[#111315] m-0">
+        <p class="font-display text-[22px] font-semibold text-[#0D2427] m-0">
           No matching client websites found.
         </p>
-        <p class="font-sans text-[16px] text-[#5C5E63] m-0 mx-auto">
+        <p class="font-sans text-[16px] text-[#45575A] m-0 mx-auto">
           Try clearing the search query or switching back to all 39 deployments.
         </p>
         <button
@@ -396,12 +396,12 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
   </section>
 
   <!-- Section 02: Content Creation · Client Video Production & Social Reels -->
-  <section id="content-creation" class="bg-[#EFE6D8] py-16 sm:py-20 lg:py-24 border-t border-[#111315]/15 overflow-x-clip">
+  <section id="content-creation" class="bg-[#F4F1E8] py-16 sm:py-20 lg:py-24 border-t border-[#06181B]/15 overflow-x-clip">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8">
-      <div class="rounded-[6px] border border-[#102E32]/16 bg-[#F4F1E8] text-[#102E32] p-6 sm:p-8 lg:p-10 space-y-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#102E32]/16">
+      <div class="rounded-[6px] border border-[#0D2427]/16 bg-[#F4F1E8] text-[#102E32] p-6 sm:p-8 lg:p-10 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#0D2427]/16">
           <div class="max-w-[740px] space-y-3">
-            <div class="inline-flex items-center gap-2.5 rounded-[3px] bg-[#102E32] px-3 py-1">
+            <div class="inline-flex items-center gap-2.5 rounded-[3px] bg-[#0D2C31] px-3 py-1">
               <span class="w-2 h-2 rounded-full bg-[#D5F36B]" aria-hidden="true"></span>
               <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D5F36B]">
                 02 &middot; CONTENT CREATION &middot; CLIENT VIDEO PRODUCTION
@@ -419,7 +419,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
             href="https://www.youtube.com/@Eliteluxuriousretreat/shorts"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 self-start lg:self-end shrink-0 rounded-[4px] bg-[#102E32] text-[#F4F1E8] px-4 py-2.5 font-sans text-[14px] font-semibold hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors border border-[#102E32]"
+            class="inline-flex items-center gap-2 self-start lg:self-end shrink-0 rounded-[4px] bg-[#0D2C31] text-[#F4F1E8] px-4 py-2.5 font-sans text-[14px] font-semibold hover:bg-[#D5F36B] hover:text-[#06181B] transition-colors border border-[#0D2427]"
           >
             <span>@Eliteluxuriousretreat</span>
             <span aria-hidden="true">&#8599;</span>
@@ -428,10 +428,10 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
           {contentCreationReels.map((short, idx) => (
-            <article class="group flex flex-col justify-between rounded-[6px] border border-[#102E32]/18 bg-[#FFFFFF] overflow-hidden hover:border-[#102E32] transition-colors">
+            <article class="group flex flex-col justify-between rounded-[6px] border border-[#0D2427]/18 bg-[#FFFFFF] overflow-hidden hover:border-[#0D2427] transition-colors">
               {/* 9:16 Click-to-Play Facade Slot */}
               <div
-                class="relative w-full bg-[#102E32] overflow-hidden"
+                class="relative w-full bg-[#0D2C31] overflow-hidden"
                 style="aspect-ratio: 9 / 16;"
                 data-yt-container={short.id}
               >
@@ -440,7 +440,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                   data-yt-play={short.id}
                   data-yt-title={short.title}
                   aria-label={`Play YouTube Short: ${short.title}`}
-                  class="relative w-full h-full p-0 border-0 bg-[#102E32] cursor-pointer block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5F36B] focus-visible:ring-inset"
+                  class="relative w-full h-full p-0 border-0 bg-[#0D2C31] cursor-pointer block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5F36B] focus-visible:ring-inset"
                 >
                   <img
                     src={`https://i.ytimg.com/vi/${short.id}/hqdefault.jpg`}
@@ -458,17 +458,17 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
 
                   {/* Top index strip */}
                   <div class="pointer-events-none absolute top-3 inset-x-3 flex items-center justify-between gap-2">
-                    <span class="rounded-[3px] bg-[#102E32]/90 border border-[#729B96]/50 px-2 py-0.5 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#F4F1E8] tabular-figures">
+                    <span class="rounded-[3px] bg-[#0D2C31]/90 border border-[#D4B370]/50 px-2 py-0.5 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#F4F1E8] tabular-figures">
                       0{idx + 1} &middot; Shorts
                     </span>
-                    <span class="rounded-[3px] bg-[#D5F36B] px-2 py-0.5 font-sans text-[12px] font-semibold text-[#102E32] tabular-figures">
+                    <span class="rounded-[3px] bg-[#D5F36B] px-2 py-0.5 font-sans text-[12px] font-semibold text-[#06181B] tabular-figures">
                       9:16
                     </span>
                   </div>
 
                   {/* Centered Digital Citrus Play Button */}
                   <span
-                    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#D5F36B] text-[#102E32] flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+                    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#D5F36B] text-[#06181B] flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
                     aria-hidden="true"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="ml-0.5">
@@ -487,9 +487,9 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
               </div>
 
               {/* Card Metadata */}
-              <div class="p-4 flex flex-col justify-between flex-grow gap-3 border-t border-[#102E32]/14 bg-[#FAF8F2]">
+              <div class="p-4 flex flex-col justify-between flex-grow gap-3 border-t border-[#0D2427]/14 bg-[#FDFCF9]">
                 <div class="space-y-1.5">
-                  <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#729B96] block">
+                  <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#8FC0BA] block">
                     Elite Men&rsquo;s Salon Dubai
                   </span>
                   <h3 class="font-serif font-medium text-[17px] leading-[1.32] text-[#102E32] m-0">
@@ -501,7 +501,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
                   href={short.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-between font-sans text-[13px] font-semibold text-[#102E32] hover:text-[#B5320C] pt-2 border-t border-[#102E32]/10 transition-colors"
+                  class="inline-flex items-center justify-between font-sans text-[13px] font-semibold text-[#102E32] hover:text-[#7A5B22] pt-2 border-t border-[#0D2427]/10 transition-colors"
                 >
                   <span>Open on YouTube</span>
                   <span aria-hidden="true">&#8599;</span>
@@ -515,23 +515,23 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
   </section>
 
   <!-- Section 03: SEO & Growth Case Studies -->
-  <section id="seo-portfolio" class="bg-[#F4F1E8] text-[#102E32] py-16 sm:py-20 lg:py-24 border-t border-[#102E32]/15 overflow-x-clip">
+  <section id="seo-portfolio" class="bg-[#F4F1E8] text-[#102E32] py-16 sm:py-20 lg:py-24 border-t border-[#0D2427]/15 overflow-x-clip">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#102E32]/14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#0D2427]/14">
         <div class="max-w-[720px] space-y-3">
-          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2A5C57] block">
+          <span class="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#23524D] block">
             03 &middot; SEO &amp; Growth Case Studies
           </span>
           <h2 class="font-serif font-medium tracking-[-0.02em] text-[#102E32] m-0" style="font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12;">
             Verified Google &amp; AI search outcomes
           </h2>
-          <p class="font-sans text-[16px] leading-[1.6] text-[#202B2B]/80 m-0">
+          <p class="font-sans text-[16px] leading-[1.6] text-[#1D3235]/80 m-0">
             Featured highlights from our {caseStudiesRaw.length} documented SEO and growth case studies.
           </p>
         </div>
         <a
           href="/case-studies/"
-          class="inline-flex items-center gap-2 self-start lg:self-end shrink-0 rounded-[4px] bg-[#102E32] text-[#F4F1E8] px-5 py-3 font-sans text-[14.5px] font-semibold hover:bg-[#D5F36B] hover:text-[#102E32] transition-colors border border-[#102E32]"
+          class="inline-flex items-center gap-2 self-start lg:self-end shrink-0 rounded-[4px] bg-[#0D2C31] text-[#F4F1E8] px-5 py-3 font-sans text-[14.5px] font-semibold hover:bg-[#D5F36B] hover:text-[#06181B] transition-colors border border-[#0D2427]"
         >
           <span>Explore all {caseStudiesRaw.length} case studies</span>
           <span aria-hidden="true">&rarr;</span>
@@ -540,24 +540,24 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {featuredSeoCases.map((cs, idx) => (
-          <article class="flex flex-col justify-between bg-white border border-[#102E32]/14 rounded-[4px] p-6 space-y-4">
+          <article class="flex flex-col justify-between bg-white border border-[#0D2427]/14 rounded-[4px] p-6 space-y-4">
             <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#102E32]/12 font-sans text-[12px]">
-                <span class="font-semibold uppercase tracking-[0.06em] text-[#202B2B]/75 truncate">{cs.industry}</span>
-                <span class="font-semibold text-[#2A5C57] shrink-0">0{idx + 1}</span>
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#0D2427]/12 font-sans text-[12px]">
+                <span class="font-semibold uppercase tracking-[0.06em] text-[#1D3235]/75 truncate">{cs.industry}</span>
+                <span class="font-semibold text-[#23524D] shrink-0">0{idx + 1}</span>
               </div>
-              <div class="bg-[#102E32] text-[#F4F1E8] rounded-[3px] p-3.5">
-                <div class="font-sans text-[12px] text-[#729B96] uppercase tracking-[0.06em]">{cs.location}</div>
+              <div class="bg-[#0D2C31] text-[#F4F1E8] rounded-[3px] p-3.5">
+                <div class="font-sans text-[12px] text-[#8FC0BA] uppercase tracking-[0.06em]">{cs.location}</div>
                 <div class="font-serif text-[20px] leading-[1.2] text-[#D5F36B] mt-1">{cs.headlineMetric}</div>
               </div>
               <h3 class="font-serif text-[20px] font-medium text-[#102E32] m-0">
-                <a href={`/case-studies/?study=${encodeURIComponent(cs.id)}`} class="hover:underline decoration-[#729B96] underline-offset-4">
+                <a href={`/case-studies/?study=${encodeURIComponent(cs.id)}`} class="hover:underline decoration-[#D4B370] underline-offset-4">
                   {cs.client}
                 </a>
               </h3>
-              <p class="font-sans text-[14.5px] leading-[1.58] text-[#202B2B]/80 m-0">{cs.summary}</p>
+              <p class="font-sans text-[14.5px] leading-[1.58] text-[#1D3235]/80 m-0">{cs.summary}</p>
             </div>
-            <a href={`/case-studies/?study=${encodeURIComponent(cs.id)}`} class="font-sans text-[14px] font-semibold text-[#102E32] pt-3 border-t border-[#102E32]/10 inline-flex items-center justify-between">
+            <a href={`/case-studies/?study=${encodeURIComponent(cs.id)}`} class="font-sans text-[14px] font-semibold text-[#102E32] pt-3 border-t border-[#0D2427]/10 inline-flex items-center justify-between">
               <span>Inspect case study</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
@@ -568,16 +568,16 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
   </section>
 
   <!-- Bottom #111315 Deep Obsidian Closing Conversion Band -->
-  <section class="bg-[#111315] text-[#FAF8F5] py-20 lg:py-24 border-t border-white/14 overflow-x-clip">
+  <section class="oe-matte-dark bg-[#06181B] text-[#FDFCF9] py-20 lg:py-24 border-t border-white/14 overflow-x-clip">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-8 space-y-4">
-        <p class="font-mono text-[13px] font-medium text-[#FF7A4D] m-0">
+        <p class="font-mono text-[13px] font-medium text-[#E8CFA0] m-0">
           START YOUR NEXT PLATFORM
         </p>
-        <h2 class="font-display text-[clamp(2rem,3.8vw,3.1rem)] font-semibold tracking-[-0.025em] leading-[1.09] !text-[#FAF8F5] m-0">
-          Ready to build a digital platform built around <em class="font-serif-editorial italic font-normal text-[#FF7A4D]">measurable growth?</em>
+        <h2 class="font-display text-[clamp(2rem,3.8vw,3.1rem)] font-semibold tracking-[-0.025em] leading-[1.09] !text-[#FDFCF9] m-0">
+          Ready to build a digital platform built around <em class="font-serif-editorial italic font-normal text-[#E8CFA0]">measurable growth?</em>
         </h2>
-        <p class="font-sans text-[17.5px] leading-[1.65] text-[#FAF8F5]/75 max-w-[54ch] m-0">
+        <p class="font-sans text-[17.5px] leading-[1.65] text-[#FDFCF9]/75 max-w-[54ch] m-0">
           Start with a 14-day Edge Audit. Seemant reviews your existing platform, search footprint, and conversion bottlenecks before writing a fixed architectural scope.
         </p>
       </div>
@@ -589,7 +589,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
             <span class="btn-roll-label-dup" aria-hidden="true">Book an Edge Audit &rarr;</span>
           </span>
         </a>
-        <a href="/industries/real-estate/" class="font-sans text-[15px] font-medium text-[#FAF8F5]/80 underline underline-offset-4 hover:text-white transition-colors">
+        <a href="/industries/real-estate/" class="font-sans text-[15px] font-medium text-[#FDFCF9]/80 underline underline-offset-4 hover:text-white transition-colors">
           Explore Real Estate Practice &rarr;
         </a>
       </div>
@@ -599,7 +599,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
   <style>
     .portfolio-screen-viewport {
       scrollbar-width: thin;
-      scrollbar-color: #D94E1F rgba(17, 19, 21, 0.08);
+      scrollbar-color: #D4B370 rgba(6, 24, 27, 0.08);
     }
     .portfolio-screen-viewport::-webkit-scrollbar {
       width: 6px;
@@ -612,7 +612,7 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
       border-radius: 3px;
     }
     .portfolio-screen-viewport:hover::-webkit-scrollbar-thumb {
-      background-color: #D94E1F;
+      background-color: #D4B370;
     }
   </style>
 
@@ -664,10 +664,10 @@ const variantAccentMap: Record<PortfolioProject['wireframeVariant'], string> = {
             btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
             if (isMatch) {
               btn.className =
-                'shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#111315] bg-[#111315] text-[#FAF8F5] font-sans text-[13.5px] font-semibold cursor-pointer transition-colors';
+                'shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#06181B] bg-[#06181B] text-[#FDFCF9] font-sans text-[13.5px] font-semibold cursor-pointer transition-colors';
             } else {
               btn.className =
-                'shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#111315]/16 bg-white text-[#111315] hover:border-[#D94E1F] font-sans text-[13.5px] font-medium cursor-pointer transition-colors';
+                'shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-[4px] border border-[#06181B]/16 bg-white text-[#0D2427] hover:border-[#D4B370] font-sans text-[13.5px] font-medium cursor-pointer transition-colors';
             }
           });
           applyFilters();

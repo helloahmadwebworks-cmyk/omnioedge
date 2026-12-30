@@ -47,56 +47,58 @@
 
 @theme {
   /* ========================================================================= */
-  /* OPTION A: RICH LINEN, MIDNIGHT INK, JEWEL EMERALD, VERMILION & BRASS      */
+  /* EMERALD-OBSIDIAN, SUNLIT IVORY, CHAMPAGNE BRASS, MINT-SAGE & CITRUS       */
   /* ========================================================================= */
-  --color-canvas: #F5EFE4;
+  --color-canvas: #FDFCF9;
   --color-surface: #FFFFFF;
-  --color-obsidian: #0B1215;
-  --color-obsidian-surface: #121B1F;
-  --color-jewel-emerald: #0A4A3E;
-  --color-ink: #0B1215;
-  --color-ink-secondary: #171C1E;
-  --color-ink-muted: #4A5255;
-  --color-hairline: rgba(11, 18, 21, 0.16);
-  --color-hairline-dark: rgba(245, 239, 228, 0.16);
-  --color-ember-dot: #E04515;
-  --color-ember-ink: #C4380E;
-  --color-emerald-studio: #0A4A3E;
-  --color-status-green: #0A4A3E;
-  --color-brass: #C99A45;
-  --color-antique-bronze: #8E671F;
+  --color-obsidian: #06181B;
+  --color-obsidian-surface: #0D2C31;
+  --color-jewel-emerald: #144046;
+  --color-ink: #0D2427;
+  --color-ink-secondary: #1D3235;
+  --color-ink-muted: #45575A;
+  --color-hairline: rgba(6, 24, 27, 0.11);
+  --color-hairline-dark: rgba(232, 207, 160, 0.28);
+  --color-ember-dot: #D4B370;
+  --color-ember-ink: #7A5B22;
+  --color-emerald-studio: #0D2C31;
+  --color-status-green: #23524D;
+  --color-brass: #D4B370;
+  --color-antique-bronze: #7A5B22;
+  --color-citrus: #D5F36B;
+  --color-mint-sage: #8FC0BA;
 
   /* Compatibility Aliases across all inner routes & templates */
-  --color-void-canvas: #0B1215;
-  --color-carbon-plate: #121B1F;
-  --color-iron-edge: rgba(11, 18, 21, 0.16);
-  --color-steel-border: rgba(11, 18, 21, 0.16);
-  --color-pure-white: #0B1215;
-  --color-fog: #EFE6D8;
-  --color-ash: #171C1E;
-  --color-graphite: #4A5255;
-  --color-slate-mute: #4A5255;
-  --color-cinder: #4A5255;
-  --color-phosphor-mint: #E04515;
-  --color-signal-blue: #0B1215;
-  --color-ice-blue: #171C1E;
-  --color-current-blue: #0B1215;
-  --color-deep-signal: #0B1215;
-  --color-verdant-edge: #0A4A3E;
-  --color-steel-iris: #4A5255;
+  --color-void-canvas: #06181B;
+  --color-carbon-plate: #0D2C31;
+  --color-iron-edge: rgba(6, 24, 27, 0.12);
+  --color-steel-border: rgba(6, 24, 27, 0.14);
+  --color-pure-white: #0D2427;
+  --color-fog: #F4F1E8;
+  --color-ash: #1D3235;
+  --color-graphite: #45575A;
+  --color-slate-mute: #45575A;
+  --color-cinder: #45575A;
+  --color-phosphor-mint: #D5F36B;
+  --color-signal-blue: #0D2427;
+  --color-ice-blue: #1D3235;
+  --color-current-blue: #0D2427;
+  --color-deep-signal: #0D2427;
+  --color-verdant-edge: #23524D;
+  --color-steel-iris: #45575A;
 
-  --color-harbour-ink: #0B1215;
-  --color-dune: #F5EFE4;
-  --color-dune-warm: #EFE6D8;
+  --color-harbour-ink: #0D2427;
+  --color-dune: #FDFCF9;
+  --color-dune-warm: #F4F1E8;
   --color-alabaster: #FFFFFF;
-  --color-sand: rgba(11, 18, 21, 0.16);
-  --color-slate: #171C1E;
-  --color-slate-light: #4A5255;
-  --color-tide: #E04515;
-  --color-tide-deep: #0B1215;
-  --color-ember: #E04515;
-  --color-ember-dark: #C4380E;
-  --color-deep-ember: #0B1215;
+  --color-sand: rgba(6, 24, 27, 0.11);
+  --color-slate: #1D3235;
+  --color-slate-light: #45575A;
+  --color-tide: #23524D;
+  --color-tide-deep: #06181B;
+  --color-ember: #7A5B22;
+  --color-ember-dark: #06181B;
+  --color-deep-ember: #06181B;
 
   /* Typography Families */
   --font-display: 'Fraunces Variable', 'Fraunces', 'Fraunces Fallback', Georgia, serif;
@@ -106,17 +108,17 @@
 }
 
 :root {
-  --color-canvas: #F5EFE4;
+  --color-canvas: #FDFCF9;
   --color-surface: #FFFFFF;
-  --color-obsidian: #0B1215;
-  --color-obsidian-surface: #121B1F;
-  --color-ink: #0B1215;
-  --color-ink-secondary: #171C1E;
-  --color-ink-muted: #4A5255;
-  --color-hairline: rgba(11, 18, 21, 0.16);
-  --color-hairline-dark: rgba(245, 239, 228, 0.16);
-  --color-ember-dot: #E04515;
-  --color-status-green: #0A4A3E;
+  --color-obsidian: #06181B;
+  --color-obsidian-surface: #0D2C31;
+  --color-ink: #0D2427;
+  --color-ink-secondary: #1D3235;
+  --color-ink-muted: #45575A;
+  --color-hairline: rgba(6, 24, 27, 0.11);
+  --color-hairline-dark: rgba(232, 207, 160, 0.28);
+  --color-ember-dot: #D4B370;
+  --color-status-green: #23524D;
 
   --font-display: 'Fraunces Variable', 'Fraunces', 'Fraunces Fallback', Georgia, serif;
   --font-serif: 'Fraunces Variable', 'Fraunces', 'Fraunces Fallback', Georgia, serif;
@@ -138,8 +140,8 @@
 }
 
 ::selection {
-  background-color: #E04515;
-  color: #FFFFFF;
+  background-color: #D5F36B;
+  color: #06181B;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -154,8 +156,8 @@
 html {
   scroll-behavior: auto;
   scroll-padding-top: 86px;
-  background-color: #F5EFE4;
-  color: #0B1215;
+  background-color: #FDFCF9;
+  color: #0D2427;
   max-width: 100%;
   overflow-x: clip;
   overflow-y: auto;
@@ -177,8 +179,8 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 400;
-  background-color: #F5EFE4;
-  color: #171C1E;
+  background-color: #FDFCF9;
+  color: #1D3235;
   font-size: clamp(1rem, 0.3vw + 0.93rem, 1.0625rem);
   line-height: 1.65;
   font-kerning: normal;
@@ -221,7 +223,7 @@ body::before {
     letter-spacing: -0.025em;
     line-height: 1.06;
     font-optical-sizing: auto;
-    color: #0B1215;
+    color: #0D2427;
     margin: 0 0 0.45em;
     overflow-wrap: break-word;
   }
@@ -233,7 +235,7 @@ body::before {
     letter-spacing: -0.02em;
     line-height: 1.12;
     font-optical-sizing: auto;
-    color: #0B1215;
+    color: #0D2427;
     margin: 0 0 0.45em;
     overflow-wrap: break-word;
   }
@@ -246,7 +248,7 @@ body::before {
     letter-spacing: -0.015em;
     line-height: 1.25;
     font-optical-sizing: auto;
-    color: #0B1215;
+    color: #0D2427;
     margin: 0 0 0.4em;
     overflow-wrap: break-word;
   }
@@ -273,7 +275,7 @@ main#main-content > section {
   line-height: 1.06;
   letter-spacing: -0.025em;
   font-optical-sizing: auto;
-  color: #0B1215;
+  color: #0D2427;
   overflow-wrap: break-word;
 }
 
@@ -284,7 +286,7 @@ main#main-content > section {
   line-height: 1.12;
   letter-spacing: -0.02em;
   font-optical-sizing: auto;
-  color: #0B1215;
+  color: #0D2427;
   overflow-wrap: break-word;
 }
 
@@ -302,7 +304,7 @@ main#main-content > section {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #4A5255;
+  color: #7A5B22;
   line-height: 1.4;
 }
 
@@ -330,7 +332,7 @@ p {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  color: #0B1215;
+  color: #0D2427;
   letter-spacing: -0.03em;
   display: inline-flex;
   align-items: baseline;
@@ -340,7 +342,7 @@ p {
 .wm i {
   font-style: italic;
   font-weight: 400;
-  color: #E04515;
+  color: #23524D;
   opacity: 1;
 }
 
@@ -361,19 +363,31 @@ p {
   width: 0.19em;
   height: 0.19em;
   border-radius: 50%;
-  background: #E04515;
+  background: #D4B370;
   transform: translateX(-50%);
   pointer-events: none;
+}
+
+.oe-matte-dark .wm i,
+footer .wm i,
+#archMenuDrawer .wm i {
+  color: #8FC0BA;
+}
+.oe-matte-dark .wm .d b,
+footer .wm .d b,
+#archMenuDrawer .wm .d b {
+  background: #D5F36B;
 }
 
 /* ========================================================================= */
 /* ARCHITECTURAL HEADER                                                      */
 /* ========================================================================= */
 #siteHeader {
-  background-color: rgba(250, 248, 245, 0.94);
-  border-color: rgba(17, 19, 21, 0.12);
-  color: #111315;
-  transition: background-color 0.3s var(--motion-ease-folio), border-color 0.3s var(--motion-ease-folio), color 0.3s var(--motion-ease-folio);
+  background-color: rgba(253, 252, 249, 0.94);
+  border-color: rgba(212, 179, 112, 0.34);
+  color: #0D2427;
+  box-shadow: 0 10px 30px -24px rgba(6, 24, 27, 0.25);
+  transition: background-color 0.28s var(--motion-ease-folio), border-color 0.28s var(--motion-ease-folio), color 0.28s var(--motion-ease-folio);
 }
 
 /* ========================================================================= */
@@ -401,58 +415,66 @@ p {
   }
 
   .btn-roll-primary {
-    background-color: #0B1215;
-    color: #F5EFE4 !important;
-    border: 1px solid #0B1215;
+    background-color: #D5F36B;
+    color: #06181B !important;
+    border: 1px solid #06181B;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 22px -12px rgba(6, 24, 27, 0.42);
   }
 
   .btn-roll-primary:hover,
   .btn-roll-primary:focus-visible {
-    background-color: #C4380E;
-    border-color: #C4380E;
-    color: #FFFFFF !important;
+    background-color: #E3FA8A;
+    border-color: #06181B;
+    color: #06181B !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 0 22px -4px rgba(213, 243, 107, 0.5), 0 14px 26px -12px rgba(6, 24, 27, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-roll-primary:active {
+    transform: scale(0.98);
   }
 
   .btn-roll-ember {
-    background-color: #C4380E;
-    color: #FFFFFF !important;
-    border: 1px solid #C4380E;
+    background-color: #D5F36B;
+    color: #06181B !important;
+    border: 1px solid #06181B;
   }
 
   .btn-roll-ember:hover,
   .btn-roll-ember:focus-visible {
-    background-color: #A62D09;
-    border-color: #A62D09;
+    background-color: #E3FA8A;
+    border-color: #06181B;
+    box-shadow: 0 0 20px -4px rgba(213, 243, 107, 0.48);
   }
 
   .btn-roll-secondary {
     background-color: transparent;
-    color: #0B1215 !important;
-    border: 1px solid rgba(11, 18, 21, 0.24);
+    color: #0D2427 !important;
+    border: 1px solid rgba(6, 24, 27, 0.22);
   }
 
   .btn-roll-secondary:hover,
   .btn-roll-secondary:focus-visible {
-    background-color: #0B1215;
-    border-color: #0B1215;
-    color: #F5EFE4 !important;
+    background-color: #06181B;
+    border-color: #D4B370;
+    color: #FDFCF9 !important;
   }
 
   .btn-roll-ghost-dark {
-    background-color: transparent;
-    color: #F5EFE4 !important;
-    border: 1px solid rgba(245, 239, 228, 0.28);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #FDFCF9 !important;
+    border: 1px solid rgba(212, 179, 112, 0.42);
   }
 
   .btn-roll-ghost-dark:hover,
   .btn-roll-ghost-dark:focus-visible {
-    background-color: #C4380E;
-    border-color: #C4380E;
-    color: #FFFFFF !important;
+    background-color: rgba(213, 243, 107, 0.12);
+    border-color: #D5F36B;
+    color: #D5F36B !important;
   }
 
   .btn-roll:active {
-    transform: translateY(1px);
+    transform: scale(0.98);
   }
 
   .btn-roll-track {
@@ -499,15 +521,22 @@ p {
     line-height: 1.1;
     text-decoration: none;
     cursor: pointer;
-    background-color: #111315;
-    color: #FAF8F5 !important;
-    border: 1px solid #111315;
-    transition: background-color 0.28s var(--motion-ease-folio), border-color 0.28s var(--motion-ease-folio);
+    background-color: #D5F36B;
+    color: #06181B !important;
+    border: 1px solid #06181B;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 22px -12px rgba(6, 24, 27, 0.42);
+    transition: background-color 0.24s var(--motion-ease-folio), border-color 0.24s var(--motion-ease-folio), transform 0.18s var(--motion-ease-folio), box-shadow 0.24s var(--motion-ease-folio);
   }
 
   .btn-primary:hover {
-    background-color: #D94E1F;
-    border-color: #D94E1F;
+    background-color: #E3FA8A;
+    border-color: #06181B;
+    box-shadow: 0 0 20px -4px rgba(213, 243, 107, 0.48), 0 12px 24px -12px rgba(6, 24, 27, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
   }
 
   .btn-secondary {
@@ -525,47 +554,60 @@ p {
     text-decoration: none;
     cursor: pointer;
     background-color: transparent;
-    color: #111315 !important;
-    border: 1px solid rgba(17, 19, 21, 0.24);
-    transition: background-color 0.28s var(--motion-ease-folio), color 0.24s ease, border-color 0.24s ease;
+    color: #0D2427 !important;
+    border: 1px solid rgba(6, 24, 27, 0.22);
+    transition: background-color 0.24s var(--motion-ease-folio), color 0.24s ease, border-color 0.24s ease;
   }
 
   .btn-secondary:hover {
-    background-color: #111315;
-    border-color: #111315;
-    color: #FAF8F5 !important;
+    background-color: #06181B;
+    border-color: #D4B370;
+    color: #FDFCF9 !important;
   }
 
-  /* Sharp Architectural Plates (No Bubbly 28px Cards or Drop Shadows) */
+  /* Refined Editorial Print Plates & Tinted Shadows */
   .arch-bento {
     background-color: #FFFFFF;
-    border: 1px solid rgba(17, 19, 21, 0.12);
-    border-radius: 4px;
+    border: 1px solid rgba(6, 24, 27, 0.08);
+    border-top: 1px solid rgba(212, 179, 112, 0.34);
+    border-radius: 6px;
     padding: 28px;
+    box-shadow: 0 20px 50px -20px rgba(6, 24, 27, 0.12), 0 4px 12px -4px rgba(6, 24, 27, 0.05);
   }
 
   .folio-card {
     background-color: #FFFFFF;
-    border: 1px solid rgba(17, 19, 21, 0.12);
-    border-radius: 4px;
-    transition: border-color var(--motion-duration-fast) var(--motion-ease-folio);
+    border: 1px solid rgba(6, 24, 27, 0.08);
+    border-top: 1px solid rgba(212, 179, 112, 0.32);
+    border-radius: 6px;
+    box-shadow: 0 18px 44px -22px rgba(6, 24, 27, 0.11), 0 3px 10px -4px rgba(6, 24, 27, 0.04);
+    transition: border-color var(--motion-duration-fast) var(--motion-ease-folio), transform var(--motion-duration-fast) var(--motion-ease-folio), box-shadow var(--motion-duration-fast) var(--motion-ease-folio);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .folio-card:hover {
+      border-color: rgba(212, 179, 112, 0.65);
+      transform: translateY(-3px);
+      box-shadow: 0 26px 52px -22px rgba(6, 24, 27, 0.16), 0 6px 16px -6px rgba(212, 179, 112, 0.18);
+    }
   }
 
   .cotton-surface {
-    background-color: #F5EFE4;
+    background-color: #F4F1E8;
   }
 
   .seaglass-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    border-radius: 2px;
-    border: 1px solid rgba(10, 74, 62, 0.28);
+    border-radius: 3px;
+    border: 1px solid rgba(35, 82, 77, 0.28);
+    background-color: #F4F1E8;
     padding: 4px 10px;
     font-family: var(--font-sans);
     font-size: 13.5px;
     font-weight: 500;
-    color: #0A4A3E;
+    color: #23524D;
     line-height: 1.3;
   }
 
@@ -573,14 +615,14 @@ p {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    border-radius: 2px;
-    border: 1px solid rgba(11, 18, 21, 0.16);
-    background-color: #FFFFFF;
+    border-radius: 3px;
+    border: 1px solid rgba(212, 179, 112, 0.42);
+    background-color: #F4F1E8;
     padding: 4px 10px;
     font-family: var(--font-sans);
     font-size: 13.5px;
-    font-weight: 500;
-    color: #0B1215;
+    font-weight: 600;
+    color: #0D2427;
     line-height: 1.3;
   }
 
@@ -591,16 +633,16 @@ p {
     font-family: var(--font-sans);
     font-size: 15.5px;
     font-weight: 600;
-    color: #0B1215;
+    color: #0D2427;
     text-decoration: underline;
-    text-decoration-color: rgba(11, 18, 21, 0.28);
+    text-decoration-color: #D4B370;
     text-underline-offset: 5px;
     transition: color 0.24s var(--motion-ease-folio), text-decoration-color 0.24s var(--motion-ease-folio);
   }
 
   .arch-link:hover {
-    color: #E04515;
-    text-decoration-color: #E04515;
+    color: #7A5B22;
+    text-decoration-color: #7A5B22;
   }
 }
 
@@ -608,12 +650,24 @@ input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border-color: #0B1215 !important;
+  border-color: #0D2C31 !important;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #E04515;
+  outline: 2px solid #23524D;
+  outline-offset: 2px;
+}
+
+.oe-matte-dark a:focus-visible,
+.oe-matte-dark button:focus-visible,
+.oe-matte-teal a:focus-visible,
+.oe-matte-teal button:focus-visible,
+footer a:focus-visible,
+footer button:focus-visible,
+#archMenuDrawer a:focus-visible,
+#archMenuDrawer button:focus-visible {
+  outline: 2px solid #D5F36B;
   outline-offset: 2px;
 }
 
@@ -1008,4 +1062,231 @@ footer {
   box-shadow:
     11px 0 0 rgba(11, 18, 21, 0.2),
     22px 0 0 rgba(11, 18, 21, 0.12);
+}
+
+/* ========================================================================= */
+/* OmnioEdge Homepage High-Contrast Luxury Surface & Tactile Button System   */
+/* Emerald-Obsidian (#06181B -> #0D2C31 -> #144046), Sunlit Ivory (#FDFCF9), */
+/* Specular Brass (#D4B370 -> #E8CFA0), Electric Citrus (#D5F36B / #06181B), */
+/* Fresh Mint-Sage (#8FC0BA)                                                 */
+/* ========================================================================= */
+.oe-hero-stage {
+  position: relative;
+  background:
+    radial-gradient(58% 48% at 50% 68%, rgba(13, 44, 49, 0.11) 0%, rgba(114, 155, 150, 0.06) 46%, transparent 78%),
+    radial-gradient(40% 34% at 15% 18%, rgba(212, 179, 112, 0.07) 0%, transparent 70%),
+    linear-gradient(180deg, #FDFCF9 0%, #FAF8F3 60%, #F4F1E8 100%);
+}
+
+.oe-matte-dark {
+  position: relative;
+  background:
+    radial-gradient(54% 46% at 16% 18%, rgba(114, 155, 150, 0.16) 0%, transparent 62%),
+    radial-gradient(46% 42% at 86% 16%, rgba(212, 179, 112, 0.1) 0%, transparent 60%),
+    radial-gradient(66% 58% at 78% 88%, rgba(20, 64, 70, 0.58) 0%, transparent 68%),
+    linear-gradient(155deg, #06181B 0%, #0D2C31 54%, #144046 100%);
+}
+
+.oe-matte-teal {
+  position: relative;
+  background:
+    radial-gradient(56% 50% at 50% 4%, rgba(114, 155, 150, 0.18) 0%, transparent 62%),
+    radial-gradient(44% 38% at 88% 72%, rgba(212, 179, 112, 0.09) 0%, transparent 60%),
+    radial-gradient(52% 48% at 12% 84%, rgba(20, 64, 70, 0.45) 0%, transparent 65%),
+    linear-gradient(175deg, #082024 0%, #0D2C31 50%, #144046 100%);
+}
+
+.oe-matte-dark::before,
+.oe-matte-teal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.oe-matte-dark > *,
+.oe-matte-teal > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tailored 1px center-out specular brass seam between dark & light bands */
+.oe-brass-seam {
+  position: relative;
+  border-bottom: 0 !important;
+}
+.oe-brass-seam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 179, 112, 0) 0%,
+    rgba(212, 179, 112, 0.28) 20%,
+    rgba(232, 207, 160, 0.68) 50%,
+    rgba(212, 179, 112, 0.28) 80%,
+    rgba(212, 179, 112, 0) 100%
+  );
+}
+
+.oe-brass-rule {
+  background: linear-gradient(90deg, rgba(212, 179, 112, 0.08) 0%, rgba(232, 207, 160, 0.6) 50%, rgba(212, 179, 112, 0.08) 100%);
+}
+
+/* Editorial print depth on light sunlit-ivory sections */
+.oe-card-ivory {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(6, 24, 27, 0.08);
+  border-top: 1px solid rgba(212, 179, 112, 0.34);
+  box-shadow:
+    0 20px 50px -20px rgba(6, 24, 27, 0.12),
+    0 4px 12px -4px rgba(6, 24, 27, 0.05);
+  transition:
+    transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Glass & specular brass top-light edge cards on dark sections */
+.oe-card-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
+  border: 1px solid rgba(212, 179, 112, 0.22);
+  border-top: 1px solid rgba(232, 207, 160, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 207, 160, 0.12),
+    0 18px 42px -22px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .oe-card-ivory:hover {
+    transform: translateY(-3px);
+    border-color: rgba(212, 179, 112, 0.68);
+    border-top-color: #D4B370;
+    box-shadow:
+      0 28px 56px -22px rgba(6, 24, 27, 0.18),
+      0 6px 18px -6px rgba(212, 179, 112, 0.22);
+  }
+  .oe-card-glass:hover {
+    transform: translateY(-3px);
+    border-color: rgba(232, 207, 160, 0.56);
+    border-top-color: rgba(232, 207, 160, 0.78);
+    box-shadow:
+      inset 0 1px 0 rgba(232, 207, 160, 0.24),
+      0 24px 48px -20px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(212, 179, 112, 0.16);
+  }
+}
+
+/* Tactile Electric Citrus primary CTA (#06181B ink on #D5F36B => 14.6:1 contrast) */
+.oe-btn-citrus {
+  position: relative;
+  overflow: hidden;
+  background-color: #D5F36B;
+  color: #06181B;
+  border: 1px solid #06181B;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 12px 26px -14px rgba(6, 24, 27, 0.48);
+  transition:
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.oe-btn-citrus::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.52) 50%, transparent 78%);
+  transform: translateX(-115%);
+  transition: transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+.oe-btn-citrus:active {
+  transform: scale(0.98);
+}
+
+.oe-btn-citrus:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px #D5F36B,
+    0 0 0 5px #06181B;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .oe-btn-citrus:hover {
+    background-color: #E3FA8A;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.78),
+      0 0 24px -4px rgba(213, 243, 107, 0.52),
+      0 14px 28px -12px rgba(6, 24, 27, 0.38);
+  }
+  .oe-btn-citrus:hover::after {
+    transform: translateX(115%);
+  }
+}
+
+/* Form card brass rim illumination */
+.oe-brass-form-card {
+  border: 1px solid rgba(212, 179, 112, 0.44);
+  border-top: 1px solid rgba(232, 207, 160, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 30px 70px -24px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(212, 179, 112, 0.16);
+}
+
+/* Editorial print portrait brass matting */
+.oe-portrait-card {
+  border: 1px solid rgba(212, 179, 112, 0.36);
+  border-top: 1px solid rgba(212, 179, 112, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 20px 50px -20px rgba(6, 24, 27, 0.14),
+    0 4px 12px -4px rgba(6, 24, 27, 0.05);
+}
+
+/* Editorial Photography Craft: Fine 1px brass border, 600ms weighted hover zoom, smooth dark scrim */
+.oe-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 179, 112, 0.34);
+  background-color: #0D2C31;
+}
+
+.oe-photo-frame img {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .oe-photo-frame:hover img,
+  .group:hover .oe-photo-frame img {
+    transform: scale(1.03);
+  }
+}
+
+.oe-photo-scrim-bottom {
+  background: linear-gradient(180deg, rgba(6, 24, 27, 0) 32%, rgba(6, 24, 27, 0.72) 100%);
+}
+
+.oe-photo-scrim-warm {
+  background: linear-gradient(180deg, rgba(6, 24, 27, 0.06) 0%, rgba(13, 44, 49, 0.24) 100%);
 }

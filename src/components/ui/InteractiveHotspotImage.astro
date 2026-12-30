@@ -39,21 +39,21 @@ const isTeal = theme === 'obsidian-teal';
   data-hotspot-stage
   class={`rounded-[4px] border overflow-hidden ${
     isTeal
-      ? 'border-[#729B96]/35 bg-[#0B2225] text-[#F4F1E8]'
-      : 'border-[#111315]/16 bg-white text-[#111315]'
+      ? 'border-[#D4B370]/35 bg-[#06181B] text-[#F4F1E8]'
+      : 'border-[#06181B]/16 bg-white text-[#0D2427]'
   }`}
 >
   {(eyebrow || title || badge) && (
     <div
       class={`px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
-        isTeal ? 'border-[#729B96]/25 bg-[#102E32]' : 'border-[#111315]/12 bg-[#FAF8F5]'
+        isTeal ? 'border-[#D4B370]/25 bg-[#0D2C31]' : 'border-[#06181B]/12 bg-[#FDFCF9]'
       }`}
     >
       <div class="flex items-center gap-3 min-w-0">
         {eyebrow && (
           <span
             class={`font-mono text-[12px] font-medium ${
-              isTeal ? 'text-[#D5F36B]' : 'text-[#B53B12]'
+              isTeal ? 'text-[#D5F36B]' : 'text-[#7A5B22]'
             }`}
           >
             {eyebrow}
@@ -70,7 +70,7 @@ const isTeal = theme === 'obsidian-teal';
         {badge && (
           <span
             class={`font-mono text-[12px] tabular-figures ${
-              isTeal ? 'text-[#F4F1E8]/75' : 'text-[#5C5E63]'
+              isTeal ? 'text-[#F4F1E8]/75' : 'text-[#45575A]'
             }`}
           >
             {badge}
@@ -81,8 +81,8 @@ const isTeal = theme === 'obsidian-teal';
           data-hotspot-reset
           class={`hidden font-sans text-[12px] font-semibold px-2.5 py-1 rounded-[2px] border cursor-pointer transition-colors ${
             isTeal
-              ? 'border-[#729B96]/40 text-[#D5F36B] hover:border-[#D5F36B] bg-[#0B2225]'
-              : 'border-[#111315]/18 text-[#111315] hover:border-[#D94E1F] bg-white'
+              ? 'border-[#D4B370]/40 text-[#D5F36B] hover:border-[#D5F36B] bg-[#06181B]'
+              : 'border-[#06181B]/18 text-[#0D2427] hover:border-[#D4B370] bg-white'
           }`}
         >
           Reset view
@@ -92,7 +92,7 @@ const isTeal = theme === 'obsidian-teal';
   )}
 
   <!-- Viewport with GSAP Lens Zoom/Pan Canvas -->
-  <div class={`relative w-full ${aspectClass} overflow-hidden select-none ${isTeal ? 'bg-[#08191C]' : 'bg-[#111315]'}`}>
+  <div class={`relative w-full ${aspectClass} overflow-hidden select-none ${isTeal ? 'bg-[#08191C]' : 'bg-[#06181B]'}`}>
     <div
       data-hotspot-canvas
       class="w-full h-full will-change-transform origin-center"
@@ -122,11 +122,11 @@ const isTeal = theme === 'obsidian-teal';
           class={`-translate-x-1/2 -translate-y-1/2 absolute z-10 min-w-[36px] min-h-[36px] px-2 rounded-[3px] font-mono text-[12px] font-semibold tabular-figures border cursor-pointer transition-colors duration-200 ${
             isSelected
               ? isTeal
-                ? 'hotspot-pin-active bg-[#D5F36B] text-[#102E32] border-[#D5F36B]'
-                : 'hotspot-pin-active bg-[#D94E1F] text-white border-[#D94E1F]'
+                ? 'hotspot-pin-active bg-[#D5F36B] text-[#06181B] border-[#D5F36B]'
+                : 'hotspot-pin-active bg-[#D5F36B] text-[#06181B] border-[#06181B]'
               : isTeal
-                ? 'bg-[#102E32]/92 text-[#F4F1E8] border-[#729B96]/70 hover:border-[#D5F36B]'
-                : 'bg-[#111315]/92 text-[#FAF8F5] border-white/35 hover:border-[#D94E1F]'
+                ? 'bg-[#0D2C31]/92 text-[#F4F1E8] border-[#D4B370]/70 hover:border-[#D5F36B]'
+                : 'bg-[#06181B]/92 text-[#FDFCF9] border-white/35 hover:border-[#D4B370]'
           }`}
         >
           {spot.num}
@@ -140,7 +140,7 @@ const isTeal = theme === 'obsidian-teal';
     <div
       aria-live="polite"
       class={`p-5 sm:p-6 border-t space-y-3 ${
-        isTeal ? 'border-[#729B96]/25 bg-[#0B2225]' : 'border-[#111315]/12 bg-white'
+        isTeal ? 'border-[#D4B370]/25 bg-[#06181B]' : 'border-[#06181B]/12 bg-white'
       }`}
     >
       <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -148,7 +148,7 @@ const isTeal = theme === 'obsidian-teal';
           <span
             data-hotspot-active-num
             class={`font-mono text-[12.5px] font-semibold tabular-figures shrink-0 ${
-              isTeal ? 'text-[#D5F36B]' : 'text-[#D94E1F]'
+              isTeal ? 'text-[#D5F36B]' : 'text-[#7A5B22]'
             }`}
           >
             {first.num}
@@ -156,7 +156,7 @@ const isTeal = theme === 'obsidian-teal';
           <span
             data-hotspot-active-label
             class={`font-mono text-[12px] truncate ${
-              isTeal ? 'text-[#729B96]' : 'text-[#5C5E63]'
+              isTeal ? 'text-[#8FC0BA]' : 'text-[#45575A]'
             }`}
           >
             {first.label}
@@ -166,7 +166,7 @@ const isTeal = theme === 'obsidian-teal';
         <span
           data-hotspot-active-metric
           class={`font-mono text-[12.5px] font-medium tabular-figures ${
-            isTeal ? 'text-[#D5F36B]' : 'text-[#0D6E5B]'
+            isTeal ? 'text-[#D5F36B]' : 'text-[#23524D]'
           } ${first.metric ? '' : 'hidden'}`}
         >
           {first.metric}
@@ -176,7 +176,7 @@ const isTeal = theme === 'obsidian-teal';
       <h3
         data-hotspot-active-title
         class={`font-sans text-[18px] sm:text-[19px] font-semibold tracking-[-0.015em] m-0 leading-snug ${
-          isTeal ? '!text-[#F4F1E8]' : 'text-[#111315]'
+          isTeal ? '!text-[#F4F1E8]' : 'text-[#0D2427]'
         }`}
       >
         {first.title}
@@ -185,7 +185,7 @@ const isTeal = theme === 'obsidian-teal';
       <p
         data-hotspot-active-detail
         class={`font-sans text-[15px] leading-[1.6] m-0 ${
-          isTeal ? 'text-[#F4F1E8]/85' : 'text-[#3F434B]'
+          isTeal ? 'text-[#F4F1E8]/85' : 'text-[#1D3235]'
         }`}
       >
         {first.detail}
@@ -193,7 +193,7 @@ const isTeal = theme === 'obsidian-teal';
 
       <div
         class={`pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono ${
-          isTeal ? 'border-[#729B96]/20 text-[#729B96]' : 'border-[#111315]/10 text-[#5C5E63]'
+          isTeal ? 'border-[#D4B370]/20 text-[#8FC0BA]' : 'border-[#06181B]/10 text-[#45575A]'
         }`}
       >
         <span>{caption}</span>
@@ -205,11 +205,11 @@ const isTeal = theme === 'obsidian-teal';
               class={`px-2 py-0.5 rounded-[2px] border cursor-pointer transition-colors ${
                 idx === 0
                   ? isTeal
-                    ? 'border-[#D5F36B] bg-[#D5F36B] text-[#102E32] font-semibold'
-                    : 'border-[#111315] bg-[#111315] text-[#FAF8F5] font-semibold'
+                    ? 'border-[#D5F36B] bg-[#D5F36B] text-[#06181B] font-semibold'
+                    : 'border-[#06181B] bg-[#06181B] text-[#FDFCF9] font-semibold'
                   : isTeal
-                    ? 'border-[#729B96]/35 text-[#F4F1E8]/80 hover:border-[#D5F36B]'
-                    : 'border-[#111315]/16 text-[#3F434B] hover:border-[#D94E1F]'
+                    ? 'border-[#D4B370]/35 text-[#F4F1E8]/80 hover:border-[#D5F36B]'
+                    : 'border-[#06181B]/16 text-[#1D3235] hover:border-[#D4B370]'
               }`}
             >
               {spot.num}

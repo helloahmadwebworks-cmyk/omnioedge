@@ -25,7 +25,7 @@ const { items, title = 'On This Page' } = Astro.props;
           {items.map((item) => (
             <a
               href={item.href}
-              class="inline-flex min-h-[38px] items-center rounded-full border border-hairline bg-white px-4 py-1.5 text-[14px] font-medium text-[#111214] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+              class="inline-flex min-h-[38px] items-center rounded-full border border-hairline bg-white px-4 py-1.5 text-[14px] font-medium text-[#111214] hover:border-[#D4B370] hover:text-[#7A5B22] transition-colors"
             >
               {item.label}
             </a>
@@ -37,13 +37,13 @@ const { items, title = 'On This Page' } = Astro.props;
       <details class="lg:hidden group">
         <summary class="flex min-h-[44px] items-center justify-between cursor-pointer list-none font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111214]">
           <span>{title} &middot; Quick Jump</span>
-          <span class="text-[#D94E1F] font-sans text-[14px] font-semibold group-open:rotate-180 transition-transform">&#9662;</span>
+          <span class="text-[#7A5B22] font-sans text-[14px] font-semibold group-open:rotate-180 transition-transform">&#9662;</span>
         </summary>
         <div class="pt-3 pb-1 flex flex-wrap gap-2">
           {items.map((item) => (
             <a
               href={item.href}
-              class="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-white px-4 py-2 text-[14px] font-medium text-[#111214] hover:border-[#D94E1F] hover:text-[#D94E1F] transition-colors"
+              class="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-white px-4 py-2 text-[14px] font-medium text-[#111214] hover:border-[#D4B370] hover:text-[#7A5B22] transition-colors"
             >
               {item.label}
             </a>
