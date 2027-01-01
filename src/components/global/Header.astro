@@ -38,7 +38,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
 ---
 
 <header id="siteHeader" class="sticky top-0 z-40 w-full bg-[#FDFCF9]/95 backdrop-blur-md border-b border-[#D4B370]/35">
-  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-3 xl:gap-6">
+  <div class="max-w-[1320px] mx-auto px-4 sm:px-6 xl:px-8 h-[72px] lg:h-[78px] flex items-center justify-between gap-2.5 lg:gap-3 xl:gap-4">
 
     <!-- Left: OmnioEdge. Wordmark (Standard ASCII i for clean search/copy-paste) -->
     <a href="/" class="wm !text-[#0D2427] shrink-0" aria-label="OmnioEdge home">
@@ -46,11 +46,11 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     </a>
 
     <!-- Centre: 7 Quiet Top-Level Entries (Zero Crowding or Clipping at 1024px–1440px+) -->
-    <nav class="hidden lg:flex items-center gap-3 xl:gap-5 text-[14px] xl:text-[14.5px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
+    <nav class="hidden lg:flex items-center gap-2.5 xl:gap-3.5 text-[13.5px] xl:text-[14px] font-sans font-medium whitespace-nowrap" aria-label="Primary Navigation">
       <button
         type="button"
         id="capabilitiesMenuBtn"
-        class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-2 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+        class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[13.5px] xl:text-[14px] font-medium whitespace-nowrap"
       >
         <span>Services</span>
       </button>
@@ -98,10 +98,10 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           data-dropdown-trigger
           aria-expanded="false"
           aria-haspopup="true"
-          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 font-sans text-[13.5px] xl:text-[14px] font-medium whitespace-nowrap"
         >
           <span>Sectors</span>
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
             <path d="M4 6l4 4 4-4" />
           </svg>
         </button>
@@ -135,10 +135,10 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           data-dropdown-trigger
           aria-expanded="false"
           aria-haspopup="true"
-          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 font-sans text-[13.5px] xl:text-[14px] font-medium whitespace-nowrap"
         >
           <span>Insights</span>
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
             <path d="M4 6l4 4 4-4" />
           </svg>
         </button>
@@ -169,10 +169,10 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
           data-dropdown-trigger
           aria-expanded="false"
           aria-haspopup="true"
-          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 font-sans text-[14.5px] font-medium whitespace-nowrap"
+          class="py-2 text-ink-secondary hover:text-ink transition-colors inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 font-sans text-[13.5px] xl:text-[14px] font-medium whitespace-nowrap"
         >
           <span>Firm</span>
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-200 group-hover:rotate-180">
             <path d="M4 6l4 4 4-4" />
           </svg>
         </button>
@@ -195,11 +195,75 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       </div>
     </nav>
 
-    <!-- Right: Crisp Unclipped Primary CTA + Directory Trigger -->
-    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+    <!-- Right: Compact Live Search + Unclipped Primary CTA + Directory Trigger -->
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- Desktop Inline Live Search (xl+) -->
+      <div class="hidden xl:block relative" data-site-search-wrap="desktop">
+        <div class="relative flex items-center">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="pointer-events-none absolute left-3 text-[#45575A]"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="headerSearchInput"
+            data-search-input
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="headerSearchResults"
+            aria-autocomplete="list"
+            aria-label="Search OmnioEdge pages, services, portfolio, case studies, and insights"
+            placeholder="Search site..."
+            class="header-search-input w-[184px] 2xl:w-[224px] min-h-[40px] pl-9 pr-11 py-1.5 rounded-[4px] border border-[#D4B370]/45 bg-[#F4F1E8] text-[#0D2427] placeholder-[#526467] font-sans text-[13.5px] transition-colors focus:bg-[#FDFCF9] focus:border-[#0D2C31] focus:outline-none focus:ring-2 focus:ring-[#D4B370]/45"
+          />
+          <kbd
+            data-search-kbd
+            class="pointer-events-none absolute right-2.5 hidden 2xl:inline-flex items-center rounded-[3px] border border-[#06181B]/16 bg-[#FDFCF9] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#45575A] leading-none"
+            aria-hidden="true"
+          >⌘K</kbd>
+        </div>
+
+        <div
+          id="headerSearchResults"
+          data-search-dropdown
+          role="listbox"
+          aria-label="Search recommendations"
+          class="hidden absolute right-0 top-full mt-2 w-[420px] max-h-[min(72vh,500px)] overflow-y-auto overscroll-contain rounded-[6px] bg-[#06181B] text-[#FDFCF9] border border-[#D4B370]/50 shadow-[0_24px_60px_-16px_rgba(6,24,27,0.52)] z-50"
+          hidden
+        ></div>
+      </div>
+
+      <!-- Compact Expandable Search Trigger (Mobile 375px & Tablet/Laptop < 1280px) -->
+      <button
+        id="headerSearchToggle"
+        type="button"
+        aria-label="Open site search (Ctrl+K)"
+        aria-expanded="false"
+        aria-controls="mobileSearchOverlay"
+        class="xl:hidden inline-flex items-center justify-center w-[40px] h-[40px] sm:w-[42px] sm:h-[42px] rounded-[4px] border border-[#D4B370]/45 bg-[#F4F1E8] text-[#0D2427] hover:border-[#0D2427] hover:bg-[#FDFCF9] transition-colors cursor-pointer shrink-0"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+      </button>
+
       <a
         href="/#contact"
-        class="oe-btn-citrus hidden sm:inline-flex items-center justify-center min-h-[42px] py-2 px-3.5 xl:px-4 rounded-[4px] font-sans text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap shrink-0"
+        class="oe-btn-citrus hidden sm:inline-flex items-center justify-center min-h-[40px] sm:min-h-[42px] py-2 px-3 xl:px-3.5 rounded-[4px] font-sans text-[13px] xl:text-[13.5px] font-semibold whitespace-nowrap shrink-0"
       >
         Get my free website audit
       </a>
@@ -207,7 +271,7 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       <button
         id="archMenuToggle"
         type="button"
-        class="min-h-[42px] px-3 sm:px-3.5 rounded-[4px] border border-[#D4B370]/45 bg-[#F4F1E8] text-[#0D2427] hover:border-[#0D2427] hover:bg-[#FDFCF9] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+        class="min-h-[40px] sm:min-h-[42px] px-2.5 sm:px-3.5 rounded-[4px] border border-[#D4B370]/45 bg-[#F4F1E8] text-[#0D2427] hover:border-[#0D2427] hover:bg-[#FDFCF9] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
         aria-label="Index — Open Complete Services Directory"
         aria-expanded="false"
       >
@@ -219,6 +283,67 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
       </button>
     </div>
 
+  </div>
+
+  <!-- Anchored Expandable Search Overlay (< 1280px, Zero CLS) -->
+  <div
+    id="mobileSearchOverlay"
+    data-site-search-wrap="mobile"
+    class="hidden xl:hidden absolute left-0 right-0 top-full bg-[#FDFCF9] border-b border-[#D4B370]/50 shadow-[0_24px_60px_-20px_rgba(6,24,27,0.3)] z-50"
+    hidden
+  >
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1 flex items-center">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="pointer-events-none absolute left-3 text-[#45575A]"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="mobileSearchInput"
+            data-search-input
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="mobileSearchResults"
+            aria-autocomplete="list"
+            aria-label="Search OmnioEdge pages, services, portfolio, case studies, and insights"
+            placeholder="Search pages, services, work, insights..."
+            class="w-full min-h-[44px] pl-10 pr-3 py-2 rounded-[4px] border border-[#D4B370]/55 bg-[#F4F1E8] text-[#0D2427] placeholder-[#526467] font-sans text-[15px] focus:bg-[#FDFCF9] focus:border-[#0D2C31] focus:outline-none focus:ring-2 focus:ring-[#D4B370]/45"
+          />
+        </div>
+        <button
+          id="mobileSearchClose"
+          type="button"
+          aria-label="Close search"
+          class="min-h-[44px] px-3 rounded-[4px] border border-[#D4B370]/45 bg-[#F4F1E8] text-[#0D2427] font-sans text-[13.5px] font-semibold cursor-pointer shrink-0 hover:border-[#0D2427]"
+        >
+          Close
+        </button>
+      </div>
+
+      <div
+        id="mobileSearchResults"
+        data-search-dropdown
+        role="listbox"
+        aria-label="Search recommendations"
+        class="hidden max-h-[62vh] overflow-y-auto overscroll-contain rounded-[6px] bg-[#06181B] text-[#FDFCF9] border border-[#D4B370]/50 shadow-[0_20px_50px_-16px_rgba(6,24,27,0.45)]"
+        hidden
+      ></div>
+    </div>
   </div>
 </header>
 
@@ -403,7 +528,417 @@ const isTeamActive = currentPath === '/team' || currentPath === '/team/' || curr
     color: #D4B370;
     flex-shrink: 0;
   }
+  .header-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  [data-search-dropdown] {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 179, 112, 0.55) rgba(6, 24, 27, 0.4);
+  }
+  [data-search-dropdown]::-webkit-scrollbar {
+    width: 6px;
+  }
+  [data-search-dropdown]::-webkit-scrollbar-thumb {
+    background-color: rgba(212, 179, 112, 0.5);
+    border-radius: 3px;
+  }
 </style>
+
+<script is:inline>
+  (function () {
+    var CATEGORY_ORDER = ['Pages', 'Services', 'Case Studies', 'Portfolio', 'Insights'];
+    var POPULAR_URLS = [
+      '/#contact',
+      '/services/',
+      '/services/seo-services-dubai/',
+      '/services/web-design-development/custom-website-development/',
+      '/industries/real-estate/',
+      '/case-studies/',
+      '/portfolio/',
+      '/team/',
+      '/insights/'
+    ];
+    var searchCache = null;
+    var searchPromise = null;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightText(text, tokens) {
+      var safe = escapeHtml(text);
+      if (!tokens || !tokens.length) return safe;
+      var pattern = tokens
+        .slice()
+        .sort(function (a, b) { return b.length - a.length; })
+        .map(escapeRegex)
+        .join('|');
+      if (!pattern) return safe;
+      var re = new RegExp('(' + pattern + ')', 'gi');
+      return safe.replace(re, '<mark class="bg-[#D5F36B] text-[#06181B] rounded-[2px] px-[2px] font-semibold">$1</mark>');
+    }
+
+    function loadSearchIndex() {
+      if (searchCache) return Promise.resolve(searchCache);
+      if (!searchPromise) {
+        searchPromise = fetch('/search-index.json', { credentials: 'same-origin' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('Search index unavailable');
+            return r.json();
+          })
+          .then(function (data) {
+            searchCache = Array.isArray(data) ? data : [];
+            return searchCache;
+          })
+          .catch(function () {
+            searchPromise = null;
+            return [];
+          });
+      }
+      return searchPromise;
+    }
+
+    function scoreEntry(entry, rawQuery, tokens) {
+      var title = (entry.t || '').toLowerCase();
+      var sub = (entry.s || '').toLowerCase();
+      var kw = (entry.k || '').toLowerCase();
+      var cat = (entry.c || '').toLowerCase();
+      var hay = title + ' ' + sub + ' ' + kw + ' ' + cat;
+
+      for (var i = 0; i < tokens.length; i++) {
+        if (hay.indexOf(tokens[i]) === -1) return -1;
+      }
+
+      var score = 0;
+      if (title === rawQuery) score += 200;
+      if (title.indexOf(rawQuery) === 0) score += 120;
+      if (title.indexOf(rawQuery) !== -1) score += 60;
+      tokens.forEach(function (tok) {
+        if (title.indexOf(tok) === 0) score += 45;
+        else if (title.indexOf(' ' + tok) !== -1) score += 32;
+        else if (title.indexOf(tok) !== -1) score += 20;
+        if (sub.indexOf(tok) !== -1) score += 8;
+        if (kw.indexOf(tok) !== -1) score += 6;
+      });
+      if (entry.c === 'Pages') score += 4;
+      if (entry.c === 'Services') score += 3;
+      return score;
+    }
+
+    function initSiteSearch() {
+      var wraps = Array.from(document.querySelectorAll('[data-site-search-wrap]'));
+      var mobileToggle = document.getElementById('headerSearchToggle');
+      var mobileOverlay = document.getElementById('mobileSearchOverlay');
+      var mobileClose = document.getElementById('mobileSearchClose');
+      var mobileInput = document.getElementById('mobileSearchInput');
+      var desktopInput = document.getElementById('headerSearchInput');
+
+      if (!wraps.length) return;
+
+      var controllers = [];
+
+      function closeMobileOverlay(restoreFocus) {
+        if (!mobileOverlay || mobileOverlay.classList.contains('hidden')) return;
+        mobileOverlay.classList.add('hidden');
+        mobileOverlay.setAttribute('hidden', '');
+        if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+        controllers.forEach(function (c) { c.hide(); });
+        if (restoreFocus && mobileToggle) mobileToggle.focus();
+      }
+
+      function openMobileOverlay() {
+        if (!mobileOverlay) return;
+        mobileOverlay.removeAttribute('hidden');
+        mobileOverlay.classList.remove('hidden');
+        if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
+        loadSearchIndex().then(function () {
+          if (mobileInput) mobileInput.focus();
+        });
+        if (mobileInput) mobileInput.focus();
+      }
+
+      window.__omnioCloseSiteSearch = function () {
+        controllers.forEach(function (c) { c.hide(); });
+        closeMobileOverlay(false);
+      };
+
+      wraps.forEach(function (wrap) {
+        if (wrap.dataset.searchBound === 'true') return;
+        wrap.dataset.searchBound = 'true';
+
+        var input = wrap.querySelector('[data-search-input]');
+        var dropdown = wrap.querySelector('[data-search-dropdown]');
+        var kbd = wrap.querySelector('[data-search-kbd]');
+        if (!input || !dropdown) return;
+
+        var activeIndex = -1;
+        var flatLinks = [];
+
+        function hide() {
+          dropdown.classList.add('hidden');
+          dropdown.setAttribute('hidden', '');
+          input.setAttribute('aria-expanded', 'false');
+          input.removeAttribute('aria-activedescendant');
+          activeIndex = -1;
+        }
+
+        function setActive(nextIdx) {
+          if (!flatLinks.length) {
+            activeIndex = -1;
+            input.removeAttribute('aria-activedescendant');
+            return;
+          }
+          if (nextIdx < 0) nextIdx = flatLinks.length - 1;
+          if (nextIdx >= flatLinks.length) nextIdx = 0;
+          activeIndex = nextIdx;
+          flatLinks.forEach(function (el, idx) {
+            var isAct = idx === activeIndex;
+            el.setAttribute('aria-selected', isAct ? 'true' : 'false');
+            el.classList.toggle('bg-[#144046]', isAct);
+            el.classList.toggle('border-l-[#D5F36B]', isAct);
+            el.classList.toggle('border-l-transparent', !isAct);
+          });
+          var target = flatLinks[activeIndex];
+          if (target) {
+            input.setAttribute('aria-activedescendant', target.id);
+            target.scrollIntoView({ block: 'nearest' });
+          }
+        }
+
+        function render(query) {
+          var raw = String(query || '').trim();
+          var qLower = raw.toLowerCase();
+          var tokens = qLower ? qLower.split(/\s+/).filter(Boolean) : [];
+          if (kbd) kbd.classList.toggle('opacity-0', raw.length > 0);
+
+          dropdown.removeAttribute('hidden');
+          dropdown.classList.remove('hidden');
+          input.setAttribute('aria-expanded', 'true');
+
+          if (!searchCache) {
+            dropdown.innerHTML =
+              '<div class="px-4 py-5 font-sans text-[13.5px] text-[#8FC0BA]">Loading site directory&hellip;</div>';
+            loadSearchIndex().then(function () {
+              if (document.activeElement === input || !dropdown.classList.contains('hidden')) {
+                render(input.value);
+              }
+            });
+            return;
+          }
+
+          var grouped = {};
+          CATEGORY_ORDER.forEach(function (c) { grouped[c] = []; });
+
+          if (!tokens.length) {
+            var popular = searchCache.filter(function (e) {
+              return POPULAR_URLS.indexOf(e.u) !== -1;
+            });
+            popular.forEach(function (e) {
+              if (grouped[e.c] && grouped[e.c].length < 3) grouped[e.c].push(e);
+            });
+          } else {
+            var scored = [];
+            for (var i = 0; i < searchCache.length; i++) {
+              var entry = searchCache[i];
+              var s = scoreEntry(entry, qLower, tokens);
+              if (s > -1) scored.push({ entry: entry, score: s });
+            }
+            scored.sort(function (a, b) { return b.score - a.score; });
+
+            var total = 0;
+            for (var j = 0; j < scored.length && total < 16; j++) {
+              var item = scored[j].entry;
+              if (grouped[item.c] && grouped[item.c].length < 4) {
+                grouped[item.c].push(item);
+                total += 1;
+              }
+            }
+          }
+
+          var idPrefix = input.id + '-opt-';
+          var html = '';
+          var optIdx = 0;
+
+          if (!tokens.length) {
+            html +=
+              '<div class="px-4 py-2.5 border-b border-[#D4B370]/22 flex items-center justify-between gap-2">' +
+              '<span class="font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#E8CFA0]">Recommended</span>' +
+              '<span class="font-sans text-[12px] text-[#8FC0BA]">↑↓ Navigate · Enter</span>' +
+              '</div>';
+          }
+
+          CATEGORY_ORDER.forEach(function (cat) {
+            var list = grouped[cat];
+            if (!list || !list.length) return;
+            html += '<div class="border-b border-[#D4B370]/16 last:border-b-0">';
+            html +=
+              '<div class="px-4 pt-2.5 pb-1 font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-[#E8CFA0]">' +
+              escapeHtml(cat) +
+              '</div>';
+            list.forEach(function (item) {
+              var optId = idPrefix + optIdx;
+              optIdx += 1;
+              html +=
+                '<a id="' + optId + '" href="' + escapeHtml(item.u) + '" role="option" aria-selected="false" ' +
+                'data-search-option class="block px-4 py-2.5 border-l-2 border-l-transparent hover:bg-[#144046] hover:border-l-[#D5F36B] transition-colors no-underline">' +
+                '<div class="flex items-baseline justify-between gap-2">' +
+                '<span class="font-sans text-[14px] font-semibold text-[#FDFCF9] leading-snug">' +
+                highlightText(item.t, tokens) +
+                '</span>' +
+                '<span class="text-[#8FC0BA] text-[12px] shrink-0" aria-hidden="true">&rarr;</span>' +
+                '</div>' +
+                (item.s
+                  ? '<div class="font-sans text-[12.5px] text-[#8FC0BA] mt-0.5 line-clamp-1 leading-snug">' +
+                    highlightText(item.s, tokens) +
+                    '</div>'
+                  : '') +
+                '</a>';
+            });
+            html += '</div>';
+          });
+
+          if (optIdx === 0) {
+            html =
+              '<div class="px-5 py-6 text-center space-y-3">' +
+              '<p class="font-sans text-[14px] text-[#FDFCF9] m-0">No pages matched &ldquo;' + escapeHtml(raw) + '&rdquo;.</p>' +
+              '<p class="font-sans text-[12.5px] text-[#8FC0BA] m-0">Tell us what you are looking for and we will send a tailored review.</p>' +
+              '<a href="/#contact" data-search-option role="option" aria-selected="false" id="' + idPrefix + '0" ' +
+              'class="inline-flex items-center justify-center rounded-[4px] bg-[#D5F36B] px-4 py-2 font-sans text-[13.5px] font-semibold text-[#06181B] hover:bg-[#E5FB8E] transition-colors">' +
+              'Get my free website audit &rarr;' +
+              '</a>' +
+              '</div>';
+          }
+
+          dropdown.innerHTML = html;
+          flatLinks = Array.from(dropdown.querySelectorAll('[data-search-option]'));
+          activeIndex = -1;
+          flatLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              hide();
+              closeMobileOverlay(false);
+            });
+          });
+        }
+
+        input.addEventListener('focus', function () {
+          loadSearchIndex();
+          render(input.value);
+        });
+
+        input.addEventListener('input', function () {
+          render(input.value);
+        });
+
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (dropdown.classList.contains('hidden')) render(input.value);
+            setActive(activeIndex + 1);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (dropdown.classList.contains('hidden')) render(input.value);
+            setActive(activeIndex - 1);
+          } else if (e.key === 'Enter') {
+            if (activeIndex >= 0 && flatLinks[activeIndex]) {
+              e.preventDefault();
+              flatLinks[activeIndex].click();
+            } else if (flatLinks.length > 0 && input.value.trim().length > 0) {
+              e.preventDefault();
+              flatLinks[0].click();
+            }
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            hide();
+            if (wrap === mobileOverlay) {
+              closeMobileOverlay(true);
+            } else {
+              input.blur();
+            }
+          }
+        });
+
+        controllers.push({ wrap: wrap, hide: hide });
+      });
+
+      if (mobileToggle && mobileToggle.dataset.searchBtnBound !== 'true') {
+        mobileToggle.dataset.searchBtnBound = 'true';
+        mobileToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (mobileOverlay && !mobileOverlay.classList.contains('hidden')) {
+            closeMobileOverlay(true);
+          } else {
+            openMobileOverlay();
+          }
+        });
+      }
+
+      if (mobileClose && mobileClose.dataset.searchBtnBound !== 'true') {
+        mobileClose.dataset.searchBtnBound = 'true';
+        mobileClose.addEventListener('click', function () {
+          closeMobileOverlay(true);
+        });
+      }
+
+      if (!window.__omnioSearchGlobalBound) {
+        window.__omnioSearchGlobalBound = true;
+
+        document.addEventListener('click', function (e) {
+          var dInput = document.getElementById('headerSearchInput');
+          var mOverlay = document.getElementById('mobileSearchOverlay');
+          var mBtn = document.getElementById('headerSearchToggle');
+          var clickedInsideDesktop = dInput && dInput.closest('[data-site-search-wrap]')?.contains(e.target);
+          var clickedInsideMobile = mOverlay && mOverlay.contains(e.target);
+          var clickedMobileBtn = mBtn && mBtn.contains(e.target);
+          if (!clickedInsideDesktop && !clickedInsideMobile && !clickedMobileBtn) {
+            if (typeof window.__omnioCloseSiteSearch === 'function') {
+              window.__omnioCloseSiteSearch();
+            }
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            var dInput = document.getElementById('headerSearchInput');
+            var mOverlay = document.getElementById('mobileSearchOverlay');
+            var mToggle = document.getElementById('headerSearchToggle');
+            var mInput = document.getElementById('mobileSearchInput');
+            if (window.innerWidth >= 1280 && dInput) {
+              dInput.focus();
+              dInput.select();
+            } else if (mOverlay) {
+              mOverlay.removeAttribute('hidden');
+              mOverlay.classList.remove('hidden');
+              if (mToggle) mToggle.setAttribute('aria-expanded', 'true');
+              loadSearchIndex();
+              if (mInput) mInput.focus();
+            }
+          }
+        });
+
+        document.addEventListener('astro:before-preparation', function () {
+          if (typeof window.__omnioCloseSiteSearch === 'function') {
+            window.__omnioCloseSiteSearch();
+          }
+        });
+      }
+    }
+
+    initSiteSearch();
+    document.addEventListener('astro:page-load', initSiteSearch);
+  })();
+</script>
 
 <script is:inline>
   (function () {
