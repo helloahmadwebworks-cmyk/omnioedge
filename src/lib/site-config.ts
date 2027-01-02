@@ -4,7 +4,7 @@ export const siteConfig = {
   legalName: 'OmnioEdge F.Z.E.',
   jurisdiction: 'United Arab Emirates',
   licenceLabel: 'UAE Trade / Licence No. B.C. 1309709',
-  uaeAddress: 'UAE Trade / Licence No. B.C. 1309709, Ajman, United Arab Emirates (UAE)',
+  uaeAddress: 'M18, Wasl Topaz, Karama, Dubai, United Arab Emirates (UAE)',
   indiaAddress: 'D-76, Sector 63, Noida, UP 201301, India',
   whatsappNumber: '971551556206',
   whatsappDisplay: '+971 55 155 6206',

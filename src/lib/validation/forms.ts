@@ -11,7 +11,7 @@ export const BOOKING_TIME_SLOTS = [
 export const BOOKING_FORMATS = [
   'Google Meet Video',
   'Phone Call',
-  'In-Person (Ajman / By Arrangement)',
+  'In-Person (Dubai / By Arrangement)',
 ] as const;
 
 export const contactFormSchema = z

@@ -49,9 +49,9 @@ export function buildOrganizationSchema() {
     address: [
       {
         '@type': 'PostalAddress',
-        streetAddress: 'B.C. 1309709',
-        addressLocality: 'Ajman',
-        addressRegion: 'Ajman',
+        streetAddress: 'M18, Wasl Topaz, Karama',
+        addressLocality: 'Dubai',
+        addressRegion: 'Dubai',
         addressCountry: 'AE',
       },
       {
@@ -104,9 +104,9 @@ export function buildProfessionalServiceSchema() {
     parentOrganization: { '@id': ids.organization },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'B.C. 1309709',
-      addressLocality: 'Ajman',
-      addressRegion: 'Ajman',
+      streetAddress: 'M18, Wasl Topaz, Karama',
+      addressLocality: 'Dubai',
+      addressRegion: 'Dubai',
       addressCountry: 'AE',
     },
     areaServed: [...siteConfig.areaServed],

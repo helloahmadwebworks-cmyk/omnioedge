@@ -49,7 +49,7 @@ export function buildConsultationInvite(input: ConsultationCalendarPayload) {
 
   const summary = `OmnioEdge 30-Min Growth Consultation — ${input.name}`;
   const location =
-    input.format === 'In-Person (Ajman / By Arrangement)'
+    input.format === 'In-Person (Dubai / By Arrangement)'
       ? `By arrangement (${siteConfig.legalName}, ${siteConfig.uaeAddress})`
       : input.format === 'Google Meet Video'
       ? 'Google Meet Video (Link sent via Seemant)'
